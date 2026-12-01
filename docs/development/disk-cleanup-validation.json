@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01",
+  "requirement": "REQ-MAINT-CLEAN-01",
+  "task": "MAINT-CLEAN-01",
+  "source": {
+    "repository": "https://github.com/mgarcia01752/merlin",
+    "revision": "93b0b953d36f2629266de8b61bff2d48c89ac93c",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2026 MERLIN contributors",
+    "license_file": "LICENSES/Apache-2.0.txt"
+  },
+  "files": [
+    {
+      "source": "tools/maintenance/disk_cleanup.py",
+      "source_sha256": "f32ffd00ff7ea1f9f769baab0e0a47d02d766e9469f6491801ecd1b70e0a269e",
+      "local": "tools/maintenance/disk_cleanup.py",
+      "local_sha256": "6f088f531e9edf8c3a59bd68ce29c06064aeee1e261bbb601cb644a7abe823ca"
+    },
+    {
+      "source": "tools/development/tests/test_disk_cleanup.py",
+      "source_sha256": "594c47df04677ed7e50072bb0ad36c5e01ff560bd164a823881c4985b83c9ece",
+      "local": "scripts/tests/test_disk_cleanup.py",
+      "local_sha256": "e210bb77160c5e28b381cc686789fe58a6e158e762e1bc8caf6843ba7de6eb10"
+    }
+  ],
+  "modifications": [
+    "Preserve upstream copyright/SPDX while adding the local blank-line banner delimiters.",
+    "Relocate tests into existing scripts/tests discovery and adapt the import path and ownership comment."
+  ],
+  "reuse_check": "Python AST comparison proves identical tool behavior and identical test bodies after normalizing only the relocated import path.",
+  "tests": {
+    "command": "python3 -B -m unittest discover -s scripts/tests -p 'test_disk*.py' -v",
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "components": {
+      "copied_cleanup_cases": 33,
+      "existing_automatic_disk_guard_cases": 6
+    }
+  },
+  "syntax": "compile(source, path, exec) passed without pyc writes for the tool and tests.",
+  "skills": "New disk-cleanup and revised coding-style quick_validate.py pass; all 12 canonical skills resolve through both relative discovery trees.",
+  "focused_links": {
+    "checked": 156,
+    "errors": 0,
+    "note": "Changed/new public guidance plus local working architecture, requirements, checklist and feature links."
+  },
+  "preview": {
+    "command": "python3 -B tools/maintenance/disk_cleanup.py --repo .",
+    "status": "completed",
+    "eligible": 0,
+    "removed": 0,
+    "skipped": 0
+  },
+  "registration": "Existing scripts/tests local pre-push and shared native-check discovery includes the suite; no workflow edits or hosted run claimed. Linux ordinary-user apply tests skip on other platforms/root.",
+  "preserved": "Automatic rust_clean.py, its callers and original disk-guard tests are unchanged; no build policy, source dependencies or scientific consumers changed.",
+  "not_required": "Rust/Qt, scientific parser/API suites, Python wheels, packaging and hosted runs: maintenance tooling only. No actual project caches were deleted."
+}

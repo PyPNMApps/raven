@@ -39,3 +39,14 @@ Complex snapshot averaging and first-order-edge group delay follow the mathemati
 order described by PyPNM's GroupDelayCalculator at commit
 82bbf79fe04a0b5e766dc3eb4d5ca2004008bca9. The Rust implementation adds explicit
 excluded/zero-response gap handling and has no Python runtime dependency.
+
+Standalone development disk cleanup
+-----------------------------------
+tools/maintenance/disk_cleanup.py and scripts/tests/test_disk_cleanup.py import
+Apache-2.0 maintenance tooling from MERLIN revision
+93b0b953d36f2629266de8b61bff2d48c89ac93c.
+Copyright 2026 MERLIN contributors. Original copyright/SPDX notices are retained.
+Changes: local banner spacing and test discovery/import path only; no scientific
+engine, resources or Qt code is imported by this maintenance tool.
+See docs/development/disk-cleanup-validation.json for per-file provenance and
+LICENSES/Apache-2.0.txt for the applicable license text.

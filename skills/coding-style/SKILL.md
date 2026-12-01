@@ -218,11 +218,14 @@ For QML tests that click dynamically positioned controls, wait for layout polish
 and rendering before sending mouse events. Fixed sleeps do not establish stable
 geometry. Retain exact action/index assertions and cover model replacement.
 
-Keep Rust cleanup in tools/maintenance/rust_clean.py. Build entry points call
-its disk check instead of duplicating deletion logic. At 95% filesystem usage,
+Keep automatic Rust cleanup in tools/maintenance/rust_clean.py. Build entry
+points call its disk check instead of duplicating deletion logic. At 95% filesystem usage,
 clean only marked project targets through cargo clean, then recheck free space.
 Preserve dependency downloads/toolchains/SDKs, reject tracked or redirected
 targets, and use dry runs or mocks when validating destructive maintenance.
+Explicit manual cache cleanup uses the separate
+[disk-cleanup skill](../disk-cleanup/SKILL.md) and standalone guarded tool;
+do not alter the automatic policy as a side effect of manual maintenance.
 
 ## SPDX headers
 

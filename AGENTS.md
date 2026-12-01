@@ -180,13 +180,19 @@ Never modify an already public release. Signing/notarization remain separate.
 
 ## Build disk maintenance
 
-Use tools/maintenance/rust_clean.py as the single Rust cleanup implementation.
+Use tools/maintenance/rust_clean.py as the automatic Rust build-cleanup owner.
 Build helpers call its 95% filesystem-usage check before compilation. It calls
 cargo clean for marked checkout target directories only; preserve SDKs, Cargo
 downloads, toolchains, custom/external target directories and other repositories.
 Reject redirects/tracked files before cleanup and stop if disk usage stays high.
 See docs/development/maintenance.md for manual and dry-run commands. Never clean
 active outputs by deleting directories directly; let Cargo own build locking.
+
+For explicitly requested manual cache cleanup, apply
+skills/disk-cleanup/SKILL.md and tools/maintenance/disk_cleanup.py. Preview first;
+the manual tool preserves profile-root binaries and checks the existing Cargo
+lock before removal. It does not replace or change the automatic 95% guard.
+See docs/development/disk-cleanup.md for scope, keep paths and Linux limitations.
 
 ## Fixture MAC hygiene
 

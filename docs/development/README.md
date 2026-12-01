@@ -19,7 +19,7 @@ CLI behavior belongs in `docs/cli/`.
 | Review future IPC and retrieval plans | [API contract](api-contract.md) |
 | Save and push changes | [Git workflow](git.md) |
 | Understand required OS checks | [CI and platform matrix](ci.md) |
-| Reclaim Rust build space | [Maintenance and 95% disk guard](maintenance.md) |
+| Reclaim development cache space | [Guarded manual cleanup](disk-cleanup.md) and [95% build guard](maintenance.md) |
 | Bump versions or prepare the first tag | [Release preparation](releasing.md) |
 | Refresh README and gallery pictures | [Screenshots](screenshots.md) |
 

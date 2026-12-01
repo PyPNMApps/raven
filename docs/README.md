@@ -35,6 +35,7 @@ actual published assets and [CI scope](development/ci.md) for validation status.
 - [Qt measurement implementation](development/qt-measurements.md)
 - [Spectrum power math and frequency tabs](development/spectrum-power.md)
 - [Development environment](install/development.md)
+- [Guarded manual disk cleanup and preservation limits](development/disk-cleanup.md)
 - [Rust APIs, numeric helpers and tests](development/rust.md)
 - [QAM resource conversion and decision boundaries](development/qam-resources.md)
 - [Runnable parser examples](../crates/core/examples/README.md)
