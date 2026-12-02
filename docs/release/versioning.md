@@ -17,12 +17,12 @@ it is the canonical version source across the CLI, Qt and reusable Rust crates.
 ## Preview and update
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 tools/bump-version.sh --bump patch --dry-run
 ```
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 tools/bump-version.sh --bump patch
 ```
 
@@ -39,7 +39,7 @@ without Bash: `python3 tools/release/bump-version.py --bump patch --dry-run`.
 For the combined OSCAR-UI-style workflow, commit development changes and run:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/git/git-push.sh --tag-patch
 ```
 
@@ -64,7 +64,7 @@ individual application versions independently.
 ## Tool validation
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 python3 -m unittest discover -s tools/release -p 'test_*.py' &&
 python3 -m unittest discover -s tools/git/tests -p 'test_*.py'
 ```

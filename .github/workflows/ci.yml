@@ -50,6 +50,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Verify original ARC and history
+        env:
+          ARC_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python3 tools/development/arc.py --check-changes --base-ref "${ARC_BASE_REF}"
       - name: SW-QA hygiene and tooling checks
         run: |
           ./scripts/sw-qa-hygiene.sh

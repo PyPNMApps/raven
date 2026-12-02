@@ -125,6 +125,12 @@ def release(part, existing_tag, dry_run, force=False):
         git('var', 'GIT_COMMITTER_IDENT')
         ensure_checkout(starting_commit)
         changes = ['VERSION', *synchronize(ROOT, version, write=True)]
+        # Keep the original ARC current for the candidate; this records intent,
+        # never accepts completion or changes the existing validation gates.
+        if (ROOT / 'tools/development/arc.py').is_file():
+            sys.path.insert(0, str(ROOT / 'tools/development'))
+            from arc import prepare_release
+            changes.extend(prepare_release(ROOT, version))
     else:
         changes = []
     expected_status = git('status', '--porcelain', '--untracked-files=all').stdout

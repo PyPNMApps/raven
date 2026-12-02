@@ -60,7 +60,9 @@ download failures stop setup and propagate a nonzero exit status.
 
 The installer reuses ready local Rust tools and skips apt when packages are
 present. Downloads are staged in a temporary directory under `local/` and cleaned
-on exit. Global tool installations and shell profiles are untouched. System
+on exit. Global tool installations are untouched. Successful setup also
+[registers the checkout root](../development/project-environment.md) in managed
+user Bash blocks, preserving unrelated content and making backups. System
 package versions follow the configured Ubuntu repositories. No Node, npm,
 WebKit or WebView toolchain is required. Previously installed system packages
 and old local tool caches are not automatically uninstalled.

@@ -1,0 +1,473 @@
+# RAVEN canonical checklist
+
+This is the original authoritative ARC record at its established path. Active
+records follow the preserved history. Read [the ARC workflow](../docs/development/arc.md).
+
+The pre-governance content is retained verbatim, including superseded statements
+and historical check marks. It is not fresh acceptance evidence. Its private
+working-document links can be unavailable in a fresh clone. ARC-02 explicitly
+defers retrospective ownership/evidence backfill; do not certify those marks.
+
+<details>
+<summary>Preserved pre-ARC record — historical, not current acceptance</summary>
+
+<!-- ARC-HISTORY sha256=77d3ec0ca22e91ad4596378a584caad9bc07c48f1c78a9fcf1d8228b4e0855db -->
+# Development validation checklist
+
+[Architecture narrative](architecture.md) · [Feature notes](features/README.md)
+
+This is an active checklist, not a claim that every check ran in this cleanup.
+Feature-specific results remain with their investigation or CI run. The prior
+accumulated log is [archived](archive/original-checklist.md).
+
+## Existing foundations to preserve
+
+- Central identity registry, shared PnmHeader and concrete from_header decoders.
+- Original-byte ownership and borrowed parser payloads; checked lengths/offsets.
+- One test file per parser plus independent fixed-point/DSP and JSON checks.
+- CLI dispatch and bounded no-clobber exports, independent of Qt.
+- Nine native measurement views, file open/drop and System/Light/Dark appearance.
+- Pinned local dependencies, version consistency, pre-push validation.
+- Shared six-platform validation and tag-gated native packaging/lifecycle jobs.
+
+## Before completing a parser or scientific change
+
+- [ ] Record exact versioned source evidence and any ambiguity under specs/.
+- [ ] Keep routing centralized and shared header behavior composed.
+- [ ] Check real fixture metadata and independently calculated sample values.
+- [ ] Exercise truncation, version/type, length, overflow and sentinel cases.
+- [ ] Verify core JSON and CLI output; document desktop-specific differences.
+- [ ] Run Rust formatting, locked tests and Clippy with warnings denied.
+- [ ] Run Qt Rust/QML checks for changed capture or presentation contracts.
+- [ ] Update architecture, format documentation, examples and affected feature note.
+
+## Before a release
+
+- [ ] Confirm clean master and VERSION/Cargo metadata consistency.
+- [ ] Run the local pre-push gate; inspect the exact hosted matrix results.
+- [ ] Require native package lifecycle checks and measured size/checksum reports.
+- [ ] Verify install instructions, screenshots and draft asset completeness.
+- [ ] Keep public publication, external signing and system installation explicit.
+
+## Open capabilities and validation gaps
+
+- [ ] Consolidate spectrum/channel-estimation derived exports into shared core
+  before claiming complete desktop/CLI JSON parity.
+- [ ] Validate each new workflow revision on hosted Windows and macOS runners.
+- [ ] Obtain a real latency capture; retain synthetic-only labeling until validated.
+- [ ] Implement symbol payload decoding only with complete evidence.
+- [ ] Design optional retrieval, compatible aggregation and persistent history.
+- [ ] Design general cancellation/progress and desktop raw-byte inspection.
+
+- [ ] Inspect explicit Windows QML reports after pushing diagnostics; v0.1.4
+  failed without assertions, so the underlying QML cause is still unconfirmed.
+
+## Application updates
+
+- [x] Validate stable-version comparison, bounded HTTP, missing release and failures.
+- [x] Verify About and green chip share state in both themes with mocked updates.
+- [x] Keep native smoke tests offline and capture operations independent.
+- [x] Keep installer handoff deferred until real packages are available.
+
+## Temporary Ubuntu-only delivery
+
+- [ ] Validate the tag-only Ubuntu 22.04 workflow on GitHub after pushing.
+- [ ] Test upgrade between two actual successful DEB versions.
+- [ ] Resolve Windows/macOS QML failures before restoring automatic full CI.
+- [ ] Restore full tag delivery and remove temporary workflow together.
+
+## Viewer source organization
+
+- [x] Validate relocated viewer tests and Qt imports with unchanged JSON exports.
+- [x] Validate the new skill through canonical and both discovery paths.
+
+## Ubuntu in-app updates and automatic publication (2026-11-04)
+
+See [implementation design](features/ubuntu-in-app-update/design.md).
+Rust services under `apps/viewer/src/updates/ubuntu/` own metadata, downloads,
+root-staged verification and apt. Qt exposes progress, cancel and explicit restart.
+User authorized automatic publication after existing checks and remote-byte
+verification; the temporary Ubuntu-only scope remains. No publication occurred
+from this local work. Hosted upgrade/Polkit confirmation remains pending.
+
+
+## Multi-OS installer delivery
+
+- [x] Configure one automatic multi-OS tag workflow and remove duplicate tag trigger.
+- [x] Add x64 MSI authoring, stable family/components and OS-owned lifecycle.
+- [x] Keep Mac arm64/Intel DMGs and Ubuntu 22 baseline lifecycle on 22/24/26.
+- [x] Keep Windows native file dialogs enabled and require Windows platform plugin.
+- [x] Update per-OS docs, Windows 11 security guidance and lean Ubuntu manual install.
+- [x] Validate local Python, QML, Rust/Qt, workflow structure and actionlint.
+- [x] Verify first full matrix and installer/lifecycle gates: v0.2.2, publication retry passed.
+- [ ] Verify Windows 11 UAC/SmartScreen and native Open/Save interactively.
+- [ ] Verify both Mac architecture DMGs and Gatekeeper workflow interactively.
+- [ ] Verify real installed Ubuntu auto-restart handoff on next release.
+
+## Installer branding and bundled examples
+
+- [x] Embed Windows GUI ICO and Mac bundle ICNS from existing artwork.
+- [x] Add navy/teal WiX art and optional desktop shortcut; retain Start menu.
+- [x] Package only nine approved sanitized binaries with notices/provenance.
+- [x] Resolve initial Open folder from installed executable; Home fallback.
+- [x] Test source hashes, resource discovery and all nine deployed Linux exports.
+- [x] Update per-OS/development/user docs, architecture and three skills.
+- [x] Update --development tools without installing on this VM.
+- [x] Pass local gate, 35 QML tests, 32 release tests and installer/shell checks.
+- [ ] Pass new MSI opt-in/out, PE icon and shortcut-removal hosted checks.
+- [ ] Pass new Mac ICNS and installed sample checks on both native CPUs.
+- [ ] Inspect wizard navigation and native icons on Windows/macOS desktops.
+
+## Release latency reduction
+
+- [x] Share ccache compiler configuration between Linux and both Mac hosts.
+- [x] Let Ubuntu lifecycle jobs overlap the other five native release jobs.
+- [x] Require all individual Ubuntu lifecycle results for Linux publication.
+- [x] Validate local gate, workflow lint and updated release skill links.
+- [ ] Measure compatible hosted cache hits and lifecycle overlap on the next tag.
+
+## Windows button contrast and compact About
+
+- [x] Paint both foreground and background for About and Open capture actions.
+- [x] Remove requested About text blocks and prototype title-bar suffix.
+- [x] Pass 55 QML tests including rendered contrast across four appearances.
+- [x] Pass full local gate and compiled Qt resource build.
+- [ ] Confirm installed Windows dark/light rendering interactively.
+
+## Estimated constellation MER overlay
+
+- [x] Verify existing s2.13 decoding and embedded hard-reference normalization.
+- [x] Calculate full-capture MER/powers/statuses in Rust; share CLI/desktop JSON.
+- [x] Pair each received sample by actual supported QAM geometry.
+- [x] Add compact corner overlay without changing chart margins or controls.
+- [x] Cover independent math, exceptional cases, QAM oracle and zoom invariance.
+- [x] Cover QML updates, toggles, resize and mouse passthrough.
+- [x] Update user/format/developer docs and complete CLI JSON example.
+- [x] Pass full local gate and compare actual CLI with independent fixture math.
+- [ ] Validate installed Windows/macOS overlay behavior on native hosts.
+
+## Spectrum WindowAvg and guide pictures
+
+- [x] Implement approved linear-power reflected averaging in Rust.
+- [x] Preserve source-based zoom, trace budgets and capture exports.
+- [x] Add positive N input, WindowAvg and initially disabled Show average toggle.
+- [x] Test power math, huge windows, gaps and large level transitions.
+- [x] Test rendered red trace and visibility controls in dark/light themes.
+- [x] Pass full local pre-push gate and native build.
+- [x] Refresh Spectrum and Constellation dark/light screenshots and inspect them.
+
+## Spectrum range integration and frequency tabs
+
+- [x] Add shared Rust ENBW-corrected dBmV integration with fractional edges.
+- [x] Add Rust Hz/kHz/MHz/GHz conversion and capture-bound validation.
+- [x] Add Calculate power drag and Frequency dialog to spectrum context menu.
+- [x] Share capture bytes across bounded independently averaged/zoomed tabs.
+- [x] Document equations, 75-ohm cancellation and numeric assumptions.
+- [x] Complete full gate and actual native range-tab flow verification.
+- [x] Verify mute restoration and closing derived tabs in native dark/light UI.
+- [x] Refresh range-power and Frequency dialog pictures for both themes.
+
+## Coefficient I/Q modes
+
+- [x] Verify actual-coordinate dot bounds, exclusions, zeros and endpoints.
+- [x] Verify DS and both upstream fixtures preserve first/last I/Q coordinates.
+- [x] Test Dots/Density switching and rendered blue/red cells in both themes.
+- [x] Pass Qt native checks and document interpretation and display sampling.
+
+## RxMER bit-loading popup
+
+- [x] Review pinned PyPNM, CMTS and WebUI selection-insights source.
+- [x] Produce a Rust-calculated fixture graph proof and record model differences.
+- [x] Review popup and initial model selection with the user.
+- [x] Implement shared Rust analysis/serialization and CLI integration.
+- [x] Implement bounded capture DTO, stale-result handling and native Qt popup.
+- [x] Validate weakest-carrier behavior, missing values, thresholds and margins.
+- [x] Validate original-sample range analysis before display decimation.
+- [x] Refresh user docs and native screenshots after implementation.
+
+- [x] Extend RxMER design proof with Rust-calculated gross-rate chip/scenarios.
+- [x] Verify 8192-QAM cap versus optional 16384-QAM and OSSI Table 72 defaults.
+- [x] Implement uniform gross-rate JSON/CLI sharing and data-role assumptions.
+- [x] Test count/spacing, caps, unsupported scenarios, overflow and overhead labels.
+
+## Full-capture Modulation & Capacity
+
+- [x] Reproduce full 7480-carrier analysis and identify WebUI target coverage.
+- [x] Rename menu and dialog; start with OSSI candidate defaults by user choice.
+- [x] Test full range, limiting carrier and alternate policy before decimation.
+- [x] Show completed/no-uniform-result status in dark/light QML tests.
+- [x] Refresh native screenshots with the new title/default.
+- [x] Verify dirty-control border in dark/light native captures and QML tests.
+
+## Proposed US Pre-EQ correction prediction
+
+- [x] Review OSSI3.1/4.0 file tables and PHY3.1 adjustment semantics.
+- [x] Record header exceptions, Q-format difference and file-time limitations.
+- [x] Confirm apply-correction-then-delta intent with user.
+- [x] Record equal-time fixture pair and synthetic positive-test strategy.
+- [x] Review proposed required Adjust/Set selection and comparison UI.
+- [x] Implement shared Rust validation, prediction, delta and JSON/CLI.
+- [x] Add bounded session, gutter attachment and stale-worker handling.
+- [x] Validate math, mismatches, timestamps, exports and dark/light UI.
+- [x] Update measurement guides, README links and native screenshots.
+
+- [x] Propose paired Pre-EQ traces and shading with gain-versus-power distinction.
+- [x] Validate joint trace sampling, shading and coefficient-power ratio math.
+
+- [x] Build demo-pair Rust calculation and dark/light shaded graph proof.
+- [x] Keep equal-time rejection visible and separate gain offset from magnitude span.
+- [ ] Validate prediction with real before/correction captures and update mode.
+
+- [x] Select a supplied lab pair by matching fields and nearest newer file time.
+- [x] Generate raw and explicitly level-aligned comparison previews in both themes.
+- [ ] Confirm actual RNG-RSP mode and application history for modem validation.
+
+## RxMER Playback
+
+See [feature validation](features/rxmer-playback/checklist.md).
+
+## Default workspace navigation
+
+See [workspace validation](features/workspace-navigation/checklist.md).
+
+## Windows About uninstall shortcut
+
+See [validation checklist](features/windows-about-uninstall/checklist.md).
+
+## Demo MAC hygiene and About support
+
+- [x] Implement single/multi-CM aliases, archive traversal and standalone checks.
+- [x] Connect SW-QA hygiene to pre-push and CI; update skill/tool/user docs.
+- [x] Add Rust-built Report issue draft and themed About action.
+- [x] Finish workspace, Qt and native Linux validation (171 Rust, 114 QML,
+  4 Qt adapter, 9 hygiene tests; tooling, Clippy, formatting and build passed).
+- [ ] Verify native Windows Settings/browser and macOS browser handoff.
+
+## Installer demo archives
+
+- [x] Register sanitized expanded demo sources and exact file manifests.
+- [x] Require checks before shared build-time ZIP generation for all installers.
+- [x] Document skill, installed folders and source preparation workflow.
+- [x] Complete source, generated bundle and installed-resource contract tests
+  (48 release tests, 9 hygiene tests; local bundle and relocated resource checks).
+- [ ] Verify new native DEB/MSI/DMG builds and size budgets in hosted CI.
+
+RAVEN identity migration: see docs/development/rebranding.md and development/raven-rebrand/assessment.md. Public APIs and scientific algorithms are preserved; native installer lifecycle evidence remains platform-specific.
+
+RAVEN migration local checks complete; native lifecycle, GitHub cutover and release remain pending. Detailed state: development/raven-rebrand/checklist.md.
+
+## MERLIN FEC adapter
+
+- [x] Pin optional upstream Rust engine without pnm-input/Qt/Python coupling.
+- [x] Bridge profile, RxMER and channel-estimate originals plus core JSON.
+- [x] Reuse typed preflight, cancellation, settings and report/error models.
+- [x] Add fixture-backed contracts and explicit feature validation in CI.
+- [x] Complete local feature-on/off tests, Clippy and Qt compatibility checks.
+- [x] Add licensed 192 MHz / 8 MHz notch JSON demo and native Rust example.
+- [ ] Future: native FEC workspace controls, worker lifecycle and result panes.
+
+## OFDM Profile Performance
+
+- [x] Independent left-gutter workspace and native input selection.
+- [x] Required modulation profile/RxMER and optional CH-EST with MCE.
+- [x] Rust preflight, profile IDs, explicit capture-time tolerance.
+- [x] Bounded dB overlay, PLC shading, zoom, worker-owned FEC and cancellation.
+- [x] Scoped compact FEC/LDPC results and user/design documentation.
+- [ ] Hosted Windows/macOS runtime and installer-size evidence for this feature.
+
+See docs/development/ofdm-profile-performance.md for maintained design and validation.
+
+- [x] OFDM checkbox selection with bounded, independent profile batches.
+- [x] Shared overlay display budget and per-profile FEC/LDPC table rows.
+- [x] Reject stale selections after replacing capture inputs.
+
+
+## AI Assistance groundwork
+
+- [x] Add four-provider Rust session configuration without network or persistence.
+- [x] Add clickable Off chip and shared System AI setup popup in both themes.
+- [x] Verify secret exclusion, input bounds, disable/forget and native bridge.
+- [x] Update setup/Home screenshots and local validation record.
+- [ ] Complete remaining evidence, approval, provider, history and accounting work
+  in the [seven-stage AI plan](features/ai-analysis/plan.md).
+
+
+## OFDM OpenAI review — first functional slice
+
+- [x] Copy bounded native evidence and effective settings; keep scopes/provenance.
+- [x] Add closed schemas, deterministic findings and exact count serialization.
+- [x] Freeze full request/destination; approve once; invalidate on context change.
+- [x] Add explicit OpenAI model-access test and one-shot inference worker.
+- [x] Reject malformed/refused/incomplete reports and invalid evidence references.
+- [x] Add plain-text report, current-run accepted-exchange log and explicit export.
+- [x] Finish local native screenshots/checks: 210 Rust, 172 QML, five Qt tests;
+  Clippy/build, hygiene, `AI_SETUP_OK` and `AI_PREVIEW_OK` pass.
+- [ ] Run authorized live-key/provider and installed native-platform checks.
+- [ ] Complete saved-history, OS-vault, pricing/context and additional-provider work
+  in the [unchanged seven-stage plan](features/ai-analysis/plan.md).
+
+
+## Local Demo AI
+
+- [x] Add credential-free Rust demo request and exact evidence references.
+- [x] Enforce distinct single-use demo/live approvals and no network fallback.
+- [x] Add native/launcher --ai-demo lock and optional normal-session checkbox.
+- [x] Mark reports, chip, log and exports Demo; omit credential controls and usage.
+- [x] Finish native both-theme demo smoke, screenshots and validation record.
+
+
+## ChatGPT subscription access
+
+- [x] Document browser/PKCE, ephemeral credentials and exact-approval architecture.
+- [x] Implement ChatGPT sign-in and account-model selection in Rust.
+- [x] Add explicit subscription connection and sign-out buttons.
+- [x] Finish offline security regressions, Qt checks and both-theme captures.
+- [ ] User verifies browser consent, plan eligibility and actual inference on VM.
+
+## Complete Ubuntu desktop delivery
+
+- [x] Bundle private CLI/manual and remove standalone CLI dependency.
+- [x] Add desktop-only update plans with legacy paired-plan compatibility.
+- [x] Update install/release instructions and permanent release skill.
+- [x] Validate synthetic DEBs, updater contracts, QML and Qt adapters locally.
+- [ ] Confirm desktop-only, coexistence and independent removal in native CI.
+- [ ] Confirm real installed upgrade/restart on supported Ubuntu releases.
+
+## Multi-capture channel estimation
+
+- [x] Reuse the bounded collection importer and device/channel/grid tree.
+- [x] Average complex I/Q before phase unwrap/group delay in Rust.
+- [x] Add magnitude Min/Avg I/Q/Max, mean-derived delay and source zoom/reset.
+- [x] Add versioned local report prompt and full-resolution JSON export.
+- [x] Add visualization skill plus generic PDE guidance.
+- [x] Curate 75 real sanitized captures and generate installer demo ZIPs.
+- [x] Add user/math docs, README links and native dark/light screenshots.
+- [x] Pass local Rust, QML, Qt adapter, native folder/ZIP and packaging checks.
+- [x] Add chronological single-capture playback with zoom, stepping and UTC.
+- [ ] Confirm native Windows/macOS and installed demos in hosted CI.
+
+## Native build reuse and DMG reliability
+
+- [x] Trace repeated Cargo invalidation to the empty resource-list path.
+- [x] Preserve all resource aliases, source tracking and initializers.
+- [x] Require a fresh desktop artifact on the unchanged offline build.
+- [x] Add bounded busy-only DMG retries and error/output preservation tests.
+- [x] Pass local Qt/QML, native resource smokes and packaging/tooling tests.
+- [ ] Validate fixes and measure timings on a subsequent hosted tag.
+
+## CMTS upstream OFDMA RxMER
+
+- [x] Verify the MERLIN consumer contract at immutable v0.6.0, adding only
+  missing boundary regressions; preserve parser/API implementation and tag.
+
+- [x] Review CCAP3.1 I18 and CCAP4.0 I02 tables and quarter-dB scaling.
+- [x] Keep legacy/unknown versions explicitly unsupported.
+- [x] Add borrowed core parser, raw validity/grid API and canonical CLI JSON.
+- [x] Add deterministic synthetic scenarios and independent golden anchors.
+- [x] Add optional PyO3 API, hints, bytes/files and structured exceptions.
+- [x] Reuse single-capture chart/report/zoom and isolate downstream analyses.
+- [x] Complete final native screenshot/export/Qt and all changed-code checks.
+- [ ] Verify real CMTS capture interoperability and later CCAP revisions.
+- [ ] Establish legacy layout / PreEq Boolean wire codes from further evidence.
+- [ ] Complete native Windows/macOS and installed-package acceptance.
+
+Validation: 246 default / 263 MERLIN-enabled Rust tests, 204 QML tests,
+six Qt adapter tests and three Python tests across 17 generated scenarios.
+See ../docs/reference/cmts-upstream-rxmer/validation.md for the complete mapping.
+
+## MAINT-CLEAN-01
+
+- [x] Add the standalone manual cleanup tool, tests and discoverable skill.
+  Requirement: [REQ-MAINT-CLEAN-01](requirements.md#req-maint-clean-01).
+  Architecture: [owner](architecture.md#guarded-manual-disk-cleanup).
+  Dependencies: none; existing automatic Cargo cleanup is retained.
+  Acceptance: all copied safety cases and existing disk-guard cases pass locally;
+  skill/discovery and documentation links resolve; project-local preview removes
+  nothing. See [design](features/disk-cleanup/design.md).
+  Evidence: 39 isolated/guard tests, metadata/discovery, syntax and links pass;
+  project-local preview removed nothing. Tracked results are in
+  [the validation record](../docs/development/disk-cleanup-validation.json).
+  No full scientific or hosted acceptance claimed.
+
+## DEV-ENV-01
+
+- [x] Register RAVEN_PROJECT_ROOT through backed-up, marked Bash startup blocks.
+  Requirement: [REQ-DEV-ENV-01](requirements.md#req-dev-env-01).
+  Architecture/files/acceptance: [design](features/project-environment/design.md).
+  Dependencies: none; existing setup and common commands are reused.
+  Evidence: [18 fixture/installer cases and host acceptance](../docs/development/project-environment-validation.json);
+  syntax/docs, fresh login/interactive Bash and unchanged startup bytes pass.
+<!-- /ARC-HISTORY -->
+
+</details>
+
+<a id="arc-arc-01"></a>
+## ARC-01 — Enforce original ARC governance
+
+Status: Complete
+Acceptance: The read-only graph/history/link/evidence validator, adversarial regression suite, original skill/discovery checks and mandatory local/CI wiring pass without scientific/runtime changes.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Requirements: [REQ-ARC-01](requirements.md#arc-req-arc-01), [REQ-ARC-02](requirements.md#arc-req-arc-02), [REQ-ARC-03](requirements.md#arc-req-arc-03)
+Depends on: None
+Code: [docs/development/releasing.md](../docs/development/releasing.md), [tools/git/push-release.py](../tools/git/push-release.py), [skills/raven-release/SKILL.md](../skills/raven-release/SKILL.md), [AGENTS.md](../AGENTS.md), [.gitignore](../.gitignore), [skills/pnm-viewer-development/SKILL.md](../skills/pnm-viewer-development/SKILL.md), [docs/development/arc.md](../docs/development/arc.md), [docs/development/README.md](../docs/development/README.md), [tools/development/arc.py](../tools/development/arc.py), [tools/ci/test_arc.py](../tools/ci/test_arc.py), [scripts/check-before-push.sh](../scripts/check-before-push.sh), [.github/workflows/ci.yml](../.github/workflows/ci.yml)
+Tests: [tools/git/tests/test_release.py](../tools/git/tests/test_release.py), [tools/ci/test_arc.py](../tools/ci/test_arc.py)
+Evidence: [docs/development/arc-validation.json](../docs/development/arc-validation.json)
+Disposition: None
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; add governance enforcement without altering scientific behavior.
+
+<a id="arc-arc-02"></a>
+## ARC-02 — Retrospective evidence and owner backfill
+
+Status: Deferred
+Acceptance: Review each historical assertion and outstanding feature disposition against actual owners/tests/evidence, preserving IDs and adding individual active tasks before claiming completion.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai), [ARCH-ARC](architecture.md#arc-arch-arc), [ARCH-CORE](architecture.md#arc-arch-core), [ARCH-DELIVERY](architecture.md#arc-arch-delivery), [ARCH-DESKTOP](architecture.md#arc-arch-desktop), [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Requirements: [REQ-PRODUCT-01](requirements.md#arc-req-product-01), [REQ-DESKTOP-01](requirements.md#arc-req-desktop-01), [REQ-OFFLINE-01](requirements.md#arc-req-offline-01), [REQ-PARSING-01](requirements.md#arc-req-parsing-01), [REQ-SCIENCE-01](requirements.md#arc-req-science-01), [REQ-DATA-01](requirements.md#arc-req-data-01), [REQ-OUTPUT-01](requirements.md#arc-req-output-01), [REQ-EVIDENCE-01](requirements.md#arc-req-evidence-01), [REQ-PLATFORMS-01](requirements.md#arc-req-platforms-01), [REQ-PACKAGING-01](requirements.md#arc-req-packaging-01), [REQ-SIZE-01](requirements.md#arc-req-size-01), [REQ-LICENSING-01](requirements.md#arc-req-licensing-01), [USMER-01](requirements.md#arc-usmer-01), [USMER-02](requirements.md#arc-usmer-02), [USMER-03](requirements.md#arc-usmer-03), [USMER-04](requirements.md#arc-usmer-04), [USMER-05](requirements.md#arc-usmer-05), [USMER-06](requirements.md#arc-usmer-06), [AI-01](requirements.md#arc-ai-01), [AI-02](requirements.md#arc-ai-02), [AI-03](requirements.md#arc-ai-03), [AI-04](requirements.md#arc-ai-04), [AI-05](requirements.md#arc-ai-05), [AI-06](requirements.md#arc-ai-06), [AI-07](requirements.md#arc-ai-07), [AI-08](requirements.md#arc-ai-08), [AI-09](requirements.md#arc-ai-09), [AI-10](requirements.md#arc-ai-10), [AI-11](requirements.md#arc-ai-11), [AI-12](requirements.md#arc-ai-12), [AI-13](requirements.md#arc-ai-13), [AI-14](requirements.md#arc-ai-14), [AI-15](requirements.md#arc-ai-15), [AI-16](requirements.md#arc-ai-16), [AI-17](requirements.md#arc-ai-17), [AI-18](requirements.md#arc-ai-18), [AI-19](requirements.md#arc-ai-19), [AI-20](requirements.md#arc-ai-20), [AI-21](requirements.md#arc-ai-21), [AI-22](requirements.md#arc-ai-22), [AI-23](requirements.md#arc-ai-23), [AI-24](requirements.md#arc-ai-24), [AI-25](requirements.md#arc-ai-25), [AI-27](requirements.md#arc-ai-27), [AI-28](requirements.md#arc-ai-28), [AI-29](requirements.md#arc-ai-29), [AI-26](requirements.md#arc-ai-26), [REQ-ARC-HISTORY-01](requirements.md#arc-req-arc-history-01)
+Depends on: [ARC-01](checklist.md#arc-arc-01)
+Code: [crates/core/src](../crates/core/src), [crates/cli/src](../crates/cli/src), [apps/viewer/src](../apps/viewer/src), [apps/qt](../apps/qt), [bindings/python](../bindings/python), [scripts](../scripts), [tools](../tools)
+Tests: None
+Evidence: None
+Disposition: The 209 historical checklist marks and older feature plans have not been individually revalidated by this governance task. Their exact original text is retained. Existing implementation is not declared absent, and old marks are not fresh acceptance.
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status.
+
+<a id="arc-maint-clean-01"></a>
+## MAINT-CLEAN-01 — Guarded manual cleanup acceptance
+
+Status: Complete
+Acceptance: The existing isolated safety cases and automatic disk-guard regressions pass; preview removes nothing and original cache policy remains unchanged.
+Architecture: [ARCH-MAINT](architecture.md#arc-arch-maint)
+Requirements: [REQ-MAINT-CLEAN-01](requirements.md#arc-req-maint-clean-01)
+Depends on: None
+Code: [tools/maintenance/disk_cleanup.py](../tools/maintenance/disk_cleanup.py), [scripts/tests/test_disk_cleanup.py](../scripts/tests/test_disk_cleanup.py)
+Tests: [scripts/tests/test_disk_cleanup.py](../scripts/tests/test_disk_cleanup.py), [scripts/tests/test_disk_guard.py](../scripts/tests/test_disk_guard.py)
+Evidence: [docs/development/disk-cleanup-validation.json](../docs/development/disk-cleanup-validation.json)
+Disposition: None
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status.
+
+<a id="arc-dev-env-01"></a>
+## DEV-ENV-01 — Checkout environment acceptance
+
+Status: Complete
+Acceptance: The existing fixture/installer and host evidence validates repeat/check/dry-run, startup preservation, explicit replacement and independent script root discovery.
+Architecture: [ARCH-DEV-ENV](architecture.md#arc-arch-dev-env)
+Requirements: [REQ-DEV-ENV-01](requirements.md#arc-req-dev-env-01)
+Depends on: None
+Code: [AGENTS.md](../AGENTS.md), [docs/development/README.md](../docs/development/README.md), [docs/development/ai-assistance.md](../docs/development/ai-assistance.md), [docs/development/git.md](../docs/development/git.md), [docs/development/releasing.md](../docs/development/releasing.md), [docs/development/rust.md](../docs/development/rust.md), [docs/development/screenshots.md](../docs/development/screenshots.md), [docs/install/development.md](../docs/install/development.md), [docs/release/versioning.md](../docs/release/versioning.md), [docs/ui/ai-assistance.md](../docs/ui/ai-assistance.md), [docs/ui/engineering-reports.md](../docs/ui/engineering-reports.md), [install.sh](../install.sh), [scripts/install-development.sh](../scripts/install-development.sh), [scripts/tests/test_install.py](../scripts/tests/test_install.py), [skills/coding-style/SKILL.md](../skills/coding-style/SKILL.md), [skills/raven-release/SKILL.md](../skills/raven-release/SKILL.md), [docs/development/commands.md](../docs/development/commands.md), [docs/development/project-environment-validation.json](../docs/development/project-environment-validation.json), [docs/development/project-environment.md](../docs/development/project-environment.md), [scripts/tests/test_project_environment.py](../scripts/tests/test_project_environment.py), [tools/development/project_environment.py](../tools/development/project_environment.py)
+Tests: [scripts/tests/test_project_environment.py](../scripts/tests/test_project_environment.py), [scripts/tests/test_install.py](../scripts/tests/test_install.py)
+Evidence: [docs/development/project-environment-validation.json](../docs/development/project-environment-validation.json)
+Disposition: None
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status.
+
+<a id="arc-release-01"></a>
+## RELEASE-01 — Existing gated release candidates
+
+Status: In progress
+Acceptance: Validate the exact candidate and preserve required native/installed publication gates; a candidate note never declares hosted completion.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Requirements: [REQ-RELEASE-01](requirements.md#arc-req-release-01)
+Depends on: [ARC-01](checklist.md#arc-arc-01)
+Code: [VERSION](../VERSION), [crates/core/Cargo.toml](../crates/core/Cargo.toml), [crates/logging/Cargo.toml](../crates/logging/Cargo.toml), [crates/cli/Cargo.toml](../crates/cli/Cargo.toml), [tests/fixtures/Cargo.toml](../tests/fixtures/Cargo.toml), [apps/viewer/Cargo.toml](../apps/viewer/Cargo.toml), [apps/qt/Cargo.toml](../apps/qt/Cargo.toml), [bindings/python/Cargo.toml](../bindings/python/Cargo.toml), [Cargo.lock](../Cargo.lock), [apps/qt/Cargo.lock](../apps/qt/Cargo.lock), [bindings/python/Cargo.lock](../bindings/python/Cargo.lock), [tools/git/push-release.py](../tools/git/push-release.py), [tools/release/versions.py](../tools/release/versions.py), [tools/release/bump-version.py](../tools/release/bump-version.py)
+Tests: [Git helper tests](../tools/git/tests), [version tests](../tools/release)
+Evidence: None
+Disposition: Existing versioning remains in progress until its actual per-release native evidence is available; automated notes record candidate intent only.
+Changes: 2026-12-02 — Reuse existing version ownership and gates; append candidate notes to the original ARC before validation without certifying a release.
+

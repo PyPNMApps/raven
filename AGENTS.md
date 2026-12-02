@@ -40,8 +40,16 @@ the adapter boundary only. Core parsers remain safe Rust.
 The project remains in the dev phase. Qt supports the measurement views listed
 in docs/ui/measurements.md. Native packaging is configured; hosted platform
 validation and release publication require their own evidence.
-Use development/requirements.md, development/architecture.md, development/checklist.md and
-development/development-guide.md together. Maintain the docs as work lands.
+The original tracked ARC is development/architecture.md,
+development/requirements.md and development/checklist.md. Apply
+skills/pnm-viewer-development/SKILL.md for every addition, modification or removal:
+Architecture → Requirements → Checklist → Implementation → Tests → Validation Evidence.
+Update those originals, retain IDs/history, and maintain reciprocal ownership,
+code/test/evidence links and explicit deferred or retired dispositions. No parallel
+feature ARC and no Complete status without successful source-bound evidence.
+The integration lead alone accepts checklist completion and edits canonical ARC;
+specialists report architecture/requirement/task IDs, changes, tests, evidence,
+supersessions and remaining work. Do not edit canonical documents concurrently.
 Original bootstrap references live in skills/pnm-viewer-development/references/;
 they are historical guidance, not generated app source.
 
@@ -51,17 +59,19 @@ and field-evidence work. Both link to one shared PNM evidence workflow; text
 extractions do not establish rendered-PDF validation.
 Validate changed skills and discovery links. The redundant root ZIP and extracted
 bootstrap directory have been consolidated into the canonical skills.
-Keep architecture, requirements, development guidance and checklists in ignored
-development/. These local working documents are not distributed by Git; use them
-when present. In a fresh checkout, consult skills/pnm-viewer-development/SKILL.md
-for the preserved original guidance before creating new working plans.
+Only the three original ARC files are tracked under development/. Other working
+notes and private specification evidence remain ignored; they are subordinate,
+never replacement architecture/requirements/checklists. Preserve the exact
+pre-ARC history and its explicit retrospective-backfill disposition. Run
+python3 tools/development/arc.py --check-changes before saving/pushing; CI checks
+the incoming Git baseline. See docs/development/arc.md for record/evidence rules.
 
 ## Git workflow
 
 - Use `tools/git/git-save.sh --commit-msg "..."` for local commits and
   `tools/git/git-push.sh` for pushes. Inspect the helpers before constructing commands.
 - Supply copy/paste commands unless the user explicitly asks to execute a commit
-  or push. Begin command blocks with `cd /home/dev01/Projects/PNM-Viewer-Toolkit &&`.
+  or push. Begin command blocks with `cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&`.
 - Before writing a commit message, inspect `git status --short`, `git diff --stat`,
   `git diff`, staged changes, and every untracked file. The save helper stages all
   non-ignored changes, so the message must describe the complete scope.
@@ -240,3 +250,12 @@ AI credentials, approved outbound payloads and numerical owners remain separate.
 No report-supplied QML paths, HTML, remote images, executable actions or unapproved
 file/network navigation. Preserve the verified plain-text AI fallback. Extend
 `docs/development/engineering-reports.md` and the analysis/prompt coverage matrix.
+
+## Development checkout root
+
+Use `RAVEN_PROJECT_ROOT` in user-facing cd commands, for example
+`cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&`.
+`install.sh --register-env` registers the current physical checkout without
+dependency setup. Successful development setup does the same. Preserve unrelated
+Bash startup content and distinguish registration from loading the current shell.
+See [docs/development/project-environment.md](docs/development/project-environment.md); helper scripts still derive their own roots.

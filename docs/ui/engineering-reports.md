@@ -30,7 +30,7 @@ cleared. No API key, AI subscription or network connection is needed.
 Launch directly from a development checkout:
 
 ```bash
-cd /home/dev01/Projects/raven &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./scripts/qt-desktop.sh --reports-demo
 ```
 

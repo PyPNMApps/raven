@@ -22,7 +22,7 @@ class InstallerTests(unittest.TestCase):
         self.workspace = tempfile.TemporaryDirectory()
         self.addCleanup(self.workspace.cleanup)
         self.project = Path(self.workspace.name)
-        for relative in ("install.sh", "scripts/install-development.sh",
+        for relative in ("install.sh", "scripts/install-development.sh", "tools/development/project_environment.py",
                          "scripts/fetch-development-dependencies.sh", "scripts/cargo-local.sh",
                          "rust-toolchain.toml"):
             destination = self.project / relative
@@ -35,7 +35,8 @@ class InstallerTests(unittest.TestCase):
             "ID=ubuntu; VERSION_ID=22.04; PRETTY_NAME='Test Ubuntu'"))
         self.bin_dir = self.project / "fake-bin"
         self.bin_dir.mkdir()
-        self.environment = dict(os.environ, PATH=f"{self.bin_dir}:{os.environ['PATH']}")
+        self.environment = dict(os.environ, PATH=f"{self.bin_dir}:{os.environ['PATH']}", HOME=str(self.project / "home"), XDG_CONFIG_HOME=str(self.project / "home/.config"))
+        (self.project / "home").mkdir()
         self.command("uname", 'case "$1" in -s) echo Linux;; -m) echo x86_64;; esac')
         self.command("dpkg-query", "printf 'install ok installed'")
         for command in ("sudo", "curl"):

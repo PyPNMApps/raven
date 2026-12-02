@@ -1,0 +1,609 @@
+# RAVEN canonical requirements
+
+This is the original authoritative ARC record at its established path. Active
+records follow the preserved history. Read [the ARC workflow](../docs/development/arc.md).
+
+The pre-governance content is retained verbatim, including superseded statements
+and historical check marks. It is not fresh acceptance evidence. Its private
+working-document links can be unavailable in a fresh clone. ARC-02 explicitly
+defers retrospective ownership/evidence backfill; do not certify those marks.
+
+<details>
+<summary>Preserved pre-ARC record — historical, not current acceptance</summary>
+
+<!-- ARC-HISTORY sha256=41403bbe7a67d07ac93474a99bc8b4672da392f71085a8396fd82f9453dc2408 -->
+# Active requirements
+
+[Architecture narrative](architecture.md) · [Validation checklist](checklist.md)
+
+| Requirement | Contract |
+| --- | --- |
+| Product | RAVEN, with standalone pnm-decode |
+| Desktop | Qt Quick/QML with Rust; System, Light and Dark appearance |
+| Offline use | Open existing local captures without a server or network |
+| Parsing | Central identity routing, shared composed header, typed bounded decoders |
+| Scientific work | Rust owns analysis, DSP, unit conversion and JSON calculations |
+| Data integrity | Preserve original bytes, invalid values, gaps and source files |
+| Output | Bounded JSON; no silent overwrite; diagnostics include original offsets |
+| Evidence | Versioned DOCSIS 3.1/4.0 sources, provenance and independent tests |
+| Platforms | Ubuntu 22.04/24.04/26.04 x64, Windows x64, macOS Intel/Apple Silicon |
+| Packaging | CLI-only installation; desktop packages include/depend on matching CLI |
+| Size | Each primary distributable at most 50,000,000 bytes |
+| Licensing | Apache-2.0 reusable libraries; GPL-3.0-only desktop and viewer adapter |
+| Release | Root VERSION, three-component versions, gated native checks, draft first |
+
+## Future scope requiring its own design and validation
+
+- Feature-gated Rust retrieval of existing PyPNM files, without uploads, remote
+  analysis, SNMP/TFTP or capture initiation.
+- Compatible multi-capture comparison by device/channel/type/version/unit/grid.
+- History/storage, general raw-byte inspection, cancellation and progress.
+- Evidence-backed symbol payload decoding and real-fixture latency validation.
+
+Exact support and current limitations are in the architecture and distributed
+[format matrix](../docs/reference/formats.md). Resource limits are application
+policy; performance and installed-platform claims require measured evidence.
+The original bootstrap requirements are [archived](archive/original-requirements.md).
+
+## Spectrum frequency tools
+
+Right-click Spectrum to Calculate power by dragging a band, or open Frequency
+with Start/Stop and Hz/kHz/MHz/GHz radio units. Reject invalid/out-of-capture
+bounds and create a separate tab over the existing capture for valid ranges.
+Each tab supports the existing WindowAvg/visibility controls and independent zoom.
+Integrate original source mean-square voltage in Rust, corrected by acquisition
+ENBW and fractional boundary-bin overlap, reporting dBmV to one decimal place.
+No dBm conversion. Document 10-log versus 20-log and 75-ohm impedance cancellation.
+See features/spectrum-range-power/design.md and ../docs/development/spectrum-power.md.
+
+RAVEN identity migration: see docs/development/rebranding.md and development/raven-rebrand/assessment.md. Public APIs and scientific algorithms are preserved; native installer lifecycle evidence remains platform-specific.
+
+## CMTS upstream RxMER foundation
+
+USMER-01 through06 in [feature design](features/cmts-upstream-rxmer/design.md)
+cover specification evidence, bounded Rust decoding, independent synthetic
+fixtures, optional Python API parity, shared CLI/Qt presentation and traceable
+validation. Only verified PNN major2 is enabled; legacy remains unsupported.
+
+## REQ-MAINT-CLEAN-01
+
+The standalone manual cleanup tool MUST default to read-only preview, require
+explicit apply, restrict deletion to ignored regenerable caches within named
+scopes, preserve source/Git state and recognized artifacts, reject redirected
+or active targets, and disclose partial failures and process-visibility limits.
+It MUST NOT change the automatic Cargo cleanup policy or require another checkout.
+Its discoverable skill MUST retain explicit user scope and local commands.
+Architecture: [owner](architecture.md#guarded-manual-disk-cleanup).
+Task: [MAINT-CLEAN-01](checklist.md#maint-clean-01).
+Owners/tests/acceptance: [design](features/disk-cleanup/design.md).
+
+## REQ-DEV-ENV-01
+
+Register the namespaced checkout root without requiring dependency setup; preserve
+unrelated user configuration, make repeat/check/dry-run safe, require explicit
+root replacement and keep application/build discovery independent. See
+[architecture](architecture.md#development-checkout-environment) and
+[DEV-ENV-01](checklist.md#dev-env-01).
+<!-- /ARC-HISTORY -->
+
+</details>
+
+<a id="arc-req-product-01"></a>
+## REQ-PRODUCT-01 — Product and standalone CLI
+
+Status: Active
+Contract: RAVEN MUST retain the native viewer and independently usable pnm-decode CLI.
+Architecture: [ARCH-CORE](architecture.md#arc-arch-core)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-desktop-01"></a>
+## REQ-DESKTOP-01 — Native desktop
+
+Status: Active
+Contract: RAVEN MUST use Rust and native Qt Quick/QML with System, Light and Dark appearance; QML presents Rust-owned measurements.
+Architecture: [ARCH-DESKTOP](architecture.md#arc-arch-desktop)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-offline-01"></a>
+## REQ-OFFLINE-01 — Offline viewing
+
+Status: Active
+Contract: RAVEN MUST open existing local captures without a server, provider account or network; optional network operations require their own explicit contracts.
+Architecture: [ARCH-CORE](architecture.md#arc-arch-core)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-parsing-01"></a>
+## REQ-PARSING-01 — One decoder authority
+
+Status: Active
+Contract: RAVEN MUST use central content identity routing, composed PnmHeader and bounded typed Rust decoders, with no independent Python or UI parser.
+Architecture: [ARCH-CORE](architecture.md#arc-arch-core)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-science-01"></a>
+## REQ-SCIENCE-01 — Scientific ownership
+
+Status: Active
+Contract: Rust MUST own DSP, scientific comparisons, unit conversions and JSON calculations; reuse existing owners and retain versioned DOCSIS evidence and independent vectors.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-data-01"></a>
+## REQ-DATA-01 — Measurement provenance
+
+Status: Active
+Contract: RAVEN MUST preserve source bytes, identities, invalid readings, frequency gaps and measurement provenance; alignment requires an explicit compatible-grid contract.
+Architecture: [ARCH-CORE](architecture.md#arc-arch-core)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-output-01"></a>
+## REQ-OUTPUT-01 — Bounded output and diagnostics
+
+Status: Active
+Contract: RAVEN MUST bound imports/JSON/work, refuse silent source overwrite and expose typed errors with original byte offsets rather than infer semantics from display strings.
+Architecture: [ARCH-CORE](architecture.md#arc-arch-core)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-evidence-01"></a>
+## REQ-EVIDENCE-01 — Evidence boundaries
+
+Status: Active
+Contract: RAVEN MUST distinguish pinned specification authority, interpretation, synthetic tests, actual captures, local checks and native/hosted evidence; unknown layouts remain unsupported.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-platforms-01"></a>
+## REQ-PLATFORMS-01 — Native platform support
+
+Status: Active
+Contract: RAVEN MUST retain Ubuntu 22.04/24.04/26.04 x64, Windows x64 and macOS arm64/x64 native gates without claiming runtime success from configuration alone.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-packaging-01"></a>
+## REQ-PACKAGING-01 — Complete desktop and independent CLI
+
+Status: Active
+Contract: Each desktop installer MUST include the same-version CLI/manual without requiring the standalone CLI package; CLI-only delivery MUST remain independently installable without file conflicts.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Replace the historical include/depend packaging wording with the established complete-desktop contract; no packaging behavior changes here.
+
+<a id="arc-req-size-01"></a>
+## REQ-SIZE-01 — Current installer budget
+
+Status: Active
+Contract: Each primary architecture-specific distributable MUST be at most 75,000,000 bytes, counting bundled prerequisites/assets; installed footprint and external prerequisites remain distinct.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Retain the superseded 50,000,000-byte contract explicitly; use the existing AGENTS.md 75,000,000-byte limit without changing packaging.
+
+<a id="arc-req-licensing-01"></a>
+## REQ-LICENSING-01 — Licensing
+
+Status: Active
+Contract: Reusable libraries/tooling MUST retain Apache-2.0, desktop/viewer GPL-3.0-only, and applicable third-party licenses, notices and provenance.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-release-01"></a>
+## REQ-RELEASE-01 — Gated release delivery
+
+Status: Active
+Contract: RAVEN MUST use root VERSION, synchronized three-component metadata and gated native delivery; public assets remain immutable and publishing requires session authorization or an already authorized workflow.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [RELEASE-01](checklist.md#arc-release-01)
+Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged.
+
+<a id="arc-req-size-legacy"></a>
+## REQ-SIZE-LEGACY — Historical 50 MB budget
+
+Status: Superseded
+Contract: Each primary distributable was limited to 50,000,000 bytes.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: None
+Replaced by: [REQ-SIZE-01](requirements.md#arc-req-size-01)
+Disposition: Retained historical contract; replacement records the current established requirement.
+Changes: 2026-12-02 — Assign an ID to the preserved pre-ARC contract and record its existing replacement; do not remove its historical wording.
+
+<a id="arc-req-packaging-legacy"></a>
+## REQ-PACKAGING-LEGACY — Historical separate CLI dependency
+
+Status: Superseded
+Contract: Desktop packages could include or depend on a separate matching CLI.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: None
+Replaced by: [REQ-PACKAGING-01](requirements.md#arc-req-packaging-01)
+Disposition: Retained historical contract; replacement records the current established requirement.
+Changes: 2026-12-02 — Assign an ID to the preserved pre-ARC contract and record its existing replacement; do not remove its historical wording.
+
+<a id="arc-req-release-legacy"></a>
+## REQ-RELEASE-LEGACY — Historical draft-first delivery
+
+Status: Superseded
+Contract: Release delivery originally required draft-first publication.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: None
+Replaced by: [REQ-RELEASE-01](requirements.md#arc-req-release-01)
+Disposition: Retained historical contract; replacement records the current established requirement.
+Changes: 2026-12-02 — Assign an ID to the preserved pre-ARC contract and record its existing replacement; do not remove its historical wording.
+
+<a id="arc-usmer-01"></a>
+## USMER-01 — CMTS upstream RxMER USMER-01
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Distinct content identities and evidence-backed formats.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-usmer-02"></a>
+## USMER-02 — CMTS upstream RxMER USMER-02
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Borrowed safe Rust parser, bounded arithmetic, raw values and canonical JSON.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-usmer-03"></a>
+## USMER-03 — CMTS upstream RxMER USMER-03
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Independent synthetic golden bytes and malformed/boundary fixtures.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-usmer-04"></a>
+## USMER-04 — CMTS upstream RxMER USMER-04
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Optional Python binding to Rust, bytes/files, hints and typed errors.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-usmer-05"></a>
+## USMER-05 — CMTS upstream RxMER USMER-05
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Existing CLI dispatch and shared Qt chart, zoom, null gaps and reports.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-usmer-06"></a>
+## USMER-06 — CMTS upstream RxMER USMER-06
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Traceability and honest synthetic-only/platform validation scope.
+Architecture: [ARCH-SCIENTIFIC](architecture.md#arc-arch-scientific)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-01"></a>
+## AI-01 — Optional AI AI-01
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Add Settings → AI Services. Configure independent provider/model selections and credential status; choose a default provider. No application-startup authentication prompt.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-02"></a>
+## AI-02 — Optional AI AI-02
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Accept API credentials in a masked temporary input. Open the provider's official key-management page in the system browser through Get API key. Never collect account passwords or reuse browser cookies.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-03"></a>
+## AI-03 — Optional AI AI-03
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Offer session-only credentials by default and explicit Remember credentials on this computer. Persistent secrets use the OS credential store; unavailable/locked storage offers a clear retry or session-only choice, never plaintext fallback.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-04"></a>
+## AI-04 — Optional AI AI-04
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Provide Test connection and Forget credentials. Testing uses no PNM/customer data and reports authentication, model access, quota, network and timeout failures separately where the provider supplies enough information. State that a test request may incur usage. Forget must remove remembered and session credentials and report deletion failure truthfully.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-05"></a>
+## AI-05 — Optional AI AI-05
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Offer AI Analysis after simulation results exist, including explicitly marked partial/failed runs. Missing credentials lead to optional setup; cancelling setup preserves the workspace.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-06"></a>
+## AI-06 — Optional AI AI-06
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Before submission, preview the numerical summary, provider/model and editable question. Only an explicit Analyze action sends the reviewed request. Hide/anonymize MAC addresses and omit local paths by default. No automatic uploads, background analysis or cross-provider fallback.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-07"></a>
+## AI-07 — Optional AI AI-07
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Build a bounded, versioned Rust summary from immutable results. Include selected profiles, settings, receiver mode, channel supplied/ignored state, observation duration, counter scopes, FEC, BER and LDPC statistics. Preserve gaps, unavailable values, run errors and cancellation. Never turn missing results into zero.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-08"></a>
+## AI-08 — Optional AI AI-08
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Include Rust-derived RxMER/frequency-region summaries when available; do not imply whole-channel averages describe a narrow impairment. Do not send raw binaries, payload text, private specifications, credentials or full sample arrays in the first delivery.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-09"></a>
+## AI-09 — Optional AI AI-09
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Use a versioned DOCSIS prompt that separates observations, hypotheses and missing evidence. Distinguish simulation results from measured modem counters. No invented DOCSIS thresholds or unsupported claims of real-world causation.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-10"></a>
+## AI-10 — Optional AI AI-10
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Present a structured report with summary, findings, evidence references, limitations and suggested checks. Record provider/model, prompt/summary versions, time and source snapshot identity. Support explicit export; no automatic report persistence.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-11"></a>
+## AI-11 — Optional AI AI-11
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Rust/MERLIN remain authoritative for parsing, DSP/FEC, scientific calculations and numerical comparisons. AI cannot change inputs, settings, files or run simulations. Qt renders controls and reports.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-12"></a>
+## AI-12 — Optional AI AI-12
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Run requests off the GUI thread with bounded request/response sizes, timeouts, cancellation and duplicate-submit protection. Late results must not attach to a different capture or simulation generation.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-13"></a>
+## AI-13 — Optional AI AI-13
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Provider adapters normalize success, refusal, incomplete output, malformed output, authentication, quota and transport failures. Never render remote HTML or executable content. Schema compliance does not establish factual correctness.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-14"></a>
+## AI-14 — Optional AI AI-14
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Normal capture viewing and simulation stay usable offline without AI accounts. No API keys bundled into installers. Credentials and authorization headers must not appear in diagnostics, crash attachments, screenshots, reports or exported configuration.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-15"></a>
+## AI-15 — Optional AI AI-15
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Verify credential lifecycle and themed UI on Ubuntu, Windows and macOS. Test each provider against its actual API before claiming support; mocks and local Ubuntu checks do not establish native OS or live-provider behavior.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-16"></a>
+## AI-16 — Optional AI AI-16
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Preserve scientific provenance for every numerical claim: immutable source/run/profile identity; RAVEN/MERLIN versions and pinned revision; calculation owner/method/version; explicit units, aggregation domain, denominator/sample coverage, metric scope, effective transmission/receiver settings and configured/defaulted/derived origins. Separate measured inputs, simulation outputs, analytical bounds, configurable candidate targets and heuristics. Mark absent provenance unknown; never fabricate it or infer it from current UI state. Review and reuse existing numerical owners before proposing a calculation.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-17"></a>
+## AI-17 — Optional AI AI-17
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Generate versioned deterministic findings in Rust before optional AI analysis. Each finding has a stable ID, rule/version, reproducible predicate, status and validated evidence references; any threshold has a documented source and applicability. Findings remain available offline and cannot be modified or suppressed by the AI. The AI explains these facts and may add labeled hypotheses, not replace calculations, decide compliance from invented thresholds or equate zero observed errors with proof of an error-free channel.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-18"></a>
+## AI-18 — Optional AI AI-18
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Define a strict, closed, versioned evidence schema and a separate strict AI-response schema, with required fields, bounded collections/text/depth, finite numbers, exact counters, explicit units/scopes, nullability and availability reasons. Reject unknown versions/fields, duplicate keys, invalid types/enums/ranges and inconsistent identities/scopes before submission or report acceptance. Use one schema/type source or mechanically check agreement. Validation failure must not trigger automatic conversion, guessed defaults, silent truncation or an AI repair request.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-19"></a>
+## AI-19 — Optional AI AI-19
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Approve the exact outbound request: after redaction and provider formatting, preview all submitted instructions, evidence, question, provider/model, destination and generation options. Freeze the UTF-8 JSON body bytes and bind approval to their digest plus destination/model/configuration and source generation. The transport sends those same bytes with separately supplied credentials; no hidden context, provider enrichment, summaries or prompt rewriting may be added after approval. Changes invalidate approval and require a new preview/Analyze action. Secrets are never included in the preview or digest.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-20"></a>
+## AI-20 — Optional AI AI-20
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Validate every AI evidence reference against the immutable, approved evidence snapshot, using only locally enumerated bounded references. Check finding/metric identity, profile/run, units, scope, availability and any structured copied value. Reject unresolved, cross-profile, incompatible-scope, fabricated or unauthorized references without fetching files, URLs or private data. Locally attach trusted provenance; model text cannot override it. Run adversarial tests for forged references, prompt injection, exfiltration requests, payload-approval bypass, credential leakage and malicious/oversized responses; valid references alone do not prove the model's conclusions.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-21"></a>
+## AI-21 — Optional AI AI-21
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Maintain a versioned per-analysis chat log with ordered user questions, accepted AI answers, sanitized failure/cancellation records, timestamps, provider/model identity, prompt/schema/rule versions, exact approved request-body digest and references to immutable evidence and deterministic findings. Show follow-up questions only within the same OFDM run snapshot. Each follow-up must preview and approve its complete outbound body, including any locally selected prior messages; never automatically resend the transcript, hidden context or provider-side conversation history. Keep unsent drafts and rejected raw provider responses out of saved transcripts.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-22"></a>
+## AI-22 — Optional AI AI-22
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Provide local Chat history for OFDM analyses: list saved conversation title, date, run/profile summary, provider/model and status; reopen/read offline, explicitly save/export, delete one and clear all. Default to session-only transcripts; Save conversation is an explicit persistence action, consistent with AI-10. Bound saved count, bytes and transcript length, show storage/write/delete failures truthfully, and never silently discard or truncate scientific evidence. Store no credentials, auth headers, unapproved paths or raw captures. Saved history does not upload on open, restore approval, revive a provider session or imply the current workspace uses its historical inputs.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-23"></a>
+## AI-23 — Optional AI AI-23
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Record provider-reported usage per exchange and conversation totals, with input/output/cache/reasoning categories retained according to each provider's documented semantics without double counting. Unknown usage stays unknown, including cancelled requests. Any cost is explicitly an estimate calculated in Rust using dated provider/model pricing and currency; preserve historical rate provenance. Budget warnings do not guarantee the provider's final bill. No pricing or usage calls happen implicitly.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-24"></a>
+## AI-24 — Optional AI AI-24
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Share one Rust analysis interface and HTTPS/validation/history ownership across OpenAI, Gemini, Claude and Grok, using their documented OpenAI-compatible chat interface where its verified features meet RAVEN's contracts. Endpoint/auth/model/capability and usage differences remain small explicit handlers, not four engines or SDK stacks. Check strict output, failure and usage behavior per provider; do not silently downgrade contracts. Open Responses is a reviewed future option, not assumed universally supported. Kiro is deferred and is not presented as an available API provider.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-25"></a>
+## AI-25 — Optional AI AI-25
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Show a compact clickable AI Assistance status chip on the top bar. Gray/Off means not configured or disabled, but the chip remains operable and opens the credentials popup. Settings → System → AI opens the identical popup. The groundwork offers masked key/model entry, independent settings for the four providers, explicit session enable/disable and Forget, with no automatic network or disk persistence. Distinguish configured/untested from verified; never imply saving a key enables a working analysis feature before that feature exists. Existing presentation refinement: use Provider, Connect, Key & model, Disconnect and Disable; the focused child dialog owns draft keys/models, unsupported connections stay disabled and saving never connects or sends evidence.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-27"></a>
+## AI-27 — Optional AI AI-27
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Present request review, findings, accepted report and history as wrapped human-readable text with working vertical scrolling, paired theme colors and no horizontal scroll. Keep exact outbound bytes/destination/model/digest in an explicit Technical details view. Build review from frozen approved evidence, preserve values/units/scopes, plain-text rendering and one-shot exact-payload approval.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-28"></a>
+## AI-28 — Optional AI AI-28
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Every AI-enabled PNM test/analysis has a versioned prepared question and explicit allowlisted evidence requirements reviewed against existing Rust numerical owners. Users may edit/reset/select questions, invalidating prior approval without sending. Initially implement only the existing OFDM Profile Performance prompts; define future per-PNM requirements without enabling new upload paths. See `docs/development/ai-prepared-prompts.md` for the coverage matrix and tests.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-29"></a>
+## AI-29 — Optional AI AI-29
+
+Status: Active
+Contract: RAVEN MUST preserve this existing contract: Offer unchecked Remember controls for API keys and ChatGPT sign-in. Rust stores versioned, bounded, provider-bound records only in Ubuntu Secret Service, Windows Credential Manager or macOS Keychain. No plaintext fallback. Read only nonsecret provider/model hints on startup; restore secrets only on explicit Connect. Forget clears active credentials and removes saved credentials, reporting failures truthfully. Known ChatGPT expiry and provider authentication rejection require reconnect without automatic retries, evidence upload or billing fallback. Unknown API-key expiry must not be presented as a known expiration date.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-ai-26"></a>
+## AI-26 — ChatGPT subscription contract
+
+Status: Active
+Contract: Explicit Continue with ChatGPT browser sign-in shall use official OAuth/PKCE, verified OIDC identity and granted plan scopes, loopback-only bounded callbacks, session-only tokens and stable nonsecret registration metadata. Rust shall load the account model catalog and send only exactly approved OFDM evidence using Responses. Require complete SSE and existing report/reference validation. No API-key fallback, automatic inference, Codex credential reuse or demo escape. Track interactive account/VM validation separately from offline test evidence. See the tracked AI architecture for detailed requirements-to-test mapping.
+Architecture: [ARCH-AI](architecture.md#arc-arch-ai)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-maint-clean-01"></a>
+## REQ-MAINT-CLEAN-01 — Guarded manual cleanup
+
+Status: Active
+Contract: The standalone manual cleaner MUST default to read-only preview, require explicit apply, restrict removal to ignored regenerable caches within named scopes, preserve source/Git/artifacts, reject redirects/active targets and disclose partial failures; automatic Cargo cleanup remains unchanged.
+Architecture: [ARCH-MAINT](architecture.md#arc-arch-maint)
+Tasks: [MAINT-CLEAN-01](checklist.md#arc-maint-clean-01)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-dev-env-01"></a>
+## REQ-DEV-ENV-01 — Checkout registration
+
+Status: Active
+Contract: RAVEN MUST register its namespaced physical checkout root without dependency setup, preserve unrelated startup content, support safe repeat/check/dry-run, require explicit replacement and keep script/resource discovery independent.
+Architecture: [ARCH-DEV-ENV](architecture.md#arc-arch-dev-env)
+Tasks: [DEV-ENV-01](checklist.md#arc-dev-env-01)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-arc-01"></a>
+## REQ-ARC-01 — One original ARC
+
+Status: Active
+Contract: Every addition, modification and removal MUST update the original architecture, requirements and checklist in order: Architecture → Requirements → Checklist → Implementation → Tests → Validation Evidence. Supporting feature notes MUST remain subordinate.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Tasks: [ARC-01](checklist.md#arc-arc-01)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-arc-02"></a>
+## REQ-ARC-02 — Traceability and completion
+
+Status: Active
+Contract: Active ARC records MUST have reciprocal architecture/requirement/task ownership, valid dependencies and original anchors; Complete tasks MUST link code, tests and successful source-bound evidence. Deferred work MUST state its disposition.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Tasks: [ARC-01](checklist.md#arc-arc-01)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-arc-03"></a>
+## REQ-ARC-03 — Append-preserving changes
+
+Status: Active
+Contract: ARC IDs and historical content MUST NOT silently disappear. Compatible changes MUST append reasons; incompatible changes MUST preserve the original record with Deprecated, Superseded or Removed status and replacement/disposition. Git baselines MUST detect deletions.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Tasks: [ARC-01](checklist.md#arc-arc-01)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+
+<a id="arc-req-arc-history-01"></a>
+## REQ-ARC-HISTORY-01 — Honest historical enrollment
+
+Status: Active
+Contract: The complete pre-ARC narratives and checklist assertions MUST remain protected and available in their original files. Retrospective traceability/evidence gaps MUST remain explicitly deferred until individually reviewed, not accepted by bulk migration.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Tasks: [ARC-02](checklist.md#arc-arc-02)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+

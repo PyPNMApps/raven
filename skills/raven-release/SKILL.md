@@ -5,6 +5,12 @@ description: Prepare RAVEN three-component version bumps and release commands. U
 
 # RAVEN release workflow
 
+The existing combined helper appends candidate notes to ARCH-DELIVERY,
+REQ-RELEASE-01 and In progress RELEASE-01 in the original ARC before validation.
+It stages those validated notes with version metadata; this never certifies a
+release, accepts hosted results or bypasses the mandatory ARC gate. Keep the
+normal failure/recovery state. See [ARC governance](../../docs/development/arc.md).
+
 Read `docs/release/versioning.md`, `VERSION`, and the repository's helpers before preparing
 commands. Resolve those paths from the repository root (two levels above this
 canonical skill directory). VERSION is the canonical source. The bump helper synchronizes local Cargo
@@ -18,7 +24,7 @@ patch. Use tags `vMAJOR.MINOR.PATCH`. Do not copy PyPNM's fourth component.
 
 Inspect tracked, staged, and untracked changes before drafting a save command;
 the save helper stages all non-ignored files. Follow AGENTS.md message format.
-Supply copy/paste commands beginning with `cd /home/dev01/Projects/PNM-Viewer-Toolkit &&`
+Supply copy/paste commands beginning with `cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&`
 unless explicitly asked to execute. A request to add tooling is not a request to
 release. Combined --tag-patch, --tag-minor and --tag-major modes explicitly
 automate versioning, checks, commit, annotated tag and atomic push when the user

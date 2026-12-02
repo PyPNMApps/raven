@@ -45,24 +45,28 @@ Preview a release without running builds or changing versions, commits, tags or
 remote refs (origin is read and Git fetch metadata may be updated):
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/git/git-push.sh --tag-patch --dry-run
 ```
 
 Create and push a patch release:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/git/git-push.sh --tag-patch
 ```
 
 Use `--tag-minor` or `--tag-major` for the other components. The command:
 
-1. Bumps `VERSION` and synchronizes all project-owned Cargo versions.
+1. Bumps `VERSION`, synchronizes Cargo versions and appends candidate notes to the original ARC.
 2. Runs the full local pre-push gate on the **bumped candidate**.
 3. Rejects changes to the branch, commit or candidate during checks.
-4. Commits only version files and creates an annotated `vMAJOR.MINOR.PATCH` tag.
+4. Commits validated version files/ARC notes and creates an annotated `vMAJOR.MINOR.PATCH` tag.
 5. Atomically pushes the exact validated commit and tag to origin.
+
+The [ARC notes](arc.md) update existing release owners and retain In progress
+status; they do not certify publication or installed acceptance. Required ARC,
+code and native release checks remain enabled.
 
 No force-push, extra tags, automatic public publication or skip-check option is
 provided. If HEAD is already published as the current version tag, a repeat bump
@@ -70,7 +74,7 @@ is a no-op by default. For an intentional rebuild/update test without a new
 application change, pass `--force` with a bump mode:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/git/git-push.sh --tag-patch --force
 ```
 
@@ -94,7 +98,7 @@ For the first `0.1.0` development tag, no bump is needed. After committing the
 reviewed preparation, confirm `v0.1.0` is unused locally and remotely:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 python3 tools/release/versions.py --tag v0.1.0 &&
 git tag --list v0.1.0 &&
 git ls-remote --tags origin refs/tags/v0.1.0
@@ -104,7 +108,7 @@ Both tag listings should be empty. Then create the local annotation and use the
 validated existing-tag mode to push master and that tag together:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 git tag -a v0.1.0 -m "RAVEN 0.1.0" &&
 ./tools/git/git-push.sh --tag v0.1.0
 ```
@@ -126,7 +130,7 @@ only one ref. The helper prints a recovery command. Inspect local and remote ref
 then retry that same version, for example:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/git/git-push.sh --tag v0.1.1
 ```
 
@@ -139,7 +143,7 @@ annotation first. Never overwrite published tags or force-push history.
 The independent version helper remains available:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/bump-version.sh --bump patch --dry-run
 ```
 

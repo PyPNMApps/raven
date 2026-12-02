@@ -32,5 +32,8 @@ __pycache__/
 # Generated release packages
 dist/
 
-# Local development plans, specification evidence and working notes
-/development/
+# Keep only the three original ARC records; private plans/evidence stay local.
+/development/*
+!/development/architecture.md
+!/development/requirements.md
+!/development/checklist.md

@@ -8,6 +8,7 @@ CLI behavior belongs in `docs/cli/`.
 
 | Work | Guide |
 | --- | --- |
+| Plan, change or remove functionality | [Original ARC governance](arc.md) |
 | Set up local dependencies | [Development environment](../install/development.md) |
 | Build, launch and check native Qt | [Qt setup](qt.md) |
 | Understand charts and Rust/QML ownership | [Qt measurement internals](qt-measurements.md) |
@@ -25,10 +26,15 @@ CLI behavior belongs in `docs/cli/`.
 
 The root `VERSION` is the single version source. Generated consumers must agree;
 run `python3 tools/release/versions.py` before release preparation. Keep detailed
-working plans and private specification evidence in ignored root `development/`.
+working plans and private specification evidence ignored under root `development/`.
+Its original architecture, requirements and checklist are the sole tracked ARC;
+feature notes are supporting material. The ARC guide defines history retention,
+traceability and acceptance checks.
 
 [RAVEN migration](rebranding.md) records naming, compatibility and repository cutover.
 
 - [AI Assistance](ai-assistance.md) — session credentials, OpenAI OFDM evidence/approval, read-only reports and local validation.
 
 - [Multi-capture channel estimation](channel-estimation-collections.md): complex averaging, delay math, ownership and validation.
+
+- [Persistent checkout-root environment](project-environment.md) · [Common commands](commands.md)

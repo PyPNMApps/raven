@@ -310,3 +310,10 @@ ChartSettingsDialog edits them and chartStyleChanged repaints Canvas traces.
 Keep Min/Avg/Max button outlines bound to those same effective colors. Preserve
 specialized series legends and separate grid/marker geometry from line traces.
 Chart style controls must not change parser, DSP or JSON values.
+
+## Development command paths
+
+Use `RAVEN_PROJECT_ROOT` in maintained user-facing cd commands, quoted and guarded
+against an unset variable. Link the local development environment guide; initial
+bootstrap runs from the cloned checkout. Script/root and installed resource
+discovery remain independent of interactive shell variables.

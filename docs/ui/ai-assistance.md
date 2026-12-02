@@ -11,14 +11,14 @@ simulation work without an AI account.
 Start a local demonstration session:
 
 ```bash
-cd /home/dev01/Projects/raven &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./scripts/qt-desktop.sh --ai-demo
 ```
 
 For the already-built development binary:
 
 ```bash
-cd /home/dev01/Projects/raven &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./scripts/qt-desktop.sh --ai-demo --skip-build
 ```
 
@@ -225,7 +225,7 @@ approve the new request.
 To capture safe phase/rule diagnostics while launching from a checkout:
 
 ```bash
-cd /home/dev01/Projects/raven &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 RUST_LOG=warn,viewer::ai=info ./scripts/qt-desktop.sh --skip-build 2>&1 | tee local/raven-ai.log
 ```
 

@@ -1,9 +1,54 @@
 ---
 name: pnm-viewer-development
-description: Use the original PNM Viewer requirements and PyPNM source map when planning desktop architecture, ownership boundaries, retrieval, or packaging in this repository.
+description: Maintain RAVEN's original Architecture–Requirements–Checklist governance and traceability for additions, changes and removals; consult the preserved bootstrap/source references when relevant.
 ---
 
 # RAVEN development references
+
+## Mandatory original ARC
+
+Use the original [architecture](../../development/architecture.md),
+[requirements](../../development/requirements.md) and
+[checklist](../../development/checklist.md), now tracked at their established paths.
+Follow Architecture → Requirements → Checklist → Implementation → Tests →
+Validation Evidence for every addition, modification or deletion. Update these
+three originals even for tooling/documentation work; never create a parallel
+feature architecture, requirements baseline or implementation checklist.
+
+Read the [ARC record/validator guide](../../docs/development/arc.md) before edits.
+Keep existing IDs and explicit anchors. Compatible changes append what/why to
+Changes. Incompatible changes retain the original record with Superseded and a
+replacement; Deprecated/Removed records retain dispositions and history. Keep
+architecture ↔ requirement ↔ task relations reciprocal, dependencies acyclic and
+code/test/evidence paths portable. Complete requires successful task-bound JSON
+evidence with current code/test fingerprints; a test file alone is not a run.
+Deferred records must explain what remains and cannot be accepted as Complete.
+
+The lead owns canonical edits and acceptance. Specialists/subagents report the
+applicable architecture sections, requirement/task IDs, implementation paths,
+executed/unexecuted checks, evidence, retired/replacement records and unfinished
+work. Do not race edits to the originals. This rule does not itself authorize
+delegation, commits, pushes, credentials, providers or releases.
+
+The protected pre-ARC narratives and check marks remain historical assertions;
+ARC-02 tracks retrospective per-feature linkage/evidence backfill. Do not certify
+old marks by bulk migration or hide unverified history. Existing feature plans
+are supporting design/evidence, not competing canonical ARC.
+
+Run the read-only gate and its regressions from the loaded checkout root:
+
+```bash
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
+python3 tools/development/arc.py --check-changes &&
+python3 -B -m unittest discover -s tools/ci -p 'test_arc.py'
+```
+
+The validator checks original Markdown, Git history, current code/test links and
+evidence. It has no second tracking database or cross-repository dependency.
+Keep scientific algorithms, Rust/Python parity, provenance and DOCSIS authority
+with their existing owners. This governance task does not modify PDE.
+
+## Preserved technical references
 
 Use root AGENTS.md and the current implementation as the active project contract.
 Qt Quick/QML is now the sole desktop UI; the original web stack and its
@@ -22,8 +67,9 @@ versioned OSSI text extracts. Do not claim rendered-PDF or latest-issue verifica
 
 Use the canonical coding-style, docsis-cm-ossi-3-1-i27 and docsis-cm-ossi-4-0-i13 skills for their
 respective work; their guidance is not duplicated here. Track current support in
-docs/reference/formats.md and APIs in docs/development/rust.md. Keep evolving local
-plans in ignored development/; the references here remain available in fresh clones.
+docs/reference/formats.md and APIs in docs/development/rust.md. Keep only supporting
+local plans/private evidence ignored; the original ARC and these references remain
+available in fresh clones.
 
 Archive checksums and consolidation provenance are in
 [references/source-provenance.json](references/source-provenance.json).

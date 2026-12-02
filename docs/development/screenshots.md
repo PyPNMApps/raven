@@ -9,7 +9,7 @@ the preserved repository fixtures, never customer captures.
 ## Build and capture
 
 ```bash
-cd /home/dev01/Projects/raven &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./scripts/qt-desktop.sh build &&
 ./scripts/qt-desktop.sh
 ```
@@ -138,7 +138,7 @@ render marker and a fresh export.
 
 ## AI Assistance setup
 
-Run the [offline AI setup smoke](ai-assistance.md#validation) to refresh
+Run the [offline AI setup smoke](ai-assistance.md#offline-native-preview-capture) to refresh
 `docs/ui/images/ai/ai-services-{dark,light}.png`. Use no real credentials. Confirm
 the gray Off chip opens setup and System → AI reaches that same popup. Refresh
 the Home pair when the top bar changes. Configured must never imply verified

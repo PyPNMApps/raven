@@ -15,6 +15,7 @@ else
   CARGO_COMMAND=(cargo)
 fi
 command -v python3 >/dev/null
+python3 tools/development/arc.py --check-changes
 python3 tools/maintenance/rust_clean.py --if-disk-full
 command -v shellcheck >/dev/null
 "${SCRIPT_DIR}/sw-qa-hygiene.sh"

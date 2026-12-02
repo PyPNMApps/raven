@@ -5,6 +5,7 @@
 #
 """Exercise release transactions against disposable local bare Git remotes."""
 import os
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -94,6 +95,61 @@ esac
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('Nothing to release', result.stdout)
         self.assertEqual(self.trace.read_text(), '0.1.1\n')
+
+    def test_original_arc_candidate_notes_are_checked_and_committed(self):
+        """Release intent updates all original records without certifying completion."""
+        target = self.root / 'tools/development/arc.py'
+        target.parent.mkdir(parents=True)
+        shutil.copy2(ROOT / 'tools/development/arc.py', target)
+        (self.root / 'development').mkdir()
+        history = '# Historical fixture\n'
+        digest = hashlib.sha256(history.encode()).hexdigest()
+        prefix = f'<!-- ARC-HISTORY sha256={digest} -->\n{history}<!-- /ARC-HISTORY -->\n\n'
+        code = ', '.join(f'[{name}](../{name})' for name in ('VERSION', *MANIFESTS, *LOCKS))
+        records = {
+            'architecture.md': '''<a id="arc-arch-delivery"></a>
+## ARCH-DELIVERY — Original release owner
+
+Status: Active
+Requirements: [REQ-RELEASE-01](requirements.md#arc-req-release-01)
+Changes: Initial fixture architecture.
+''',
+            'requirements.md': '''<a id="arc-req-release-01"></a>
+## REQ-RELEASE-01 — Synchronized release contract
+
+Status: Active
+Contract: Version metadata MUST match the checked candidate.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [RELEASE-01](checklist.md#arc-release-01)
+Changes: Initial fixture requirement.
+''',
+            'checklist.md': '''<a id="arc-release-01"></a>
+## RELEASE-01 — Candidate validation
+
+Status: In progress
+Acceptance: Validate candidate before committing and publishing.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Requirements: [REQ-RELEASE-01](requirements.md#arc-req-release-01)
+Depends on: None
+Code: ''' + code + '''
+Changes: Initial fixture task.
+''',
+        }
+        for name, content in records.items():
+            (self.root / 'development' / name).write_text(prefix + content)
+        check = self.root / 'scripts/check-before-push.sh'
+        check.write_text(check.read_text() + '\npython3 tools/development/arc.py --check-changes --base-ref HEAD\n')
+        self.git('add', '.')
+        self.git('commit', '-m', 'Enroll original fixture ARC')
+        self.git('push', 'origin', 'master')
+        result = self.run_helper('--tag-patch')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git('status', '--porcelain').stdout, '')
+        for name in records:
+            text = (self.root / 'development' / name).read_text()
+            self.assertIn('Prepare candidate v0.1.1', text)
+            self.assertIn(prefix, text)
+        self.assertIn('Status: In progress', (self.root / 'development/checklist.md').read_text())
 
     def publish_baseline(self):
         """Publish the synthetic baseline so force tests start at a stable tag."""

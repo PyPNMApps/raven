@@ -16,6 +16,7 @@ MODE=install
 usage() {
   cat <<'HELP'
 Usage: ./install.sh --development [--check | --dry-run]
+       ./install.sh --register-env [--check | --dry-run] [--replace]
 
   -d, --development  Install development tools (Ubuntu 22.04/24.04)
       --check        Report missing prerequisites; exit 1 if incomplete
@@ -24,7 +25,8 @@ Usage: ./install.sh --development [--check | --dry-run]
 
 Supports Linux x86_64 and ARM64. Install mode uses sudo apt-get for missing
 system packages. Run as your normal user; Rust stays under local/.
-No shell profiles or application services are changed.
+Successful setup registers the checkout-root export in managed user Bash blocks,
+with backups. No application services are changed.
 HELP
 }
 for argument in "$@"; do
@@ -97,6 +99,7 @@ if [[ "$MODE" == check ]]; then
   exit $?
 fi
 if [[ "$MODE" == dry-run ]]; then
+  printf 'Would register the project-root export in managed Bash startup blocks.\n'
   bash "${SCRIPT_DIR}/fetch-development-dependencies.sh" --dry-run
   printf 'Would install missing Qt/build packages and Rust with rustfmt/Clippy.\nLocal tools: %s/local/; run scripts/setup-qt.sh separately for the Qt SDK.\n' "$PROJECT_DIR"
   exit 0
@@ -121,4 +124,5 @@ if [[ "$RUST_READY" != 1 ]]; then
 fi
 bash "${SCRIPT_DIR}/fetch-development-dependencies.sh"
 bash "${PROJECT_DIR}/install.sh" --development --check
+bash "${PROJECT_DIR}/install.sh" --register-env
 printf 'Development tools and locked sources ready. Run scripts/cargo-local.sh test --workspace --features viewer/merlin-fec --locked.\n'

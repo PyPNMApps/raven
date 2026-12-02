@@ -1,0 +1,39 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-02",
+  "scope": "RAVEN ARC governance/tooling only; pending checkout environment work is preserved and tested separately.",
+  "tests": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+  },
+  "other_suites": {
+    "ci-tests-final": 35,
+    "git-tests-final": 28,
+    "script-tests": 89,
+    "release-tests": 62
+  },
+  "executed": [
+    "23 focused ARC regressions including explicit supersession/removal, missing references/evidence, history loss, dependency cycles and release-candidate notes.",
+    "Full tools/ci discovery and Git helper suite pass; actual ARC+release transaction validated only in disposable local Git repositories.",
+    "Existing release tooling and script/installer suites pass without host provisioning or cache deletion.",
+    "Three changed skills pass quick_validate through canonical and both relative discovery paths; Bash syntax/ShellCheck pass.",
+    "All original ARC bytes and unrelated pre-existing work fingerprints are preserved; active Markdown links/anchors resolve."
+  ],
+  "limitations": "ARC-02 remains Deferred for retrospective per-feature ownership/evidence of 209 historical checklist marks. RELEASE-01 remains In progress. No scientific, API, AI, Qt, wheel, native package, provider, external Git push or hosted acceptance is claimed.",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "83f9a009bca71d84de9d3e0d369019555df37373791fe9b74129bcaaa5247fb0",
+    ".gitignore": "ca8799dc1e9d41e131207b48ae5a5a670f3207d950a55f6c01590cf10955070b",
+    "AGENTS.md": "4e5ca413a2676773c87927ef4a744539db3e954413fb23f28212e28a47d2fa23",
+    "docs/development/README.md": "d233d1bf18e733cfcbef06cc711bc555c2911eca7f8be8d807bd932d2c572ac9",
+    "docs/development/arc.md": "445fcb16116b484123f879f36bd92e4e715b1d303bfc0bb52d47a4cf6225083a",
+    "docs/development/releasing.md": "cd3a6d8fa613ff5cd53dc503e834432112b3cd98a4c6bab11d3ccf4ec9db1b50",
+    "scripts/check-before-push.sh": "0348b4f51fdab117d9904aa3f668012a86de98e3f5ef18a9d28724b01cf76de0",
+    "skills/pnm-viewer-development/SKILL.md": "42c05ebd33d8b94262650edaa6e4c8f7d24e906ffa7231845b505a3c98e06dba",
+    "skills/raven-release/SKILL.md": "e7791dbc1274e00f9e7da313218db9c61587c92a85936ba85583e6b2fd7e62ca",
+    "tools/ci/test_arc.py": "35b981cfc6a70b17bd53041134aa8d372cf6de04535280d0a6666810b5391cc4",
+    "tools/development/arc.py": "2a8d0e5c8262679a7dd0fe71cc0fa61c12b282fb44654ee7b227f230fc4e78dd",
+    "tools/git/push-release.py": "ade347683abc8860f8d2b7386d729cc156850b91d6048d964b4b08c68b3af6b0",
+    "tools/git/tests/test_release.py": "d10d612ee80c6619a96472e5ad44b4fd1feaf330d9d9faea16208b6b34cdfec8"
+  }
+}

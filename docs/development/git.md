@@ -8,7 +8,7 @@ independently of the caller's working directory.
 ## Inspect changes
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 git status --short &&
 git diff --stat &&
 git diff &&
@@ -23,7 +23,7 @@ non-ignored changes, including untracked files.
 Replace the example message with one describing the full change scope.
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 tools/git/git-save.sh --commit-msg "Feature: Add project tooling
 - Add standard Git save and push helpers
 - Tests: Run Bash syntax and helper checks"
@@ -36,7 +36,7 @@ is reported as an error. Existing Git author configuration is used unchanged.
 ## Push a branch
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 tools/git/git-push.sh
 ```
 
@@ -76,7 +76,7 @@ been configured by this change.
 Commit development work first, then use a combined release mode from clean master:
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./tools/git/git-push.sh --tag-patch
 ```
 
@@ -96,7 +96,7 @@ for first-tag instructions, candidate failures, no-op behavior and recovery.
 ## Help
 
 ```bash
-cd /home/dev01/Projects/PNM-Viewer-Toolkit &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 tools/git/git-save.sh --help &&
 tools/git/git-push.sh --help
 ```

@@ -267,7 +267,7 @@ unconfirmed until the user retries. Do not call a guessed format the confirmed c
 For a VM retry with a saved local console log:
 
 ```bash
-cd /home/dev01/Projects/raven &&
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 RUST_LOG=warn,viewer::ai=info ./scripts/qt-desktop.sh --skip-build 2>&1 | tee local/raven-ai.log
 ```
 
