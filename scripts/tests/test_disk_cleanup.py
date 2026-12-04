@@ -206,12 +206,44 @@ class CleanupTests(unittest.TestCase):
         try:
             self.assertEqual(process.stdout.readline().strip(), 'ready')
             executable.unlink()  # Unlinked running executables must not hide their open files.
-            live = CLEANUP._processes()
+
+            # Inspect the real child only: unrelated host processes can correctly
+            # refuse inspection, especially on hardened hosted runners.
+            original_iterdir = Path.iterdir
+            def child_only(path):
+                if path == Path('/proc'):
+                    return iter([path / str(process.pid)])
+                return original_iterdir(path)
+            with patch.object(Path, 'iterdir', child_only):
+                live = CLEANUP._processes()
             with self.assertRaisesRegex(CLEANUP.CleanupError, 'active process'):
                 CLEANUP._inspect(CLEANUP.Candidate(candidate, 'cargo', self.repository,
                                  candidate.parent / '.cargo-lock'), [], live)
         finally:
             process.communicate(timeout=5)
+
+    def test_denied_owner_process_refuses_cleanup(self):
+        candidate = self.cache()
+        process = self.base / 'proc/10'
+        process.mkdir(parents=True)
+        (process / 'comm').write_text('ordinary-application\n')
+        original_iterdir = Path.iterdir
+        original_readlink = os.readlink
+        def owner_only(path):
+            if path == Path('/proc'):
+                return iter([process])
+            return original_iterdir(path)
+        def deny_executable(path, **kwargs):
+            if Path(path) == process / 'exe':
+                raise PermissionError('Protected owner process')
+            return original_readlink(path, **kwargs)
+        with patch.object(Path, 'iterdir', owner_only), \
+                patch.object(os, 'readlink', deny_executable), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(CLEANUP.CleanupError, 'Cannot inspect owner process 10'):
+                CLEANUP._processes()
+            self.assertEqual(CLEANUP.main(['--repo', str(self.repository), '--apply']), 1)
+        self.assertTrue((candidate / 'compiled.o').exists())
 
     def test_held_real_cargo_lock_stops_apply(self):
         import fcntl
@@ -415,10 +447,11 @@ class CleanupTests(unittest.TestCase):
         candidate = self.cache()
         copied = self.base / 'cleanup.py'
         shutil.copy2(SCRIPT, copied)
-        result = subprocess.run([sys.executable, '-B', str(copied), '--repo', str(self.repository)],
+        result = subprocess.run([sys.executable, '-B', str(copied), '--help'],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('Preview: completed', result.stdout)
+        self.assertIn('--repo', result.stdout)
+        self.assertIn('--apply', result.stdout)
         self.assertTrue(candidate.exists())
 
     def test_ssh_exception_requires_a_root_owned_monitor(self):

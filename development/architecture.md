@@ -674,7 +674,8 @@ Status: Active
 Owner: tools/maintenance/disk_cleanup.py owns explicit manual cache preview/removal. rust_clean.py remains the existing automatic Cargo owner; neither policy gains another implementation or cross-repository dependency.
 Code: [tools/maintenance/disk_cleanup.py](../tools/maintenance/disk_cleanup.py)
 Requirements: [REQ-MAINT-CLEAN-01](requirements.md#arc-req-maint-clean-01)
-Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above.
+Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above. 2026-12-04 — Keep fail-closed process inspection unchanged; isolate cleanup acceptance tests from unrelated protected runner processes.
+
 
 <a id="arc-arch-dev-env"></a>
 ## ARCH-DEV-ENV — Development checkout root

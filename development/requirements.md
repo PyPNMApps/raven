@@ -562,7 +562,8 @@ Status: Active
 Contract: The standalone manual cleaner MUST default to read-only preview, require explicit apply, restrict removal to ignored regenerable caches within named scopes, preserve source/Git/artifacts, reject redirects/active targets and disclose partial failures; automatic Cargo cleanup remains unchanged.
 Architecture: [ARCH-MAINT](architecture.md#arc-arch-maint)
 Tasks: [MAINT-CLEAN-01](checklist.md#arc-maint-clean-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Require controlled child-process visibility tests and explicit permission-denial refusal; hosted process restrictions must not authorize deletion.
+
 
 <a id="arc-req-dev-env-01"></a>
 ## REQ-DEV-ENV-01 — Checkout registration

@@ -437,11 +437,12 @@ Acceptance: The existing isolated safety cases and automatic disk-guard regressi
 Architecture: [ARCH-MAINT](architecture.md#arc-arch-maint)
 Requirements: [REQ-MAINT-CLEAN-01](requirements.md#arc-req-maint-clean-01)
 Depends on: None
-Code: [tools/maintenance/disk_cleanup.py](../tools/maintenance/disk_cleanup.py), [scripts/tests/test_disk_cleanup.py](../scripts/tests/test_disk_cleanup.py)
+Code: [cleanup guide](../docs/development/disk-cleanup.md), [tools/maintenance/disk_cleanup.py](../tools/maintenance/disk_cleanup.py), [scripts/tests/test_disk_cleanup.py](../scripts/tests/test_disk_cleanup.py)
 Tests: [scripts/tests/test_disk_cleanup.py](../scripts/tests/test_disk_cleanup.py), [scripts/tests/test_disk_guard.py](../scripts/tests/test_disk_guard.py)
 Evidence: [docs/development/disk-cleanup-validation.json](../docs/development/disk-cleanup-validation.json)
 Disposition: None
-Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status.
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status. 2026-12-04 — Revalidate cleanup acceptance after v0.7.0 Ubuntu 24.04/26.04 failures exposed host-dependent test enumeration; preserve the production safety policy. 2026-12-04 — Accept 40 focused passing cases including controlled open-file and fail-closed permission-denial regressions; hosted patch validation remains a release gate.
+
 
 <a id="arc-dev-env-01"></a>
 ## DEV-ENV-01 — Checkout environment acceptance

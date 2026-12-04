@@ -20,14 +20,14 @@
       "source": "tools/development/tests/test_disk_cleanup.py",
       "source_sha256": "594c47df04677ed7e50072bb0ad36c5e01ff560bd164a823881c4985b83c9ece",
       "local": "scripts/tests/test_disk_cleanup.py",
-      "local_sha256": "e210bb77160c5e28b381cc686789fe58a6e158e762e1bc8caf6843ba7de6eb10"
+      "local_sha256": "6df508976703e887987fa71bf1434af70da2bea5423dad1e8f2f38582769a52c"
     }
   ],
   "modifications": [
     "Preserve upstream copyright/SPDX while adding the local blank-line banner delimiters.",
     "Relocate tests into existing scripts/tests discovery and adapt the import path and ownership comment."
   ],
-  "reuse_check": "Python AST comparison proves identical tool behavior and identical test bodies after normalizing only the relocated import path.",
+  "reuse_check": "Original import AST equivalence remains historical. The 2026-12-04 regression changes only test scope and assertions; the production cleanup source remains unchanged.",
   "tests": {
     "command": "python3 -B -m unittest discover -s scripts/tests -p 'test_disk*.py' -v",
     "passed": 39,
@@ -54,5 +54,24 @@
   },
   "registration": "Existing scripts/tests local pre-push and shared native-check discovery includes the suite; no workflow edits or hosted run claimed. Linux ordinary-user apply tests skip on other platforms/root.",
   "preserved": "Automatic rust_clean.py, its callers and original disk-guard tests are unchanged; no build policy, source dependencies or scientific consumers changed.",
-  "not_required": "Rust/Qt, scientific parser/API suites, Python wheels, packaging and hosted runs: maintenance tooling only. No actual project caches were deleted."
+  "not_required": "Rust/Qt, scientific parser/API suites, Python wheels, packaging and hosted runs: maintenance tooling only. No actual project caches were deleted.",
+  "regression_validation": {
+    "date": "2026-12-04",
+    "failed_run": "https://github.com/PyPNMApps/raven/actions/runs/47300239788",
+    "failing_platforms": [
+      "ubuntu-24.04",
+      "ubuntu-26.04"
+    ],
+    "cause": "Host-wide test enumeration correctly encountered a protected same-owner runner process; standalone import test unnecessarily required full process visibility.",
+    "command": "python3 -B -m unittest discover -s scripts/tests -p 'test_disk*.py' -v",
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "manual_cleanup_cases": 34,
+    "automatic_guard_cases": 6,
+    "log_sha256": "b11862d6f064b4fc40b3c23c57ed1f304754b77c2e5b63b32aa7b9a566a88e9f",
+    "previous_test_sha256": "e210bb77160c5e28b381cc686789fe58a6e158e762e1bc8caf6843ba7de6eb10",
+    "safety": "Controlled real child inspection retains unlink/open-file assertions; a new denied-process case proves apply refuses and preserves candidate bytes. No production safety checks, workflow gates or skip conditions changed.",
+    "hosted_acceptance": "Pending new immutable patch candidate."
+  }
 }

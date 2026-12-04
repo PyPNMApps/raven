@@ -135,7 +135,8 @@ other checkout is needed to preview, apply or run its safety tests.
 
 Imported Apache-2.0 development tooling and 33 tests from MERLIN commit
 `93b0b953d36f2629266de8b61bff2d48c89ac93c`. Original MERLIN copyright
-headers are preserved; RAVEN adapts only banner spacing and the test import path.
+headers are preserved. The initial import adapted banner spacing and the test
+import path; subsequent test isolation changes are recorded below.
 This is maintenance tooling, separate from the optional scientific FEC adapter.
 The applicable license is already retained in `LICENSES/Apache-2.0.txt`.
 No parser, Qt, setup, Cargo manifest or automatic build-cleaner source changed.
@@ -166,3 +167,23 @@ adds manual development tooling and guidance without changing those consumers.
 Existing local/native `scripts/tests` discovery picks up the new suite; its
 Linux ordinary-user apply tests skip elsewhere. Windows/macOS apply behavior
 is not supported or claimed. No real project cache deletion was performed.
+
+### Hosted-runner process visibility regression
+
+The v0.7.0 Ubuntu 24.04 and 26.04 jobs encountered protected same-owner runner
+processes. Refusing cleanup when an ordinary owner process cannot be inspected
+is intentional, including during preview. Do not run with sudo or relax this
+safety check to accommodate a hosted runner.
+
+The open-file test now enumerates only its own real child under `/proc`, while
+still inspecting that child's executable, working directory, descriptors,
+mappings and arguments. It keeps the unlinked-executable case. A separate
+permission-denial test proves that incomplete inspection stops apply and retains
+the candidate bytes. The standalone-copy test uses `--help` to prove that imports
+and CLI setup need no repository modules, independently of host permissions;
+the existing preview test continues to verify read-only discovery.
+
+On 2026-12-04, all **40 focused tests passed** on the ordinary-user Linux host:
+34 manual cleanup cases and six automatic disk-guard cases. Production cleanup
+code and the automatic guard remain unchanged. Hosted platform acceptance still
+requires the patch release's native jobs.
