@@ -26,7 +26,7 @@ Earlier Windows axis-width and Mac offscreen interaction failures prompted dynam
 font-based axis margins, test synchronization and the Cocoa selection; native
 hosted success remains to be established for this revised configuration.
 
-Master/PR CI runs CodeQL/static checks followed by lightweight desktop preflight:
+For source/unknown changes, Master/PR CI runs CodeQL/static checks followed by lightweight desktop preflight:
 packaging/tooling tests on Windows and both Macs, plus Cocoa QML tests on both
 Macs. These jobs perform no Rust compilation or installer build. Manual CI can
 request the full native test matrix without packages; tags always require it
@@ -51,6 +51,26 @@ including v0.2.5, cannot acquire the new steps while running. A later compatible
 tag must demonstrate restoration and shorter compilation before claiming a
 speedup. Cargo still validates dependencies; workspace binaries, test results
 and incremental state are excluded. All native and installer tests run again.
+
+## Documentation-only changes and build reuse
+
+The quality job uses the same conservative Git-range classifier as the local
+push gate. Allowlisted human-documentation changes keep CodeQL, ARC, fixture
+hygiene, tooling, versions, shell checks and changed-document link/example lint.
+They omit Rust compilation and desktop preflight. The required aggregator checks
+the selected route and expects that deliberate preflight omission. Unknown
+paths and invalid baselines select full validation; tags always select full.
+Markdown prompts, packaged CLI documentation, schemas, fixtures and policy are
+not classified by suffix alone.
+
+Package-producing native jobs keep debug Rust tests, all-target Clippy and QML,
+then build/probe the optimized normal UI used by packaging. They do not also
+link a redundant normal debug UI. Ubuntu 24.04/26.04 keep that normal debug
+build. All native hosts still run their existing applicable checks and installed
+lifecycle tests. macOS's 13.0 deployment setting is established before the first
+CLI build and reused by Qt/packaging; it participates in native cache identity.
+Native caches remain bounded with the existing retention and trusted ancestry.
+No additional quality-job cache/storage is introduced without hosted measurement.
 
 ## Full CI mode
 
@@ -101,7 +121,7 @@ build/smoke and desktop checks share one runner per platform. This replaces the
 three separate six-platform matrices, reducing hosted runner allocations from
 18 to six while retaining every check on every platform. In full mode, a failed,
 canceled or skipped stage makes **Required checks** fail. Lean master/PR
-mode requires desktop preflight, CodeQL and quality to pass; only its full
+mode for source changes requires desktop preflight, CodeQL and quality to pass; only its full
 native jobs may be deliberately skipped. Full-native mode instead requires the
 preflight job to be deliberately skipped.
 

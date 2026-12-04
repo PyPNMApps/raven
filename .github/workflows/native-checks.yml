@@ -95,6 +95,9 @@ jobs:
             }
           }
           "WIX_BIN=$wixBin" >> $env:GITHUB_ENV
+      - name: Set the shared macOS deployment baseline
+        if: runner.os == 'macOS'
+        run: echo 'MACOSX_DEPLOYMENT_TARGET=13.0' >> "$GITHUB_ENV"
       - name: Load pinned Rust toolchain
         run: rustup show
       - name: Cache Rust dependencies
@@ -164,7 +167,14 @@ jobs:
       - name: Prepare pinned native Qt SDK
         run: python scripts/qt-sdk.py setup --download-attempts 3
       - name: Check Qt adapter and presentation
-        run: python scripts/qt-sdk.py check
+        run: |
+          mkdir -p local/native-timings
+          export RAVEN_VALIDATION_LOG_DIR="$GITHUB_WORKSPACE/local/native-timings"
+          args=(check)
+          if [[ "${{ inputs.package_release }}" == true && ( "$RUNNER_OS" != Linux || "${{ matrix.os }}" == ubuntu-22.04 ) ]]; then
+            args+=(--release-build)
+          fi
+          python scripts/qt-sdk.py "${args[@]}"
       - name: Save reusable branch Qt SDK cache
         if: github.ref_type != 'tag' && steps.qt-sdk-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
@@ -224,6 +234,7 @@ jobs:
           name: installer-diagnostics-${{ matrix.os }}
           path: |
             lifecycle.log
+            local/native-timings/*.json
             local/windows-installer-logs/
             dist/release-stage/installer.wxs
             dist/release-stage/installer.wixpdb

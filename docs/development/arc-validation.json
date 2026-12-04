@@ -22,19 +22,19 @@
   ],
   "limitations": "ARC-02 remains Deferred for retrospective per-feature ownership/evidence of 209 historical checklist marks. RELEASE-01 remains In progress. No scientific, API, AI, Qt, wheel, native package, provider, external Git push or hosted acceptance is claimed.",
   "source_sha256": {
-    ".github/workflows/ci.yml": "83f9a009bca71d84de9d3e0d369019555df37373791fe9b74129bcaaa5247fb0",
+    ".github/workflows/ci.yml": "0828468c192966df447385a766f32821894d13de4a0a273c9657ff2f5b51b0d0",
     ".gitignore": "ca8799dc1e9d41e131207b48ae5a5a670f3207d950a55f6c01590cf10955070b",
-    "AGENTS.md": "4e5ca413a2676773c87927ef4a744539db3e954413fb23f28212e28a47d2fa23",
+    "AGENTS.md": "d9d0a985568a77bc868b6fbf45bdc0fc74f21f0f3b8066ef9eaf43e8c344ca01",
     "docs/development/README.md": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f",
     "docs/development/arc.md": "445fcb16116b484123f879f36bd92e4e715b1d303bfc0bb52d47a4cf6225083a",
     "docs/development/releasing.md": "cd3a6d8fa613ff5cd53dc503e834432112b3cd98a4c6bab11d3ccf4ec9db1b50",
-    "scripts/check-before-push.sh": "0348b4f51fdab117d9904aa3f668012a86de98e3f5ef18a9d28724b01cf76de0",
+    "scripts/check-before-push.sh": "32c777a9cf96ae4a8ba8d7a6b4567eb42725e73905c7ec5594db79597cb062c4",
     "skills/pnm-viewer-development/SKILL.md": "42c05ebd33d8b94262650edaa6e4c8f7d24e906ffa7231845b505a3c98e06dba",
     "skills/raven-release/SKILL.md": "e7791dbc1274e00f9e7da313218db9c61587c92a85936ba85583e6b2fd7e62ca",
     "tools/ci/test_arc.py": "35b981cfc6a70b17bd53041134aa8d372cf6de04535280d0a6666810b5391cc4",
     "tools/development/arc.py": "2a8d0e5c8262679a7dd0fe71cc0fa61c12b282fb44654ee7b227f230fc4e78dd",
-    "tools/git/push-release.py": "ade347683abc8860f8d2b7386d729cc156850b91d6048d964b4b08c68b3af6b0",
-    "tools/git/tests/test_release.py": "d10d612ee80c6619a96472e5ad44b4fd1feaf330d9d9faea16208b6b34cdfec8"
+    "tools/git/push-release.py": "6a7232a1c00e539fa1850b6bcb159982f4a05ea07f63e5f53ec230e221b60fd5",
+    "tools/git/tests/test_release.py": "e8bac86e318215352d4ac4326d81342245397206c4ceb7cc24bab0e1f36f9825"
   },
   "documentation_revalidations": [
     {
@@ -46,6 +46,33 @@
       "arc_regressions_passed": 23,
       "failed": 0,
       "regression_log_sha256": "5cff30e4caa031dadbf39b9fc2b0da7f76d16d96760173b2475f0bc1e377782f"
+    }
+  ],
+  "implementation_revalidations": [
+    {
+      "date": "2026-12-04",
+      "scope": "Mandatory ARC and release wiring after approved validation-performance changes; original governance implementation, protected history and skills are unchanged. Release preparation explicitly forces the full gate. No GitHub push or hosted/native acceptance.",
+      "previous_sha256": {
+        ".github/workflows/ci.yml": "83f9a009bca71d84de9d3e0d369019555df37373791fe9b74129bcaaa5247fb0",
+        "AGENTS.md": "4e5ca413a2676773c87927ef4a744539db3e954413fb23f28212e28a47d2fa23",
+        "scripts/check-before-push.sh": "0348b4f51fdab117d9904aa3f668012a86de98e3f5ef18a9d28724b01cf76de0",
+        "tools/git/push-release.py": "ade347683abc8860f8d2b7386d729cc156850b91d6048d964b4b08c68b3af6b0",
+        "tools/git/tests/test_release.py": "d10d612ee80c6619a96472e5ad44b4fd1feaf330d9d9faea16208b6b34cdfec8"
+      },
+      "tests": {
+        "ci": 56,
+        "arc_included_in_ci": 23,
+        "git": 30,
+        "release": 62,
+        "installer_sdk": 92,
+        "hygiene": 10,
+        "rust": 275,
+        "qml": 204,
+        "failed": 0
+      },
+      "full_gate_seconds": 55.772,
+      "log": "local/validation-performance/full-gate-final.log (ignored; absent from fresh clones)",
+      "log_sha256": "405699af13848b470c475d9d9571f520efaf06abd9533c2c33caabfe957f029f"
     }
   ]
 }

@@ -36,14 +36,20 @@ shift 2
 case "$1" in
   rev-parse)
     if [[ "$2" == --is-inside-work-tree ]]; then echo true
-    elif [[ "$MODE" == changed && -e "$STATE" ]]; then echo changed
+    elif [[ ( "$MODE" == changed || "$MODE" == noop-head ) && "$2" == HEAD && -e "$STATE" ]]; then echo changed
     else echo validated; fi ;;
   status)
-    if [[ "$MODE" == dirty && -e "$STATE" ]]; then echo ' M source'; fi ;;
-  branch) echo master ;;
+    if [[ ( "$MODE" == dirty || "$MODE" == noop-dirty ) && -e "$STATE" ]]; then echo ' M source'; fi ;;
+  branch)
+    if [[ "$MODE" == noop-branch && -e "$STATE" ]]; then echo other
+    else echo master; fi ;;
   remote) echo git@example.invalid:repo ;;
   ls-remote)
-    if [[ "$MODE" == remote-fail ]]; then exit 19; fi ;;
+    if [[ "$MODE" == remote-fail ]]; then exit 19; fi
+    if [[ "$MODE" == noop* ]]; then printf 'validated\trefs/heads/master\n'; fi ;;
+  fetch)
+    if [[ "$MODE" == noop-* ]]; then touch "$STATE"; fi ;;
+  merge-base) exit 0 ;;
   push) echo "push $*" >> "$TRACE" ;;
   *) exit 99 ;;
 esac
@@ -81,3 +87,18 @@ esac
         result, trace = self.exercise("remote-fail")
         self.assertEqual(result.returncode, 19)
         self.assertEqual(trace, "")
+
+    def test_matching_remote_returns_without_checks_or_push(self):
+        """An exact clean already-published HEAD needs no validation or upload."""
+        result, trace = self.exercise('noop')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Nothing to push', result.stdout)
+        self.assertEqual(trace, '')
+
+    def test_noop_rejects_mutation_during_remote_check(self):
+        """A matching ref cannot mask changed branch or working-tree inputs."""
+        for mode in ('noop-dirty', 'noop-branch', 'noop-head'):
+            with self.subTest(mode=mode):
+                result, trace = self.exercise(mode)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(trace, '')

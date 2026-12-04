@@ -84,7 +84,13 @@ the incoming Git baseline. See docs/development/arc.md for record/evidence rules
   atomically push master and that tag. --tag TAG retries an existing matching
   tag at HEAD without bumping. Supply commands unless asked to execute.
 - The push helper must run scripts/check-before-push.sh successfully and push
-  only tested commits/tags. Do not bypass validation or add a skip option.
+  only validated commits/tags. The entry point automatically selects conservative
+  documentation validation for allowlisted human docs/receipts and canonical ARC;
+  source, policy, runtime/packaged content and unknown inputs require the full gate.
+  Classify the complete incoming range plus working inputs, verify input stability,
+  and default to full when the baseline cannot be verified. No general skip flag.
+  Release transactions explicitly request --release and always run the full gate.
+  An exact clean remote/HEAD match returns without validation because no push occurs.
 - Explicit `--force` with a version-bump mode permits a fresh release from an
   already published clean HEAD; retain every validation and normal push guard.
   It is not Git force-push and cannot bypass pending local release recovery.
@@ -171,8 +177,11 @@ native test jobs, MSI/DMG packaging and installed lifecycle checks, baseline DEB
 on Ubuntu 22.04/24.04/26.04, complete assets, budgets and verified publication.
 Tests and packaging share native hosts to avoid a second cold compilation matrix.
 The old Ubuntu-only workflow is manual troubleshooting only; never trigger both
-for an automatic tag. Master/PR runs CodeQL/static checks plus lightweight
+for an automatic tag. Source/unknown Master/PR runs CodeQL/static checks plus lightweight
 Windows/Mac packaging and Mac Cocoa QML preflight without Rust compilation.
+Allowlisted documentation-only branch/PR changes keep CodeQL, ARC, hygiene,
+version/script and documentation checks; omit application compilation and desktop
+preflight. Required checks must verify the route and the expected selected jobs.
 Full native checks remain available manually. No failing native tests may be skipped to make CI pass.
 User authorization on 2026-11-05 permits a clearly labeled partial prerelease
 from successful same-run platforms when another platform fails. Global identity,
@@ -259,3 +268,17 @@ Use `RAVEN_PROJECT_ROOT` in user-facing cd commands, for example
 dependency setup. Successful development setup does the same. Preserve unrelated
 Bash startup content and distinguish registration from loading the current shell.
 See [docs/development/project-environment.md](docs/development/project-environment.md); helper scripts still derive their own roots.
+
+## Validation performance
+
+Use tools/validation/check.py through scripts/check-before-push.sh as the single
+local gate. Changes, documentation lint and timed execution have focused owners
+under tools/validation/. Keep one Cargo writer lane; independent temporary-fixture
+Python/shell checks may overlap, and must stop/join on failure. Run QML rendering
+after the lanes join. Preserve explicit caller build settings; defaults match CI
+(zero dev/test debug info, incremental off), with the existing numerical opt-level
+3 settings in both Cargo workspaces. Keep the workspaces/features separate.
+Package-producing native hosts validate the optimized normal UI and reuse that
+profile in packaging; all debug Rust tests, Clippy, QML, freshness and installed
+checks remain. Keep the six native targets and automatic 95% cleanup policy.
+See docs/development/validation-performance-plan.md for measured results and scope.

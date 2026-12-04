@@ -46,11 +46,27 @@ jobs:
     name: Code checks
     runs-on: ubuntu-22.04
     timeout-minutes: 20
+    outputs:
+      route: ${{ steps.validation-route.outputs.route }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Classify complete validation inputs
+        id: validation-route
+        env:
+          VALIDATION_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: |
+          args=(--classify --base-ref "$VALIDATION_BASE" --github-output)
+          if [[ "${{ inputs.run_native_checks }}" == true || "${{ inputs.package_release }}" == true ]]; then
+            args+=(--release)
+          fi
+          python3 tools/validation/check.py "${args[@]}"
+      - name: Check documentation links and examples
+        env:
+          VALIDATION_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+        run: python3 tools/validation/documentation.py --base-ref "$VALIDATION_BASE"
       - name: Verify original ARC and history
         env:
           ARC_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
@@ -61,12 +77,15 @@ jobs:
           python3 -m unittest discover -s tools/ci -p 'test_*.py'
           python3 -m unittest discover -s scripts/tests -p 'test_disk_guard.py'
       - name: Load pinned Rust toolchain
+        if: steps.validation-route.outputs.route != 'docs'
         run: rustup show
       - name: Check workspace and desktop formatting
+        if: steps.validation-route.outputs.route != 'docs'
         run: |
           cargo fmt --all -- --check
           cargo fmt --manifest-path apps/qt/Cargo.toml -- --check
       - name: Clippy
+        if: steps.validation-route.outputs.route != 'docs'
         run: cargo clippy --workspace --all-targets --features viewer/merlin-fec --locked -- -D warnings
       - name: Check scripts and versions
         run: |
@@ -77,7 +96,7 @@ jobs:
   desktop-preflight:
     # Catch native QML/tooling failures before a tag, without compiling Rust.
     # Full native runs already execute these checks and need no duplicate job.
-    if: inputs.run_native_checks != true
+    if: inputs.run_native_checks != true && needs.quality.outputs.route != 'docs'
     needs: [codeql, quality]
     uses: ./.github/workflows/desktop-preflight.yml
   native-baseline:
@@ -106,6 +125,7 @@ jobs:
     steps:
       - name: Require every stage to succeed
         env:
+          VALIDATION_ROUTE: ${{ needs.quality.outputs.route }}
           CODEQL_RESULT: ${{ needs.codeql.result }}
           QUALITY_RESULT: ${{ needs.quality.result }}
           PREFLIGHT_RESULT: ${{ needs.desktop-preflight.result }}
@@ -116,7 +136,13 @@ jobs:
         run: |
           test "$CODEQL_RESULT" = success
           test "$QUALITY_RESULT" = success
+          if [[ "$VALIDATION_ROUTE" != full && "$VALIDATION_ROUTE" != docs ]]; then
+            exit 1
+          fi
           if [[ "$RUN_NATIVE" == true ]]; then
+            test "$VALIDATION_ROUTE" = full
+          fi
+          if [[ "$RUN_NATIVE" == true || "$VALIDATION_ROUTE" == docs ]]; then
             test "$PREFLIGHT_RESULT" = skipped
           else
             test "$PREFLIGHT_RESULT" = success

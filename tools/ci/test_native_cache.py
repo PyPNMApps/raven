@@ -93,8 +93,8 @@ class NativeCacheTests(unittest.TestCase):
                      'local/ccache/abc/file'):
             self.assertTrue(CACHE.reusable(path, names), path)
 
-    def test_debug_profile_changes_invalidate_compiled_dependency_cache(self):
-        """Never mix symbols/incremental policies under one native artifact key."""
+    def test_build_environment_changes_invalidate_compiled_dependency_cache(self):
+        """Never mix debug/incremental/deployment inputs under one native key."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             helper = root / 'scripts/qt-sdk.py'
@@ -104,7 +104,8 @@ class NativeCacheTests(unittest.TestCase):
                     patch.object(CACHE, 'run', return_value='synthetic compiler'), \
                     patch.dict(os.environ, {}, clear=True):
                 initial = CACHE.identity()
-                for key in ('CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG', 'CARGO_INCREMENTAL'):
+                for key in ('CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG', 'CARGO_INCREMENTAL',
+                            'MACOSX_DEPLOYMENT_TARGET'):
                     with self.subTest(setting=key), patch.dict(os.environ, {key: '0'}):
                         self.assertNotEqual(CACHE.identity(), initial)
 

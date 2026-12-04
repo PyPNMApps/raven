@@ -45,6 +45,7 @@ class ReleaseTests(unittest.TestCase):
         (self.root / 'scripts/check-before-push.sh').write_text('''#!/bin/bash
 set -euo pipefail
 cat VERSION >> "$RELEASE_TEST_TRACE"
+printf '%s\\n' "$*" >> "$RELEASE_TEST_TRACE.flags"
 python3 tools/release/versions.py
 case "$RELEASE_TEST_MODE" in
   fail) exit 17 ;;
@@ -83,6 +84,7 @@ esac
         result = self.run_helper('--tag-patch')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.trace.read_text(), '0.1.1\n')
+        self.assertEqual(Path(str(self.trace) + '.flags').read_text(), '--release\n')
         self.assertEqual((self.root / 'VERSION').read_text(), '0.1.1\n')
         self.assertEqual(synchronize(self.root, '0.1.1'), [])
         commit = self.git('rev-parse', 'HEAD').stdout.strip()

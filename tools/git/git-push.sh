@@ -118,14 +118,25 @@ if ! git -C "${PROJECT_DIR}" remote get-url "${REMOTE}" >/dev/null 2>&1; then
   die "Remote '${REMOTE}' is not configured"
 fi
 
+starting_commit="$(git -C "${PROJECT_DIR}" rev-parse HEAD)"
+validation_base="missing-remote-baseline"
 remote_head="$(git -C "${PROJECT_DIR}" ls-remote --heads "${REMOTE}" "refs/heads/${branch}")"
 if [[ -n "${remote_head}" ]]; then
   echo "Fetching ${REMOTE}/${branch}..."
   git -C "${PROJECT_DIR}" fetch "${REMOTE}" "${branch}"
   remote_ref="${REMOTE}/${branch}"
+  validation_base="$(git -C "${PROJECT_DIR}" rev-parse "${remote_ref}")"
 
   if ! git -C "${PROJECT_DIR}" merge-base --is-ancestor "${remote_ref}" HEAD; then
     die "Local ${branch} is behind or diverged from ${remote_ref}"
+  fi
+
+  if [[ "$(git -C "${PROJECT_DIR}" rev-parse "${remote_ref}")" == "${starting_commit}" ]]; then
+    if [[ -n "$(git -C "${PROJECT_DIR}" status --porcelain)" || "$(git -C "${PROJECT_DIR}" branch --show-current)" != "${branch}" || "$(git -C "${PROJECT_DIR}" rev-parse HEAD)" != "${starting_commit}" ]]; then
+      die "Checkout changed while checking the remote"
+    fi
+    echo "Nothing to push: ${REMOTE}/${branch} already matches HEAD."
+    exit 0
   fi
 else
   echo "Remote branch ${REMOTE}/${branch} does not exist; creating it."
@@ -133,7 +144,7 @@ fi
 
 validated_commit="$(git -C "${PROJECT_DIR}" rev-parse HEAD)"
 echo "Validating ${branch} before push..."
-bash "${PROJECT_DIR}/scripts/check-before-push.sh"
+RAVEN_VALIDATION_BASE_REF="${validation_base}" bash "${PROJECT_DIR}/scripts/check-before-push.sh"
 if [[ "$(git -C "${PROJECT_DIR}" rev-parse HEAD)" != "${validated_commit}" ||
       "$(git -C "${PROJECT_DIR}" branch --show-current)" != "${branch}" ||
       -n "$(git -C "${PROJECT_DIR}" status --porcelain)" ]]; then

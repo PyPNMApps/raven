@@ -17,6 +17,8 @@ import time
 import venv
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.validation.execution import install_termination_handler, run_stage
 sys.path.insert(0, str(ROOT / 'tools/maintenance'))
 from rust_clean import ensure_space
 QT_VERSION = '6.8.3'
@@ -137,6 +139,10 @@ def qt_environment():
     if not qmake.is_file():
         raise ValueError(f'Qt SDK missing: {qmake}; run scripts/qt-sdk.py setup')
     environment = os.environ.copy()
+    for key, value in (('CARGO_PROFILE_DEV_DEBUG', '0'), ('CARGO_PROFILE_TEST_DEBUG', '0'), ('CARGO_INCREMENTAL', '0')):
+        environment.setdefault(key, value)
+    if platform.system() == 'Darwin':
+        environment.setdefault('MACOSX_DEPLOYMENT_TARGET', '13.0')
     environment.update(QMAKE=str(qmake), QT_VERSION_MAJOR='6', QT_QUICK_CONTROLS_STYLE='Fusion')
     environment['PATH'] = str(sdk / 'bin') + os.pathsep + environment['PATH']
     if platform.system() == 'Windows':
@@ -152,8 +158,8 @@ def qt_environment():
 
 def run(command, environment=None):
     """Run an argument list at the repository root and propagate failure."""
-    subprocess.run([str(argument) for argument in command], cwd=ROOT,
-                   env=environment, check=True)
+    label = 'Qt ' + str(command[1])
+    run_stage(label, command, ROOT, environment)
 
 
 def _download_qt(command, attempts):
@@ -255,7 +261,7 @@ def qml_check(environment=None):
     return destination
 
 
-def verify_build_reuse(cargo, manifest, environment):
+def verify_build_reuse(cargo, manifest, environment, release=False):
     """Require the just-built desktop to be fresh on an unchanged offline build.
 
     Cargo's structured artifact event verifies actual compilation reuse rather
@@ -263,7 +269,10 @@ def verify_build_reuse(cargo, manifest, environment):
     evidence, repeated compilation or command failure. No tests are skipped.
     """
     started = time.monotonic()
-    result = subprocess.run([*cargo, 'build', *manifest, '--locked', '--offline',
+    profile = []
+    if release:
+        profile = ['--release']
+    result = subprocess.run([*cargo, 'build', *manifest, *profile, '--locked', '--offline',
                              '--message-format=json'], cwd=ROOT, env=environment,
                             capture_output=True, text=True, encoding='utf-8',
                             errors='replace', check=False)
@@ -282,7 +291,7 @@ def verify_build_reuse(cargo, manifest, environment):
     print(f'Qt unchanged-build reuse verified in {time.monotonic() - started:.2f}s.', flush=True)
 
 
-def check():
+def check(release_build=False):
     """Check QML first, then native Qt format, Rust tests/lints and build.
 
     A failed presentation test stops before expensive native compilation; all
@@ -296,24 +305,30 @@ def check():
     run([*cargo, 'fmt', *manifest, '--', '--check'], environment)
     run([*cargo, 'test', *manifest, '--locked'], environment)
     run([*cargo, 'clippy', *manifest, '--all-targets', '--locked', '--', '-D', 'warnings'], environment)
-    run([*cargo, 'build', *manifest, '--locked'], environment)
-    verify_build_reuse(cargo, manifest, environment)
+    profile = []
+    if release_build:
+        profile = ['--release']
+    run([*cargo, 'build', *manifest, *profile, '--locked'], environment)
+    verify_build_reuse(cargo, manifest, environment, release_build)
 
 
 def main():
     """Dispatch SDK checks or CI linker export and report failures clearly."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--release-build', action='store_true', help='Check the optimized normal UI used by packaging')
     parser.add_argument('action', choices=('setup', 'check', 'qml-test', 'export-msvc-linker', 'cache-key'))
     parser.add_argument('--download-attempts', type=int, choices=range(1, 4), default=1,
                         help='Qt archive download attempts for setup (default: 1)')
     args = parser.parse_args()
+    if args.release_build and args.action != 'check':
+        parser.error('--release-build applies only to check')
     if args.action != 'setup' and args.download_attempts != 1:
         parser.error('--download-attempts applies only to setup')
     try:
         if args.action == 'setup':
             setup(args.download_attempts)
         elif args.action == 'check':
-            check()
+            check(args.release_build)
         elif args.action == 'qml-test':
             qml_check()
         elif args.action == 'cache-key':
@@ -325,4 +340,5 @@ def main():
 
 
 if __name__ == '__main__':
+    install_termination_handler()
     main()

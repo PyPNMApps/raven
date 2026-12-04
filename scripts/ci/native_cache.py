@@ -35,7 +35,7 @@ def identity():
               os.environ.get('ImageOS', ''), os.environ.get('ImageVersion', ''), run('rustc', '-Vv'),
               run('c++', '--version'), (ROOT / 'scripts/qt-sdk.py').read_text(),
               *(os.environ.get(key, '') for key in
-                ('CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG', 'CARGO_INCREMENTAL'))]
+                ('CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG', 'CARGO_INCREMENTAL', 'MACOSX_DEPLOYMENT_TARGET'))]
     return hashlib.sha256('\n'.join(fields).encode()).hexdigest()
 
 

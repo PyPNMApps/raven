@@ -43,6 +43,24 @@
     "docs/README.md": "8cf41ca12ebc97e9e2fd12e7c546038bb46276472fb1012ce87e5132fe62610c",
     "docs/development/README.md": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f",
     "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
-    "docs/development/common-command.md": "87af35996ea938019e51f1ccae1f85094bf91d1135a2f66ea45d4b20e1895a1c"
-  }
+    "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8"
+  },
+  "documentation_revalidations": [
+    {
+      "date": "2026-12-04",
+      "scope": "Explain automatic docs-only validation, force-full --release, stage logs and exact-ref no-op; keep environment registration, VM display discovery and cleanup owners unchanged. Historical execution statements above retain their original scope.",
+      "previous_sha256": {
+        "docs/development/common-command.md": "87af35996ea938019e51f1ccae1f85094bf91d1135a2f66ea45d4b20e1895a1c"
+      },
+      "checks": {
+        "local_links": 124,
+        "bash_examples": 21,
+        "shellcheck_examples": 21,
+        "helper_help": 7,
+        "arc_regressions": 23,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "405699af13848b470c475d9d9571f520efaf06abd9533c2c33caabfe957f029f"
+    }
+  ]
 }

@@ -136,7 +136,7 @@ def release(part, existing_tag, dry_run, force=False):
     expected_status = git('status', '--porcelain', '--untracked-files=all').stdout
     candidate = {name: (ROOT / name).read_bytes() for name in changes}
     print('Running all local checks on the release candidate...', flush=True)
-    subprocess.run(['bash', str(ROOT / 'scripts/check-before-push.sh')], cwd=ROOT, check=True)
+    subprocess.run(['bash', str(ROOT / 'scripts/check-before-push.sh'), '--release'], cwd=ROOT, check=True)
     ensure_checkout(starting_commit, expected_status)
     if any((ROOT / name).read_bytes() != content for name, content in candidate.items()):
         raise RuntimeError('Version files changed during validation; review before retrying')

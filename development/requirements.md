@@ -572,7 +572,8 @@ Status: Active
 Contract: RAVEN MUST register its namespaced physical checkout root without dependency setup, preserve unrelated startup content, support safe repeat/check/dry-run, require explicit replacement and keep script/resource discovery independent. The common command reference MUST use the registered root, distinguish build/run/skip-build, document same-user VM desktop login and session discovery without fixed display/auth paths, preserve cleanup safeguards and separate command examples from executed checks.
 Architecture: [ARCH-DEV-ENV](architecture.md#arc-arch-dev-env)
 Tasks: [DEV-ENV-01](checklist.md#arc-dev-env-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Add reusable command and VM-launch documentation requirements without changing helper behavior or authorizing installer/build/release execution.
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Add reusable command and VM-launch documentation requirements without changing helper behavior or authorizing installer/build/release execution. 2026-12-04 — Revalidate the command guide after approved performance changes: 124 links, 21 Bash/ShellCheck examples and seven read-only help probes pass; retain original registration/display evidence.
+
 
 
 <a id="arc-req-arc-01"></a>
@@ -591,7 +592,8 @@ Status: Active
 Contract: Active ARC records MUST have reciprocal architecture/requirement/task ownership, valid dependencies and original anchors; Complete tasks MUST link code, tests and successful source-bound evidence. Deferred work MUST state its disposition.
 Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [ARC-01](checklist.md#arc-arc-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged.
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged. 2026-12-04 — Revalidate changed mandatory gate/release wiring with 56 CI, 30 Git, 62 release and 92 script regressions plus the passing full Rust/QML gate; refresh only tested fingerprints and retain historical evidence.
+
 
 
 <a id="arc-req-arc-03"></a>
@@ -650,3 +652,12 @@ Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
 Tasks: [MERLIN-DS-UPSTREAM](checklist.md#arc-merlin-ds-upstream)
 Disposition: Separate MERLIN task and approval required for facade/statistics/failure refinements; they do not block simulation through the downstream facade with the existing same-package PLC geometry reference. Proposals here do not amend upstream requirements.
 Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-04 — Preserve API proposals as optional future facade improvements after verifying the released source, without blocking the authorized direct integration. 2026-12-04 — Preserve the preferred DS domain and exact pin/feature equality for its bounded geometry exception; no upstream/native-input or duplicate scientific implementation.
+
+<a id="arc-req-validation-perf-01"></a>
+## REQ-VALIDATION-PERF-01 — Validation efficiency
+
+Status: Active
+Contract: RAVEN MUST measure real compilation and test costs, retain exact-input validation and all full-source/release checks, classify the complete incoming change range with unknown inputs selecting full validation, keep Cargo/Qt/feature/profile boundaries correct, bound independent parallel work, preserve failure propagation and report cache reuse truthfully. The user-approved documentation-only route MUST use an explicit human-documentation allowlist and retain ARC/hygiene/link/example validation without a general skip flag. Release tags and explicit native runs retain the full native/installed/publication gates.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Tasks: [VALIDATION-PERF-01](checklist.md#arc-validation-perf-01)
+Changes: 2026-12-04 — Record the user-requested plan before implementation; preserve current validation and cleanup policies until the proposal is approved. 2026-12-04 — Implement the approved validation-performance plan; accept source-bound evidence only after focused and full local checks pass. 2026-12-04 — Record passing local full/docs/no-op and feature-off acceptance with source-bound evidence; hosted native timing/installed budgets and isolated cold-build comparisons are not claimed.

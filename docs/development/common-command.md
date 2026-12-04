@@ -105,12 +105,25 @@ cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 ./scripts/cargo-local.sh test --workspace --features viewer/merlin-fec --locked
 ```
 
-Run the full required pre-push gate without committing or pushing:
+Run the required pre-push checks without committing or pushing:
 
 ```bash
 cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 bash scripts/check-before-push.sh
 ```
+
+The gate automatically uses documentation checks for explicitly allowlisted
+docs-only changes. Code, policy, runtime/packaged files and unknown inputs use
+full validation. To require all checks explicitly without creating a release:
+
+```bash
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
+bash scripts/check-before-push.sh --release
+```
+
+Logs show stage timings and rebuilt/cached Cargo units. Detailed reports stay
+under ignored `local/validation/run-*/`. An already matching clean remote HEAD
+needs no push or build. Release/tag commands always request full validation.
 
 These commands can rebuild caches removed during cleanup. Local checks cover
 this host; [native CI](ci.md) validates the other platforms.
@@ -197,7 +210,7 @@ cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
 tools/git/git-push.sh
 ```
 
-The push helper runs the full gate. See [Git workflow](git.md) for prerequisites.
+The push helper runs the applicable required gate unless HEAD is already published. See [Git workflow](git.md) for prerequisites.
 
 ## Prepare a release
 

@@ -43,13 +43,20 @@ tools/git/git-push.sh
 The push helper requires a clean working tree, main or master, and an existing
 origin remote. It checks the remote branch and fetches it if present, rejects a
 local branch behind or diverged from origin, and pushes with upstream tracking.
-Before pushing, it runs `scripts/check-before-push.sh`: Rust formatting, Clippy,
+An exact clean remote/HEAD match returns immediately without a push or builds.
+Otherwise it runs `scripts/check-before-push.sh`. Its automatic documentation
+route checks ARC/history/evidence, fixture hygiene, changed Markdown links and
+Bash examples without compiling the application. Classification covers the full
+incoming range and working inputs; source, policy, packaged/runtime content,
+unknown paths or unverifiable baselines select full validation.
+
+The full route retains Rust formatting, Clippy,
 locked workspace tests, release-helper and push-gate tests, mocked installer
 tests on Linux, Bash/ShellCheck, a release CLI build/JSON smoke test, and Qt
 adapter/build/QML checks.
 Required missing tools or any failed check stop the push; there is no skip flag.
 
-The gate starts with `scripts/sw-qa-hygiene.sh`. It checks the approved MAC
+Both routes retain `scripts/sw-qa-hygiene.sh`. It checks the approved MAC
 namespace in example captures, demo/archive members and linked JSON/hex outputs.
 Run it independently before sharing data; see the [hygiene guide](../../tools/security/README.md)
 for standalone sanitizing commands and multi-modem alias assignment.
@@ -59,11 +66,21 @@ The helper verifies branch, HEAD and the clean working tree again after checks,
 then pushes the exact tested commit. It can create a missing remote branch and
 never force-pushes or creates commits. A remote lookup failure stops immediately.
 
-Run the checks without pushing:
+Run the automatically selected checks without pushing:
 
 ```bash
 bash scripts/check-before-push.sh
 ```
+
+Use `bash scripts/check-before-push.sh --release` to require the full route
+without creating a version, commit, tag or push. The release transaction passes
+this flag automatically, even for a documentation-only release.
+
+Stage timings and actual fresh/rebuilt Cargo artifact counts appear in the log.
+Ignored `local/validation/run-*/` directories retain per-stage logs/JSON and the
+selected route/input digest. Independent Python/shell checks can overlap the
+single Cargo lane; GUI rendering follows after workers join. Every failure is
+fatal and changed inputs invalidate either route.
 
 These checks validate the current host. The GitHub workflows cover native
 Windows/Linux/macOS tests and builds. Direct `git push` can bypass this helper;

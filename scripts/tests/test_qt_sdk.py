@@ -398,6 +398,18 @@ class QtBuildReuseTests(unittest.TestCase):
                     with self.assertRaises(expected):
                         QT.verify_build_reuse(['cargo'], [], {})
 
+    def test_release_check_builds_and_probes_the_packaged_profile(self):
+        """Package checks retain tests/lints but build one optimized normal UI."""
+        with patch.object(QT, 'ensure_space'), patch.object(QT, 'qt_environment', return_value={}), \
+                patch.object(QT, 'qml_check'), patch.object(QT, 'run') as commands, \
+                patch.object(QT, 'verify_build_reuse') as reuse:
+            QT.check(release_build=True)
+        subcommands = [call.args[0][1] for call in commands.call_args_list]
+        self.assertEqual(subcommands, ['fmt', 'test', 'clippy', 'build'])
+        self.assertIn('--release', commands.call_args_list[-1].args[0])
+        self.assertNotIn('--release', commands.call_args_list[1].args[0])
+        self.assertTrue(reuse.call_args.args[-1])
+
 
 if __name__ == '__main__':
     unittest.main()

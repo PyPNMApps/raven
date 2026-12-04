@@ -84,6 +84,25 @@ build. If the binary is missing, the launcher asks you to build it first.
 `run --skip-build` is equivalent; following arguments go directly to the app.
 The flag does not apply to `build` or `check`.
 
+## Validation build profiles
+
+Local Cargo and Qt checks default to the same zero-debug-info dev/test settings
+and disabled incremental compilation as native CI. Explicit caller overrides
+are preserved. Debug assertions and tests stay enabled; both workspaces apply
+opt-level 3 to the existing numerical-kernel crates.
+
+Qt check output separates stage timings, actual rebuilt/cached Cargo artifacts
+and test execution. The final offline probe still requires Cargo's `fresh=true`
+application artifact.
+
+Package-producing native jobs use `python scripts/qt-sdk.py check --release-build`.
+This keeps QML, formatting, debug Rust tests and all-target Clippy, then builds
+and probes the optimized normal UI instead of additionally building a debug UI.
+The package builder reuses that release profile; standalone developer checks
+still leave the normal debug executable for `--skip-build`. Ubuntu 24.04/26.04
+retain normal debug builds because they install the Ubuntu 22.04 baseline DEBs.
+macOS checks and packaging use the shared 13.0 deployment baseline.
+
 ## Local Demo AI
 
 `./scripts/qt-desktop.sh --ai-demo` launches normally but locks all AI operations
