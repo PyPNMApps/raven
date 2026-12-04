@@ -200,10 +200,12 @@ Changes: 2026-12-02 — Enroll the existing requirement in the original baseline
 ## REQ-RELEASE-01 — Gated release delivery
 
 Status: Active
-Contract: RAVEN MUST use root VERSION, synchronized three-component metadata and gated native delivery; public assets remain immutable and publishing requires session authorization or an already authorized workflow.
+Contract: RAVEN MUST use root VERSION, synchronized three-component metadata and gated native delivery; public assets remain immutable and publishing requires session authorization or an already authorized workflow. Product maturity MUST be development below 1.0.0 and stable from 1.0.0; do not call stable releases legacy or change complete/partial publication gates.
 Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
 Tasks: [RELEASE-01](checklist.md#arc-release-01)
-Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged.
+Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged. 2026-12-04 — Confirm the product maturity threshold without changing native acceptance or latest/prerelease rules.
+
+
 
 <a id="arc-req-size-legacy"></a>
 ## REQ-SIZE-LEGACY — Historical 50 MB budget

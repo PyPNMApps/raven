@@ -465,11 +465,13 @@ Acceptance: Validate the exact candidate and preserve required native/installed 
 Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
 Requirements: [REQ-RELEASE-01](requirements.md#arc-req-release-01)
 Depends on: [ARC-01](checklist.md#arc-arc-01)
-Code: [VERSION](../VERSION), [crates/core/Cargo.toml](../crates/core/Cargo.toml), [crates/logging/Cargo.toml](../crates/logging/Cargo.toml), [crates/cli/Cargo.toml](../crates/cli/Cargo.toml), [tests/fixtures/Cargo.toml](../tests/fixtures/Cargo.toml), [apps/viewer/Cargo.toml](../apps/viewer/Cargo.toml), [apps/qt/Cargo.toml](../apps/qt/Cargo.toml), [bindings/python/Cargo.toml](../bindings/python/Cargo.toml), [Cargo.lock](../Cargo.lock), [apps/qt/Cargo.lock](../apps/qt/Cargo.lock), [bindings/python/Cargo.lock](../bindings/python/Cargo.lock), [tools/git/push-release.py](../tools/git/push-release.py), [tools/release/versions.py](../tools/release/versions.py), [tools/release/bump-version.py](../tools/release/bump-version.py)
+Code: [VERSION](../VERSION), [crates/core/Cargo.toml](../crates/core/Cargo.toml), [crates/logging/Cargo.toml](../crates/logging/Cargo.toml), [crates/cli/Cargo.toml](../crates/cli/Cargo.toml), [tests/fixtures/Cargo.toml](../tests/fixtures/Cargo.toml), [apps/viewer/Cargo.toml](../apps/viewer/Cargo.toml), [apps/qt/Cargo.toml](../apps/qt/Cargo.toml), [bindings/python/Cargo.toml](../bindings/python/Cargo.toml), [Cargo.lock](../Cargo.lock), [apps/qt/Cargo.lock](../apps/qt/Cargo.lock), [bindings/python/Cargo.lock](../bindings/python/Cargo.lock), [tools/git/push-release.py](../tools/git/push-release.py), [tools/release/versions.py](../tools/release/versions.py), [tools/release/bump-version.py](../tools/release/bump-version.py), [maturity policy](../docs/release/maturity.md)
 Tests: [Git helper tests](../tools/git/tests), [version tests](../tools/release)
 Evidence: None
 Disposition: Existing versioning remains in progress until its actual per-release native evidence is available; automated notes record candidate intent only.
-Changes: 2026-12-02 — Reuse existing version ownership and gates; append candidate notes to the original ARC before validation without certifying a release.
+Changes: 2026-12-02 — Reuse existing version ownership and gates; append candidate notes to the original ARC before validation without certifying a release. 2026-12-04 — Prepare the authorized v0.7.0 development release and document stable maturity beginning at 1.0.0; hosted acceptance remains pending.
+
+
 
 
 <a id="arc-merlin-ds-review"></a>

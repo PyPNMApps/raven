@@ -660,10 +660,12 @@ Changes: 2026-12-02 — Enroll the existing owner in the original canonical reco
 ## ARCH-DELIVERY — Native delivery and lifecycle
 
 Status: Active
-Owner: Existing version/Git/CI/packaging owners retain multi-OS checks, independent CLI, complete desktop, 75,000,000-byte budget and publication/immutability guards. Historical Ubuntu-only, separate-CLI and draft-first rules are superseded where noted.
+Owner: Existing version/Git/CI/packaging owners retain multi-OS checks, independent CLI, complete desktop, 75,000,000-byte budget and publication/immutability guards. Historical Ubuntu-only, separate-CLI and draft-first rules are superseded where noted. Product versions below 1.0.0 are development; 1.0.0 onward are stable. The maturity policy is documented separately from GitHub release/prerelease state.
 Code: [tools/release](../tools/release), [scripts/release](../scripts/release), [.github/workflows](../.github/workflows)
 Requirements: [REQ-PLATFORMS-01](requirements.md#arc-req-platforms-01), [REQ-PACKAGING-01](requirements.md#arc-req-packaging-01), [REQ-SIZE-01](requirements.md#arc-req-size-01), [REQ-LICENSING-01](requirements.md#arc-req-licensing-01), [REQ-RELEASE-01](requirements.md#arc-req-release-01), [REQ-SIZE-LEGACY](requirements.md#arc-req-size-legacy), [REQ-PACKAGING-LEGACY](requirements.md#arc-req-packaging-legacy), [REQ-RELEASE-LEGACY](requirements.md#arc-req-release-legacy)
-Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above.
+Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above. 2026-12-04 — Record the user-confirmed development/stable maturity boundary before the v0.7.0 minor release.
+
+
 
 <a id="arc-arch-maint"></a>
 ## ARCH-MAINT — Guarded manual maintenance
