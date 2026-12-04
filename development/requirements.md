@@ -203,7 +203,7 @@ Status: Active
 Contract: RAVEN MUST use root VERSION, synchronized three-component metadata and gated native delivery; public assets remain immutable and publishing requires session authorization or an already authorized workflow. Product maturity MUST be development below 1.0.0 and stable from 1.0.0; do not call stable releases legacy or change complete/partial publication gates.
 Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
 Tasks: [RELEASE-01](checklist.md#arc-release-01)
-Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged. 2026-12-04 — Confirm the product maturity threshold without changing native acceptance or latest/prerelease rules. 2026-12-04 — Prepare candidate v0.7.0; publication/installed acceptance is not asserted.
+Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged. 2026-12-04 — Confirm the product maturity threshold without changing native acceptance or latest/prerelease rules. 2026-12-04 — Prepare candidate v0.7.0; publication/installed acceptance is not asserted. 2026-12-04 — Prepare candidate v0.7.1; publication/installed acceptance is not asserted.
 
 
 
@@ -636,7 +636,8 @@ Status: Active
 Contract: Any downstream migration MUST validate clean/degraded/narrowband and multi-profile cases, CE policies, invalid data, complete/partial/cancelled states and FEC/LDPC consistency with fixed inputs/settings/seeds; explain numerical changes. Rust owns science; future Python uses the same contract without a desktop Python runtime.
 Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
 Tasks: [MERLIN-DS-VERIFY](checklist.md#arc-merlin-ds-verify)
-Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-04 — Apply the full scientific, feature-off/on and native Qt/AI regression gate to the authorized migration, with local commit only after evidence passes. 2026-12-04 — Revalidate release-version metadata for the v0.7.0 candidate without changing the scientific dependency pin or accepted DS domain.
+Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-04 — Apply the full scientific, feature-off/on and native Qt/AI regression gate to the authorized migration, with local commit only after evidence passes. 2026-12-04 — Revalidate release-version metadata for the v0.7.0 candidate without changing the scientific dependency pin or accepted DS domain. 2026-12-04 — Revalidate version-only metadata for the authorized v0.7.1 cleanup-test patch; scientific code and MERLIN pin remain unchanged.
+
 
 <a id="arc-req-merlin-ds-04"></a>
 ## REQ-MERLIN-DS-04 — Proposed MERLIN-owned API gaps

@@ -324,12 +324,12 @@
   ],
   "remaining_work": "Optional public API refinements remain a separate MERLIN handoff. No local integration blocker; one same-package public geometry reference and the construction-failure snapshot path remain documented.",
   "source_sha256": {
-    "Cargo.lock": "b203d623be2ed2ea2bef769a09e393c739182ab5c12a2396a244fb532116432a",
+    "Cargo.lock": "8307176686aa1e19a00b67f97a23d381dbccbcda139e73f2b560c608e91acce1",
     "LICENSES/merlin/NOTICE": "f6ce8bac6a558f8b222742d88825ef9986efa4292907355214b3e89ed1567557",
     "LICENSES/merlin/SOURCE.txt": "f001d8d7aae76ebf9f88ee3d2b3733621b6210073bdd632b65d68782ba7b21c8",
-    "apps/qt/Cargo.lock": "73b043bbcc3f075c635d897e30bd291d9aeaa0045f05503b1a912aa08eb72c84",
-    "apps/qt/Cargo.toml": "c3e9c01369d6ad98bc48296c122ab389649936f61d062eec3afb801d006dc75d",
-    "apps/viewer/Cargo.toml": "3fbba3c58992c3ab1e37a6d83bd5ac66f5cf0e00fa9d15cfb6c4e3ccd3d01805",
+    "apps/qt/Cargo.lock": "cf9211d8cce4d1e01d3abd4f8f9b382d7ffeb86b75cd9a6e7a4b3c8306c421d5",
+    "apps/qt/Cargo.toml": "64aa9df09d3ae6ea1012056c06b0c83e737adb76ac159c7d3ab37b48764722b1",
+    "apps/viewer/Cargo.toml": "6ddb776cebd09d0d5e385ba7bcfaf0be0e37db3c9a537a331e0ce7a6f46edc27",
     "apps/viewer/src/simulation/fec/mod.rs": "d1ed92fb7e9bbec17261103b491f21d0c1a1a48d3bf73b5a2d3d52bada757c38",
     "apps/viewer/src/simulation/fec/results.rs": "858b8ce2f228163c0b46b70fc923f37648be2de5a573a4c1982b631c5f4cbab4",
     "apps/viewer/src/simulation/fec/workspace.rs": "7dd31e05101f3031e10080fe3dc118eda250f177263655d438f5dd7eea04d0dc",
@@ -361,6 +361,25 @@
         "apps/qt/Cargo.lock": "d474e16690c3d7321c58d486a330eb3168489403cc1b61765d7d51b09bd9eab1",
         "apps/qt/Cargo.toml": "a2b5140d82efa7a90fbb11a4e447e3dbe65158dd7c7864e988e151a92318313d",
         "apps/viewer/Cargo.toml": "2f21cb6fa94ccd2247df6ce19cbc252d3c8a66365cdbf405915f8fbd0f59567c"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "product_version": "0.7.1",
+      "previous_product_version": "0.7.0",
+      "command": "CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 bash scripts/check-before-push.sh",
+      "exit_code": 0,
+      "log_sha256": "090a88f7575ace779f210632df049dd678971ab65e1d401d3d9278be2eb84ea3",
+      "rust_passed": 275,
+      "qml_passed": 204,
+      "tooling_passed": 91,
+      "failed": 0,
+      "metadata_scope": "Only project-owned version lines changed in the four accepted metadata files. MERLIN revision, features, scientific source and prior scientific evidence remain unchanged. This full candidate gate includes the isolated cleanup regression.",
+      "previous_metadata_sha256": {
+        "Cargo.lock": "b203d623be2ed2ea2bef769a09e393c739182ab5c12a2396a244fb532116432a",
+        "apps/qt/Cargo.lock": "73b043bbcc3f075c635d897e30bd291d9aeaa0045f05503b1a912aa08eb72c84",
+        "apps/qt/Cargo.toml": "c3e9c01369d6ad98bc48296c122ab389649936f61d062eec3afb801d006dc75d",
+        "apps/viewer/Cargo.toml": "3fbba3c58992c3ab1e37a6d83bd5ac66f5cf0e00fa9d15cfb6c4e3ccd3d01805"
       }
     }
   ]
