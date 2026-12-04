@@ -681,10 +681,11 @@ Changes: 2026-12-02 — Enroll the existing owner in the original canonical reco
 ## ARCH-DEV-ENV — Development checkout root
 
 Status: Active
-Owner: tools/development/project_environment.py owns nonsecret RAVEN_PROJECT_ROOT registration and safe managed Bash blocks; installer orchestration delegates to it and user command examples consume the loaded root.
-Code: [tools/development/project_environment.py](../tools/development/project_environment.py), [install.sh](../install.sh)
+Owner: tools/development/project_environment.py owns nonsecret RAVEN_PROJECT_ROOT registration and safe managed Bash blocks; installer orchestration delegates to it and user command examples consume the loaded root. The maintained common-command guide gathers existing Qt, Cargo, cleanup and Git owners without adding wrappers; VM launches reuse the current desktop session through qt-desktop.sh.
+Code: [tools/development/project_environment.py](../tools/development/project_environment.py), [install.sh](../install.sh), [common command reference](../docs/development/common-command.md)
 Requirements: [REQ-DEV-ENV-01](requirements.md#arc-req-dev-env-01)
-Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above.
+Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above. 2026-12-04 — Expand the existing command reference into common-command.md with guarded cleanup and VS Code VM launch instructions; retain commands.md as a forwarding page.
+
 
 <a id="arc-arch-arc"></a>
 ## ARCH-ARC — Original Markdown governance
@@ -693,7 +694,7 @@ Status: Active
 Owner: The three original development/*.md records are the sole ARC. The lead alone edits canonical acceptance, specialists report IDs/paths/tests/evidence/dispositions, and tools/development/arc.py validates those same Markdown records and Git history without a tracking database or another checkout.
 Code: [tools/development/arc.py](../tools/development/arc.py), [skills/pnm-viewer-development/SKILL.md](../skills/pnm-viewer-development/SKILL.md)
 Requirements: [REQ-ARC-01](requirements.md#arc-req-arc-01), [REQ-ARC-02](requirements.md#arc-req-arc-02), [REQ-ARC-03](requirements.md#arc-req-arc-03), [REQ-ARC-HISTORY-01](requirements.md#arc-req-arc-history-01)
-Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above.
+Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged.
 
 
 <a id="arc-arch-merlin-ds"></a>

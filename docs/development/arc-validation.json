@@ -25,7 +25,7 @@
     ".github/workflows/ci.yml": "83f9a009bca71d84de9d3e0d369019555df37373791fe9b74129bcaaa5247fb0",
     ".gitignore": "ca8799dc1e9d41e131207b48ae5a5a670f3207d950a55f6c01590cf10955070b",
     "AGENTS.md": "4e5ca413a2676773c87927ef4a744539db3e954413fb23f28212e28a47d2fa23",
-    "docs/development/README.md": "d233d1bf18e733cfcbef06cc711bc555c2911eca7f8be8d807bd932d2c572ac9",
+    "docs/development/README.md": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f",
     "docs/development/arc.md": "445fcb16116b484123f879f36bd92e4e715b1d303bfc0bb52d47a4cf6225083a",
     "docs/development/releasing.md": "cd3a6d8fa613ff5cd53dc503e834432112b3cd98a4c6bab11d3ccf4ec9db1b50",
     "scripts/check-before-push.sh": "0348b4f51fdab117d9904aa3f668012a86de98e3f5ef18a9d28724b01cf76de0",
@@ -35,5 +35,17 @@
     "tools/development/arc.py": "2a8d0e5c8262679a7dd0fe71cc0fa61c12b282fb44654ee7b227f230fc4e78dd",
     "tools/git/push-release.py": "ade347683abc8860f8d2b7386d729cc156850b91d6048d964b4b08c68b3af6b0",
     "tools/git/tests/test_release.py": "d10d612ee80c6619a96472e5ad44b4fd1feaf330d9d9faea16208b6b34cdfec8"
-  }
+  },
+  "documentation_revalidations": [
+    {
+      "date": "2026-12-04",
+      "changed_file": "docs/development/README.md",
+      "previous_sha256": "d233d1bf18e733cfcbef06cc711bc555c2911eca7f8be8d807bd932d2c572ac9",
+      "scope": "Only add/update links to common-command.md in the existing developer index; all governance implementation/test/skill/workflow hashes remain unchanged.",
+      "local_links_checked": 124,
+      "arc_regressions_passed": 23,
+      "failed": 0,
+      "regression_log_sha256": "5cff30e4caa031dadbf39b9fc2b0da7f76d16d96760173b2475f0bc1e377782f"
+    }
+  ]
 }

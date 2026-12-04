@@ -1,0 +1,48 @@
+{
+  "task": "DEV-ENV-01",
+  "date": "2026-12-04",
+  "scope": "Documentation-only common-command reference and forwarding/index links; existing execution owners and registration behavior are unchanged.",
+  "tests": {
+    "command": "python3 -B -m unittest discover -s tools/ci -p 'test_arc.py'",
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0
+  },
+  "executed": [
+    "Resolve local Markdown links and fragments in all five changed/new guide and index documents through tools/development/arc.py LINK/resolve.",
+    "Extract all 20 Bash fences from common-command.md and pass each to bash -n and ShellCheck without executing its commands; require the registered-root guard in every block.",
+    "Read install, Qt launcher, guarded cleanup, Git save/push, local Cargo and preserved CLI --help output; confirm documented flags and referenced fixture/executable paths.",
+    "Read only DISPLAY/XAUTHORITY from the current systemd user environment and run xdpyinfo with those values; exit status 0. No GUI launch or session reconfiguration.",
+    "Run the existing 23 isolated ARC regression cases successfully; verify changed-document whitespace with git diff --check."
+  ],
+  "checks": {
+    "local_links_checked": 124,
+    "external_links_not_fetched": 9,
+    "bash_blocks": 20,
+    "shellcheck_blocks": 20,
+    "root_guard_blocks": 20,
+    "helper_help": 7,
+    "referenced_fixture_exists": true,
+    "existing_ui_binary_preserved": true
+  },
+  "desktop_access": {
+    "discovery": "systemctl --user show-environment; select DISPLAY and XAUTHORITY only",
+    "probe": "xdpyinfo -display <discovered DISPLAY> with discovered XAUTHORITY in child environment",
+    "exit_code": 0,
+    "launched_raven": false,
+    "hard_coded_display_or_authority": false
+  },
+  "preservation": "commands.md remains as a forwarding page. No helper, source, dependency, secret, startup configuration, release or toolchain changes; no rebuild after cache cleanup.",
+  "not_executed": [
+    "Documented setup, build, test-all, decode, cleanup, commit, push or release actions.",
+    "Interactive VS Code/VM GUI launch; display access was checked read-only.",
+    "Environment registration/installer fixture tests were not rerun because those implementations are unchanged; their original source-bound evidence remains linked."
+  ],
+  "source_sha256": {
+    "README.md": "d259c82ce4bd31b324f3423d369022591bfb052e870c7f34fa680e51120ce781",
+    "docs/README.md": "8cf41ca12ebc97e9e2fd12e7c546038bb46276472fb1012ce87e5132fe62610c",
+    "docs/development/README.md": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f",
+    "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
+    "docs/development/common-command.md": "87af35996ea938019e51f1ccae1f85094bf91d1135a2f66ea45d4b20e1895a1c"
+  }
+}

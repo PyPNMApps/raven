@@ -31,6 +31,7 @@ actual published assets and [CI scope](development/ci.md) for validation status.
 ## Develop the toolkit
 
 - [Developer starting point](development/README.md)
+- [Common commands: VM UI launch, cleanup, tests and Git](development/common-command.md)
 - [Native Qt setup, launch and checks](development/qt.md)
 - [Qt measurement implementation](development/qt-measurements.md)
 - [Spectrum power math and frequency tabs](development/spectrum-power.md)

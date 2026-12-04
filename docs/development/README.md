@@ -9,6 +9,7 @@ CLI behavior belongs in `docs/cli/`.
 | Work | Guide |
 | --- | --- |
 | Plan, change or remove functionality | [Original ARC governance](arc.md) |
+| Launch from VS Code, clean caches and use routine commands | [Common commands](common-command.md) |
 | Set up local dependencies | [Development environment](../install/development.md) |
 | Build, launch and check native Qt | [Qt setup](qt.md) |
 | Understand charts and Rust/QML ownership | [Qt measurement internals](qt-measurements.md) |
@@ -37,4 +38,4 @@ traceability and acceptance checks.
 
 - [Multi-capture channel estimation](channel-estimation-collections.md): complex averaging, delay math, ownership and validation.
 
-- [Persistent checkout-root environment](project-environment.md) · [Common commands](commands.md)
+- [Persistent checkout-root environment](project-environment.md) · [Common commands](common-command.md)

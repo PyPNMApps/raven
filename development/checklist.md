@@ -413,7 +413,8 @@ Code: [docs/development/releasing.md](../docs/development/releasing.md), [tools/
 Tests: [tools/git/tests/test_release.py](../tools/git/tests/test_release.py), [tools/ci/test_arc.py](../tools/ci/test_arc.py)
 Evidence: [docs/development/arc-validation.json](../docs/development/arc-validation.json)
 Disposition: None
-Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; add governance enforcement without altering scientific behavior.
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; add governance enforcement without altering scientific behavior. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged.
+
 
 <a id="arc-arc-02"></a>
 ## ARC-02 — Retrospective evidence and owner backfill
@@ -448,15 +449,16 @@ Changes: 2026-12-02 — Enroll original contracts and preserve historical eviden
 ## DEV-ENV-01 — Checkout environment acceptance
 
 Status: Complete
-Acceptance: The existing fixture/installer and host evidence validates repeat/check/dry-run, startup preservation, explicit replacement and independent script root discovery.
+Acceptance: The existing fixture/installer and host evidence validates repeat/check/dry-run, startup preservation, explicit replacement and independent script root discovery. Check the common-command examples against current helpers, validate Bash syntax and links, preserve the old URL and verify available desktop-session access without launching the application.
 Architecture: [ARCH-DEV-ENV](architecture.md#arc-arch-dev-env)
 Requirements: [REQ-DEV-ENV-01](requirements.md#arc-req-dev-env-01)
 Depends on: None
-Code: [AGENTS.md](../AGENTS.md), [docs/development/README.md](../docs/development/README.md), [docs/development/ai-assistance.md](../docs/development/ai-assistance.md), [docs/development/git.md](../docs/development/git.md), [docs/development/releasing.md](../docs/development/releasing.md), [docs/development/rust.md](../docs/development/rust.md), [docs/development/screenshots.md](../docs/development/screenshots.md), [docs/install/development.md](../docs/install/development.md), [docs/release/versioning.md](../docs/release/versioning.md), [docs/ui/ai-assistance.md](../docs/ui/ai-assistance.md), [docs/ui/engineering-reports.md](../docs/ui/engineering-reports.md), [install.sh](../install.sh), [scripts/install-development.sh](../scripts/install-development.sh), [scripts/tests/test_install.py](../scripts/tests/test_install.py), [skills/coding-style/SKILL.md](../skills/coding-style/SKILL.md), [skills/raven-release/SKILL.md](../skills/raven-release/SKILL.md), [docs/development/commands.md](../docs/development/commands.md), [docs/development/project-environment-validation.json](../docs/development/project-environment-validation.json), [docs/development/project-environment.md](../docs/development/project-environment.md), [scripts/tests/test_project_environment.py](../scripts/tests/test_project_environment.py), [tools/development/project_environment.py](../tools/development/project_environment.py)
-Tests: [scripts/tests/test_project_environment.py](../scripts/tests/test_project_environment.py), [scripts/tests/test_install.py](../scripts/tests/test_install.py)
-Evidence: [docs/development/project-environment-validation.json](../docs/development/project-environment-validation.json)
+Code: [AGENTS.md](../AGENTS.md), [docs/development/README.md](../docs/development/README.md), [docs/development/ai-assistance.md](../docs/development/ai-assistance.md), [docs/development/git.md](../docs/development/git.md), [docs/development/releasing.md](../docs/development/releasing.md), [docs/development/rust.md](../docs/development/rust.md), [docs/development/screenshots.md](../docs/development/screenshots.md), [docs/install/development.md](../docs/install/development.md), [docs/release/versioning.md](../docs/release/versioning.md), [docs/ui/ai-assistance.md](../docs/ui/ai-assistance.md), [docs/ui/engineering-reports.md](../docs/ui/engineering-reports.md), [install.sh](../install.sh), [scripts/install-development.sh](../scripts/install-development.sh), [scripts/tests/test_install.py](../scripts/tests/test_install.py), [skills/coding-style/SKILL.md](../skills/coding-style/SKILL.md), [skills/raven-release/SKILL.md](../skills/raven-release/SKILL.md), [docs/development/commands.md](../docs/development/commands.md), [docs/development/project-environment-validation.json](../docs/development/project-environment-validation.json), [docs/development/project-environment.md](../docs/development/project-environment.md), [scripts/tests/test_project_environment.py](../scripts/tests/test_project_environment.py), [tools/development/project_environment.py](../tools/development/project_environment.py), [README.md](../README.md), [documentation index](../docs/README.md), [common command reference](../docs/development/common-command.md), [command validation](../docs/development/common-command-validation.json)
+Tests: [scripts/tests/test_project_environment.py](../scripts/tests/test_project_environment.py), [scripts/tests/test_install.py](../scripts/tests/test_install.py), [ARC regressions](../tools/ci/test_arc.py)
+Evidence: [docs/development/project-environment-validation.json](../docs/development/project-environment-validation.json), [command documentation validation](../docs/development/common-command-validation.json)
 Disposition: None
-Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status.
+Changes: 2026-12-02 — Enroll original contracts and preserve historical evidence; keep the existing scope and disclose migration status. 2026-12-04 — Extend maintained command documentation for cleanup, routine development and VS Code VM launch; validate documentation only and retain original environment-registration evidence. 2026-12-04 — Accept 20 Bash/ShellCheck examples, 124 local links, seven help probes, 23 ARC regressions and read-only desktop access; application launch and command side effects remain unexecuted.
+
 
 <a id="arc-release-01"></a>
 ## RELEASE-01 — Existing gated release candidates

@@ -569,10 +569,11 @@ Changes: 2026-12-02 — Enroll the existing requirement in the original baseline
 ## REQ-DEV-ENV-01 — Checkout registration
 
 Status: Active
-Contract: RAVEN MUST register its namespaced physical checkout root without dependency setup, preserve unrelated startup content, support safe repeat/check/dry-run, require explicit replacement and keep script/resource discovery independent.
+Contract: RAVEN MUST register its namespaced physical checkout root without dependency setup, preserve unrelated startup content, support safe repeat/check/dry-run, require explicit replacement and keep script/resource discovery independent. The common command reference MUST use the registered root, distinguish build/run/skip-build, document same-user VM desktop login and session discovery without fixed display/auth paths, preserve cleanup safeguards and separate command examples from executed checks.
 Architecture: [ARCH-DEV-ENV](architecture.md#arc-arch-dev-env)
 Tasks: [DEV-ENV-01](checklist.md#arc-dev-env-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Add reusable command and VM-launch documentation requirements without changing helper behavior or authorizing installer/build/release execution.
+
 
 <a id="arc-req-arc-01"></a>
 ## REQ-ARC-01 — One original ARC
@@ -590,7 +591,8 @@ Status: Active
 Contract: Active ARC records MUST have reciprocal architecture/requirement/task ownership, valid dependencies and original anchors; Complete tasks MUST link code, tests and successful source-bound evidence. Deferred work MUST state its disposition.
 Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [ARC-01](checklist.md#arc-arc-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged.
+
 
 <a id="arc-req-arc-03"></a>
 ## REQ-ARC-03 — Append-preserving changes
