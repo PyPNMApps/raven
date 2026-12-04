@@ -73,6 +73,23 @@ Native timing, installed/budget acceptance and a controlled isolated cold-build
 comparison remain pending under the original acceptance record. No GitHub push,
 package installation, provider call or publication occurred during this work.
 
+### Push-environment regression
+
+The first real push exposed a fixture-isolation defect not covered by the earlier
+standalone runs: `git-push.sh` exports `RAVEN_VALIDATION_BASE_REF`, and a disposable
+Git repository inherited that real-checkout commit. The commit is absent from
+the fixture, so production correctly selected full validation and the docs-only
+assertion failed. Fixture setup now clears only that inherited baseline for its
+own lifetime and restores the caller's environment afterward. A nested regression
+runs the docs/release and file-mutation cases with a real outer-checkout baseline;
+mutation tests also assert that the docs route never enters the full gate.
+Production selection, immutable-baseline handling and release checks are unchanged.
+The original timings above remain standalone observations; the linked validation
+receipt preserves the failed reproduction and subsequent push-environment results. The fixed
+22-case focused suite and full 57-case CI suite pass with the outer baseline
+exported. The full gate passed in 69.97 s, including 275 Rust, 204 QML, 62 release,
+30 Git-helper, 92 installer/SDK and ten hygiene cases.
+
 ## Confirmed baseline before implementation
 
 Reviewed on 2026-12-04 at product version 0.7.1 with Rust pinned to 1.85.1.

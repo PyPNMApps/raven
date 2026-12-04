@@ -30,6 +30,11 @@ class ChangeSelectionTests(unittest.TestCase):
 
     def setUp(self):
         """Create an isolated baseline and tracking ref without a remote/network."""
+        # The real push gate exports its fetched commit. That commit belongs to
+        # the caller's checkout, not this disposable repository's Git history.
+        environment = patch.dict(os.environ, RAVEN_VALIDATION_BASE_REF='')
+        environment.start()
+        self.addCleanup(environment.stop)
         area = tempfile.TemporaryDirectory()
         self.addCleanup(area.cleanup)
         self.root = Path(area.name)
@@ -203,6 +208,21 @@ class ChangeSelectionTests(unittest.TestCase):
                 self.assertEqual([call.args[0] for call in stage.call_args_list],
                                  ['Original ARC', 'Fixture hygiene'])
 
+    def test_push_baseline_does_not_leak_into_disposable_git_tests(self):
+        """Exercise gate tests under the actual exported push-helper setting."""
+        outer_baseline = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
+        cases = ('test_docs_gate_never_calls_cargo_and_release_always_calls_full',
+                 'test_gate_rejects_changed_source_after_documentation_checks',
+                 'test_source_edit_during_classification_cannot_enter_docs_snapshot')
+        result = subprocess.run(
+            [sys.executable, '-B', '-m', 'unittest',
+             *('tools.ci.test_validation.ChangeSelectionTests.' + case for case in cases)],
+            cwd=ROOT, text=True, capture_output=True,
+            env=dict(os.environ, RAVEN_VALIDATION_BASE_REF=outer_baseline,
+                     GITHUB_REF_TYPE='branch'))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_gate_rejects_changed_source_after_documentation_checks(self):
         """A docs route cannot accept a source change made while checks run."""
         self.write('README.md', '# Changed\n')
@@ -212,8 +232,10 @@ class ChangeSelectionTests(unittest.TestCase):
         with patch.object(gate, 'ROOT', self.root), patch.object(sys, 'argv', ['check.py']), \
                 patch.dict(os.environ, GITHUB_REF_TYPE='branch'), \
                 patch.object(gate, 'run_stage'), patch.object(gate, 'check_documentation', side_effect=mutate), \
+                patch.object(gate, 'full') as full, \
                 redirect_stdout(io.StringIO()):
             self.assertEqual(gate.main(), 1)
+            full.assert_not_called()
 
     def test_source_edit_during_classification_cannot_enter_docs_snapshot(self):
         """Snapshot before selection, not after an attacker could add source."""
@@ -227,8 +249,10 @@ class ChangeSelectionTests(unittest.TestCase):
                 patch.dict(os.environ, GITHUB_REF_TYPE='branch'), \
                 patch.object(gate, 'classify', side_effect=mutate_selection), \
                 patch.object(gate, 'run_stage'), patch.object(gate, 'check_documentation', return_value={}), \
+                patch.object(gate, 'full') as full, \
                 redirect_stdout(io.StringIO()):
             self.assertEqual(gate.main(), 1)
+            full.assert_not_called()
 
 
 class WorkflowRouteTests(unittest.TestCase):
