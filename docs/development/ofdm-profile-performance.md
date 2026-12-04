@@ -8,6 +8,12 @@ This native Qt workspace uses RAVEN's capture parser and MERLIN's pinned public
 Rust API. Scientific calculations, preflight, PRBS generation, channel processing,
 equalization, and BCH/LDPC execution remain in Rust. Qt presents bounded DTOs.
 
+The current engine is MERLIN v0.6.0 at immutable commit
+`d01235446557061d7587243eaab303aad099fa88`, using `merlin::downstream` with upstream/native-input features disabled.
+Only the existing public PLC-layout call uses an identical-revision alias to the
+same engine already in the facade dependency graph.
+[Migration decision and scientific evidence](merlin-v0.6.0/README.md).
+
 ```mermaid
 flowchart LR
     PICK[Native OS file picker] --> INPUTS[Immutable PNM snapshots]
@@ -99,7 +105,8 @@ ascending ID order, using the same explicit receiver/options/seeds. Its results
 DTO contains independent entries with original profile IDs, never aggregate BER
 or codeword counts. A shared stop handle cancels the active case and subsequent
 cases remain NotStarted. Any failed case retains its error and does not erase
-other cases. Runtime is bounded per case, so total elapsed time scales with the
+other cases. Typed FEC/BER reports and the public engine summary feed the compact
+DTO directly; zero-iteration decodes are valid and unavailable means remain null. Runtime is bounded per case, so total elapsed time scales with the
 number selected. An empty subset retains the RxMER plot but disables execution.
 
 Input replacement removes the old prepared session and disables its checkboxes;

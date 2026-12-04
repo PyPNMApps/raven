@@ -692,3 +692,13 @@ Code: [tools/development/arc.py](../tools/development/arc.py), [skills/pnm-viewe
 Requirements: [REQ-ARC-01](requirements.md#arc-req-arc-01), [REQ-ARC-02](requirements.md#arc-req-arc-02), [REQ-ARC-03](requirements.md#arc-req-arc-03), [REQ-ARC-HISTORY-01](requirements.md#arc-req-arc-history-01)
 Changes: 2026-12-02 — Enroll the existing owner in the original canonical record; preserve all pre-ARC text above.
 
+
+<a id="arc-arch-merlin-ds"></a>
+## ARCH-MERLIN-DS — Downstream simulation integration
+
+Status: Active
+Owner: RAVEN owns binary decoding, measurement provenance, user configuration, Qt workers and presentation. MERLIN owns downstream PHY, FEC, channel/receiver science and scoped outcomes through its public downstream API. The historical review remains preserved. The authorized v0.6.0 migration uses merlin::downstream for configuration, execution and reporting, with default features disabled. The single merlin-geometry alias references the identical transitive docsis-ofdm-fec package for its existing public protected PLC-neighborhood method only; it adds no engine copy or upstream PHY. Do not duplicate geometry or parsing. Supporting review/migration artifacts do not replace this ARC.
+Code: [existing adapter](../apps/viewer/src/simulation/fec), [Qt worker](../apps/qt/src/profile_performance.rs), [review](../docs/development/merlin-downstream-review)
+Requirements: [REQ-MERLIN-DS-01](requirements.md#arc-req-merlin-ds-01), [REQ-MERLIN-DS-02](requirements.md#arc-req-merlin-ds-02), [REQ-MERLIN-DS-03](requirements.md#arc-req-merlin-ds-03), [REQ-MERLIN-DS-04](requirements.md#arc-req-merlin-ds-04)
+Changes: 2026-12-02 — Enroll the existing downstream integration for a read-only MERLIN API assessment; preserve the production pin and require a separate migration decision. 2026-12-02 — Record HYBRID disposition: retain the public directional evaluation workflow; request owner-projected decoder statistics and protected PLC geometry before the preferred facade migration. 2026-12-02 — Include typed recorded construction/execution failure access as the third public-boundary proposal. 2026-12-04 — Authorize implementation against immutable v0.6.0 commit d01235446557061d7587243eaab303aad099fa88 using the complete direct public downstream boundary; retain facade refinements as nonblocking proposals. 2026-12-04 — Recheck all released downstream exports after user domain guidance; adopt the organized downstream facade and isolate one existing public geometry call, with both aliases pinned to the same commit. 2026-12-04 — Accept the final downstream facade ownership with immutable release, one existing geometry owner and unchanged Qt/parser/AI boundaries after local validation.
+

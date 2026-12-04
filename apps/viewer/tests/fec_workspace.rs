@@ -218,3 +218,21 @@ fn ignored_channel_uses_unity_without_detaching_the_capture() {
     assert_eq!(chart["supplied_channel"], true);
     assert_eq!(chart["mce"], true);
 }
+
+#[test]
+fn preflight_diagnostics_keep_engine_categories_and_capture_locations() {
+    let error = match Session::prepare(inputs(false), 0, false, 0) {
+        Err(error) => error,
+        Ok(_) => panic!("fixture epochs require explicit tolerance"),
+    };
+    assert_eq!(error.code, "AssociationFailed");
+    let original = viewer::Diagnostic {
+        code: "FixtureParserError".into(),
+        message: "field failure".into(),
+        field: Some("sample_count".into()),
+        offset: Some(17),
+    };
+    let retained = viewer::Diagnostic::from(viewer::simulation::fec::FecError::Capture(original));
+    assert_eq!(retained.field.as_deref(), Some("sample_count"));
+    assert_eq!(retained.offset, Some(17));
+}

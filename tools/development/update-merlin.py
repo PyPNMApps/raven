@@ -12,6 +12,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = 'https://github.com/mgarcia01752/merlin.git'
+ENGINE_PACKAGE = 'docsis-ofdm-fec'
 LEGAL_FILES = {
     'LICENSE': 'LICENSE',
     'NOTICE': 'NOTICE',
@@ -48,25 +49,56 @@ def select_tag(listing, requested):
 
 
 def update_dependency(manifest, revision):
-    """Replace only MERLIN's Git selector, preserving unrelated TOML bytes.
+    """Pin the downstream facade and its single existing geometry owner together.
 
-    Return updated text; fail if the expected single dependency is absent or
-    has multiple selectors. The selected release is pinned by immutable commit.
+    Migrate the legacy direct dependency when present. Rewrite only owned inline
+    dependencies and the merlin-fec switch; preserve unrelated TOML bytes.
+    Reject unknown repositories/packages/features before changing any file.
     """
     lines = manifest.splitlines(keepends=True)
     matches = [index for index, line in enumerate(lines) if line.startswith('merlin = {')]
-    if len(matches) != 1:
-        raise ValueError('Expected one inline merlin dependency')
+    geometry = [index for index, line in enumerate(lines) if line.startswith('merlin-geometry = {')]
+    switches = [index for index, line in enumerate(lines) if line.startswith('merlin-fec = ')]
+    if len(matches) != 1 or len(geometry) > 1:
+        raise ValueError('Expected one inline merlin dependency and at most one geometry owner')
+    if len(switches) != 1 or lines[switches[0]].strip() not in {
+        'merlin-fec = ["dep:merlin"]',
+        'merlin-fec = ["dep:merlin", "dep:merlin-geometry"]',
+    }:
+        raise ValueError('Expected the reviewed optional merlin-fec feature switch')
     index = matches[0]
-    if f'git = "{REMOTE}"' not in lines[index]:
-        raise ValueError('Unexpected MERLIN repository')
+    legacy = 'package = "docsis-ofdm-fec"' in lines[index]
+    if legacy:
+        package = 'docsis-ofdm-fec'
+        feature = 'high-level-api'
+    else:
+        package = 'merlin'
+        feature = 'downstream'
+    for line, expected_package in [(lines[index], package), *[(lines[i], ENGINE_PACKAGE) for i in geometry]]:
+        if f'git = "{REMOTE}"' not in line:
+            raise ValueError('Unexpected MERLIN repository')
+        if f'package = "{expected_package}"' not in line:
+            raise ValueError('Unexpected MERLIN package boundary')
 
-    # Replace one quoted selector, e.g. rev = "abc", within the dependency line.
-    # Group one is the selector name; values cannot contain quotes or newlines.
-    selector = re.compile(r'\b(rev|tag|branch) = "[^"\n]+"')
-    lines[index], count = selector.subn(f'rev = "{revision}"', lines[index])
-    if count != 1:
-        raise ValueError('Expected one MERLIN Git selector')
+        # Extract exactly one Git selector, e.g. rev = "abc", from the owned
+        # inline dependency. Group one names the selector; quotes/newlines reject.
+        selectors = re.findall(r'\b(rev|tag|branch) = "[^"\n]+"', line)
+        if len(selectors) != 1:
+            raise ValueError('Expected one MERLIN Git selector')
+    if f'features = ["{feature}"]' not in lines[index]:
+        raise ValueError('Expected only the reviewed downstream feature')
+    main = (f'merlin = {{ package = "merlin", git = "{REMOTE}", rev = "{revision}", '
+            'default-features = false, features = ["downstream"], optional = true }\n')
+    layout = (f'merlin-geometry = {{ package = "{ENGINE_PACKAGE}", git = "{REMOTE}", '
+              f'rev = "{revision}", default-features = false, optional = true }}\n')
+    lines[index] = main
+    if geometry:
+        lines[geometry[0]] = layout
+    else:
+        lines.insert(index + 1, layout)
+    for index, line in enumerate(lines):
+        if line.startswith('merlin-fec = '):
+            lines[index] = 'merlin-fec = ["dep:merlin", "dep:merlin-geometry"]\n'
     return ''.join(lines)
 
 
@@ -105,7 +137,7 @@ def apply_update(root, tag, revision, legal):
         for manifest_path in (root / 'Cargo.toml', root / 'apps/qt/Cargo.toml'):
             subprocess.run(['bash', str(root / 'scripts/cargo-local.sh'), 'update',
                             '--manifest-path', str(manifest_path),
-                            '-p', 'docsis-ofdm-fec', '--precise', revision], check=True)
+                            '-p', ENGINE_PACKAGE, '--precise', revision], check=True)
     except BaseException:
         for path, content in backups.items():
             if content is None:
@@ -131,7 +163,9 @@ def main():
         print(f'MERLIN {tag}: {revision}', flush=True)
         if arguments.dry_run:
             return
-        with tempfile.TemporaryDirectory(prefix='raven-merlin-') as directory:
+        downloads = ROOT / 'local/dependency-updates'
+        downloads.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='merlin-', dir=downloads) as directory:
             run(['git', 'init', '--bare', '--quiet', directory])
             run(['git', '-C', directory, 'fetch', '--quiet', '--depth=1', REMOTE,
                  f'refs/tags/{tag}'])

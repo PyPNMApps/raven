@@ -607,3 +607,40 @@ Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [ARC-02](checklist.md#arc-arc-02)
 Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
 
+
+<a id="arc-req-merlin-ds-01"></a>
+## REQ-MERLIN-DS-01 — Dependency and API assessment
+
+Status: Active
+Contract: RAVEN MUST record exact pinned/candidate revisions and dirty scope, inspect actual downstream owners, inventory every existing capability, classify compatibility and retain executed baseline/candidate evidence before recommending migration.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Tasks: [MERLIN-DS-REVIEW](checklist.md#arc-merlin-ds-review)
+Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-02 — Complete bounded source/API assessment with exact-revision evidence; future scientific/application migration gates remain open.
+
+<a id="arc-req-merlin-ds-02"></a>
+## REQ-MERLIN-DS-02 — Proposed downstream migration contract
+
+Status: Active
+Contract: RAVEN MUST consume immutable MERLIN v0.6.0 through merlin::downstream (facade downstream feature, default features disabled), with an identical-revision merlin-geometry alias limited to existing public PLC layout access without duplicated parsing/science, preserve source grids/nulls/roles/identity/epochs and explicit CE/MCE/ignore policies, retain bounded worker cancellation and scoped per-profile optional metrics, and preserve the original pin until acceptance.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Tasks: [MERLIN-DS-ADAPT](checklist.md#arc-merlin-ds-adapt)
+Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-04 — Activate the user-authorized v0.6.0 implementation using supported Option B; pin source and notices together, retain versioned failure export until a public typed getter exists. 2026-12-04 — Accept released-contract and scientific/application evidence; retain optional future API and native-delivery dispositions separately.
+
+<a id="arc-req-merlin-ds-03"></a>
+## REQ-MERLIN-DS-03 — Scientific and language acceptance
+
+Status: Active
+Contract: Any downstream migration MUST validate clean/degraded/narrowband and multi-profile cases, CE policies, invalid data, complete/partial/cancelled states and FEC/LDPC consistency with fixed inputs/settings/seeds; explain numerical changes. Rust owns science; future Python uses the same contract without a desktop Python runtime.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Tasks: [MERLIN-DS-VERIFY](checklist.md#arc-merlin-ds-verify)
+Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-04 — Apply the full scientific, feature-off/on and native Qt/AI regression gate to the authorized migration, with local commit only after evidence passes.
+
+<a id="arc-req-merlin-ds-04"></a>
+## REQ-MERLIN-DS-04 — Proposed MERLIN-owned API gaps
+
+Status: Deferred
+Contract: RAVEN MUST document missing high-level execution/statistics/geometry contracts with existing MERLIN ARC references and acceptance tests instead of implementing scientific or lifecycle workarounds. MERLIN source and canonical ARC remain read-only in this task.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Tasks: [MERLIN-DS-UPSTREAM](checklist.md#arc-merlin-ds-upstream)
+Disposition: Separate MERLIN task and approval required for facade/statistics/failure refinements; they do not block simulation through the downstream facade with the existing same-package PLC geometry reference. Proposals here do not amend upstream requirements.
+Changes: 2026-12-02 — Register downstream review and proposed acceptance boundaries without changing production behavior. 2026-12-04 — Preserve API proposals as optional future facade improvements after verifying the released source, without blocking the authorized direct integration. 2026-12-04 — Preserve the preferred DS domain and exact pin/feature equality for its bounded geometry exception; no upstream/native-input or duplicate scientific implementation.

@@ -384,7 +384,7 @@ checksum = "fe6d2e5af09e8c8ad56c969f2157a3d4238cebc7c55f0a517728c38f7b200f81"
 dependencies = [
  "serde",
  "termcolor",
- "unicode-width 0.2.3",
+ "unicode-width 0.1.14",
 ]
 
 [[package]]
@@ -725,11 +725,14 @@ dependencies = [
 
 [[package]]
 name = "docsis-ofdm-fec"
-version = "0.4.0"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=096d5a476194d4f2e016863d723b225257bb6037#096d5a476194d4f2e016863d723b225257bb6037"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
 dependencies = [
+ "delaunator",
  "fec-codec",
  "log",
+ "merlin-api",
+ "merlin-dsp",
  "rand 0.9.5",
  "rand_chacha 0.9.0",
  "rand_distr",
@@ -810,7 +813,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -841,8 +844,8 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "fec-codec"
-version = "0.4.0"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=096d5a476194d4f2e016863d723b225257bb6037#096d5a476194d4f2e016863d723b225257bb6037"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
 dependencies = [
  "ldpc-toolbox",
  "log",
@@ -1381,6 +1384,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "merlin"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
+dependencies = [
+ "docsis-ofdm-fec",
+ "merlin-api",
+]
+
+[[package]]
+name = "merlin-api"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "merlin-dsp"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "minimal-lexical"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1872,7 +1900,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2196,7 +2224,7 @@ dependencies = [
  "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2497,6 +2525,7 @@ dependencies = [
  "docsis-ofdm-fec",
  "flate2",
  "keyring",
+ "merlin",
  "pnm",
  "pulldown-cmark",
  "ring",
@@ -2552,7 +2581,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]

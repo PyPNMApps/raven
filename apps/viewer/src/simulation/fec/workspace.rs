@@ -114,7 +114,7 @@ impl Inputs {
             .as_ref()
             .map(|profile| FecExperiment::profile_ids(profile))
             .transpose()
-            .map_err(diagnostic)?
+            .map_err(Diagnostic::from)?
             .and_then(|ids| ids.first().copied())
             .ok_or_else(|| {
                 Diagnostic::new(
@@ -156,7 +156,7 @@ impl Inputs {
             .as_ref()
             .map(|profile| FecExperiment::profile_ids(profile))
             .transpose()
-            .map_err(diagnostic)?
+            .map_err(Diagnostic::from)?
             .unwrap_or_default();
         Ok(
             json!({"profile": name(&self.profile), "rxmer": name(&self.rxmer),
@@ -200,13 +200,14 @@ impl Session {
             .as_ref()
             .ok_or_else(|| Diagnostic::new("MissingInput", "Select an RxMER capture."))?;
         let options = engine::EvaluationOptions {
-            observation: engine::ObservationDuration::new(OBSERVATION_MS).map_err(diagnostic)?,
+            observation: engine::ObservationDuration::new(OBSERVATION_MS)
+                .map_err(Diagnostic::from)?,
             limits: engine::RunLimits {
-                runtime: engine::RuntimeLimit::new(RUNTIME_MS).map_err(diagnostic)?,
+                runtime: engine::RuntimeLimit::new(RUNTIME_MS).map_err(Diagnostic::from)?,
                 ..Default::default()
             },
             profile_tolerance: engine::AssociationTolerance::new(tolerance_seconds)
-                .map_err(diagnostic)?,
+                .map_err(Diagnostic::from)?,
             receiver_mode: if mce {
                 engine::ReceiverMode::MerlinChannelEstimated
             } else {
@@ -226,7 +227,7 @@ impl Session {
             inputs.channel.as_deref(),
             settings,
         )
-        .map_err(diagnostic)?;
+        .map_err(Diagnostic::from)?;
         let DecodedPnm::ModulationProfile(decoded) = profile.decoded()? else {
             unreachable!()
         };
@@ -271,12 +272,15 @@ impl Session {
         let overlays = assigned
             .modulation_profiles
             .ok_or_else(|| Diagnostic::new("Chart", "No profile trace."))?;
-        let protected_plc = self.experiment.plc_neighborhood().map_err(diagnostic)?;
+        let protected_plc = self
+            .experiment
+            .plc_neighborhood()
+            .map_err(Diagnostic::from)?;
         let plc = vec![json!({"first_hz": protected_plc.start, "last_hz": protected_plc.end})];
         Ok(
             json!({"viewport": measured, "profile": overlays.series.first(), "plc": plc,
             "profile_id": self.profile_id, "chips": metadata.chips, "minimum": 0, "maximum": 64,
-            "bandwidth_hz": self.experiment.configuration().map_err(diagnostic)?.bandwidth().value().value(),
+            "bandwidth_hz": self.experiment.configuration().map_err(Diagnostic::from)?.bandwidth().value().value(),
             "mce": self.mce, "supplied_channel": self.inputs.channel.is_some(),
             "observation_ms": OBSERVATION_MS}),
         )
@@ -288,7 +292,7 @@ impl Session {
     /// # Errors
     /// Preserves engine configuration failures.
     pub fn ai_settings(&self) -> Result<crate::ai::evidence::Settings, Diagnostic> {
-        let configuration = self.experiment.configuration().map_err(diagnostic)?;
+        let configuration = self.experiment.configuration().map_err(Diagnostic::from)?;
         Ok(crate::ai::evidence::Settings {
             profile_id: self.profile_id,
             receiver_mode: if self.mce {
@@ -333,27 +337,13 @@ impl Session {
     /// # Errors
     /// Preserves preparation/execution errors; partial statuses stay explicit.
     pub fn run(&mut self, control: &engine::RunControl) -> Result<Value, Diagnostic> {
-        let batch = self.experiment.run(control).map_err(diagnostic)?;
+        let batch = self.experiment.run(control).map_err(Diagnostic::from)?;
         let entry = batch
             .iter()
             .next()
             .ok_or_else(|| Diagnostic::new("Simulation", "No experiment result."))?;
-        let Some(report) = entry.report() else {
-            return Ok(
-                json!({"status": format!("{:?}", entry.status()), "profile_id": self.profile_id}),
-            );
-        };
-        let report = serde_json::to_value(report).map_err(diagnostic)?;
-        let summary = &report["diagnostics"]["summary"];
-        Ok(
-            json!({"status": report["status"], "profile_id": self.profile_id,
-            "fec": report["fec"], "profile": report["profile"],
-            "error": report["construction_error"], "run_error": report["diagnostics"]["error"],
-            "ldpc": {"scope": "All completed", "mean_iterations": summary["payload_mean_ldpc_iterations"],
-                "iteration_sum": summary["payload_ldpc_iteration_sum"], "histogram": summary["payload_ldpc_iterations"],
-                "failures": summary["payload_ldpc_failures"], "ncp_iterations": summary["ncp_ldpc_iterations"],
-                "plc_iterations": summary["plc_ldpc_iterations"], "bch_failures": summary["payload_bch_failures"]}}),
-        )
+        serde_json::to_value(super::results::ProfileRunResult::from_entry(entry)?)
+            .map_err(diagnostic)
     }
 }
 fn diagnostic(error: impl std::fmt::Display) -> Diagnostic {

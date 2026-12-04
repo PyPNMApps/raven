@@ -471,3 +471,59 @@ Evidence: None
 Disposition: Existing versioning remains in progress until its actual per-release native evidence is available; automated notes record candidate intent only.
 Changes: 2026-12-02 — Reuse existing version ownership and gates; append candidate notes to the original ARC before validation without certifying a release.
 
+
+<a id="arc-merlin-ds-review"></a>
+## MERLIN-DS-REVIEW — Assess revised downstream API
+
+Status: Complete
+Acceptance: Record source baselines, full capability matrix, ownership gaps, actionable proposals, migration and scientific plans with executed review evidence.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Requirements: [REQ-MERLIN-DS-01](requirements.md#arc-req-merlin-ds-01)
+Depends on: None
+Code: [review artifacts](../docs/development/merlin-downstream-review)
+Tests: [shared old/new probe](../docs/development/merlin-downstream-review/probe.rs), [probe runner](../docs/development/merlin-downstream-review/run_probe.py), [measured FEC display controls](../apps/viewer/tests/fec_summary.rs), [existing adapter contracts](../apps/viewer/tests/fec_simulation.rs), [workspace contracts](../apps/viewer/tests/fec_workspace.rs), [profile batch contracts](../apps/viewer/tests/fec_profile_batch.rs)
+Evidence: [review validation](../docs/development/merlin-downstream-review/validation.json)
+Disposition: Review only; runtime implementation and public dependency remain unchanged.
+Changes: 2026-12-02 — Register review work and explicit future implementation/acceptance gates. 2026-12-02 — Accept the source-bound review: 21 pinned tests, 18 old/new scenario executions and 23 governance cases pass; recommend narrow upstream API additions and later RAVEN adaptation without production changes.
+
+<a id="arc-merlin-ds-upstream"></a>
+## MERLIN-DS-UPSTREAM — Resolve proposed public API gaps
+
+Status: Deferred
+Acceptance: A separately authorized MERLIN task resolves accepted public API proposals with its own ARC, scientific and paired-language evidence.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Requirements: [REQ-MERLIN-DS-04](requirements.md#arc-req-merlin-ds-04)
+Depends on: [MERLIN-DS-REVIEW](checklist.md#arc-merlin-ds-review)
+Code: [copyable MERLIN follow-up](../docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md), [review artifacts](../docs/development/merlin-downstream-review)
+Tests: [existing adapter contracts](../apps/viewer/tests/fec_simulation.rs), [workspace contracts](../apps/viewer/tests/fec_workspace.rs), [profile batch contracts](../apps/viewer/tests/fec_profile_batch.rs)
+Evidence: None
+Disposition: Requires separate upstream authorization; v0.6.0 still lacks the proposed facade projections. These are nonblocking refinements because the downstream facade plus one same-package public geometry reference preserves current functionality. This checkout cannot implement MERLIN changes.
+Changes: 2026-12-02 — Register review work and explicit future implementation/acceptance gates. 2026-12-04 — Verify proposals against immutable v0.6.0 and retain them as optional follow-up after selecting supported Option B.
+
+<a id="arc-merlin-ds-adapt"></a>
+## MERLIN-DS-ADAPT — Migrate approved downstream adapter
+
+Status: Complete
+Acceptance: Validate the released public downstream contract, migrate the existing adapter with the documented same-package geometry exception, preserve worker/result behavior, pin both locks and legal provenance, and pass local implementation gates before committing.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Requirements: [REQ-MERLIN-DS-02](requirements.md#arc-req-merlin-ds-02)
+Depends on: [MERLIN-DS-REVIEW](checklist.md#arc-merlin-ds-review)
+Code: [native dependency profile](../apps/qt/Cargo.toml), [v0.6.0 integration and MERLIN handoff](../docs/development/merlin-v0.6.0), [viewer dependency](../apps/viewer/Cargo.toml), [root lock](../Cargo.lock), [Qt lock](../apps/qt/Cargo.lock), [update helper](../tools/development/update-merlin.py), [updater tests](../scripts/tests/test_update_merlin.py), [legal snapshots](../LICENSES/merlin), [adapter guide](../docs/development/merlin-fec.md), [workspace guide](../docs/development/ofdm-profile-performance.md), [existing adapter](../apps/viewer/src/simulation/fec), [Qt worker](../apps/qt/src/profile_performance.rs), [migration plan](../docs/development/merlin-downstream-review/migration-validation.md)
+Tests: [existing adapter contracts](../apps/viewer/tests/fec_simulation.rs), [workspace contracts](../apps/viewer/tests/fec_workspace.rs), [profile batch contracts](../apps/viewer/tests/fec_profile_batch.rs)
+Evidence: [integration validation](../docs/development/merlin-v0.6.0/integration-validation.json)
+Disposition: The user authorized source migration, validation and one local commit; no push/tag/publication. Use merlin::downstream and one identical-revision existing public geometry call; preserve optional future facade proposals.
+Changes: 2026-12-02 — Register review work and explicit future implementation/acceptance gates. 2026-12-04 — Start immutable v0.6.0 dependency/tooling/legal and typed result adaptation after approval; retain historical review acceptance and remove its optional upstream refinement dependency. 2026-12-04 — Include the user-requested copyable MERLIN follow-up prompt; immutable v0.6.0 remains the integration target and optional upstream refinements require a new release. 2026-12-04 — Accept the final DS-facade integration and public geometry exception after source, lock, license, typed-result, Rust/Qt/AI and scientific gates pass; local commit verification follows acceptance.
+
+<a id="arc-merlin-ds-verify"></a>
+## MERLIN-DS-VERIFY — Accept downstream scientific regression
+
+Status: Complete
+Acceptance: Run the approved same-scenario comparison and application/worker/report regressions, account for every numerical delta and verify future Python parity only if bindings are introduced.
+Architecture: [ARCH-MERLIN-DS](architecture.md#arc-arch-merlin-ds)
+Requirements: [REQ-MERLIN-DS-03](requirements.md#arc-req-merlin-ds-03)
+Depends on: [MERLIN-DS-ADAPT](checklist.md#arc-merlin-ds-adapt)
+Code: [current integration evidence](../docs/development/merlin-v0.6.0), [typed results](../apps/viewer/src/simulation/fec/results.rs), [historical review](../docs/development/merlin-downstream-review)
+Tests: [existing adapter contracts](../apps/viewer/tests/fec_simulation.rs), [workspace contracts](../apps/viewer/tests/fec_workspace.rs), [profile batch contracts](../apps/viewer/tests/fec_profile_batch.rs)
+Evidence: [scientific and application validation](../docs/development/merlin-v0.6.0/validation.json)
+Disposition: Accept bounded local v0.6.0 regression; Windows/macOS installed runtime, release-package budget and optional upstream API refinements retain their existing separate gates. No broad field-interoperability claim.
+Changes: 2026-12-02 — Register review work and explicit future implementation/acceptance gates. 2026-12-04 — Begin current pinned baseline, old/new deterministic scientific comparisons and full local Rust/Qt/AI validation before acceptance. 2026-12-04 — Validate the final facade-based dependency graph and both pinned aliases after the domain recheck; earlier direct-boundary results remain intermediate evidence, not final acceptance. 2026-12-04 — Accept 269 enabled/248 disabled Rust tests, 204 QML/6 Qt Rust cases, exact nine-pair old/new comparisons and native MCE/ignored/unity/offline-AI smoke; retain unexecuted platform/packaging boundaries.

@@ -33,12 +33,32 @@ class MerlinUpdateTests(unittest.TestCase):
 
     def test_dependency_edit_is_scoped(self):
         """Change the selector without losing features or unrelated dependencies."""
-        original = ('[dependencies]\nmerlin = { git = "' + updater.REMOTE
-                    + '", tag = "v0.4.0", optional = true }\nother = "1"\n')
-        expected = original.replace('tag = "v0.4.0"', 'rev = "new"')
+        original = ('[features]\nmerlin-fec = ["dep:merlin"]\n[dependencies]\nmerlin = { package = "docsis-ofdm-fec", git = "' + updater.REMOTE
+                    + '", tag = "v0.4.0", features = ["high-level-api"], optional = true }\nother = "1"\n')
+        expected = ('[features]\nmerlin-fec = ["dep:merlin", "dep:merlin-geometry"]\n[dependencies]\nmerlin = { package = "merlin", git = "' + updater.REMOTE
+                    + '", rev = "new", default-features = false, features = ["downstream"], optional = true }\n'
+                    + 'merlin-geometry = { package = "docsis-ofdm-fec", git = "' + updater.REMOTE
+                    + '", rev = "new", default-features = false, optional = true }\nother = "1"\n')
         self.assertEqual(updater.update_dependency(original, 'new'), expected)
         with self.assertRaises(ValueError):
             updater.update_dependency(original.replace(updater.REMOTE, 'wrong'), 'new')
+
+    def test_dependency_boundary_cannot_silently_enable_other_phys(self):
+        """Retain facade/geometry pin equality and reject unreviewed PHY features."""
+        original = (ROOT / 'apps/viewer/Cargo.toml').read_text()
+        updated = updater.update_dependency(original, 'new')
+        self.assertIn('default-features = false', updated)
+        self.assertEqual(updated.count('rev = "new"'), 2)
+        self.assertIn('merlin-fec = ["dep:merlin", "dep:merlin-geometry"]', updated)
+        self.assertEqual(updater.update_dependency(updated, 'new'), updated)
+        with self.assertRaises(ValueError):
+            updater.update_dependency(original.replace('package = "merlin"', 'package = "unreviewed"'), 'new')
+        with self.assertRaises(ValueError):
+            updater.update_dependency(original.replace('["downstream"]', '["upstream"]'), 'new')
+        with self.assertRaises(ValueError):
+            updater.update_dependency(original.replace('merlin-fec = ', 'wrong-feature = '), 'new')
+        with self.assertRaises(ValueError):
+            updater.update_dependency(original + '\n' + next(line for line in original.splitlines() if line.startswith('merlin = ')), 'new')
 
     def prepare(self, root):
         """Create disposable dependency inputs and a prior legal snapshot."""

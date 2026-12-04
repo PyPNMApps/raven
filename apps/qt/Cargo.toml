@@ -38,6 +38,10 @@ strip = true
 [profile.dev.package.docsis-ofdm-fec]
 opt-level = 3
 
+# v0.6.0 moves shared numerical kernels out of the downstream crate.
+[profile.dev.package.merlin-dsp]
+opt-level = 3
+
 [profile.dev.package.fec-codec]
 opt-level = 3
 

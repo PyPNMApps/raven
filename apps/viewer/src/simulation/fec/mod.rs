@@ -5,16 +5,18 @@
 //! Single-channel FEC experiments backed by MERLIN's pinned public Rust API.
 //! Preparation never runs simulation. Call execution on a worker, not Qt's thread.
 pub mod batch;
+mod results;
 pub mod workspace;
 use crate::{Capture, Diagnostic, MAX_INPUT_BYTES};
 use pnm::pnm::{data_type::ProfileId, parser::pnm_file::DecodedPnm};
 use std::fmt;
 
 /// MERLIN owns settings, quantities, cancellation, reports and scientific errors.
-pub use merlin::api as engine;
+/// The directional facade keeps upstream and native input adapters disabled.
+pub use merlin::downstream as engine;
 
 /// Exact upstream revision used by the optional dependency and compatibility tests.
-pub const MERLIN_REVISION: &str = "096d5a476194d4f2e016863d723b225257bb6037";
+pub const MERLIN_REVISION: &str = "d01235446557061d7587243eaab303aad099fa88";
 
 /// Keep parser diagnostics and MERLIN's structured errors distinguishable.
 #[derive(Debug)]
@@ -163,16 +165,18 @@ impl FecExperiment {
         .into_iter()
         .find(|spacing| spacing.frequency_hz() == configuration.grid().spacing_hz)
         .ok_or_else(|| Diagnostic::new("Spacing", "Unsupported OFDM spacing."))?;
-        let transmission = merlin::transmission::TransmissionSettings {
+        let transmission = engine::TransmissionSettings {
             occupied_bandwidth_hz: configuration.bandwidth().value().value(),
             subcarrier_spacing: spacing,
             cyclic_prefix_samples: configuration.cyclic_prefix().value().value(),
             roll_off_samples: configuration.roll_off().value().value(),
             time_interleaver_depth: configuration.interleaver_depth().value().value(),
         };
-        let layout =
-            merlin::transmission::layout::CarrierLayout::new(&transmission, configuration.layout())
-                .map_err(engine::ApiError::from)?;
+        let layout = merlin_geometry::transmission::layout::CarrierLayout::new(
+            &transmission,
+            configuration.layout(),
+        )
+        .map_err(engine::ApiError::from)?;
         Ok(layout
             .plc_neighborhood_hz()
             .map_err(engine::ApiError::from)?)
@@ -260,6 +264,29 @@ impl From<engine::ApiError> for FecError {
     /// Engine error variant with unchanged category and details.
     fn from(error: engine::ApiError) -> Self {
         Self::Engine(error)
+    }
+}
+impl From<FecError> for Diagnostic {
+    /// Preserves capture locations and the engine's typed preflight category.
+    /// # Arguments
+    /// * `error` - Original capture or engine diagnostic, consumed without parsing text.
+    /// # Returns
+    /// Existing desktop diagnostic; public FecError still retains full engine causes.
+    fn from(error: FecError) -> Self {
+        match error {
+            FecError::Capture(diagnostic) => diagnostic,
+            FecError::Engine(error) => Self::new(&format!("{:?}", error.code()), error.to_string()),
+        }
+    }
+}
+impl From<engine::ApiError> for Diagnostic {
+    /// Converts an engine admission error through the existing FEC boundary.
+    /// # Arguments
+    /// * `error` - Typed MERLIN category with its original diagnostic context.
+    /// # Returns
+    /// Desktop diagnostic preserving its category without inspecting Display text.
+    fn from(error: engine::ApiError) -> Self {
+        FecError::Engine(error).into()
     }
 }
 impl fmt::Display for FecError {

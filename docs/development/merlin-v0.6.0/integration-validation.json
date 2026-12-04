@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-04",
+  "executed": true,
+  "passed": 269,
+  "failed": 0,
+  "baseline_raven_commit": "93dc9ba29e7e5071b2997295c45dc5d68606eb81",
+  "old_merlin_revision": "096d5a476194d4f2e016863d723b225257bb6037",
+  "target_merlin": {
+    "tag": "v0.6.0",
+    "annotated_tag_object": "b3e11c8aec988b000ea9d574f9c3a5a7dfaec7c9",
+    "commit": "d01235446557061d7587243eaab303aad099fa88",
+    "verification": "Local immutable tag plus live GitHub REST ref/tag objects agree. No remote writes.",
+    "features": [
+      "merlin/downstream"
+    ],
+    "default_features": false,
+    "geometry_exception": "Identical-revision docsis-ofdm-fec alias is already in the facade closure; only existing public PLC neighborhood access.",
+    "merlin_source_clean_and_unmodified": true,
+    "reviewed_source_file_count": 523,
+    "reviewed_source_inventory_sha256": "f5d22fa1ed894aad864271fc3d2ded4bbb90c178fddc28c1296cb1c4ba61a6e8"
+  },
+  "checks": [
+    {
+      "command": "CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 scripts/cargo-local.sh test --workspace --features viewer/merlin-fec --locked --offline",
+      "passed": 269,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "5a26819ee10daa5f474908ec513f4811f605ed877b4a0d2add6e50fed3ee985a"
+    },
+    {
+      "command": "CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 scripts/cargo-local.sh test --workspace --no-default-features --locked --offline",
+      "passed": 248,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "7482beb9daa2632d7db5a2a2bbf50c06a039c08316d3e28572910967363eab01"
+    },
+    {
+      "command": "scripts/cargo-local.sh clippy --workspace --all-targets --features viewer/merlin-fec --locked --offline -- -D warnings",
+      "exit_code": 0,
+      "log_sha256": "ed1558bd0cecc505be5ba769207369ebeb784e3d4ebdc48cdb8ccff12c7e646f"
+    },
+    {
+      "command": "scripts/qt-desktop.sh check",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "295f8a68f0bc10905c6073d20411c68631f8294c8e3803ed5933c066636d2753",
+      "qml": {
+        "passed": 204,
+        "failed": 0,
+        "skipped": 0
+      },
+      "includes": [
+        "Qt Rust tests",
+        "QML",
+        "fmt",
+        "Clippy -D warnings",
+        "native build",
+        "unchanged-build reuse"
+      ],
+      "scope": "native Ubuntu offscreen/software; Qt6.8.3, source debug/test info disabled, incremental disabled"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s scripts/tests -p test_*.py",
+      "passed": 90,
+      "failed": 0,
+      "elapsed_seconds": 42.236,
+      "log_sha256": "cf3cd4ec0f79dfe22349ebadf2ec87cdd1c9a00249c30116a36849593239daf6"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s scripts/tests -p test_update_merlin.py",
+      "passed": 5,
+      "failed": 0,
+      "elapsed_seconds": 0.01,
+      "log_sha256": "3872f5a85da677f909ec5c55a5821758c34e2394460567a29f8043b480cc1105"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/ci -p test_*.py",
+      "passed": 35,
+      "failed": 0,
+      "elapsed_seconds": 0.752,
+      "log_sha256": "7e1f72e77365753eb59ecacd8ea5ebfe248766c8d479e57901361ee3e8113a7e"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/release -p test_*.py",
+      "passed": 62,
+      "failed": 0,
+      "elapsed_seconds": 15.748,
+      "log_sha256": "a51a38f73b6b046fb0d128bc12766b341823c2285fa14b0c335d93bdaf5c3ecc"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/git/tests -p test_*.py",
+      "passed": 28,
+      "failed": 0,
+      "elapsed_seconds": 49.009,
+      "log_sha256": "4afae47f8ec698c696f4f3c02bc57752d756ee7e836b4766eb166c1ebec251ce"
+    },
+    {
+      "command": "python3 -B -m unittest discover -s tools/ci -p test_arc.py",
+      "passed": 23,
+      "failed": 0,
+      "elapsed_seconds": 0.232,
+      "log_sha256": "4804aa05d935538ca825542c27e1baf757233ae458cdd0624b108deb1f49aac0"
+    }
+  ],
+  "baseline_tests": {
+    "passed": 21,
+    "failed": 0,
+    "ignored": 0,
+    "log_sha256": "e8dc05f607a98c989d12565636519acf1103f82ecc05b22d2b30c71bafbe2c38"
+  },
+  "old_new_probe": {
+    "scenario_pairs": 9,
+    "complete_scientific_pairs": 5,
+    "equal_except_host_elapsed": true,
+    "changed_numerical_tolerances": null,
+    "elapsed_seconds": 178.922,
+    "command": "python3 docs/development/merlin-downstream-review/run_probe.py",
+    "source_mode": "Read-only clean MERLIN source at the verified release; standalone manifest/lock and target under RAVEN."
+  },
+  "native_smoke": {
+    "mce": {
+      "exit_code": 0,
+      "selected_profiles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "receiver_mode": "MCE",
+      "observation_ms": 10,
+      "offline_ai_marker": "AI_DEMO_OK",
+      "provider_requests": 0,
+      "log_sha256": "e5d3bba3c01a60f771af22b91dfa741ae703b1968aa8528fcf68d40deffa06ba"
+    },
+    "ignore_ce": {
+      "case": "ignore",
+      "exit_code": 0,
+      "marker": "OFDM_VIEW_OK",
+      "elapsed_seconds": 2.541,
+      "binary_sha256": "5d5ee793c96e246f57f909c73d97b61dfc98cdf9ed3b4e660ace679b30219225"
+    },
+    "unity": {
+      "case": "unity",
+      "exit_code": 0,
+      "marker": "OFDM_SMOKE_OK",
+      "elapsed_seconds": 22.124,
+      "binary_sha256": "5d5ee793c96e246f57f909c73d97b61dfc98cdf9ed3b4e660ace679b30219225"
+    },
+    "visual_inspection": "Dark FEC results frame shows separate observation-window FEC and all-completed LDPC rows for profiles0/3 with readable values.",
+    "screenshots": [
+      {
+        "path": "local/merlin-v0.6.0-before/native/ignore-dark.png",
+        "sha256": "d1ae829dde3ed7c54a6249ffd3cbc1c64a2dd0dcf0ff5427116783ba1c04d016"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/ignore-light.png",
+        "sha256": "2c3e82dbe23b9b86df2720fa534fa4c285e1071cf41d9ce590621e4264137cdb"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/mce-ai-demo-dark.png",
+        "sha256": "1190d49ab6527502a501a426679568706f8d8aa9c35ba2604dca16acd9421a38"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/mce-ai-demo-light.png",
+        "sha256": "2d1c49941b42afe77b0946a15c78427797ae9ccc84be3ff54879e9f8759f8bc4"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/mce-dark.png",
+        "sha256": "e6f7d72a1f5c387ff92ab175c849b82b61fab9ac211326face912beef29bf058"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/mce-light.png",
+        "sha256": "e6cdc285aea950101d471c3a25f4fedb1c507db72246518a08905dc1052e4997"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/unity-dark.png",
+        "sha256": "ed9dfdc9fb9fafba04c559a750fa4daffb64648ea5c15a4ca3a587eeef99fb72"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/unity-fec-dark.png",
+        "sha256": "636a1d0aacc89e3dbf0f127e4040da0745e63ab8e63b6ebd21805dcdb57eebdf"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/unity-fec-light.png",
+        "sha256": "29c7bbcb91ad0cb4da91a6acc984ff06bd1b7f6857f497d376323bb378f7b7bf"
+      },
+      {
+        "path": "local/merlin-v0.6.0-before/native/unity-light.png",
+        "sha256": "2e181e2820ec9919caa4d87d475967ef196a1df83950a73652706adbe5779fed"
+      }
+    ]
+  },
+  "dependency_validation": {
+    "on": {
+      "command": [
+        "scripts/cargo-local.sh",
+        "tree",
+        "-p",
+        "viewer",
+        "--features",
+        "merlin-fec",
+        "--edges",
+        "normal",
+        "--prefix",
+        "none",
+        "--locked",
+        "--offline"
+      ],
+      "passed": true
+    },
+    "off": {
+      "command": [
+        "scripts/cargo-local.sh",
+        "tree",
+        "-p",
+        "viewer",
+        "--no-default-features",
+        "--edges",
+        "normal",
+        "--prefix",
+        "none",
+        "--locked",
+        "--offline"
+      ],
+      "passed": true
+    }
+  },
+  "locked_dependency_licenses": {
+    "Cargo.toml": [
+      {
+        "name": "docsis-ofdm-fec",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "fec-codec",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0 AND MIT"
+      },
+      {
+        "name": "merlin",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "merlin-api",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "merlin-dsp",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      }
+    ],
+    "apps/qt/Cargo.toml": [
+      {
+        "name": "docsis-ofdm-fec",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "fec-codec",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0 AND MIT"
+      },
+      {
+        "name": "merlin",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "merlin-api",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "merlin-dsp",
+        "version": "0.6.0",
+        "source": "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88",
+        "license": "Apache-2.0"
+      }
+    ]
+  },
+  "size_inspection": {
+    "native_debug_executable_bytes": 40232064,
+    "debug_sections_stripped_copy_bytes": 40185736,
+    "geometry_alias_adds_engine_instance": false,
+    "installer_budget_bytes": 75000000,
+    "installer_size_measured": false,
+    "scope": "Executable inspection only; release installers/system libraries/installed footprint remain release gates."
+  },
+  "cli_offline": {
+    "product_version": "pnm-decode 0.6.1",
+    "decoded_json_valid": true,
+    "sample_count": 7480
+  },
+  "hygiene": {
+    "command": "python3 tools/security/pnm-mac-updater.py",
+    "output": "Fixtures: 9; MAC fields: 11; changes: 0",
+    "capture_files_modified": false
+  },
+  "intermediate_failures_resolved": [
+    "New regression test initially called a crate-private Capture helper; switched to the existing public core parser without widening visibility.",
+    "Qt compilation overlapped the dependency/import switch; final complete Qt gate reran successfully with the final manifests and DS facade.",
+    "First metadata assertion did not enable the optional root feature and assumed a uniform license; corrected the validation controls and retained the codec Apache-2.0 AND MIT license."
+  ],
+  "not_executed": [
+    "Windows/macOS native runtime and installed lifecycle",
+    "New MSI/DMG/DEB builds, installer-size acceptance or release publication",
+    "Live provider authentication/API requests",
+    "Future MERLIN typed decoder/geometry/failure accessor implementation or paired Python bindings",
+    "Guaranteed completed-payload partial history at a fixed wall-clock cancellation latency"
+  ],
+  "remaining_work": "Optional public API refinements remain a separate MERLIN handoff. No local integration blocker; one same-package public geometry reference and the construction-failure snapshot path remain documented.",
+  "source_sha256": {
+    "Cargo.lock": "6c4595ffee54234c3bdd600ac06c6e78eca841dc67c7960fb1365b3d27c7d0e6",
+    "LICENSES/merlin/NOTICE": "f6ce8bac6a558f8b222742d88825ef9986efa4292907355214b3e89ed1567557",
+    "LICENSES/merlin/SOURCE.txt": "f001d8d7aae76ebf9f88ee3d2b3733621b6210073bdd632b65d68782ba7b21c8",
+    "apps/qt/Cargo.lock": "d474e16690c3d7321c58d486a330eb3168489403cc1b61765d7d51b09bd9eab1",
+    "apps/qt/Cargo.toml": "a2b5140d82efa7a90fbb11a4e447e3dbe65158dd7c7864e988e151a92318313d",
+    "apps/viewer/Cargo.toml": "2f21cb6fa94ccd2247df6ce19cbc252d3c8a66365cdbf405915f8fbd0f59567c",
+    "apps/viewer/src/simulation/fec/mod.rs": "d1ed92fb7e9bbec17261103b491f21d0c1a1a48d3bf73b5a2d3d52bada757c38",
+    "apps/viewer/src/simulation/fec/results.rs": "858b8ce2f228163c0b46b70fc923f37648be2de5a573a4c1982b631c5f4cbab4",
+    "apps/viewer/src/simulation/fec/workspace.rs": "7dd31e05101f3031e10080fe3dc118eda250f177263655d438f5dd7eea04d0dc",
+    "apps/viewer/tests/fec_simulation.rs": "f38fad0b1aa760a1f9b87dd7b69a8aecc83645cc6a15d9e907324609da31039a",
+    "apps/viewer/tests/fec_workspace.rs": "f3de59e6268be0f71c5b64afd8f8b11c22854854fde0261bedb90addc318d62d",
+    "docs/development/merlin-fec.md": "77d257f214d2a89cb2583a772b2add23858e50f21abd8b91388480c23d8eef5a",
+    "docs/development/merlin-v0.6.0/README.md": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+    "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+    "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+    "docs/development/ofdm-profile-performance.md": "8b4f6cf77f5284ea14bdd938f22f56de9959e8d57ca866f697fc4fad2f505dd3",
+    "scripts/tests/test_update_merlin.py": "6ce146ebb299ed1aa1ddaf5778ab84e47d0c753f527952cb462b3ffa8340c538",
+    "tools/development/update-merlin.py": "955f5c288a22db5c4f00168a1e43d85a901b6ce7da4d6521dc27498a18f97e9d"
+  },
+  "task": "MERLIN-DS-ADAPT"
+}

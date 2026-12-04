@@ -1,9 +1,9 @@
 # MERLIN FEC adapter
 
 RAVEN's optional Rust adapter calls MERLIN's public simulation API directly.
-It is implemented under `apps/viewer/src/simulation/fec/`. This is a backend
-interface; there is no FEC screen or Qt binding yet. No Java/JNI, Python, CLI
-subprocess or second implementation of the scientific calculations is involved.
+It is implemented under `apps/viewer/src/simulation/fec/` and powers the native
+OFDM Profile Performance workspace through the existing Qt worker. No Java/JNI,
+Python, CLI subprocess or second scientific implementation is involved.
 
 ## Ownership and flow
 
@@ -26,7 +26,8 @@ iteration diagnostics and source-bit comparison. RAVEN does not calculate FEC
 from MER thresholds or duplicate those algorithms. Results are simulation
 outcomes, not a prediction of one particular physical modem.
 
-The adapter accepts exactly one capture of each kind and one selected profile.
+One experiment accepts a profile/RxMER pair, optional channel estimate and one
+selected profile. The native batch runs selected profiles independently.
 `from_json` also accepts MERLIN `NamedCapture` objects containing existing decoded
 JSON, preserving that actual source format rather than inventing binary originals.
 `FecExperiment::profile_ids` discovers the captured IDs rather than guessing.
@@ -38,9 +39,13 @@ manager is added by this adapter.
 
 ## Dependency and decoder boundary
 
-Enable Cargo feature `viewer/merlin-fec`. The initial integration pins v0.4.0 revision
-`096d5a476194d4f2e016863d723b225257bb6037` in `apps/viewer/Cargo.toml` and
-`Cargo.lock`. Only the Apache-2.0 engine and its licensed codec dependencies are
+Enable Cargo feature `viewer/merlin-fec`. MERLIN v0.6.0 is pinned to commit
+`d01235446557061d7587243eaab303aad099fa88` in `apps/viewer/Cargo.toml`,
+`Cargo.lock` and `apps/qt/Cargo.lock`. RAVEN selects the public `merlin::downstream` facade with
+`default-features = false` and `features = ["downstream"]`. A single
+`merlin-geometry` alias, pinned to the identical commit, accesses the existing
+protected PLC-neighborhood method on the facade's transitive `docsis-ofdm-fec`
+package. Cargo builds that engine once; no upstream/native-input features are enabled. Only the Apache-2.0 engine and licensed dependencies are
 consumed; MERLIN's Qt application and Python bindings are not imported or copied.
 The GPL-3.0-only RAVEN adapter remains in the desktop service crate.
 
@@ -52,9 +57,13 @@ cache; running the resulting simulation does not access the network.
 
 RAVEN parses the existing captures with its own `pnm` core, then passes bounded
 core-parser JSON and the original binary bytes to MERLIN's `from_decoded` APIs.
-It does not use MERLIN's `pnm-input` crate, which currently depends on the old
-viewer repository. This avoids a second decoder, dependency cycle and old-repo
-fetch. It deliberately excludes UI-derived chart/analysis JSON.
+It does not enable MERLIN's optional `pnm-input` package or upstream PHY. The
+released native adapter uses a vendored decoder, but RAVEN already owns binary
+parsing; importing another decoder would duplicate ownership. UI-derived
+chart/analysis JSON is deliberately excluded. The isolated geometry reference remains because the released facade does not
+expose the protected 6 MHz PLC neighborhood. Simulation/configuration/report calls
+use the new DS domain.
+See the [v0.6.0 dependency decision and evidence](merlin-v0.6.0/README.md).
 
 MERLIN's explicit producer allowlist currently names `pnm-decode` 0.3.6 only.
 The adapter does **not** claim that RAVEN is that producer or bypass that allowlist:
@@ -84,7 +93,11 @@ need an explicit 90,000-second tolerance because their epochs differ.
 returns its unmodified `BatchReport`, including schema version, lifecycle status,
 FEC counters, post-FEC BER, compared bits, payload rate, receiver diagnostics and
 source provenance. Iteration detail remains in MERLIN's diagnostics; no UI-side
-summary is calculated here. Missing metrics remain absent. A completed run can
+summary is calculated here. The compact presentation adapter now copies typed
+FEC/profile reports and the public engine diagnostic summary directly; ordinary
+runs no longer serialize entire captures/reports to extract LDPC field names.
+Construction failure still uses MERLIN's versioned public report export because
+its typed cause getter is not available. Missing metrics remain absent. A completed run can
 still contain uncorrectable codewords. Errors retain either RAVEN's original
 parser diagnostic or MERLIN's structured `ApiError` category.
 
@@ -105,9 +118,11 @@ profile 0, requests 1 ms observation and permits at most 300 seconds host runtim
 A passing fixture does not establish every possible profile, receiver mode,
 impairment or platform. Native CI retains the existing platform matrix.
 
-The first Qt integration should add capture selection, settings, a cancellable
-worker and bounded result presentation on top of this adapter. Those controls
-are planned and are not part of this implementation.
+The native Qt integration provides capture selection, profile checkboxes,
+optional/ignored CH-EST, MCE, a cancellable worker and bounded result presentation.
+The v0.6.0 migration preserves these controls; see the
+[workspace design](ofdm-profile-performance.md) and
+[current integration evidence](merlin-v0.6.0/README.md).
 
 ## 192 MHz / 8 MHz notch demonstration
 
@@ -177,15 +192,16 @@ explicit tag:
 ```bash
 python3 tools/development/update-merlin.py --dry-run
 python3 tools/development/update-merlin.py
-python3 tools/development/update-merlin.py v0.4.0
+python3 tools/development/update-merlin.py v0.6.0
 scripts/cargo-local.sh test -p viewer --features merlin-fec --locked
 scripts/cargo-local.sh clippy -p viewer --all-targets --features merlin-fec --locked -- -D warnings
 ```
 
 The helper resolves public Git tags; latest means the highest stable
 `vMAJOR.MINOR.PATCH`, excluding prereleases. It writes the resolved exact commit
-to the existing MERLIN dependency in `apps/viewer/Cargo.toml`, updates the adapter's
-revision constant, and runs targeted Cargo updates for root and Qt `Cargo.lock` files. Unrelated
+to both reviewed MERLIN dependency aliases in `apps/viewer/Cargo.toml`,
+disables implicit default features, updates the adapter's revision constant and
+runs targeted Cargo updates for root and Qt `Cargo.lock` files. Unrelated
 TOML settings remain intact. Compatible transitive lockfile changes may result;
 review the complete diff. The Qt application enables FEC independently through its viewer dependency.
 
@@ -195,7 +211,10 @@ and commit. The existing release packager includes this directory with RAVEN's
 licenses. Existing PyPNM fixture notices remain in place. Cargo dependency
 license collection remains responsible for other resolved third-party crates.
 
-Missing tags, unavailable legal files or remote failures stop the update.
+The helper migrates the old package alias to the DS facade, keeps the geometry
+pin equal and rejects unreviewed package/feature switches. It keeps temporary Git
+objects under ignored `local/dependency-updates/`. Missing tags, unavailable
+legal files or remote failures stop the update.
 If Cargo resolution fails, the manifest, both lockfiles, runtime revision and legal
 files are restored. Cargo's downloaded cache remains. Do not run concurrently
 with other dependency edits. The helper does not commit, push, build or execute
