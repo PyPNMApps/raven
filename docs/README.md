@@ -1,72 +1,57 @@
 # RAVEN documentation
 
-The Qt viewer, CLI and Rust parsers are available from source and the project
-remains under development. Tag releases require Ubuntu 22.04/24.04/26.04,
-Windows x64 MSI and macOS Apple Silicon/Intel DMG checks before verified
-publication. Earlier releases may be Ubuntu-only. See the
-[Releases page](https://github.com/PyPNMApps/raven/releases) for
-actual published assets and [CI scope](development/ci.md) for validation status.
+Choose the documentation for your task. RAVEN remains under development below
+1.0.0; the [maturity policy](release/maturity.md) is separate from publication.
+See the [Releases page](https://github.com/PyPNMApps/raven/releases) for actual
+downloads and [CI scope](development/ci.md) for configured validation.
 
 ## Use the toolkit
 
-- [Desktop user guide and starting screen](ui/README.md)
-- [Workspace navigation](ui/README.md#workspaces)
-- [AI Assistance](ui/ai-assistance.md) — OpenAI setup, OFDM request approval and read-only review
-- [OFDM Profile Performance](ui/measurements/ofdm-profile-performance/README.md)
-- [Measurement screenshots](ui/measurements.md)
-- [Bundled example captures](ui/examples.md)
+| Task | Start here |
+| --- | --- |
+| Install, update or uninstall | [Installation](install/README.md): [Ubuntu](install/ubuntu.md), [Windows](install/windows.md), [macOS](install/macos.md) |
+| Open captures and navigate workspaces | [Desktop user guide](ui/README.md), [workspace navigation](ui/README.md#workspaces) |
+| Find a measurement or screenshot | [Measurement guides](ui/measurements.md) |
+| Try bundled files | [Examples and demo folders](ui/examples.md) |
+| Run OFDM Profile Performance | [Workspace walkthrough](ui/measurements/ofdm-profile-performance/README.md) |
+| Read local reports or use optional AI | [Engineering reports](ui/engineering-reports.md), [AI Assistance](ui/ai-assistance.md) |
+| Decode files without the UI | [CLI guide](cli/usage.md), [CLI source build](install/source.md), [manual](../crates/cli/man/pnm-decode.1) |
 
-- [Installation and binary availability](install/README.md)
-- OS installation and removal: [Ubuntu](install/ubuntu.md),
-  [Windows](install/windows.md), [macOS](install/macos.md)
-- [Build only the CLI from source](install/source.md)
-- [CLI user guide, output and errors](cli/usage.md)
-- [JSON examples for each PNM file type](cli/usage.md#json-examples-by-file-type)
-- [CMTS upstream RxMER wire evidence](reference/cmts-upstream-rxmer/format.md)
-- [Rust upstream RxMER API](reference/cmts-upstream-rxmer/api.md)
-- [Optional Python decoding API](../bindings/python/README.md)
-- [Supported file formats](reference/formats.md)
-- [Man page](../crates/cli/man/pnm-decode.1)
+## Understand formats, APIs and calculations
+
+The [technical reference index](reference/README.md) separates binary/JSON
+contracts, Rust/Python decoding APIs, mathematical interpretation and examples.
+
+- [Supported formats, limits and evidence](reference/formats.md)
+- [Complete CLI JSON and synthetic HEX examples](cli/examples/README.md)
+- [CMTS upstream RxMER wire format](reference/cmts-upstream-rxmer/format.md)
+- [Spectrum integration in dBmV](reference/spectrum-power.md)
 
 ## Develop the toolkit
 
-- [Developer starting point](development/README.md)
+Start at the [developer guide](development/README.md) for setup, current
+implementation designs, workflows and validation owners.
+
 - [Common commands: VM UI launch, cleanup, tests and Git](development/common-command.md)
-- [Native Qt setup, launch and checks](development/qt.md)
-- [Qt measurement implementation](development/qt-measurements.md)
-- [Spectrum power math and frequency tabs](development/spectrum-power.md)
-- [Development environment](install/development.md)
-- [Guarded manual disk cleanup and preservation limits](development/disk-cleanup.md)
-- [Rust APIs, numeric helpers and tests](development/rust.md)
-- [QAM resource conversion and decision boundaries](development/qam-resources.md)
-- [Runnable parser examples](../crates/core/examples/README.md)
-- [Planned UI IPC and optional retrieval](development/api-contract.md)
-- [Git workflow](development/git.md)
-- [Continuous integration](development/ci.md)
-- [Version bumps and first-tag checklist](development/releasing.md)
-- [Refresh UI screenshots](development/screenshots.md)
+- [Development installation](install/development.md), [Qt setup](development/qt.md)
+- [Documentation ownership and placement](development/documentation.md)
 
-## Release and background
+The canonical ARC is tracked at its original locations:
+[architecture](../development/architecture.md),
+[requirements](../development/requirements.md) and
+[checklist](../development/checklist.md). The [ARC guide](development/arc.md)
+defines IDs, history, evidence and bidirectional traceability. Other root
+`development/` plans and private specification records remain ignored and may
+be absent from a fresh clone; they do not replace the three originals.
 
-- [Versioning](release/versioning.md)
-- [Packaging and platform validation](release/packaging.md)
-- [Temporary Ubuntu DEB and upgrade testing](release/ubuntu-deb-testing.md)
-- [Release-page template](release/release-notes.md)
-- [Bootstrap decisions](history/bootstrap-review.md)
-- [Original source investigation](history/source-review.md)
+## Deliver and review history
 
-## Organization
+- [Release documentation](release/README.md): packaging, versioning, templates
+  and troubleshooting. Publication still requires the existing native gates.
+- [Historical records and validation catalog](history/README.md): original
+  investigations, rebranding, MERLIN review and pinned migration evidence.
 
-User workflows and screenshots belong in `ui/`, installation in `install/`,
-command behavior in `cli/`,
-format contracts in `reference/`, contributor/API guidance in `development/`,
-and distribution requirements in `release/`. Historical investigations belong
-in `history/` and must not be presented as current capabilities.
-
-Detailed working plans and private specification evidence remain in the separate,
-ignored repository-root `development/`. They are not part of downloaded checkouts.
-This structure follows PyPNM's topic-oriented docs and Oscar's separation of
-usage, reference, and historical material; it does not copy their runtime design.
-
-- [Engineering reports user guide](ui/engineering-reports.md)
-- [Engineering report architecture and schema](development/engineering-reports.md)
+Historical findings describe their recorded revisions and test environments.
+Use current implementation guides for current behavior. Validation JSON,
+scientific outcomes, schemas, vectors and screenshots retain their provenance;
+navigation improvements do not establish new scientific or platform acceptance.

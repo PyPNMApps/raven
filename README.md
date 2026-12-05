@@ -104,6 +104,7 @@ platform matrix remain pending.
 - [Common commands: VM UI launch, cleanup, tests and Git](docs/development/common-command.md)
 - [Rust APIs and examples](docs/development/rust.md)
 - [Developer guide](docs/development/README.md) · [Version bumps and releases](docs/development/releasing.md)
+- [Technical reference](docs/reference/README.md) · [Release documentation](docs/release/README.md) · [History and evidence](docs/history/README.md)
 - [All documentation](docs/README.md) · [Repository conventions](AGENTS.md)
 
 ## License

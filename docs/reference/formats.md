@@ -39,9 +39,11 @@ linked for every decoded family, plus synthetic latency and symbol-header cases.
 
 Layouts were reviewed in the authorized text extracts of
 CM-SP-CM-OSSIv3.1-I27-250219 and CM-SP-CM-OSSIv4.0-I13-260429. See
-[coverage](../../development/specs/coverage.csv), [field provenance](../../development/specs/field-provenance.csv)
-and [format evidence](../../development/specs/measurement-formats.md). These evidence
-files are local-only under ignored `development/` and are absent from fresh clones.
+the local-only paths `development/specs/coverage.csv`,
+`development/specs/field-provenance.csv` and
+`development/specs/measurement-formats.md` for coverage and field evidence.
+These files are ignored and absent from fresh clones; they are deliberately not
+clickable public documentation links.
 No rendered-PDF validation,
 latest-issue verification or blanket DOCSIS compliance is claimed.
 

@@ -1,7 +1,8 @@
 # Three-component versions
 
-PNM Viewer uses `MAJOR.MINOR.PATCH`, initially `0.1.0`, in the root `VERSION`
-file. The project is in the dev phase; this is not a published release.
+RAVEN uses `MAJOR.MINOR.PATCH` in the root `VERSION` file.
+The [maturity policy](maturity.md) defines development below `1.0.0` and stable
+from `1.0.0`; publication and validation have their own gates.
 Python 3 is needed for the development helper, not the Rust CLI or desktop runtime.
 
 For the first `v0.1.0` tag, subsequent bumps and the ordered release checklist,

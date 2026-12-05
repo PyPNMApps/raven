@@ -61,4 +61,6 @@ See the [desktop guide](../ui/README.md), [CLI guide](../cli/usage.md),
 [packaging/validation details](../release/packaging.md). Build contributors should
 start with the [development environment](development.md).
 
-Upgrading from PNM Viewer Toolkit: follow the [RAVEN migration guide](../development/rebranding.md#first-migration-from-pnm-viewer-toolkit).
+For an upgrade from PNM Viewer Toolkit, use the current OS installation guide
+above. The [original RAVEN migration record](../history/raven-rebranding.md#first-migration-from-pnm-viewer-toolkit)
+preserves the earlier cutover details and package relationships as historical context.

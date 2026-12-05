@@ -1,41 +1,74 @@
 # Developer guide
 
-[Documentation index](../README.md) · [Desktop user guide](../ui/README.md)
+[Documentation index](../README.md) · [User guide](../ui/README.md) ·
+[Technical reference](../reference/README.md) · [Release guide](../release/README.md)
 
-RAVEN is under development. Start with setup, then use the guide
-for the component you are changing. End-user controls belong in `docs/ui/`;
-CLI behavior belongs in `docs/cli/`.
+Choose the current owner for the work. This index separates implementation
+guides from historical assessments and validation snapshots; it is not another
+architecture or checklist baseline.
+
+## Start and contribute
+
+| Work | Owner/guide |
+| --- | --- |
+| Set up dependencies | [Development installation](../install/development.md) |
+| Load the checkout root | [Project environment](project-environment.md) |
+| Launch from VS Code, clean caches, test or use Git | [Common commands](common-command.md) |
+| Plan, change or remove functionality | [Original ARC governance](arc.md) |
+| Save and push reviewed changes | [Git workflow](git.md) |
+| Write or reorganize documentation | [Audience and ownership rules](documentation.md), [review and migration map](documentation-review.md) |
+
+The canonical [architecture](../../development/architecture.md),
+[requirements](../../development/requirements.md) and
+[checklist](../../development/checklist.md) remain the only ARC. Other ignored
+root `development/` plans/private evidence are supporting records and may be
+absent from a clone. Never infer completion from historical checkbox marks.
+
+## Current architecture and analysis
+
+| Component | Implementation guide | Reader-facing reference |
+| --- | --- | --- |
+| Rust parsers and numerical owners | [Rust development](rust.md), [runnable examples](../../crates/core/examples/README.md) | [Format/API/math reference](../reference/README.md) |
+| Native Qt desktop | [Setup and checks](qt.md), [measurement internals](qt-measurements.md) | [Measurement guides](../ui/measurements.md) |
+| OFDM profile workspace | [Workspace design](ofdm-profile-performance.md), [MERLIN FEC adapter](merlin-fec.md) | [User walkthrough](../ui/measurements/ofdm-profile-performance/README.md) |
+| Channel-estimation collections | [Complex averaging, delay and lifecycle](channel-estimation-collections.md) | [Multi Capture and Playback](../ui/measurements/channel-estimation/collections.md) |
+| QAM resources and geometry | [Conversion and decision boundaries](qam-resources.md) | [Constellation guide](../ui/measurements/constellation/README.md) |
+| Spectrum integration and ranges | [dBmV math and ownership](../reference/spectrum-power.md) | [Spectrum guide](../ui/measurements/spectrum-analyzer/README.md) |
+| Local adapter and optional retrieval | [Implemented boundary and separately labeled future operations](api-contract.md) | No claim of implemented remote retrieval from this plan |
+
+MERLIN/Rust remain the numerical owners. The guides above describe implemented
+integration; the [earlier MERLIN assessment and v0.6.0 acceptance](../history/README.md#merlin-review-and-migration)
+are separate dated records, not instructions to replay a migration.
+
+## AI and engineering reports
+
+- [Native report architecture and schema](engineering-reports.md)
+- [AI Assistance implementation](ai-assistance.md)
+- [Prepared questions and analysis coverage](ai-prepared-prompts.md)
+- [Versioned AI evidence and response schemas](../reference/README.md#ai-evidence-contracts)
+- User workflows: [reports](../ui/engineering-reports.md), [AI setup/review](../ui/ai-assistance.md)
+
+These documents distinguish optional OFDM provider review from local reports
+available across analyses. Neither navigation nor AI prose changes scientific
+results or authorizes outbound data.
+
+## Delivery, validation and assets
 
 | Work | Guide |
 | --- | --- |
-| Plan, change or remove functionality | [Original ARC governance](arc.md) |
-| Launch from VS Code, clean caches and use routine commands | [Common commands](common-command.md) |
-| Set up local dependencies | [Development environment](../install/development.md) |
-| Build, launch and check native Qt | [Qt setup](qt.md) |
-| Understand charts and Rust/QML ownership | [Qt measurement internals](qt-measurements.md) |
-| Understand spectrum integration and range tabs | [dBmV integration math](spectrum-power.md) |
-| Build the multi-file OFDM profile workspace | [OFDM Profile Performance](ofdm-profile-performance.md) |
-| Use or update MERLIN for three-capture FEC simulation | [Rust FEC adapter](merlin-fec.md) |
-| Work on core APIs, parsers and math | [Rust development](rust.md) |
-| Change compiled QAM resources | [QAM conversion and geometry](qam-resources.md) |
-| Review future IPC and retrieval plans | [API contract](api-contract.md) |
-| Save and push changes | [Git workflow](git.md) |
-| Understand required OS checks | [CI and platform matrix](ci.md) |
-| Reclaim development cache space | [Guarded manual cleanup](disk-cleanup.md) and [95% build guard](maintenance.md) |
-| Bump versions or prepare the first tag | [Release preparation](releasing.md) |
-| Refresh README and gallery pictures | [Screenshots](screenshots.md) |
+| Run and interpret required checks | [CI](ci.md), [validation design and measured results](validation-performance-plan.md) |
+| Prepare versions and releases | [Release preparation](releasing.md), [release policy and templates](../release/README.md) |
+| Reclaim inactive development caches | [Guarded manual cleanup](disk-cleanup.md), [automatic 95% guard](maintenance.md) |
+| Refresh actual UI evidence | [Screenshots](screenshots.md), [branding sources](../images/README.md) |
+| Inspect recorded acceptance | [Validation catalog](../history/README.md#validation-evidence) |
 
-The root `VERSION` is the single version source. Generated consumers must agree;
-run `python3 tools/release/versions.py` before release preparation. Keep detailed
-working plans and private specification evidence ignored under root `development/`.
-Its original architecture, requirements and checklist are the sole tracked ARC;
-feature notes are supporting material. The ARC guide defines history retention,
-traceability and acceptance checks.
+`VERSION` owns the product version; `python3 tools/release/versions.py` checks
+generated consumers. Read [repository guidance](../../AGENTS.md) and the
+[skill catalog](../../skills/README.md) for the affected component before edits.
 
-[RAVEN migration](rebranding.md) records naming, compatibility and repository cutover.
+## Preserved URLs and historical context
 
-- [AI Assistance](ai-assistance.md) — session credentials, OpenAI OFDM evidence/approval, read-only reports and local validation.
-
-- [Multi-capture channel estimation](channel-estimation-collections.md): complex averaging, delay math, ownership and validation.
-
-- [Persistent checkout-root environment](project-environment.md) · [Common commands](common-command.md)
+The former [commands page](commands.md), [spectrum math page](spectrum-power.md)
+and [rebranding page](rebranding.md) forward to their authoritative owners.
+The [history index](../history/README.md) explains dated findings and protected
+records. Preserve old URLs/anchors when consolidating a guide.

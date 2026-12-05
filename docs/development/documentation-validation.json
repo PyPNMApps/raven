@@ -1,0 +1,4258 @@
+{
+  "task": "DOCS-01",
+  "date": "2026-12-04",
+  "status": "Local documentation acceptance passed; authorized helper commit verified in Git handoff",
+  "baseline": "936fdc3b4c0df85e26dce0a531252de513163195",
+  "inventory": [
+    {
+      "original_path": "docs/README.md",
+      "proposed_path": "docs/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "8cf41ca12ebc97e9e2fd12e7c546038bb46276472fb1012ce87e5132fe62610c",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/README.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/README.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "../README.md"
+        },
+        {
+          "path": "docs/development/ci.md",
+          "target": "../README.md"
+        },
+        {
+          "path": "docs/development/engineering-reports.md",
+          "target": "../README.md"
+        },
+        {
+          "path": "docs/development/qam-resources.md",
+          "target": "../README.md"
+        },
+        {
+          "path": "docs/ui/ai-assistance.md",
+          "target": "../README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/cli/examples/README.md",
+      "proposed_path": "docs/cli/examples/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "a64cea7387cce936621ac471ee5ef3d026cc997063f096d9f19eb5c4c156b510",
+      "inbound_references": [
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/cli/examples/channel-estimate.json",
+      "proposed_path": "docs/cli/examples/channel-estimate.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "f6542b2d1a41904e742f8660e68b53340468d7499cb6857ae4d7cd0f78480f82",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "channel-estimate.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/channel-estimate.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/cmts-upstream-rxmer.json",
+      "proposed_path": "docs/cli/examples/cmts-upstream-rxmer.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "0a8dc3600989ba8a7e4db8fe4d065d285101f999c7d0832571b99a6f4c62ff9a",
+      "inbound_references": [
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/cmts-upstream-rxmer.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/constellation.json",
+      "proposed_path": "docs/cli/examples/constellation.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "9ec9534470e5a2cfb59d5e2aa2324ccc9508b7d534ee5ac66f45df8d3b9eae5c",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "constellation.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/constellation.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/constellation.json"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../cli/examples/constellation.json"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../cli/examples/constellation.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/fec-summary.json",
+      "proposed_path": "docs/cli/examples/fec-summary.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "970595a9de980ea5592a022dbc1cb6fd023505a1fc062bc9c80e68b4a70d5c7a",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "fec-summary.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/fec-summary.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/histogram.json",
+      "proposed_path": "docs/cli/examples/histogram.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "f13b01fc86d1420805152ed55ebd3b6dc54d22b24c08ca5c642d012737aabdd3",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "histogram.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/histogram.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/latency-synthetic.hex",
+      "proposed_path": "docs/cli/examples/latency-synthetic.hex",
+      "responsibility": "Technical reference / synthetic vector",
+      "original_sha256": "6013c87e854dd33f5aad49f32ba175179c00301ad98647d72e19b743320d7b3f",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "latency-synthetic.hex"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/latency-synthetic.json",
+      "proposed_path": "docs/cli/examples/latency-synthetic.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "97b682a89c357c0ac23ca0f4b9512b6de3901cfcbbc225b325edf45a31f2daa2",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "latency-synthetic.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/latency-synthetic.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/modulation-profile.json",
+      "proposed_path": "docs/cli/examples/modulation-profile.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "3ffcff04f7a720b5941d9950883062930170c54f2516539b14238e1869f21f3e",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "modulation-profile.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/modulation-profile.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/modulation-profile.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/pre-eq-comparison-synthetic.json",
+      "proposed_path": "docs/cli/examples/pre-eq-comparison-synthetic.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "abcf0d50337eb0ce9613f28e20892b14c524b0252e265d95dd6f661804f2669a",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "pre-eq-comparison-synthetic.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/pre-eq-comparison-synthetic.json"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../../../cli/examples/pre-eq-comparison-synthetic.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/pre-eq-original-synthetic.hex",
+      "proposed_path": "docs/cli/examples/pre-eq-original-synthetic.hex",
+      "responsibility": "Technical reference / synthetic vector",
+      "original_sha256": "4a22728c5a6103bbc021dfbd31d5e9d743482e6453c67e68498ff89f41ea57d4",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "pre-eq-original-synthetic.hex"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/pre-eq-update-synthetic.hex",
+      "proposed_path": "docs/cli/examples/pre-eq-update-synthetic.hex",
+      "responsibility": "Technical reference / synthetic vector",
+      "original_sha256": "3799f39d23918c48980699f66aed47700530585092643920ef03cc7cb6a49ff9",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "pre-eq-update-synthetic.hex"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/rxmer-bit-loading.json",
+      "proposed_path": "docs/cli/examples/rxmer-bit-loading.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "efd6de95334831092da2b54ceb55fe1e9d0aab2e8a73779d9fbd1fca2cdc3a56",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "rxmer-bit-loading.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/rxmer-bit-loading.json"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../cli/examples/rxmer-bit-loading.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/rxmer.json",
+      "proposed_path": "docs/cli/examples/rxmer.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "372138157a91c6eddb7f36b3d071ca68e72b2a2a07708443acfa71ca99884f75",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "rxmer.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/rxmer.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/spectrum.json",
+      "proposed_path": "docs/cli/examples/spectrum.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "15049fe00aae0813631aebe330750dfa7d3aea2df03554e7faf014026eb7261d",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "spectrum.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/spectrum.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/symbol-header-synthetic.hex",
+      "proposed_path": "docs/cli/examples/symbol-header-synthetic.hex",
+      "responsibility": "Technical reference / synthetic vector",
+      "original_sha256": "0547892c3c7c66742851e0afa914f0e5fe32396deb9b0f288c659420f74f56d3",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "symbol-header-synthetic.hex"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/symbol-header-synthetic.json",
+      "proposed_path": "docs/cli/examples/symbol-header-synthetic.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "dd039f664cca093943f9df2e2b67fef0fc8c0f4b29f254bd17a8dc8feb4189b4",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "symbol-header-synthetic.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/symbol-header-synthetic.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/upstream-pre-eq-last.json",
+      "proposed_path": "docs/cli/examples/upstream-pre-eq-last.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "cabe42eee289d82b6df4abbe52ae241aa5818cf05738179c8ff6bd7ae9abfbf4",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "upstream-pre-eq-last.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/upstream-pre-eq-last.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/upstream-pre-eq-last.json"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../cli/examples/upstream-pre-eq-last.json"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+          "target": "../../../cli/examples/upstream-pre-eq-last.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/examples/upstream-pre-eq.json",
+      "proposed_path": "docs/cli/examples/upstream-pre-eq.json",
+      "responsibility": "Technical reference / decoded example",
+      "original_sha256": "489137f70952bfdf078f76684365abe6202c8c05641ce87b22ea28e82f19a7f3",
+      "inbound_references": [
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "upstream-pre-eq.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/upstream-pre-eq.json"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "examples/upstream-pre-eq.json"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../cli/examples/upstream-pre-eq.json"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../../../cli/examples/upstream-pre-eq.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/cli/usage.md",
+      "proposed_path": "docs/cli/usage.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "1e2f2e95afb0082ceed379e768d20aeb0132fb8d2a0dc593e4d20dedc674c917",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/cli/usage.md"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/cli/usage.md#json-examples-by-file-type"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/cli/usage.md#json-examples-by-file-type"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "cli/usage.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "cli/usage.md#json-examples-by-file-type"
+        },
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "../usage.md#json-examples-by-file-type"
+        },
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "../usage.md#rxmer-bit-loading-analysis"
+        },
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "../usage.md#pre-eq-precheck-and-correction-comparison"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "../cli/usage.md"
+        },
+        {
+          "path": "docs/development/rust.md",
+          "target": "../cli/usage.md#pre-eq-precheck-and-correction-comparison"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "../cli/usage.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../cli/usage.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/api.md",
+          "target": "../../cli/usage.md"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../cli/usage.md#json-examples-by-file-type"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../cli/usage.md"
+        },
+        {
+          "path": "docs/ui/measurements/rxmer/README.md",
+          "target": "../../../cli/usage.md#rxmer-bit-loading-analysis"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../../../cli/usage.md#pre-eq-precheck-and-correction-comparison"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/README.md",
+      "proposed_path": "docs/development/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/development/README.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/README.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/README.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/README.md"
+        },
+        {
+          "path": "docs/development/ai-assistance.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/api-contract.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/channel-estimation-collections.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/commands.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/maintenance.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/ofdm-profile-performance.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/screenshots.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/README.md"
+        },
+        {
+          "path": "skills/README.md",
+          "target": "../docs/development/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/ai-assistance.md",
+      "proposed_path": "docs/development/ai-assistance.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "61a48fcf5cfabcdb8f6d95fd7c23f3655e56924996d2099cd5047f36bfdd2612",
+      "inbound_references": [
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/ai-assistance.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/ai-assistance.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/ai-assistance.md#chatgpt-browser-sign-in-architecture"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/ai-assistance.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "ai-assistance.md"
+        },
+        {
+          "path": "docs/development/ai-prepared-prompts.md",
+          "target": "ai-assistance.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "ai-assistance.md"
+        },
+        {
+          "path": "docs/development/screenshots.md",
+          "target": "ai-assistance.md#offline-native-preview-capture"
+        },
+        {
+          "path": "docs/ui/ai-assistance.md",
+          "target": "../development/ai-assistance.md#sign-in-model-catalogs-and-diagnostics"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/ai-prepared-prompts.md",
+      "proposed_path": "docs/development/ai-prepared-prompts.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "f0eead96e61eab535f310a0b08546ed437a71dc8d2d486f0aec710f9a78ab096",
+      "inbound_references": [
+        {
+          "path": "docs/development/ai-assistance.md",
+          "target": "ai-prepared-prompts.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/api-contract.md",
+      "proposed_path": "docs/development/api-contract.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "2c550b2b1d5f8ae3300c5b267c1240d21fd7e17f1c82d56fc1c30f27d482036b",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "development/api-contract.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "api-contract.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/arc-validation.json",
+      "proposed_path": "docs/development/arc-validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "ccd16bea61eec520c33bbc2254d7d4982813faee7de81724e905bc3078c055ed",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/arc-validation.json"
+        },
+        {
+          "path": "docs/development/arc.md",
+          "target": "arc-validation.json"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/arc.md",
+      "proposed_path": "docs/development/arc.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "445fcb16116b484123f879f36bd92e4e715b1d303bfc0bb52d47a4cf6225083a",
+      "inbound_references": [
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/arc.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/arc.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/arc.md"
+        },
+        {
+          "path": "development/requirements.md",
+          "target": "../docs/development/arc.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "arc.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "arc.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "arc.md"
+        },
+        {
+          "path": "skills/pnm-viewer-development/SKILL.md",
+          "target": "../../docs/development/arc.md"
+        },
+        {
+          "path": "skills/raven-release/SKILL.md",
+          "target": "../../docs/development/arc.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/channel-estimation-collections.md",
+      "proposed_path": "docs/development/channel-estimation-collections.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "a940f1851e1bc395d91389551e27c5def1a5ef3ee107655676274e9c93b50cd3",
+      "inbound_references": [
+        {
+          "path": "docs/development/README.md",
+          "target": "channel-estimation-collections.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "channel-estimation-collections.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/ci.md",
+      "proposed_path": "docs/development/ci.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "35a320b9baa223fdba36245b1ec9cec389623580d4af890dba6b62dcd88dd2e1",
+      "inbound_references": [
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/ci.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/ci.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/ci.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/ci.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "ci.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "ci.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "ci.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "ci.md#recurring-failure-audit"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "ci.md#recurring-failure-audit"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "ci.md#tags"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "ci.md#partial-releases-after-a-platform-failure"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "../development/ci.md"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "../development/ci.md#partial-releases-after-a-platform-failure"
+        },
+        {
+          "path": "docs/release/ubuntu-deb-testing.md",
+          "target": "../development/ci.md#automatic-multi-os-releases"
+        },
+        {
+          "path": "docs/release/ubuntu-deb-testing.md",
+          "target": "../development/ci.md"
+        },
+        {
+          "path": "docs/release/versioning.md",
+          "target": "../development/ci.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/commands.md",
+      "proposed_path": "docs/development/commands.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/commands.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/common-command-validation.json",
+      "proposed_path": "docs/development/common-command-validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "dadd571728436c56280cab7568fe9b2e047ba282c5ec857eccec3cb2a5a53c22",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/common-command-validation.json"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/common-command-validation.json"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/common-command.md",
+      "proposed_path": "docs/development/common-command.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/development/common-command.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/common-command.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/common-command.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/common-command.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/common-command.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "common-command.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "common-command.md"
+        },
+        {
+          "path": "docs/development/commands.md",
+          "target": "common-command.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/disk-cleanup-validation.json",
+      "proposed_path": "docs/development/disk-cleanup-validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "d760c118d4740a90d8fa47a64c60f6634c09cc27fcc0348973c112ada9a43ffc",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/disk-cleanup-validation.json"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/disk-cleanup-validation.json"
+        },
+        {
+          "path": "docs/development/disk-cleanup.md",
+          "target": "disk-cleanup-validation.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/disk-cleanup.md",
+      "proposed_path": "docs/development/disk-cleanup.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "b5bdba479d7aae1739ccb058482441e63a2d0afd701a3cd364c96a67f3667545",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/disk-cleanup.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/disk-cleanup.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "disk-cleanup.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "disk-cleanup.md"
+        },
+        {
+          "path": "docs/development/maintenance.md",
+          "target": "disk-cleanup.md"
+        },
+        {
+          "path": "skills/disk-cleanup/SKILL.md",
+          "target": "../../docs/development/disk-cleanup.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/engineering-reports.md",
+      "proposed_path": "docs/development/engineering-reports.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "94b789583948bb559dae3923451ffb60abc0f0ee815de0d736761a224a217620",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "development/engineering-reports.md"
+        },
+        {
+          "path": "docs/development/ai-assistance.md",
+          "target": "engineering-reports.md"
+        },
+        {
+          "path": "docs/development/ai-prepared-prompts.md",
+          "target": "engineering-reports.md#analysis-coverage-and-lifecycles"
+        },
+        {
+          "path": "docs/ui/engineering-reports.md",
+          "target": "../development/engineering-reports.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/git.md",
+      "proposed_path": "docs/development/git.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "f8aa904909b04d9ca1969b8c04f79de04f4f1b666650c941e748cd10c329e262",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/git.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/git.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/git.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "git.md"
+        },
+        {
+          "path": "docs/development/ci.md",
+          "target": "git.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "git.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "git.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/maintenance.md",
+      "proposed_path": "docs/development/maintenance.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "37d020cc279f719e47da584fbc885000a9b11a4e113bccdb5aa0777d0dd6243c",
+      "inbound_references": [
+        {
+          "path": "docs/development/README.md",
+          "target": "maintenance.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "maintenance.md"
+        },
+        {
+          "path": "docs/development/disk-cleanup.md",
+          "target": "maintenance.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/maintenance.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/README.md",
+      "proposed_path": "docs/development/merlin-downstream-review/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "914899981821f0aa14bde85b9367a962fa13f189c97842bc09a82d37d15f9d4e",
+      "inbound_references": [
+        {
+          "path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/merlin-api-change-proposal.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/development/merlin-v0.6.0/README.md",
+          "target": "../merlin-downstream-review/README.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+      "proposed_path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "be82242ab27610e6f0dfa615b73f9f123a5764eadba4311cf7abf62fb8c2fe8e",
+      "inbound_references": [
+        {
+          "path": "docs/development/merlin-downstream-review/README.md",
+          "target": "compatibility-matrix.md"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/merlin-api-change-proposal.md",
+          "target": "compatibility-matrix.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/merlin-api-change-proposal.md",
+      "proposed_path": "docs/development/merlin-downstream-review/merlin-api-change-proposal.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "da4fda748622e6eec3bbc083ff5646f3b376ca2371e4d86566831a0b39964240",
+      "inbound_references": [
+        {
+          "path": "docs/development/merlin-downstream-review/README.md",
+          "target": "merlin-api-change-proposal.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/migration-validation.md",
+      "proposed_path": "docs/development/merlin-downstream-review/migration-validation.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "c04053648d9cf27bd340a2d88a32eee7c6682c87f8c5dbc8970d856205ee2763",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-downstream-review/migration-validation.md"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/README.md",
+          "target": "migration-validation.md"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+          "target": "migration-validation.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/outcomes.json",
+      "proposed_path": "docs/development/merlin-downstream-review/outcomes.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "7b79463c207b57d47ed0df5f4c301baafc71c73ca6375d0906f16921b8a091dc",
+      "inbound_references": [
+        {
+          "path": "docs/development/merlin-downstream-review/README.md",
+          "target": "outcomes.json"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+          "target": "outcomes.json"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/merlin-api-change-proposal.md",
+          "target": "outcomes.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/probe.rs",
+      "proposed_path": "docs/development/merlin-downstream-review/probe.rs",
+      "responsibility": "Historical validation probe",
+      "original_sha256": "dcf3182291d5949feeb163ba451099acac064f2d5b6b972b328882babfb112b6",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-downstream-review/probe.rs"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+          "target": "probe.rs"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/migration-validation.md",
+          "target": "probe.rs"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/run_probe.py",
+      "proposed_path": "docs/development/merlin-downstream-review/run_probe.py",
+      "responsibility": "Historical validation probe",
+      "original_sha256": "e3dfcd2d40df1ff2512187ec14c06d263a2ad77722b84a61aac10a1ac5c37f45",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-downstream-review/run_probe.py"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-downstream-review/validation.json",
+      "proposed_path": "docs/development/merlin-downstream-review/validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "9b8440176f05cae99ad0ca4d02b11a6d2b018558a1088c2368ed6c6cc9e42553",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-downstream-review/validation.json"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/README.md",
+          "target": "validation.json"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/README.md",
+          "target": "validation.json"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/compatibility-matrix.md",
+          "target": "validation.json"
+        },
+        {
+          "path": "docs/development/merlin-downstream-review/merlin-api-change-proposal.md",
+          "target": "validation.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-fec.md",
+      "proposed_path": "docs/development/merlin-fec.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "77d257f214d2a89cb2583a772b2add23858e50f21abd8b91388480c23d8eef5a",
+      "inbound_references": [
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/merlin-fec.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-fec.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "merlin-fec.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/merlin-fec.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/merlin-v0.6.0/README.md",
+      "proposed_path": "docs/development/merlin-v0.6.0/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+      "inbound_references": [
+        {
+          "path": "docs/development/merlin-fec.md",
+          "target": "merlin-v0.6.0/README.md"
+        },
+        {
+          "path": "docs/development/merlin-fec.md",
+          "target": "merlin-v0.6.0/README.md"
+        },
+        {
+          "path": "docs/development/ofdm-profile-performance.md",
+          "target": "merlin-v0.6.0/README.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-v0.6.0/integration-validation.json",
+      "proposed_path": "docs/development/merlin-v0.6.0/integration-validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "79ea2fa68e3d6e99060ca8b3ca637d30cc6eb1ce747ad212592fb477fa58cb3b",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-v0.6.0/integration-validation.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md",
+      "proposed_path": "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md"
+        },
+        {
+          "path": "docs/development/merlin-v0.6.0/README.md",
+          "target": "merlin-follow-up-prompt.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-v0.6.0/outcomes.json",
+      "proposed_path": "docs/development/merlin-v0.6.0/outcomes.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+      "inbound_references": [
+        {
+          "path": "docs/development/merlin-v0.6.0/README.md",
+          "target": "outcomes.json"
+        },
+        {
+          "path": "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md",
+          "target": "outcomes.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/merlin-v0.6.0/validation.json",
+      "proposed_path": "docs/development/merlin-v0.6.0/validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "f79b9d33544541ad732785476f68b1347910bb233e9dd6746463ad6d61f00f61",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/merlin-v0.6.0/validation.json"
+        },
+        {
+          "path": "docs/development/merlin-v0.6.0/README.md",
+          "target": "validation.json"
+        },
+        {
+          "path": "docs/development/validation-performance-plan.md",
+          "target": "merlin-v0.6.0/validation.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/ofdm-profile-performance.md",
+      "proposed_path": "docs/development/ofdm-profile-performance.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "8b4f6cf77f5284ea14bdd938f22f56de9959e8d57ca866f697fc4fad2f505dd3",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/ofdm-profile-performance.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "ofdm-profile-performance.md"
+        },
+        {
+          "path": "docs/development/merlin-fec.md",
+          "target": "ofdm-profile-performance.md"
+        },
+        {
+          "path": "docs/development/merlin-fec.md",
+          "target": "ofdm-profile-performance.md"
+        },
+        {
+          "path": "docs/development/screenshots.md",
+          "target": "ofdm-profile-performance.md#validation"
+        },
+        {
+          "path": "docs/ui/measurements/ofdm-profile-performance/README.md",
+          "target": "../../../development/ofdm-profile-performance.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/project-environment-validation.json",
+      "proposed_path": "docs/development/project-environment-validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "3fd234039873597369181c1e5c49c9a0b3e1f11ff396e8f2f1f105cedd92baba",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/project-environment-validation.json"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/project-environment-validation.json"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/project-environment-validation.json"
+        },
+        {
+          "path": "docs/development/project-environment.md",
+          "target": "project-environment-validation.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/development/project-environment.md",
+      "proposed_path": "docs/development/project-environment.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "63a42ad08000a1824edc7859958d8c4742658fb881d503b6fe839bc07a320484",
+      "inbound_references": [
+        {
+          "path": "AGENTS.md",
+          "target": "docs/development/project-environment.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/project-environment.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "project-environment.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "project-environment.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/project-environment.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/qam-resources.md",
+      "proposed_path": "docs/development/qam-resources.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "47231662d1b8948f3b766e0f563cb585a3b1f3158f810697d103d04e783088d7",
+      "inbound_references": [
+        {
+          "path": "crates/core/resources/qam-table/README.md",
+          "target": "../../../../docs/development/qam-resources.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/qam-resources.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "qam-resources.md"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "qam-resources.md"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "qam-resources.md#decision-directed-mer-overlay"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../development/qam-resources.md"
+        },
+        {
+          "path": "docs/ui/measurements/constellation/README.md",
+          "target": "../../../development/qam-resources.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/qt-measurements.md",
+      "proposed_path": "docs/development/qt-measurements.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "1f89a532e903a26f6d6bb009e0a1e214c3ad400a5b61edfd61e8c6252ca988c8",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "development/qt-measurements.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "qt-measurements.md"
+        },
+        {
+          "path": "docs/development/api-contract.md",
+          "target": "qt-measurements.md"
+        },
+        {
+          "path": "docs/development/api-contract.md",
+          "target": "qt-measurements.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "qt-measurements.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "qt-measurements.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/qt.md",
+      "proposed_path": "docs/development/qt.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "2a5b373ad97161f9f0f262e7077f76770bf86013b799daf2a4c6b0c41c3e3f3a",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/development/qt.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/qt.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/qt.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "qt.md"
+        },
+        {
+          "path": "docs/development/ci.md",
+          "target": "qt.md#qml-reports-and-isolated-checks"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "qt.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "qt.md#no-display-connection"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "qt.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "../development/qt.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/qt.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/qt.md#linux-development"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../development/qt.md#windows-and-macos"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../development/qt.md#linux-development"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../development/qt.md#no-display-connection"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../development/qt.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/rebranding.md",
+      "proposed_path": "docs/history/raven-rebranding.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "e19f0509131933054094706b945ad650c3a3138696b3ff278c0c7d6428928cb0",
+      "inbound_references": [
+        {
+          "path": "docs/development/README.md",
+          "target": "rebranding.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "../development/rebranding.md#first-migration-from-pnm-viewer-toolkit"
+        },
+        {
+          "path": "skills/pnm-viewer-development/SKILL.md",
+          "target": "../../docs/development/rebranding.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/releasing.md",
+      "proposed_path": "docs/development/releasing.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "cd3a6d8fa613ff5cd53dc503e834432112b3cd98a4c6bab11d3ccf4ec9db1b50",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/development/releasing.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/releasing.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/releasing.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/releasing.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "releasing.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "releasing.md#failure-and-recovery"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "releasing.md"
+        },
+        {
+          "path": "docs/development/git.md",
+          "target": "releasing.md"
+        },
+        {
+          "path": "docs/release/maturity.md",
+          "target": "../development/releasing.md"
+        },
+        {
+          "path": "docs/release/ubuntu-deb-testing.md",
+          "target": "../development/releasing.md"
+        },
+        {
+          "path": "docs/release/versioning.md",
+          "target": "../development/releasing.md"
+        },
+        {
+          "path": "docs/release/versioning.md",
+          "target": "../development/releasing.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/rust.md",
+      "proposed_path": "docs/development/rust.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "70b32e302ae231a18aba8801b99b35f8eca5cf9a3b81e990ede3bb772f590a3b",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/development/rust.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/development/rust.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/rust.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/rust.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "rust.md"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../development/rust.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/screenshots.md",
+      "proposed_path": "docs/development/screenshots.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "73c1a5d64337d41e3193421170a4ecf55f99b50eebf1480de110fe266b10ba2c",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/screenshots.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "development/screenshots.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "screenshots.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "screenshots.md"
+        },
+        {
+          "path": "docs/images/README.md",
+          "target": "../development/screenshots.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/spectrum-power.md",
+      "proposed_path": "docs/reference/spectrum-power.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "development/spectrum-power.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "spectrum-power.md"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "spectrum-power.md"
+        },
+        {
+          "path": "docs/reference/spectrum-collections.md",
+          "target": "../development/spectrum-power.md"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/README.md",
+          "target": "../../../development/spectrum-power.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/validation-performance-plan.md",
+      "proposed_path": "docs/development/validation-performance-plan.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "5a1066b47a8a36e7012e431bcef3c4dcf3157f7125dce420814b6b55f4075183",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/validation-performance-plan.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/development/validation-performance-validation.json",
+      "proposed_path": "docs/development/validation-performance-validation.json",
+      "responsibility": "Validation evidence / outcomes",
+      "original_sha256": "75f6cb51817cb807989e049fc08edb556032352c0638282af49428ea0238a837",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/development/validation-performance-validation.json"
+        },
+        {
+          "path": "docs/development/validation-performance-plan.md",
+          "target": "validation-performance-validation.json"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/history/bootstrap-review.md",
+      "proposed_path": "docs/history/bootstrap-review.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "b4d1c4b025a34c15556ac54b4f2305386e388e30b9a2c35086c468340edcefa5",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "history/bootstrap-review.md"
+        },
+        {
+          "path": "docs/history/source-review.md",
+          "target": "bootstrap-review.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/history/source-review.md",
+      "proposed_path": "docs/history/source-review.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "c9aef6249662a3649911bfad1c5dbbcc4d452d0630de0777a14df92fe74a1fd5",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "history/source-review.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/README.md",
+      "proposed_path": "docs/images/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "70d8de9623790e8a5a87cd0a529d7898f82066aa5958460b1fcfa58f893e6493",
+      "inbound_references": [
+        {
+          "path": "docs/development/rebranding.md",
+          "target": "../images/README.md"
+        },
+        {
+          "path": "packaging/README.md",
+          "target": "../docs/images/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/images/raven-favicon-dark.ico",
+      "proposed_path": "docs/images/raven-favicon-dark.ico",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "3e552b28ac7bd93bf6b5af9cdffac14eddc140db2ab7589b17a35f0811b4bccf",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-favicon-light.ico",
+      "proposed_path": "docs/images/raven-favicon-light.ico",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "3e552b28ac7bd93bf6b5af9cdffac14eddc140db2ab7589b17a35f0811b4bccf",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-icon-dark.png",
+      "proposed_path": "docs/images/raven-icon-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "48a52a1ebe80bbd9293d3ccd59627f5831e40d6e8ef6ace4b5d5f3ddc9a75e7e",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-icon-light.png",
+      "proposed_path": "docs/images/raven-icon-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "48a52a1ebe80bbd9293d3ccd59627f5831e40d6e8ef6ace4b5d5f3ddc9a75e7e",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-icon-source.png",
+      "proposed_path": "docs/images/raven-icon-source.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "87c5999af38e1b08beb57df1d9b44b54a3a8ba6d1c57429cbe2548d361c35d96",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-logo-dark.png",
+      "proposed_path": "docs/images/raven-logo-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "90594b2f0bf89e132c663fe7803b2a541941dbc44972209de28a229d693aabf1",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-logo-light-white.png",
+      "proposed_path": "docs/images/raven-logo-light-white.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "2861332812311d53a8558d35bc65c5cfb64583cdb353f666a04bc1718fafe0c0",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/images/raven-logo-light.png",
+      "proposed_path": "docs/images/raven-logo-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "b2e3a3adcbdcce2e2c8b61b0bd93206b61a44f7761c3ce41cdf0f066df7891cd",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/install/README.md",
+      "proposed_path": "docs/install/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "dd438ffa31d2b0bf7d2f1350a8ff21e05fbf2d43a2afcb73d352cd8e4e385f42",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/install/README.md"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/install/README.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "install/README.md"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../install/README.md"
+        },
+        {
+          "path": "docs/install/macos.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/install/ubuntu.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/install/windows.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../install/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/install/development.md",
+      "proposed_path": "docs/install/development.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "e5b14431161a91d15377ecf70c9511faafdea3ad15cd74e524c0dc406d5764b7",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/install/development.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/install/development.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "install/development.md"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "../install/development.md"
+        },
+        {
+          "path": "docs/development/common-command.md",
+          "target": "../install/development.md"
+        },
+        {
+          "path": "docs/development/maintenance.md",
+          "target": "../install/development.md"
+        },
+        {
+          "path": "docs/development/merlin-fec.md",
+          "target": "../install/development.md#locked-rust-dependency-sources"
+        },
+        {
+          "path": "docs/development/rust.md",
+          "target": "../install/development.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "development.md"
+        },
+        {
+          "path": "docs/install/source.md",
+          "target": "development.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../install/development.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/install/macos.md",
+      "proposed_path": "docs/install/macos.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "a1903ebd1b36333530cdd2c4ad072982b5e5eedb225fdb57a00c1a6d4e70b00b",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "install/macos.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "macos.md"
+        },
+        {
+          "path": "docs/install/ubuntu.md",
+          "target": "macos.md"
+        },
+        {
+          "path": "docs/install/windows.md",
+          "target": "macos.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../install/macos.md#update-and-uninstall"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/install/source.md",
+      "proposed_path": "docs/install/source.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "0c16cf948aee62e4618cb45e9ad595e78e581c2713117c169e2564b7a908066b",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/install/source.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "install/source.md"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../install/source.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "source.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "source.md"
+        },
+        {
+          "path": "docs/install/macos.md",
+          "target": "source.md"
+        },
+        {
+          "path": "docs/install/windows.md",
+          "target": "source.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/install/ubuntu.md",
+      "proposed_path": "docs/install/ubuntu.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "e74087cd65410f8f4a446e25eb909bc945514dee428cb3561c4cc649ecd562e4",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "install/ubuntu.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "ubuntu.md"
+        },
+        {
+          "path": "docs/install/macos.md",
+          "target": "ubuntu.md"
+        },
+        {
+          "path": "docs/install/windows.md",
+          "target": "ubuntu.md"
+        },
+        {
+          "path": "docs/release/ubuntu-deb-testing.md",
+          "target": "../install/ubuntu.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../install/ubuntu.md#uninstall"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/install/windows.md",
+      "proposed_path": "docs/install/windows.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "2d2fc2a3661f212c26f6210caf356a1f17735ba99efa793d33dd6f70a87883b7",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "install/windows.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "windows.md"
+        },
+        {
+          "path": "docs/install/macos.md",
+          "target": "windows.md"
+        },
+        {
+          "path": "docs/install/ubuntu.md",
+          "target": "windows.md"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "../install/windows.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../install/windows.md#uninstall"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/reference/ai/evidence-v1.schema.json",
+      "proposed_path": "docs/reference/ai/evidence-v1.schema.json",
+      "responsibility": "Technical reference / versioned schema",
+      "original_sha256": "c5730efc1a80125f75a03465212467743e4b9c155b09183b6378e5a43d7293ec",
+      "inbound_references": [
+        {
+          "path": "docs/development/ai-assistance.md",
+          "target": "../reference/ai/evidence-v1.schema.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/reference/ai/response-v1.schema.json",
+      "proposed_path": "docs/reference/ai/response-v1.schema.json",
+      "responsibility": "Technical reference / versioned schema",
+      "original_sha256": "fa88db5c8349b82a08486ccb98a25094f2227e3ea2516c2a59e6de51f9d861b3",
+      "inbound_references": [
+        {
+          "path": "docs/development/ai-assistance.md",
+          "target": "../reference/ai/response-v1.schema.json"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/reference/cmts-upstream-rxmer/api.md",
+      "proposed_path": "docs/reference/cmts-upstream-rxmer/api.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "eae25cdc2285f29bacdfbb3dc9d2c2e489a4864f74b2af79a805ca61b9f51c71",
+      "inbound_references": [
+        {
+          "path": "bindings/python/README.md",
+          "target": "../../docs/reference/cmts-upstream-rxmer/api.md#errors-and-limits"
+        },
+        {
+          "path": "crates/core/examples/README.md",
+          "target": "../../../docs/reference/cmts-upstream-rxmer/api.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "reference/cmts-upstream-rxmer/api.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/format.md",
+          "target": "api.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/validation.md",
+          "target": "api.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/reference/cmts-upstream-rxmer/format.md",
+      "proposed_path": "docs/reference/cmts-upstream-rxmer/format.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "08bcf398aff8076f3a683f048f235ef4f3dafb5baf80686492f54503538f3d57",
+      "inbound_references": [
+        {
+          "path": "bindings/python/README.md",
+          "target": "../../docs/reference/cmts-upstream-rxmer/format.md"
+        },
+        {
+          "path": "crates/core/examples/README.md",
+          "target": "../../../docs/reference/cmts-upstream-rxmer/format.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "reference/cmts-upstream-rxmer/format.md"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../reference/cmts-upstream-rxmer/format.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/api.md",
+          "target": "format.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/validation.md",
+          "target": "format.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/validation.md",
+          "target": "format.md"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "cmts-upstream-rxmer/format.md"
+        },
+        {
+          "path": "docs/ui/measurements/cmts-upstream-rxmer/README.md",
+          "target": "../../../reference/cmts-upstream-rxmer/format.md"
+        },
+        {
+          "path": "tests/fixtures/synthetic/cmts-upstream-rxmer/README.md",
+          "target": "../../../../docs/reference/cmts-upstream-rxmer/format.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/reference/cmts-upstream-rxmer/validation.md",
+      "proposed_path": "docs/reference/cmts-upstream-rxmer/validation.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "cff38e0a049bee3a573db5a7e3d906013c6978bd66723c00e71df10c6dd26010",
+      "inbound_references": [
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/format.md",
+          "target": "validation.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/reference/formats.md",
+      "proposed_path": "docs/reference/formats.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "29bc6402fa983987c84a974dd7dfc265f061e060346e77433b759b016f6de9f4",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/reference/formats.md"
+        },
+        {
+          "path": "crates/core/examples/README.md",
+          "target": "../../../docs/reference/formats.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/reference/formats.md"
+        },
+        {
+          "path": "development/requirements.md",
+          "target": "../docs/reference/formats.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "reference/formats.md"
+        },
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "../../reference/formats.md#per-profile-ideal-capacity-analysis"
+        },
+        {
+          "path": "docs/cli/examples/README.md",
+          "target": "../../reference/formats.md#estimated-constellation-mer"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../reference/formats.md"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../reference/formats.md#modulation-profile-json-assignments"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../reference/formats.md#per-profile-ideal-capacity-analysis"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../reference/formats.md#constellation-display-reference-analysis"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../reference/formats.md#upstream-pre-equalization-analysis"
+        },
+        {
+          "path": "docs/development/qam-resources.md",
+          "target": "../reference/formats.md#constellation-display-reference-analysis"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "../reference/formats.md#per-profile-ideal-capacity-analysis"
+        },
+        {
+          "path": "docs/development/rust.md",
+          "target": "../reference/formats.md"
+        },
+        {
+          "path": "docs/development/rust.md",
+          "target": "../reference/formats.md#per-profile-ideal-capacity-analysis"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "../reference/formats.md"
+        },
+        {
+          "path": "docs/ui/measurements/constellation/README.md",
+          "target": "../../../reference/formats.md#estimated-constellation-mer"
+        },
+        {
+          "path": "docs/ui/measurements/modulation-profile/README.md",
+          "target": "../../../reference/formats.md#modulation-profile-json-assignments"
+        },
+        {
+          "path": "docs/ui/measurements/modulation-profile/README.md",
+          "target": "../../../reference/formats.md#per-profile-ideal-capacity-analysis"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+          "target": "../../../reference/formats.md#upstream-pre-equalization-analysis"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../../../reference/formats.md#upstream-pre-equalization-analysis"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/reference/rxmer-min-avg-max.md",
+      "proposed_path": "docs/reference/rxmer-min-avg-max.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "8ba1e32c590d3b7b9ff157ffc50c0025987fb1e5b4340272762fcac727422065",
+      "inbound_references": [
+        {
+          "path": "docs/development/rust.md",
+          "target": "../reference/rxmer-min-avg-max.md"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "rxmer-min-avg-max.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/reference/spectrum-collections.md",
+      "proposed_path": "docs/reference/spectrum-collections.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "fc785cb08e40773d16d73d341ea3f3d8adb9101fd155bf640672d377d5f0bd09",
+      "inbound_references": [
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/collections.md",
+          "target": "../../../reference/spectrum-collections.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/release/maturity.md",
+      "proposed_path": "docs/release/maturity.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "eb07dee57fd6444fd5552ee3ff100e560a373e33883a084c55e54a33e0b55d15",
+      "inbound_references": [
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/release/maturity.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/release/packaging.md",
+      "proposed_path": "docs/release/packaging.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "8ccbc2d4c2bbdbf31dcf98dd9826b762bc72da01d92fd74b6073e6ec6612209e",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/release/packaging.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/release/packaging.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "release/packaging.md"
+        },
+        {
+          "path": "docs/development/ci.md",
+          "target": "../release/packaging.md"
+        },
+        {
+          "path": "docs/development/ci.md",
+          "target": "../release/packaging.md"
+        },
+        {
+          "path": "docs/development/engineering-reports.md",
+          "target": "../release/packaging.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "../release/packaging.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "../release/packaging.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "../release/packaging.md#release-page"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "../release/packaging.md"
+        },
+        {
+          "path": "docs/release/ubuntu-deb-testing.md",
+          "target": "packaging.md"
+        },
+        {
+          "path": "skills/sw-qa-hygiene/SKILL.md",
+          "target": "../../docs/release/packaging.md"
+        },
+        {
+          "path": "tools/security/README.md",
+          "target": "../../docs/release/packaging.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/release/partial-notes.md",
+      "proposed_path": "docs/release/partial-notes.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "3b7397db00717f794b671deeedc3410604e4a11a33f37d9feaaab82484830aef",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/release/release-notes.md",
+      "proposed_path": "docs/release/release-notes.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "a3e39b3c73e168076b56045d01b2a59836e7b0718f51d66623b1d9568fe0d131",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "release/release-notes.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "../release/release-notes.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "../release/release-notes.md"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "release-notes.md"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/release/ubuntu-deb-notes.md",
+      "proposed_path": "docs/release/ubuntu-deb-notes.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "f96bf974b5c092d754284350651f6904efbaf1ce0cb990396e91f13dbe74e320",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/release/ubuntu-deb-testing.md",
+      "proposed_path": "docs/release/ubuntu-deb-testing.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "65726b830e567073384c3cd809b87c0a73cfe452921264dc01ac0df6c4a76d46",
+      "inbound_references": [
+        {
+          "path": "docs/README.md",
+          "target": "release/ubuntu-deb-testing.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "../release/ubuntu-deb-testing.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/release/versioning.md",
+      "proposed_path": "docs/release/versioning.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "fac3c5e4ccddf7b3a28f8279dd6d3b6109f33d13d89bea0200ed66bd59ec579c",
+      "inbound_references": [
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/release/versioning.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/release/versioning.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "release/versioning.md"
+        },
+        {
+          "path": "docs/development/git.md",
+          "target": "../release/versioning.md"
+        },
+        {
+          "path": "docs/development/releasing.md",
+          "target": "../release/versioning.md"
+        },
+        {
+          "path": "docs/release/maturity.md",
+          "target": "versioning.md"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "versioning.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/README.md",
+      "proposed_path": "docs/ui/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "2ef589ee60dfddb82fdc2e054c07206882a75b40874bfd650c8d4dfeeb8c3675",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/README.md#launch"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/ui/README.md"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/ui/README.md#workspaces"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/README.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/README.md#workspaces"
+        },
+        {
+          "path": "docs/development/README.md",
+          "target": "../ui/README.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "../ui/README.md"
+        },
+        {
+          "path": "docs/development/qt.md",
+          "target": "../ui/README.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "../ui/README.md"
+        },
+        {
+          "path": "docs/install/development.md",
+          "target": "../ui/README.md"
+        },
+        {
+          "path": "docs/ui/ai-assistance.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/ui/engineering-reports.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/ui/measurements/channel-estimation/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/constellation/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/fec-summary/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/histogram/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/modulation-profile/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/ofdm-profile-performance/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/rxmer/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/collections.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../../README.md"
+        },
+        {
+          "path": "docs/ui/settings.md",
+          "target": "README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/ai-assistance.md",
+      "proposed_path": "docs/ui/ai-assistance.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "e60803628d5d3ea24972b7aea949445356c15da538e7b88e93e068af46cecc7f",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/ai-assistance.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/ui/ai-assistance.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/ai-assistance.md"
+        },
+        {
+          "path": "docs/development/ai-assistance.md",
+          "target": "../ui/ai-assistance.md"
+        },
+        {
+          "path": "docs/development/ai-prepared-prompts.md",
+          "target": "../ui/ai-assistance.md"
+        },
+        {
+          "path": "docs/install/ubuntu.md",
+          "target": "../ui/ai-assistance.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "ai-assistance.md"
+        },
+        {
+          "path": "docs/ui/measurements/ofdm-profile-performance/README.md",
+          "target": "../../ai-assistance.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/engineering-reports.md",
+      "proposed_path": "docs/ui/engineering-reports.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "fe07685e6e10eded08b7bea9daa7053d9d59633f9f202133b7f6245746fea35e",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/engineering-reports.md"
+        },
+        {
+          "path": "development/checklist.md",
+          "target": "../docs/ui/engineering-reports.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/engineering-reports.md"
+        },
+        {
+          "path": "docs/development/engineering-reports.md",
+          "target": "../ui/engineering-reports.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "engineering-reports.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/examples.md",
+      "proposed_path": "docs/ui/examples.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "2429b8bd4f90f7ed8c481f786eb58d256d301e3d7d3c1d3f5d2376fdd519a349",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/examples.md#ofdm-profile-performance"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/examples.md"
+        },
+        {
+          "path": "docs/install/macos.md",
+          "target": "../ui/examples.md"
+        },
+        {
+          "path": "docs/install/ubuntu.md",
+          "target": "../ui/examples.md"
+        },
+        {
+          "path": "docs/install/windows.md",
+          "target": "../ui/examples.md"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "../ui/examples.md"
+        },
+        {
+          "path": "docs/release/packaging.md",
+          "target": "../ui/examples.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "examples.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "examples.md#ofdm-profile-performance"
+        },
+        {
+          "path": "docs/ui/measurements/channel-estimation/collections.md",
+          "target": "../../examples.md"
+        },
+        {
+          "path": "docs/ui/measurements/ofdm-profile-performance/README.md",
+          "target": "../../examples.md#ofdm-profile-performance"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/collections.md",
+          "target": "../../examples.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/images/about/about-dark.png",
+      "proposed_path": "docs/ui/images/about/about-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "8e8d93c29c8f723217aab37ba59aef0ed34b2d8bafcc336e2ad7034d51419068",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/about/about-light.png",
+      "proposed_path": "docs/ui/images/about/about-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "89c2cb966f9922e29a524a5b5dbf276751c60516e8897c77807140c7159b46a5",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ai-key-model-dark.png",
+      "proposed_path": "docs/ui/images/ai/ai-key-model-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "8530800e652952d441df708976e56045ecd09579a2e153faf8f686277499093f",
+      "inbound_references": [
+        {
+          "path": "docs/ui/ai-assistance.md",
+          "target": "images/ai/ai-key-model-dark.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ai-key-model-light.png",
+      "proposed_path": "docs/ui/images/ai/ai-key-model-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6b0b0918f989cfa3fb04d3ced5adefc3878ef615942af7613d2e20e3ee60eb7d",
+      "inbound_references": [
+        {
+          "path": "docs/ui/ai-assistance.md",
+          "target": "images/ai/ai-key-model-light.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ai-services-dark.png",
+      "proposed_path": "docs/ui/images/ai/ai-services-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "1f7fd55c0c81f2c09ba53a145531293a4f7c898b737b7f76607fb9c5ee17b40d",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ai-services-light.png",
+      "proposed_path": "docs/ui/images/ai/ai-services-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "d3425dc481ca0f6f420c77caf9b138b76481a5a644157fa716d0ae046de14724",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ofdm-ai-dark.png",
+      "proposed_path": "docs/ui/images/ai/ofdm-ai-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "878fd14a12ae1d9cd09a768ee415205615e274864bd057d770d492bb00d52c0e",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ofdm-ai-demo-dark.png",
+      "proposed_path": "docs/ui/images/ai/ofdm-ai-demo-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "ca4dae24791ba29270c16f12633910b383374658fc1ee8e7b92b30dbf9cd6606",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ofdm-ai-demo-light.png",
+      "proposed_path": "docs/ui/images/ai/ofdm-ai-demo-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "0cf33d9bfdfe430b2d1197fd06146383d283b46b5ffb33964de61f9364bc41c4",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/ai/ofdm-ai-light.png",
+      "proposed_path": "docs/ui/images/ai/ofdm-ai-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "143d61117354214cf8c52d5ff85e8d7ed685f9baeb6a4eb9d869be122186445b",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/home/home-dark.png",
+      "proposed_path": "docs/ui/images/home/home-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "adaf6dc283549ed78ba4f87ffb7c5be4fb868a55c28de7550674a222c6a77565",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/home/home-light.png",
+      "proposed_path": "docs/ui/images/home/home-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6ad51493954ef5051ba3d450f0204e7f394e720cddb860a6fb93b74b99c1559d",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/reports/report-dark.png",
+      "proposed_path": "docs/ui/images/reports/report-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "89f820dc9a7b4edc39d2ee9b11294804e58d9b9f25e6cc09f9506ff52df4f6ea",
+      "inbound_references": [
+        {
+          "path": "docs/ui/engineering-reports.md",
+          "target": "images/reports/report-dark.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/reports/report-details-dark.png",
+      "proposed_path": "docs/ui/images/reports/report-details-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "3d16df5e37a3ff41b963e4d00b93578acbcd992d77da60098edce19e80ee2050",
+      "inbound_references": [
+        {
+          "path": "docs/ui/engineering-reports.md",
+          "target": "images/reports/report-details-dark.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/reports/report-details-light.png",
+      "proposed_path": "docs/ui/images/reports/report-details-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e8ae15420860c96b4f801368ec0c8c04fabbfc1ae0115305fb6bd7795008edc2",
+      "inbound_references": [
+        {
+          "path": "docs/ui/engineering-reports.md",
+          "target": "images/reports/report-details-light.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/reports/report-light.png",
+      "proposed_path": "docs/ui/images/reports/report-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "c13b362edbb4678073d1267b7f763f816d9b3e487b5d3d2c28c9f93dc0a675ef",
+      "inbound_references": [
+        {
+          "path": "docs/ui/engineering-reports.md",
+          "target": "images/reports/report-light.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/settings/chart-settings-dark.png",
+      "proposed_path": "docs/ui/images/settings/chart-settings-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6fbf5a40b2aaeb92bb289c33bac226161e50bc6303bda0e6a3c6f7264c3039ba",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/images/settings/chart-settings-light.png",
+      "proposed_path": "docs/ui/images/settings/chart-settings-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "fecff1877e2025bfe51e90e976137737023c9af217f86967e1f1b7e60118c124",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements.md",
+      "proposed_path": "docs/ui/measurements.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "21a24066c20b87500b293c50ee8672d4111fff41b55b2608b59a23fcb8a89a87",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements.md"
+        },
+        {
+          "path": "development/architecture.md",
+          "target": "../docs/ui/measurements.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/measurements.md"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../ui/measurements.md"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "../ui/measurements.md"
+        },
+        {
+          "path": "docs/development/screenshots.md",
+          "target": "../ui/measurements.md"
+        },
+        {
+          "path": "docs/install/README.md",
+          "target": "../ui/measurements.md"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../ui/measurements.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/channel-estimation/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/cmts-upstream-rxmer/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/constellation/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/fec-summary/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/histogram/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/modulation-profile/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/rxmer/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../../measurements.md"
+        },
+        {
+          "path": "docs/ui/settings.md",
+          "target": "measurements.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/README.md",
+      "proposed_path": "docs/ui/measurements/channel-estimation/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "bfec62a6287d74273376bb9e08dc932594d7ce130a5d4803b19379ae7e42c143",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/channel-estimation/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/channel-estimation/README.md"
+        },
+        {
+          "path": "docs/ui/measurements/channel-estimation/collections.md",
+          "target": "README.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+          "target": "../channel-estimation/README.md#why-use-this-view"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../channel-estimation/README.md#why-use-this-view"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/collections.md",
+      "proposed_path": "docs/ui/measurements/channel-estimation/collections.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "ff47e151ee545134805b3295175e9116ee172dd3efdd92996bb9b807a3b53d40",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/channel-estimation/collections.md"
+        },
+        {
+          "path": "docs/development/channel-estimation-collections.md",
+          "target": "../ui/measurements/channel-estimation/collections.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/channel-estimation/collections.md"
+        },
+        {
+          "path": "docs/ui/examples.md",
+          "target": "measurements/channel-estimation/collections.md"
+        },
+        {
+          "path": "docs/ui/measurements/channel-estimation/README.md",
+          "target": "collections.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-collection-delay-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-collection-delay-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "af7d2e74366d8132cce9af8f1f519a1efe6381959fa4eccba7142f41efd12b55",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-collection-delay-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-collection-delay-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "f6ab6db941d90ef6b3443e43def16251d00cb18ed1142e0eb201038669eecd52",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-collection-magnitude-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-collection-magnitude-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "c22ae0da39229735418b7542c1635136d89724a55ad60fe65a23fdd2dc99e692",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-collection-magnitude-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-collection-magnitude-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "2c7ff69da62c9dd849b6988bf1ffb3850b5c78c1d3dc53e519fc655c4eb1db8a",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-delay-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-delay-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "97cfb34342be7ff00faab322fbc5adf8de580994b3012bf0763391a1f121c8aa",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-delay-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-delay-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "76d96cd612bbbe98fa8b12895e2d13d2f421ba527640e67604cb42a0d8af4858",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-iq-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-iq-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "a393b63a809ab72ba9dbe2d3e94bc148d8829916047ebf8a67b2664d27fcf2af",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-iq-dots-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-iq-dots-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "300d22edafa34174a625a8277557bc4cde00dfb7453195681e46dcf677f424c4",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-iq-dots-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-iq-dots-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "9bae512941cb7da91b8f6053b86fcd28803d58a5ee4803c1a04231be02686a78",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-iq-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-iq-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "8da3e2d9e25d5e18fb20d4f44636be9798565cc39356ee8564d96a506f26f2d2",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-magnitude-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-magnitude-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "75fbf7103670cc41afbfb10946d043bfec986b47d2a6c326a63ec23ca02351c3",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-magnitude-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-magnitude-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e35f6b06c3c8afccf84813cace522909944cceec63e6cdf4890240fa107dca5d",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-playback-dark.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-playback-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "f0b0b6b27daa912172ef01e7d5a669a8e064137c89b0a759c28c48141bd27e2c",
+      "inbound_references": [
+        {
+          "path": "docs/ui/measurements/channel-estimation/collections.md",
+          "target": "images/channel-playback-dark.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/channel-estimation/images/channel-playback-light.png",
+      "proposed_path": "docs/ui/measurements/channel-estimation/images/channel-playback-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "dc6631daf6e0f1be3f808f93bf8eb4eb6d232371f12195e327cb22c40e23d5bd",
+      "inbound_references": [
+        {
+          "path": "docs/ui/measurements/channel-estimation/collections.md",
+          "target": "images/channel-playback-light.png"
+        }
+      ],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/cmts-upstream-rxmer/README.md",
+      "proposed_path": "docs/ui/measurements/cmts-upstream-rxmer/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "feee81604c9691e9aeef32b09009070a96f2bc60d17770cf36cc87ca4f7e245b",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/cmts-upstream-rxmer/README.md"
+        },
+        {
+          "path": "bindings/python/README.md",
+          "target": "../../docs/ui/measurements/cmts-upstream-rxmer/README.md"
+        },
+        {
+          "path": "docs/development/engineering-reports.md",
+          "target": "../ui/measurements/cmts-upstream-rxmer/README.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/format.md",
+          "target": "../../ui/measurements/cmts-upstream-rxmer/README.md"
+        },
+        {
+          "path": "docs/reference/cmts-upstream-rxmer/validation.md",
+          "target": "../../ui/measurements/cmts-upstream-rxmer/README.md#chart-examples"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/cmts-upstream-rxmer/README.md"
+        },
+        {
+          "path": "tests/fixtures/synthetic/cmts-upstream-rxmer/README.md",
+          "target": "../../../../docs/ui/measurements/cmts-upstream-rxmer/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/cmts-upstream-rxmer/images/cmts-upstream-rxmer-dark.png",
+      "proposed_path": "docs/ui/measurements/cmts-upstream-rxmer/images/cmts-upstream-rxmer-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "d0bfed9632c1668cb0f2e6a19f737fb5e29c65d676d4550ff797c2db5e7294b3",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/cmts-upstream-rxmer/images/cmts-upstream-rxmer-light.png",
+      "proposed_path": "docs/ui/measurements/cmts-upstream-rxmer/images/cmts-upstream-rxmer-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "a30fef8cbfd391d8d4825a57e2e697184d53d720b24467b4919567166ffa719f",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/constellation/README.md",
+      "proposed_path": "docs/ui/measurements/constellation/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "507f8644d6abf09cff980bb947317c9f5db938e6fe6bad055bd26fff7062cdf8",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/constellation/README.md"
+        },
+        {
+          "path": "docs/development/qam-resources.md",
+          "target": "../ui/measurements/constellation/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/constellation/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/constellation/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/constellation/images/constellation-dark.png",
+      "proposed_path": "docs/ui/measurements/constellation/images/constellation-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "d0ad36750f6faab3b38d1775ff4fc039912e7a5ebe069891a22bddda9d5425b9",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/constellation/images/constellation-light.png",
+      "proposed_path": "docs/ui/measurements/constellation/images/constellation-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "919f8be84823373caf10b0edc5add86cb9021c93021f43658cb292fd3f912b89",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/fec-summary/README.md",
+      "proposed_path": "docs/ui/measurements/fec-summary/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "2a2d8a702c8be75d4d6893c238b7bdaae78b74b8c3ea8f44a8d6da429b0569f0",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/fec-summary/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/fec-summary/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/fec-summary/images/fec-summary-dark.png",
+      "proposed_path": "docs/ui/measurements/fec-summary/images/fec-summary-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6db0ed2e1cdd4a60cb2f9be22db9bed93a1bc83d4fb0ab7581680adde2315618",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/fec-summary/images/fec-summary-light.png",
+      "proposed_path": "docs/ui/measurements/fec-summary/images/fec-summary-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "70c38feeb1357bd7ca576abd5866a83c98008edc8b2bf84d673d6b858c2c194f",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/histogram/README.md",
+      "proposed_path": "docs/ui/measurements/histogram/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "0affa568813c2453827e437d406fdae3d6a2ea94c2527f556fbe8e88cdaada6d",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/histogram/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/histogram/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/histogram/images/histogram-dark.png",
+      "proposed_path": "docs/ui/measurements/histogram/images/histogram-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "ff901d5937e8105ae8ed9698efe85a8b1976e11e8c27b7c80150990f09012bb0",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/histogram/images/histogram-light.png",
+      "proposed_path": "docs/ui/measurements/histogram/images/histogram-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "c7197ee94459d601d493fa8a7b512cb4fa83e5655c9a46e2d286411dd9c7ac9d",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/README.md",
+      "proposed_path": "docs/ui/measurements/modulation-profile/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "78822d0a85bf9fa02d2f2e1771491a71f2e7d38f5ed400c511919eec50d9bdba",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/modulation-profile/README.md"
+        },
+        {
+          "path": "docs/development/qt-measurements.md",
+          "target": "../ui/measurements/modulation-profile/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/modulation-profile/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/images/modulation-bits-dark.png",
+      "proposed_path": "docs/ui/measurements/modulation-profile/images/modulation-bits-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "58354d36381459130772f2ed53d32bbb2cb9413946f0c0bb0a0a7eaea6dfd456",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/images/modulation-bits-light.png",
+      "proposed_path": "docs/ui/measurements/modulation-profile/images/modulation-bits-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "a5cf29b1dd90d3d3c0b26277449505aeb178e0e493764d3e78218230c3f9c0ff",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/images/modulation-profile-dark.png",
+      "proposed_path": "docs/ui/measurements/modulation-profile/images/modulation-profile-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e2561c845fddd146e45a633c9c5be4d1350591bc7ae6291c741a06e30883e13a",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/images/modulation-profile-light.png",
+      "proposed_path": "docs/ui/measurements/modulation-profile/images/modulation-profile-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "22eeee29c08847669dcf54b1ccb20e45db3668c9bb6b3a2eada0ab4093044ffd",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/images/profile-bandwidth-dark.png",
+      "proposed_path": "docs/ui/measurements/modulation-profile/images/profile-bandwidth-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "9a3ee13b61c3dcf31815b7963792470b099880145ad9947a6950cb42d76ac9ac",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/modulation-profile/images/profile-bandwidth-light.png",
+      "proposed_path": "docs/ui/measurements/modulation-profile/images/profile-bandwidth-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "fdeb135c25f2fa13c37a0d657f19d2943245a47f52fc4a02ae4ac6c6abad0759",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/README.md",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "5b0f2f72c32b4b8ccd2f1bb64d4ce21d191ca3798c87c2658523716eaa00fa5c",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/README.md",
+          "target": "ui/measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/development/ofdm-profile-performance.md",
+          "target": "../ui/measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/ui/examples.md",
+          "target": "measurements/ofdm-profile-performance/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/ofdm-profile-performance/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-inputs-dark.png",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-inputs-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "1afba14d3fdbd3962f017ff3ba9efff011d1c6ce236d6e9e9fa7c9c7189d9341",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-inputs-light.png",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-inputs-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "652b2fc6ca6a16de9b8e7ab8e984750b2ea020065d391f56106c65531bad9bb1",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-dark.png",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "c8f8815af7f94f50006a2721f2ab7b0cf10f8de4e159a095463d9cb6d8f5f418",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-fec-dark.png",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-fec-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "da14e4ef2ce2624080f4079d90a168595bd3efb06f306a2c787ebfa11d2bc65c",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-fec-light.png",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-fec-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "dde36e72954c4bdd1db414009a9b2ada10264769e117df3714623a93531195aa",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-light.png",
+      "proposed_path": "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "f8e7c4d326cc923a9b9c2f7e67e9ebe8c6ce2ddcc3f296e3a8693213cff340f1",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/README.md",
+      "proposed_path": "docs/ui/measurements/rxmer/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "e21504348208ba399cdef4b9287d3db32e20194cf3277868903519dcfda28abc",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/rxmer/README.md"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/rxmer/README.md#min-avg-max"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/rxmer/README.md#modulation--capacity"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../ui/measurements/rxmer/README.md#modulation--capacity"
+        },
+        {
+          "path": "docs/reference/rxmer-min-avg-max.md",
+          "target": "../ui/measurements/rxmer/README.md#min-avg-max"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/rxmer/README.md#modulation--capacity"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/rxmer/README.md"
+        },
+        {
+          "path": "docs/ui/examples.md",
+          "target": "measurements/rxmer/README.md#min-avg-max"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/rxmer/README.md"
+        },
+        {
+          "path": "docs/ui/measurements/rxmer/playback.md",
+          "target": "README.md#min-avg-max"
+        },
+        {
+          "path": "docs/ui/measurements/rxmer/playback.md",
+          "target": "README.md#min-avg-max"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-bit-loading-dark.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-bit-loading-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "b6998efbafde17fa2598e32e36762d3f6bba1583dd507f8d9e17aa5d495dd209",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-bit-loading-light.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-bit-loading-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "71567b342b26f12498ddd9bb881844420f1840a237c544733d509718fe68b275",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-dark.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "438fecf84652bf47271a0d662fd969914e1c29710e2661e83173a6912feffbee",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-light.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "402ca194859bfa850d3754ff8b32000846fd6e1535d7b19e56be2ac25258945f",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-min-avg-max-dark.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-min-avg-max-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "82e02fc69fe74ec2402d9a7f9ba435805eb3615ccdb2b568d511f90a3bc98bae",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-min-avg-max-light.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-min-avg-max-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "268fda9a54a6991127158992871462cb70654608fe0781a8f6e2ba021e1b647c",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-playback-dark.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-playback-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e660c7b9b94c18669d2b02e9d99de3d9871c19441bd85c9eddd84f989002e121",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-playback-light.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-playback-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "0fdd00b22231ff5c1de87d5aaf888c349f45f5f7aa8c44b6d60e6d5e614a0deb",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-recalculate-pending-dark.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-recalculate-pending-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "530b20f02d0efb987d41e6cf9c8fd576105cf1e85db7dc2c9827112c27c02c32",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-recalculate-pending-light.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-recalculate-pending-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "65f06329fbf88a27e7b46d02fdf60d943534ecad958cf3543ec99e9bbd9f3b7a",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-uniform-rates-dark.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-uniform-rates-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "f276d9c1b36dfad7efaa823b58caa184e839f2151de5fed9229256d67b14e465",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/images/rxmer-uniform-rates-light.png",
+      "proposed_path": "docs/ui/measurements/rxmer/images/rxmer-uniform-rates-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "9eef9e934c64dff1a72d636362d842a1cd937448ed7bd9a36ef5ae13bbac97db",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/rxmer/playback.md",
+      "proposed_path": "docs/ui/measurements/rxmer/playback.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "747437c10ff9a0052756b9db175f524c545e3512dbb447a7fed2c7d49efb4f63",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/rxmer/playback.md"
+        },
+        {
+          "path": "docs/development/rust.md",
+          "target": "../ui/measurements/rxmer/playback.md"
+        },
+        {
+          "path": "docs/ui/examples.md",
+          "target": "measurements/rxmer/playback.md"
+        },
+        {
+          "path": "docs/ui/measurements/rxmer/README.md",
+          "target": "playback.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/README.md",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "c2d99de381a4bd66c6dff41e436b2fb95d50d3d710afd377df7a242d6a370ce1",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/spectrum-analyzer/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/spectrum-analyzer/README.md"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/collections.md",
+          "target": "README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/collections.md",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/collections.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "059cbc19e359a45b95a72b495d44df7968214591b7d7816590fd1b5b97a84613",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/spectrum-analyzer/collections.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/spectrum-analyzer/collections.md"
+        },
+        {
+          "path": "docs/ui/examples.md",
+          "target": "measurements/spectrum-analyzer/collections.md"
+        },
+        {
+          "path": "docs/ui/measurements/spectrum-analyzer/README.md",
+          "target": "collections.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-collection-dark.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-collection-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "96c395c75600229f7b1a615005a2a0995aac1096d2826a64d69836e1ff39895a",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-collection-light.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-collection-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "035a2d41b6a196c5c4c50f50fe87b8371996abb72e6a6342bf2fbb4ee1bf8f42",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-dark.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6351305cab651ba428a063dbb468c92662123208fe9cedd498982d1941685ad9",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-frequency-dark.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-frequency-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "98d4262ad72f6c01859bc3fe48f4701a07c506336a9bc12c432965c1b413a06e",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-frequency-light.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-frequency-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "3f1c3a8e8ee0460f826241e283497fa4856d51091ea25240e0002876dc9459ec",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-light.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "2c7794962913714e641fefef245f7139088303332bd5cc1dfdb335b12e0f1de1",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-playback-dark.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-playback-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "a83d84b710a19078f86b293447c30ae7c8322d74a45aee13f36ab757452bc204",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-playback-light.png",
+      "proposed_path": "docs/ui/measurements/spectrum-analyzer/images/spectrum-playback-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "85f00aba5f1f149a6e5432d4fb831cf8122c479314deba83106bbec13c9d7a32",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "718526f4d1c17f4e28eb62fffce72a9588fd2d6c7c06e731f15bf10da0dec6b1",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/upstream-pre-eq-last/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/upstream-pre-eq-last/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/upstream-pre-eq-last/README.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq/README.md",
+          "target": "../upstream-pre-eq-last/README.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "77a825e39d490d9b37e83d191ecf8ad88e8ed7ff6a25fb6d9b26fc81a97b5dac",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-delay-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-delay-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e5dc0034178d5d85d5857017c9f58788fed2e420bee31e2e14b80555481f41b4",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-delay-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-delay-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "8b9d6db35f533c96cda3531bf83e0e2f21d1d7ff616acb635d7182588cb33f7f",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "1a89c8b0dca840b8356ad21019b0eb9ba72163cb91921b237020cdb851e7531d",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dots-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dots-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "20248a3e26a1cccd5ec4f6f08b7892968bb53e84f589b98fc0010538219a1740",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dots-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dots-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "ff383059c0daf15089df86b3f266a1af40b785e227a0cb57373dd8e2c746d168",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "50388d6ef1058b404c32af105c59d0345386e7f2616d2d88d6830ec330bc5d49",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "a2230ac88d29ed953f2ce2a2cd6668998a32595dd7f335f5e7be9511561da728",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/README.md",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/README.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "26fa562418d30f14ab15936d9572f40e88963966fcb32928a81050fdec0cba9b",
+      "inbound_references": [
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/upstream-pre-eq/README.md"
+        },
+        {
+          "path": "README.md",
+          "target": "docs/ui/measurements/upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        },
+        {
+          "path": "docs/cli/usage.md",
+          "target": "../ui/measurements/upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        },
+        {
+          "path": "docs/development/rust.md",
+          "target": "../ui/measurements/upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        },
+        {
+          "path": "docs/reference/formats.md",
+          "target": "../ui/measurements/upstream-pre-eq/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/upstream-pre-eq/README.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "measurements/upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        },
+        {
+          "path": "docs/ui/examples.md",
+          "target": "measurements/upstream-pre-eq/README.md"
+        },
+        {
+          "path": "docs/ui/measurements.md",
+          "target": "measurements/upstream-pre-eq/README.md"
+        },
+        {
+          "path": "docs/ui/measurements/upstream-pre-eq-last/README.md",
+          "target": "../upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        },
+        {
+          "path": "tests/fixtures/demos/us-pre-eq-comparison/README.md",
+          "target": "../../../../docs/ui/measurements/upstream-pre-eq/README.md#correction--delta-from-the-left-gutter"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "8739ff842e97619357d87f211330655a70c4839f32c73490e5a2fb865a31c201",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-delay-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-delay-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e40d56e9ddd644b12f4d4e5fd7544e171957e979ed8fa70c24390c18b0ec0c4c",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-delay-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-delay-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "9d170b95162cd984a26b64bdf2865f4184318584d6722cc132c6a9d8247e170d",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-iq-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-iq-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "af552b6d7fb0b9da9a91cd0f70a3ae9285d0c74519124984d968210a121d17e1",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-iq-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-iq-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "e73343fa3b3dac2f4514a7ca5480316e01e50cd35f3a40328bd1b809655a4542",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "f794eb008b101b7af799df65180de6e5e08843f5f0ffca61d5ab26e87f4f7b98",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "40657b48ae3e266e637d33c316bf2718441df6a490eab0de598010c5132c79fb",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-delay-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-delay-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "60842b40726436ddf40c77cc0bd3aaeafebd1c9be0f21fef63f6e7b1202726fb",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-delay-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-delay-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "756a13ceec5247f49f819511fc02917c6dfc89f0072856975dbdece9822192cd",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6c35d7c3ceb7576b1c2ee72f47d028af01543ec92e78e8d01c649a125a430070",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dots-dark.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dots-dark.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "ab4656790f08e3843658197ac2576f09b417c08c2a48fc195ff4172a43a8945b",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dots-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dots-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "8efe067593f9bdc7e13eae8edce5846e3a659860a05081fda5802901d68908f9",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "6e5427174dad3ff096b7aa93bd939026f2f7d95a61989c4ea225fe731fde0ccc",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-light.png",
+      "proposed_path": "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-light.png",
+      "responsibility": "User/branding guide asset and visual evidence",
+      "original_sha256": "00fd5c71cb0ad3b8d16fa6efb09fa9a143c80906d99f3fc593aa2f551e7e324f",
+      "inbound_references": [],
+      "constraint": "Preserve original path and bytes"
+    },
+    {
+      "original_path": "docs/ui/settings.md",
+      "proposed_path": "docs/ui/settings.md",
+      "responsibility": "Markdown guide/index/history; see human inventory",
+      "original_sha256": "3c0422851748d3950bd767d70230d8bee43e3716b2d31d0fade7742b2d38b102",
+      "inbound_references": [
+        {
+          "path": "docs/development/qt.md",
+          "target": "../ui/settings.md"
+        },
+        {
+          "path": "docs/ui/README.md",
+          "target": "settings.md"
+        }
+      ],
+      "constraint": "Mapped Markdown move or reviewed live documentation/receipt"
+    }
+  ],
+  "protected_assets_sha256": {
+    "docs/cli/examples/channel-estimate.json": "f6542b2d1a41904e742f8660e68b53340468d7499cb6857ae4d7cd0f78480f82",
+    "docs/cli/examples/cmts-upstream-rxmer.json": "0a8dc3600989ba8a7e4db8fe4d065d285101f999c7d0832571b99a6f4c62ff9a",
+    "docs/cli/examples/constellation.json": "9ec9534470e5a2cfb59d5e2aa2324ccc9508b7d534ee5ac66f45df8d3b9eae5c",
+    "docs/cli/examples/fec-summary.json": "970595a9de980ea5592a022dbc1cb6fd023505a1fc062bc9c80e68b4a70d5c7a",
+    "docs/cli/examples/histogram.json": "f13b01fc86d1420805152ed55ebd3b6dc54d22b24c08ca5c642d012737aabdd3",
+    "docs/cli/examples/latency-synthetic.hex": "6013c87e854dd33f5aad49f32ba175179c00301ad98647d72e19b743320d7b3f",
+    "docs/cli/examples/latency-synthetic.json": "97b682a89c357c0ac23ca0f4b9512b6de3901cfcbbc225b325edf45a31f2daa2",
+    "docs/cli/examples/modulation-profile.json": "3ffcff04f7a720b5941d9950883062930170c54f2516539b14238e1869f21f3e",
+    "docs/cli/examples/pre-eq-comparison-synthetic.json": "abcf0d50337eb0ce9613f28e20892b14c524b0252e265d95dd6f661804f2669a",
+    "docs/cli/examples/pre-eq-original-synthetic.hex": "4a22728c5a6103bbc021dfbd31d5e9d743482e6453c67e68498ff89f41ea57d4",
+    "docs/cli/examples/pre-eq-update-synthetic.hex": "3799f39d23918c48980699f66aed47700530585092643920ef03cc7cb6a49ff9",
+    "docs/cli/examples/rxmer-bit-loading.json": "efd6de95334831092da2b54ceb55fe1e9d0aab2e8a73779d9fbd1fca2cdc3a56",
+    "docs/cli/examples/rxmer.json": "372138157a91c6eddb7f36b3d071ca68e72b2a2a07708443acfa71ca99884f75",
+    "docs/cli/examples/spectrum.json": "15049fe00aae0813631aebe330750dfa7d3aea2df03554e7faf014026eb7261d",
+    "docs/cli/examples/symbol-header-synthetic.hex": "0547892c3c7c66742851e0afa914f0e5fe32396deb9b0f288c659420f74f56d3",
+    "docs/cli/examples/symbol-header-synthetic.json": "dd039f664cca093943f9df2e2b67fef0fc8c0f4b29f254bd17a8dc8feb4189b4",
+    "docs/cli/examples/upstream-pre-eq-last.json": "cabe42eee289d82b6df4abbe52ae241aa5818cf05738179c8ff6bd7ae9abfbf4",
+    "docs/cli/examples/upstream-pre-eq.json": "489137f70952bfdf078f76684365abe6202c8c05641ce87b22ea28e82f19a7f3",
+    "docs/cli/usage.md": "1e2f2e95afb0082ceed379e768d20aeb0132fb8d2a0dc593e4d20dedc674c917",
+    "docs/development/disk-cleanup-validation.json": "d760c118d4740a90d8fa47a64c60f6634c09cc27fcc0348973c112ada9a43ffc",
+    "docs/development/merlin-downstream-review/README.md": "914899981821f0aa14bde85b9367a962fa13f189c97842bc09a82d37d15f9d4e",
+    "docs/development/merlin-downstream-review/compatibility-matrix.md": "be82242ab27610e6f0dfa615b73f9f123a5764eadba4311cf7abf62fb8c2fe8e",
+    "docs/development/merlin-downstream-review/merlin-api-change-proposal.md": "da4fda748622e6eec3bbc083ff5646f3b376ca2371e4d86566831a0b39964240",
+    "docs/development/merlin-downstream-review/migration-validation.md": "c04053648d9cf27bd340a2d88a32eee7c6682c87f8c5dbc8970d856205ee2763",
+    "docs/development/merlin-downstream-review/outcomes.json": "7b79463c207b57d47ed0df5f4c301baafc71c73ca6375d0906f16921b8a091dc",
+    "docs/development/merlin-downstream-review/probe.rs": "dcf3182291d5949feeb163ba451099acac064f2d5b6b972b328882babfb112b6",
+    "docs/development/merlin-downstream-review/run_probe.py": "e3dfcd2d40df1ff2512187ec14c06d263a2ad77722b84a61aac10a1ac5c37f45",
+    "docs/development/merlin-downstream-review/validation.json": "9b8440176f05cae99ad0ca4d02b11a6d2b018558a1088c2368ed6c6cc9e42553",
+    "docs/development/merlin-v0.6.0/README.md": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+    "docs/development/merlin-v0.6.0/integration-validation.json": "79ea2fa68e3d6e99060ca8b3ca637d30cc6eb1ce747ad212592fb477fa58cb3b",
+    "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+    "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+    "docs/development/merlin-v0.6.0/validation.json": "f79b9d33544541ad732785476f68b1347910bb233e9dd6746463ad6d61f00f61",
+    "docs/development/project-environment-validation.json": "3fd234039873597369181c1e5c49c9a0b3e1f11ff396e8f2f1f105cedd92baba",
+    "docs/history/bootstrap-review.md": "b4d1c4b025a34c15556ac54b4f2305386e388e30b9a2c35086c468340edcefa5",
+    "docs/history/source-review.md": "c9aef6249662a3649911bfad1c5dbbcc4d452d0630de0777a14df92fe74a1fd5",
+    "docs/images/raven-favicon-dark.ico": "3e552b28ac7bd93bf6b5af9cdffac14eddc140db2ab7589b17a35f0811b4bccf",
+    "docs/images/raven-favicon-light.ico": "3e552b28ac7bd93bf6b5af9cdffac14eddc140db2ab7589b17a35f0811b4bccf",
+    "docs/images/raven-icon-dark.png": "48a52a1ebe80bbd9293d3ccd59627f5831e40d6e8ef6ace4b5d5f3ddc9a75e7e",
+    "docs/images/raven-icon-light.png": "48a52a1ebe80bbd9293d3ccd59627f5831e40d6e8ef6ace4b5d5f3ddc9a75e7e",
+    "docs/images/raven-icon-source.png": "87c5999af38e1b08beb57df1d9b44b54a3a8ba6d1c57429cbe2548d361c35d96",
+    "docs/images/raven-logo-dark.png": "90594b2f0bf89e132c663fe7803b2a541941dbc44972209de28a229d693aabf1",
+    "docs/images/raven-logo-light-white.png": "2861332812311d53a8558d35bc65c5cfb64583cdb353f666a04bc1718fafe0c0",
+    "docs/images/raven-logo-light.png": "b2e3a3adcbdcce2e2c8b61b0bd93206b61a44f7761c3ce41cdf0f066df7891cd",
+    "docs/reference/ai/evidence-v1.schema.json": "c5730efc1a80125f75a03465212467743e4b9c155b09183b6378e5a43d7293ec",
+    "docs/reference/ai/response-v1.schema.json": "fa88db5c8349b82a08486ccb98a25094f2227e3ea2516c2a59e6de51f9d861b3",
+    "docs/release/partial-notes.md": "3b7397db00717f794b671deeedc3410604e4a11a33f37d9feaaab82484830aef",
+    "docs/release/release-notes.md": "a3e39b3c73e168076b56045d01b2a59836e7b0718f51d66623b1d9568fe0d131",
+    "docs/release/ubuntu-deb-notes.md": "f96bf974b5c092d754284350651f6904efbaf1ce0cb990396e91f13dbe74e320",
+    "docs/ui/images/about/about-dark.png": "8e8d93c29c8f723217aab37ba59aef0ed34b2d8bafcc336e2ad7034d51419068",
+    "docs/ui/images/about/about-light.png": "89c2cb966f9922e29a524a5b5dbf276751c60516e8897c77807140c7159b46a5",
+    "docs/ui/images/ai/ai-key-model-dark.png": "8530800e652952d441df708976e56045ecd09579a2e153faf8f686277499093f",
+    "docs/ui/images/ai/ai-key-model-light.png": "6b0b0918f989cfa3fb04d3ced5adefc3878ef615942af7613d2e20e3ee60eb7d",
+    "docs/ui/images/ai/ai-services-dark.png": "1f7fd55c0c81f2c09ba53a145531293a4f7c898b737b7f76607fb9c5ee17b40d",
+    "docs/ui/images/ai/ai-services-light.png": "d3425dc481ca0f6f420c77caf9b138b76481a5a644157fa716d0ae046de14724",
+    "docs/ui/images/ai/ofdm-ai-dark.png": "878fd14a12ae1d9cd09a768ee415205615e274864bd057d770d492bb00d52c0e",
+    "docs/ui/images/ai/ofdm-ai-demo-dark.png": "ca4dae24791ba29270c16f12633910b383374658fc1ee8e7b92b30dbf9cd6606",
+    "docs/ui/images/ai/ofdm-ai-demo-light.png": "0cf33d9bfdfe430b2d1197fd06146383d283b46b5ffb33964de61f9364bc41c4",
+    "docs/ui/images/ai/ofdm-ai-light.png": "143d61117354214cf8c52d5ff85e8d7ed685f9baeb6a4eb9d869be122186445b",
+    "docs/ui/images/home/home-dark.png": "adaf6dc283549ed78ba4f87ffb7c5be4fb868a55c28de7550674a222c6a77565",
+    "docs/ui/images/home/home-light.png": "6ad51493954ef5051ba3d450f0204e7f394e720cddb860a6fb93b74b99c1559d",
+    "docs/ui/images/reports/report-dark.png": "89f820dc9a7b4edc39d2ee9b11294804e58d9b9f25e6cc09f9506ff52df4f6ea",
+    "docs/ui/images/reports/report-details-dark.png": "3d16df5e37a3ff41b963e4d00b93578acbcd992d77da60098edce19e80ee2050",
+    "docs/ui/images/reports/report-details-light.png": "e8ae15420860c96b4f801368ec0c8c04fabbfc1ae0115305fb6bd7795008edc2",
+    "docs/ui/images/reports/report-light.png": "c13b362edbb4678073d1267b7f763f816d9b3e487b5d3d2c28c9f93dc0a675ef",
+    "docs/ui/images/settings/chart-settings-dark.png": "6fbf5a40b2aaeb92bb289c33bac226161e50bc6303bda0e6a3c6f7264c3039ba",
+    "docs/ui/images/settings/chart-settings-light.png": "fecff1877e2025bfe51e90e976137737023c9af217f86967e1f1b7e60118c124",
+    "docs/ui/measurements/channel-estimation/images/channel-collection-delay-dark.png": "af7d2e74366d8132cce9af8f1f519a1efe6381959fa4eccba7142f41efd12b55",
+    "docs/ui/measurements/channel-estimation/images/channel-collection-delay-light.png": "f6ab6db941d90ef6b3443e43def16251d00cb18ed1142e0eb201038669eecd52",
+    "docs/ui/measurements/channel-estimation/images/channel-collection-magnitude-dark.png": "c22ae0da39229735418b7542c1635136d89724a55ad60fe65a23fdd2dc99e692",
+    "docs/ui/measurements/channel-estimation/images/channel-collection-magnitude-light.png": "2c7ff69da62c9dd849b6988bf1ffb3850b5c78c1d3dc53e519fc655c4eb1db8a",
+    "docs/ui/measurements/channel-estimation/images/channel-delay-dark.png": "97cfb34342be7ff00faab322fbc5adf8de580994b3012bf0763391a1f121c8aa",
+    "docs/ui/measurements/channel-estimation/images/channel-delay-light.png": "76d96cd612bbbe98fa8b12895e2d13d2f421ba527640e67604cb42a0d8af4858",
+    "docs/ui/measurements/channel-estimation/images/channel-iq-dark.png": "a393b63a809ab72ba9dbe2d3e94bc148d8829916047ebf8a67b2664d27fcf2af",
+    "docs/ui/measurements/channel-estimation/images/channel-iq-dots-dark.png": "300d22edafa34174a625a8277557bc4cde00dfb7453195681e46dcf677f424c4",
+    "docs/ui/measurements/channel-estimation/images/channel-iq-dots-light.png": "9bae512941cb7da91b8f6053b86fcd28803d58a5ee4803c1a04231be02686a78",
+    "docs/ui/measurements/channel-estimation/images/channel-iq-light.png": "8da3e2d9e25d5e18fb20d4f44636be9798565cc39356ee8564d96a506f26f2d2",
+    "docs/ui/measurements/channel-estimation/images/channel-magnitude-dark.png": "75fbf7103670cc41afbfb10946d043bfec986b47d2a6c326a63ec23ca02351c3",
+    "docs/ui/measurements/channel-estimation/images/channel-magnitude-light.png": "e35f6b06c3c8afccf84813cace522909944cceec63e6cdf4890240fa107dca5d",
+    "docs/ui/measurements/channel-estimation/images/channel-playback-dark.png": "f0b0b6b27daa912172ef01e7d5a669a8e064137c89b0a759c28c48141bd27e2c",
+    "docs/ui/measurements/channel-estimation/images/channel-playback-light.png": "dc6631daf6e0f1be3f808f93bf8eb4eb6d232371f12195e327cb22c40e23d5bd",
+    "docs/ui/measurements/cmts-upstream-rxmer/images/cmts-upstream-rxmer-dark.png": "d0bfed9632c1668cb0f2e6a19f737fb5e29c65d676d4550ff797c2db5e7294b3",
+    "docs/ui/measurements/cmts-upstream-rxmer/images/cmts-upstream-rxmer-light.png": "a30fef8cbfd391d8d4825a57e2e697184d53d720b24467b4919567166ffa719f",
+    "docs/ui/measurements/constellation/images/constellation-dark.png": "d0ad36750f6faab3b38d1775ff4fc039912e7a5ebe069891a22bddda9d5425b9",
+    "docs/ui/measurements/constellation/images/constellation-light.png": "919f8be84823373caf10b0edc5add86cb9021c93021f43658cb292fd3f912b89",
+    "docs/ui/measurements/fec-summary/images/fec-summary-dark.png": "6db0ed2e1cdd4a60cb2f9be22db9bed93a1bc83d4fb0ab7581680adde2315618",
+    "docs/ui/measurements/fec-summary/images/fec-summary-light.png": "70c38feeb1357bd7ca576abd5866a83c98008edc8b2bf84d673d6b858c2c194f",
+    "docs/ui/measurements/histogram/images/histogram-dark.png": "ff901d5937e8105ae8ed9698efe85a8b1976e11e8c27b7c80150990f09012bb0",
+    "docs/ui/measurements/histogram/images/histogram-light.png": "c7197ee94459d601d493fa8a7b512cb4fa83e5655c9a46e2d286411dd9c7ac9d",
+    "docs/ui/measurements/modulation-profile/images/modulation-bits-dark.png": "58354d36381459130772f2ed53d32bbb2cb9413946f0c0bb0a0a7eaea6dfd456",
+    "docs/ui/measurements/modulation-profile/images/modulation-bits-light.png": "a5cf29b1dd90d3d3c0b26277449505aeb178e0e493764d3e78218230c3f9c0ff",
+    "docs/ui/measurements/modulation-profile/images/modulation-profile-dark.png": "e2561c845fddd146e45a633c9c5be4d1350591bc7ae6291c741a06e30883e13a",
+    "docs/ui/measurements/modulation-profile/images/modulation-profile-light.png": "22eeee29c08847669dcf54b1ccb20e45db3668c9bb6b3a2eada0ab4093044ffd",
+    "docs/ui/measurements/modulation-profile/images/profile-bandwidth-dark.png": "9a3ee13b61c3dcf31815b7963792470b099880145ad9947a6950cb42d76ac9ac",
+    "docs/ui/measurements/modulation-profile/images/profile-bandwidth-light.png": "fdeb135c25f2fa13c37a0d657f19d2943245a47f52fc4a02ae4ac6c6abad0759",
+    "docs/ui/measurements/ofdm-profile-performance/images/ofdm-inputs-dark.png": "1afba14d3fdbd3962f017ff3ba9efff011d1c6ce236d6e9e9fa7c9c7189d9341",
+    "docs/ui/measurements/ofdm-profile-performance/images/ofdm-inputs-light.png": "652b2fc6ca6a16de9b8e7ab8e984750b2ea020065d391f56106c65531bad9bb1",
+    "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-dark.png": "c8f8815af7f94f50006a2721f2ab7b0cf10f8de4e159a095463d9cb6d8f5f418",
+    "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-fec-dark.png": "da14e4ef2ce2624080f4079d90a168595bd3efb06f306a2c787ebfa11d2bc65c",
+    "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-fec-light.png": "dde36e72954c4bdd1db414009a9b2ada10264769e117df3714623a93531195aa",
+    "docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-light.png": "f8e7c4d326cc923a9b9c2f7e67e9ebe8c6ce2ddcc3f296e3a8693213cff340f1",
+    "docs/ui/measurements/rxmer/images/rxmer-bit-loading-dark.png": "b6998efbafde17fa2598e32e36762d3f6bba1583dd507f8d9e17aa5d495dd209",
+    "docs/ui/measurements/rxmer/images/rxmer-bit-loading-light.png": "71567b342b26f12498ddd9bb881844420f1840a237c544733d509718fe68b275",
+    "docs/ui/measurements/rxmer/images/rxmer-dark.png": "438fecf84652bf47271a0d662fd969914e1c29710e2661e83173a6912feffbee",
+    "docs/ui/measurements/rxmer/images/rxmer-light.png": "402ca194859bfa850d3754ff8b32000846fd6e1535d7b19e56be2ac25258945f",
+    "docs/ui/measurements/rxmer/images/rxmer-min-avg-max-dark.png": "82e02fc69fe74ec2402d9a7f9ba435805eb3615ccdb2b568d511f90a3bc98bae",
+    "docs/ui/measurements/rxmer/images/rxmer-min-avg-max-light.png": "268fda9a54a6991127158992871462cb70654608fe0781a8f6e2ba021e1b647c",
+    "docs/ui/measurements/rxmer/images/rxmer-playback-dark.png": "e660c7b9b94c18669d2b02e9d99de3d9871c19441bd85c9eddd84f989002e121",
+    "docs/ui/measurements/rxmer/images/rxmer-playback-light.png": "0fdd00b22231ff5c1de87d5aaf888c349f45f5f7aa8c44b6d60e6d5e614a0deb",
+    "docs/ui/measurements/rxmer/images/rxmer-recalculate-pending-dark.png": "530b20f02d0efb987d41e6cf9c8fd576105cf1e85db7dc2c9827112c27c02c32",
+    "docs/ui/measurements/rxmer/images/rxmer-recalculate-pending-light.png": "65f06329fbf88a27e7b46d02fdf60d943534ecad958cf3543ec99e9bbd9f3b7a",
+    "docs/ui/measurements/rxmer/images/rxmer-uniform-rates-dark.png": "f276d9c1b36dfad7efaa823b58caa184e839f2151de5fed9229256d67b14e465",
+    "docs/ui/measurements/rxmer/images/rxmer-uniform-rates-light.png": "9eef9e934c64dff1a72d636362d842a1cd937448ed7bd9a36ef5ae13bbac97db",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-collection-dark.png": "96c395c75600229f7b1a615005a2a0995aac1096d2826a64d69836e1ff39895a",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-collection-light.png": "035a2d41b6a196c5c4c50f50fe87b8371996abb72e6a6342bf2fbb4ee1bf8f42",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-dark.png": "6351305cab651ba428a063dbb468c92662123208fe9cedd498982d1941685ad9",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-frequency-dark.png": "98d4262ad72f6c01859bc3fe48f4701a07c506336a9bc12c432965c1b413a06e",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-frequency-light.png": "3f1c3a8e8ee0460f826241e283497fa4856d51091ea25240e0002876dc9459ec",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-light.png": "2c7794962913714e641fefef245f7139088303332bd5cc1dfdb335b12e0f1de1",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-playback-dark.png": "a83d84b710a19078f86b293447c30ae7c8322d74a45aee13f36ab757452bc204",
+    "docs/ui/measurements/spectrum-analyzer/images/spectrum-playback-light.png": "85f00aba5f1f149a6e5432d4fb831cf8122c479314deba83106bbec13c9d7a32",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-dark.png": "77a825e39d490d9b37e83d191ecf8ad88e8ed7ff6a25fb6d9b26fc81a97b5dac",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-delay-dark.png": "e5dc0034178d5d85d5857017c9f58788fed2e420bee31e2e14b80555481f41b4",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-delay-light.png": "8b9d6db35f533c96cda3531bf83e0e2f21d1d7ff616acb635d7182588cb33f7f",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dark.png": "1a89c8b0dca840b8356ad21019b0eb9ba72163cb91921b237020cdb851e7531d",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dots-dark.png": "20248a3e26a1cccd5ec4f6f08b7892968bb53e84f589b98fc0010538219a1740",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-dots-light.png": "ff383059c0daf15089df86b3f266a1af40b785e227a0cb57373dd8e2c746d168",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-iq-light.png": "50388d6ef1058b404c32af105c59d0345386e7f2616d2d88d6830ec330bc5d49",
+    "docs/ui/measurements/upstream-pre-eq-last/images/upstream-pre-eq-last-light.png": "a2230ac88d29ed953f2ce2a2cd6668998a32595dd7f335f5e7be9511561da728",
+    "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-dark.png": "8739ff842e97619357d87f211330655a70c4839f32c73490e5a2fb865a31c201",
+    "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-delay-dark.png": "e40d56e9ddd644b12f4d4e5fd7544e171957e979ed8fa70c24390c18b0ec0c4c",
+    "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-delay-light.png": "9d170b95162cd984a26b64bdf2865f4184318584d6722cc132c6a9d8247e170d",
+    "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-iq-dark.png": "af552b6d7fb0b9da9a91cd0f70a3ae9285d0c74519124984d968210a121d17e1",
+    "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-iq-light.png": "e73343fa3b3dac2f4514a7ca5480316e01e50cd35f3a40328bd1b809655a4542",
+    "docs/ui/measurements/upstream-pre-eq/images/pre-eq-comparison-light.png": "f794eb008b101b7af799df65180de6e5e08843f5f0ffca61d5ab26e87f4f7b98",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-dark.png": "40657b48ae3e266e637d33c316bf2718441df6a490eab0de598010c5132c79fb",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-delay-dark.png": "60842b40726436ddf40c77cc0bd3aaeafebd1c9be0f21fef63f6e7b1202726fb",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-delay-light.png": "756a13ceec5247f49f819511fc02917c6dfc89f0072856975dbdece9822192cd",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dark.png": "6c35d7c3ceb7576b1c2ee72f47d028af01543ec92e78e8d01c649a125a430070",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dots-dark.png": "ab4656790f08e3843658197ac2576f09b417c08c2a48fc195ff4172a43a8945b",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-dots-light.png": "8efe067593f9bdc7e13eae8edce5846e3a659860a05081fda5802901d68908f9",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-iq-light.png": "6e5427174dad3ff096b7aa93bd939026f2f7d95a61989c4ea225fe731fde0ccc",
+    "docs/ui/measurements/upstream-pre-eq/images/upstream-pre-eq-light.png": "00fd5c71cb0ad3b8d16fa6efb09fa9a143c80906d99f3fc593aa2f551e7e324f"
+  },
+  "tests": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "suites": {
+      "ci_tooling": 62,
+      "release_helpers": 62,
+      "git_helpers": 30,
+      "installer_sdk": 92,
+      "hygiene": 10,
+      "rust": 275,
+      "qml": 204
+    },
+    "arc_records": 84,
+    "arc_regressions_in_ci": 23,
+    "skill_paths": 36,
+    "navigable_markdown_pages": 83,
+    "protected_assets_unchanged": 143,
+    "common_command_recheck": {
+      "local_links": 145,
+      "bash_examples": 21
+    },
+    "read_only_help_probes": 7
+  },
+  "source_sha256": {
+    "AGENTS.md": "8307ea81467631b4a0f7f07b893f8298c117653cc60bf4d35535af2505b3cab1",
+    "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca",
+    "docs/development/arc-validation.json": "64a0e51477b5771c34c93bab0bc9daf48ad590ffc046ed521ca3ea37a1d1be9a",
+    "docs/development/channel-estimation-collections.md": "cde0ad6940632bd8f6f9c8a0cd7c2ccb2c0488d8e93cb6ad817540589407a7e7",
+    "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
+    "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
+    "docs/development/documentation.md": "51309482223c3c57e9ecbdddd866b6a0b03f4c16bd8b87b3a807c57cc30d25c3",
+    "docs/development/qt-measurements.md": "1326d9310fe36e89393680d9a58ca6fa05e8f18a35bf3c8763eae6b29394b88c",
+    "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
+    "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
+    "docs/development/validation-performance-validation.json": "0660acec724eb4abd34e147a4225f5bf00c8142a64e0eafb6cf75942adb01662",
+    "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
+    "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
+    "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
+    "docs/reference/README.md": "9109d356c71da94d3230fea3c3d7a199342ee1acf4aa67f063a3b0e8e220949f",
+    "docs/reference/formats.md": "e38d34f9408108a2219b9d3716e17b91710ce2e31df66776a1d10398fd82c1d1",
+    "docs/reference/spectrum-collections.md": "6c4ad3a198deb8155e8ddfc7828cd136ccd37956d4bd0f1c7c2b8b4a6af295a9",
+    "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+    "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
+    "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
+    "docs/release/versioning.md": "e186470b426269f579d8fe076209b742034f5e801dd277536fdefe6318e454ed",
+    "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
+    "skills/pnm-viewer-development/SKILL.md": "0bbdfba21c682787ec83ba8769328eeb37092d56de932b904a5d8a8a74d9c55e",
+    "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
+  },
+  "limitations": [
+    "Whole-tree local links/images and template source destinations pass. Unchanged project-environment.md shell example retains pre-existing SC1091/SC2164 debt; historical examples are not newly certified or executed.",
+    "Long CI/AI guides still mix current content and explicitly dated investigations; indexed as such, with deeper evidence-aware extraction deferred.",
+    "No new field/scientific or hosted/native installed-platform acceptance claimed. All historical MERLIN evidence and current dependency pins are preserved.",
+    "Final evidence and ARC acceptance edits follow the passing full gate; test/runtime implementation unchanged since. Final documentation/source checks are repeated before the authorized local commit."
+  ],
+  "scope": "Documentation information architecture only; no runtime/science/API/Qt/dependency/package behavior changes.",
+  "executed": [
+    "Read/hash-inventory all 210 baseline docs files; parse 26 JSON records; inspect actual Markdown content/repetition, inbound references and source bindings before mapped moves.",
+    "python3 -B -m unittest discover -s tools/ci -p test_documentation.py: five whole-tree link/image, topic reachability, original ARC, legacy-anchor and MERLIN task-identity regressions pass.",
+    "bash scripts/check-before-push.sh --release: full local gate passes without changing validation behavior or bypassing suites.",
+    "quick_validate.py through all 12 canonical skills and both relative discovery sets: 36 paths pass; no copied/disconnected skills.",
+    "Existing changed-document link/Bash/ShellCheck checks, original ARC/history/traceability/freshness and git diff --check pass after final doc/evidence acceptance updates.",
+    "Recheck 143 protected asset hashes, exact moved math, full historical rebranding text and all three protected ARC-history hashes.",
+    "Run seven existing helper --help probes; no installer, cleanup, UI launch, provider or external Git operation."
+  ],
+  "migrations": [
+    {
+      "original": "docs/development/spectrum-power.md",
+      "destination": "docs/reference/spectrum-power.md",
+      "original_sha256": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+      "destination_sha256": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+      "original_anchors": [
+        "enbw-corrected-integration",
+        "numerical-behavior-and-examples",
+        "range-tabs-and-ownership",
+        "spectrum-range-integration-in-dbmv",
+        "validation",
+        "voltage-mean-square-voltage-and-75-\u03c9"
+      ],
+      "preservation": "Exact original body; old path retains section-link compatibility page"
+    },
+    {
+      "original": "docs/development/rebranding.md",
+      "destination": "docs/history/raven-rebranding.md",
+      "original_sha256": "e19f0509131933054094706b945ad650c3a3138696b3ff278c0c7d6428928cb0",
+      "destination_sha256": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
+      "original_anchors": [
+        "artwork-and-verification",
+        "first-migration-from-pnm-viewer-toolkit",
+        "identity-and-ownership",
+        "local-validation-result",
+        "raven-product-migration",
+        "repository-cutover"
+      ],
+      "preservation": "Exact original body; old path retains section-link compatibility page"
+    }
+  ],
+  "canonical_history_sha256": {
+    "development/architecture.md": "fa6566a665f05439277b1a4851ab0803304f1f540039243cb86a0d9e66f9a3fc",
+    "development/requirements.md": "41403bbe7a67d07ac93474a99bc8b4672da392f71085a8396fd82f9453dc2408",
+    "development/checklist.md": "77d3ec0ca22e91ad4596378a584caad9bc07c48f1c78a9fcf1d8228b4e0855db"
+  },
+  "full_gate": {
+    "seconds": 610.87,
+    "input_sha256": "a2da8aa7ac92aee7790c93eff321264a529ce1429c93837d6d6a3912ace62672",
+    "summary_sha256": "082247a4b4922b282d8ba002e24f4c5d5e0dbfad38c50a809c6a98a7bdbcb20c",
+    "log_sha256": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5",
+    "profile": "Dependency/Qt cache rebuild; not a controlled performance benchmark"
+  },
+  "local_logs_sha256": {
+    "baseline-links.log": "9e01247e07f8337c21083d1bd44eb3d3bb485641055b15f509c75b7ad6d0ee8d",
+    "baseline-link-summary.json": "2b04664b18b34f95a85206d7bfb985499f6032fe9d4fc3c294651a39d894918f",
+    "documentation-tests-initial.log": "b274650f93c1e596488ae74bc3b248fdfd49e5dc90efac3490949792005af4c7",
+    "skill-validation.log": "58ae49469f414c69ff0caf13c2b37339f0d6a8d734babb06a275080d4fb06ab7",
+    "full-gate.log": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5"
+  }
+}

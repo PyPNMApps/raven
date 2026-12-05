@@ -24,9 +24,10 @@ under apps/qt/. Qt is the sole desktop UI; do not reintroduce a web frontend.
 ## Project naming
 
 Display name: RAVEN (RF Analysis, Visualization & Engineering Navigator).
-GitHub repository: `PyPNMApps/raven`; local directory: `PNM-Viewer-Toolkit`.
+GitHub repository: `PyPNMApps/raven`; local directory: `raven`.
 Root product.json owns the active repository identity. Keep repository links,
-updater endpoints and release tooling aligned with docs/development/rebranding.md.
+updater endpoints and release tooling aligned with product.json. Historical
+cutover context lives in docs/history/raven-rebranding.md.
 Desktop package: `raven-desktop`; executable: `raven`. Preserve the core/CLI names.
 Standalone CLI: `pnm-decode` (`pnm-decode.exe` on Windows); manual: `pnm-decode.1`.
 Existing Cargo library names and copyright notices retain their current identities.
@@ -160,6 +161,12 @@ under docs/cli/, format contracts under docs/reference/, contributor and UI
 plans under docs/development/, packaging/versioning under docs/release/, and
 historical investigations under docs/history/. Keep root development/ ignored
 for working plans. Update relative links whenever documents move.
+
+Use docs/development/documentation.md for audience/owner placement. Keep the
+three canonical ARC files at their original root paths. Distinguish current
+implementation guides from dated reviews; retain source-bound evidence in place
+and preserve old URLs/anchors for justified moves. Compare actual content before
+consolidating, and update the relevant audience/topic indexes.
 
 Native CI/release ordering: docs/development/ci.md. Keep master and tag validation
 shared; require Ubuntu 22.04/24.04/26.04, Windows x64 and macOS arm64/x64 checks.

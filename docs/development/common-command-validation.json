@@ -39,9 +39,9 @@
     "Environment registration/installer fixture tests were not rerun because those implementations are unchanged; their original source-bound evidence remains linked."
   ],
   "source_sha256": {
-    "README.md": "d259c82ce4bd31b324f3423d369022591bfb052e870c7f34fa680e51120ce781",
-    "docs/README.md": "8cf41ca12ebc97e9e2fd12e7c546038bb46276472fb1012ce87e5132fe62610c",
-    "docs/development/README.md": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f",
+    "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca",
     "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8"
   },
@@ -61,6 +61,28 @@
         "failed": 0
       },
       "full_gate_log_sha256": "405699af13848b470c475d9d9571f520efaf06abd9533c2c33caabfe957f029f"
+    },
+    {
+      "date": "2026-12-04",
+      "task": "DOCS-01",
+      "scope": "Revalidate three entry/index pages; common-command examples and environment-registration implementation remain unchanged.",
+      "previous_sha256": {
+        "README.md": "d259c82ce4bd31b324f3423d369022591bfb052e870c7f34fa680e51120ce781",
+        "docs/README.md": "8cf41ca12ebc97e9e2fd12e7c546038bb46276472fb1012ce87e5132fe62610c",
+        "docs/development/README.md": "60eae0dc966df2ebbc107613295016b63f1a58a659d7c5ef963c282c80f3cd0f"
+      },
+      "checks": {
+        "documentation_regressions": 5,
+        "ci_tooling": 62,
+        "arc_regressions_in_ci": 23,
+        "skill_paths": 36,
+        "common_guide_links": 145,
+        "common_bash_examples": 21,
+        "helper_help": 7,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5",
+      "limitations": "Documentation-only revalidation; no new scientific, hosted or installed-platform acceptance. Preserve prior attestations."
     }
   ]
 }

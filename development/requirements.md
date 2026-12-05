@@ -572,8 +572,7 @@ Status: Active
 Contract: RAVEN MUST register its namespaced physical checkout root without dependency setup, preserve unrelated startup content, support safe repeat/check/dry-run, require explicit replacement and keep script/resource discovery independent. The common command reference MUST use the registered root, distinguish build/run/skip-build, document same-user VM desktop login and session discovery without fixed display/auth paths, preserve cleanup safeguards and separate command examples from executed checks.
 Architecture: [ARCH-DEV-ENV](architecture.md#arc-arch-dev-env)
 Tasks: [DEV-ENV-01](checklist.md#arc-dev-env-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Add reusable command and VM-launch documentation requirements without changing helper behavior or authorizing installer/build/release execution. 2026-12-04 — Revalidate the command guide after approved performance changes: 124 links, 21 Bash/ShellCheck examples and seven read-only help probes pass; retain original registration/display evidence.
-
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Add reusable command and VM-launch documentation requirements without changing helper behavior or authorizing installer/build/release execution. 2026-12-04 — Revalidate the command guide after approved performance changes: 124 links, 21 Bash/ShellCheck examples and seven read-only help probes pass; retain original registration/display evidence. 2026-12-04 — Accept DOCS-01 documentation fingerprint revalidation after 62 CI tests (including 23 ARC and five docs cases), 36 skill paths, current command-guide links/examples and seven help probes; preserve earlier evidence and unchanged implementation.
 
 
 <a id="arc-req-arc-01"></a>
@@ -592,8 +591,7 @@ Status: Active
 Contract: Active ARC records MUST have reciprocal architecture/requirement/task ownership, valid dependencies and original anchors; Complete tasks MUST link code, tests and successful source-bound evidence. Deferred work MUST state its disposition.
 Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [ARC-01](checklist.md#arc-arc-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged. 2026-12-04 — Revalidate changed mandatory gate/release wiring with 56 CI, 30 Git, 62 release and 92 script regressions plus the passing full Rust/QML gate; refresh only tested fingerprints and retain historical evidence.
-
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-04 — Revalidate the developer-index documentation fingerprint after adding the common-command reference, 124 local-link checks and 23 passing ARC regressions; governance implementation is unchanged. 2026-12-04 — Revalidate changed mandatory gate/release wiring with 56 CI, 30 Git, 62 release and 92 script regressions plus the passing full Rust/QML gate; refresh only tested fingerprints and retain historical evidence. 2026-12-04 — Accept DOCS-01 documentation fingerprint revalidation after 62 CI tests (including 23 ARC and five docs cases), 36 skill paths, current command-guide links/examples and seven help probes; preserve earlier evidence and unchanged implementation.
 
 
 <a id="arc-req-arc-03"></a>
@@ -661,3 +659,12 @@ Contract: RAVEN MUST measure real compilation and test costs, retain exact-input
 Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
 Tasks: [VALIDATION-PERF-01](checklist.md#arc-validation-perf-01)
 Changes: 2026-12-04 — Record the user-requested plan before implementation; preserve current validation and cleanup policies until the proposal is approved. 2026-12-04 — Implement the approved validation-performance plan; accept source-bound evidence only after focused and full local checks pass. 2026-12-04 — Record passing local full/docs/no-op and feature-off acceptance with source-bound evidence; hosted native timing/installed budgets and isolated cold-build comparisons are not claimed. 2026-12-04 — Reproduce the push-only test failure: the exported real-checkout baseline leaked into disposable Git fixtures. Isolate only fixture validation inputs and add a nested test under the real push environment; retain production baseline and full-release guards. 2026-12-04 — Accept the push-environment fixture fix after reproducing the original failure, passing 22 focused and 57 CI cases with the outer baseline exported, and passing the full gate (275 Rust, 204 QML, all helpers) in 69.97 s. Production selectors and native acceptance boundaries remain unchanged.
+
+<a id="arc-req-docs-01"></a>
+## REQ-DOCS-01 — Documentation ownership and preservation
+
+Status: Active
+Contract: Documentation MUST identify its primary audience and authoritative topic owner, keep current implementation guidance distinct from historical assessment, expose navigable topic indexes and retain valid local links/anchors. Inventory and map moves before implementation. Keep canonical ARC locations, IDs, anchors and historical bytes; preserve MERLIN review/migration records, schemas, vectors, screenshots and runtime-consumed templates. Source-bound documentation changes require actual revalidation with prior fingerprints retained. No runtime/scientific/dependency/packaging behavior changes. Complete only after documentation/ARC/skill checks, applicable tests and a verified authorized local helper commit; never push or publish for this task.
+Architecture: [ARCH-DOCS](architecture.md#arc-arch-docs)
+Tasks: [DOCS-01](checklist.md#arc-docs-01)
+Changes: 2026-12-04 — Register the requested documentation review/refactor and authorized local commit, with complete inventory, conservative migrations and protected-evidence validation. 2026-12-04 — Accept two mapped moves with legacy anchors, 83 navigable Markdown pages, unchanged 143 protected files and all original ARC history; full gate passes 275 Rust, 204 QML and all helper suites. Finish with the explicitly authorized local helper commit and verify its actual SHA/message; no push or publication.

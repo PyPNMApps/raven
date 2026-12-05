@@ -363,11 +363,11 @@
   "source_sha256": {
     ".github/workflows/ci.yml": "0828468c192966df447385a766f32821894d13de4a0a273c9657ff2f5b51b0d0",
     ".github/workflows/native-checks.yml": "4edc75bd07ed1fecc85ccf5881fe040346dc55b2041bcbb9403f4e03c81beeb1",
-    "AGENTS.md": "d9d0a985568a77bc868b6fbf45bdc0fc74f21f0f3b8066ef9eaf43e8c344ca01",
+    "AGENTS.md": "8307ea81467631b4a0f7f07b893f8298c117653cc60bf4d35535af2505b3cab1",
     "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
-    "docs/development/arc-validation.json": "ccd16bea61eec520c33bbc2254d7d4982813faee7de81724e905bc3078c055ed",
+    "docs/development/arc-validation.json": "64a0e51477b5771c34c93bab0bc9daf48ad590ffc046ed521ca3ea37a1d1be9a",
     "docs/development/ci.md": "35a320b9baa223fdba36245b1ec9cec389623580d4af890dba6b62dcd88dd2e1",
-    "docs/development/common-command-validation.json": "dadd571728436c56280cab7568fe9b2e047ba282c5ec857eccec3cb2a5a53c22",
+    "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
     "docs/development/git.md": "f8aa904909b04d9ca1969b8c04f79de04f4f1b666650c941e748cd10c329e262",
     "docs/development/qt.md": "2a5b373ad97161f9f0f262e7077f76770bf86013b799daf2a4c6b0c41c3e3f3a",
@@ -458,6 +458,30 @@
         "local/validation-performance/push-environment-full-gate.log": "004838eeb501aaa9fc0d61bdd84060d688ff2b048590b2daedc3ca25820a255f"
       },
       "limitations": "Native hosted/installed acceptance remains pending. Final documentation/evidence updates follow the passing full gate; production/helper/test implementation is unchanged after that run."
+    }
+  ],
+  "documentation_revalidations": [
+    {
+      "date": "2026-12-04",
+      "task": "DOCS-01",
+      "scope": "Refresh instruction and parent-receipt hashes after documentation reorganization; validation/classification/execution implementation and performance measurements remain unchanged.",
+      "previous_sha256": {
+        "AGENTS.md": "d9d0a985568a77bc868b6fbf45bdc0fc74f21f0f3b8066ef9eaf43e8c344ca01",
+        "docs/development/arc-validation.json": "ccd16bea61eec520c33bbc2254d7d4982813faee7de81724e905bc3078c055ed",
+        "docs/development/common-command-validation.json": "dadd571728436c56280cab7568fe9b2e047ba282c5ec857eccec3cb2a5a53c22"
+      },
+      "checks": {
+        "documentation_regressions": 5,
+        "ci_tooling": 62,
+        "arc_regressions_in_ci": 23,
+        "skill_paths": 36,
+        "common_guide_links": 145,
+        "common_bash_examples": 21,
+        "helper_help": 7,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5",
+      "limitations": "Documentation-only revalidation; no new scientific, hosted or installed-platform acceptance. Preserve prior attestations."
     }
   ]
 }

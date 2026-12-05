@@ -10,7 +10,7 @@ RAVEN's product maturity follows the policy confirmed on 2026-12-04:
 Use **development** and **stable** for these stages. “Legacy” does not mean
 stable and is not assigned automatically at a version threshold.
 
-The next minor release from `0.6.1` is `0.7.0`, which remains a development
+For example, a minor bump from `0.6.1` to `0.7.0` remains a development
 version. Reaching `1.0.0` is an intentional stable milestone, with the existing
 scientific, native-platform, packaging and installed-lifecycle acceptance gates.
 A version number alone does not establish unexecuted platform support.

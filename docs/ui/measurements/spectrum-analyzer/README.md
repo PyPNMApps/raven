@@ -44,7 +44,7 @@ Up to 16 tabs can be open, including the original. All share the same capture.
 Opening another capture clears the tabs. Selection results are transient and do
 not change the full original capture exported as JSON.
 
-See [integration math and Rust architecture](../../../development/spectrum-power.md)
+See [integration math and Rust architecture](../../../reference/spectrum-power.md)
 for the dBmV equation, ENBW correction and numerical assumptions.
 
 Example: `spectrum_analyzer.bin`.

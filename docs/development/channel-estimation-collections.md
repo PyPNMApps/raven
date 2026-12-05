@@ -135,10 +135,6 @@ checks with playback metadata, frame changes and dark/light screenshots.
 
 ### Fixed playback magnitude axis
 
-Playback fixes its magnitude Y-axis from the full channel group's averaged
-analysis, including the temporal Min/Max envelope and the existing plot padding.
-It is calculated once per selected group and retained across captures, frequency
-zoom/reset and switching back from group delay. This keeps vertical movement
-visible without rescaling each frame. Changing the source group builds a new
-reference range. Group delay retains its own scale. Raw coefficients and exports
-are unchanged; this is a display bound, not magnitude normalization.
+The [playback magnitude-axis policy](../ui/measurements/channel-estimation/collections.md#playback)
+is maintained with the user controls. The Qt collection backend supplies those
+bounds; this does not change the complex-mean or group-delay owners above.

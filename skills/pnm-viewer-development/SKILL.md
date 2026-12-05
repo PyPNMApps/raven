@@ -24,6 +24,10 @@ code/test/evidence paths portable. Complete requires successful task-bound JSON
 evidence with current code/test fingerprints; a test file alone is not a run.
 Deferred records must explain what remains and cannot be accepted as Complete.
 
+For documentation changes, follow the [audience and ownership guide](../../docs/development/documentation.md).
+It distinguishes current implementation guides from dated reviews and protected
+evidence without replacing the original ARC.
+
 The lead owns canonical edits and acceptance. Specialists/subagents report the
 applicable architecture sections, requirement/task IDs, implementation paths,
 executed/unexecuted checks, evidence, retired/replacement records and unfinished
@@ -85,4 +89,4 @@ Names and checksums in the original bootstrap/provenance are historical records.
 
 The RAVEN rebrand retains this skill name for historical bootstrap/source links.
 Use `raven-release` for current product release operations; see
-[the migration guide](../../docs/development/rebranding.md).
+[the migration guide](../../docs/history/raven-rebranding.md).

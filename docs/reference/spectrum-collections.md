@@ -46,7 +46,7 @@ WindowAvg is a second, independent linear-power average across frequency, applie
 to the temporal mean or current frame. Acquisition RBW stays unchanged. Derived
 range tabs retain source-bin bounds and independent zoom/smoothing state. Power
 integrates the unrounded underlying trace with the existing
-[ENBW-corrected dBmV formula](../development/spectrum-power.md), not the smoothed
+[ENBW-corrected dBmV formula](spectrum-power.md), not the smoothed
 or reduced display data. Min/mean/max share decimation positions that preserve
 extrema/gaps; JSON exports retain every original bin.
 
