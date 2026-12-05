@@ -37,6 +37,12 @@ without Bash: `python3 tools/release/bump-version.py --bump patch --dry-run`.
 
 ## Commit and release
 
+New tagged version commits use `Release RAVEN vMAJOR.MINOR.PATCH` as the entire
+subject, a blank line, change-detail bullets and a final nonempty `- Tests:` line.
+The combined helper generates and verifies that message before creating the tag;
+ordinary Feature/BugFix/Documentation commits retain their existing format.
+See [release commit identity](../development/releasing.md#release-commit-identity).
+
 For the combined OSCAR-UI-style workflow, commit development changes and run:
 
 ```bash

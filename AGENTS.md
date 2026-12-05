@@ -76,9 +76,13 @@ the incoming Git baseline. See docs/development/arc.md for record/evidence rules
 - Before writing a commit message, inspect `git status --short`, `git diff --stat`,
   `git diff`, staged changes, and every untracked file. The save helper stages all
   non-ignored changes, so the message must describe the complete scope.
-- Use `Feature:`, `BugFix:`, or `Documentation:` followed by an imperative summary,
+- Ordinary commits use `Feature:`, `BugFix:`, or `Documentation:` followed by an imperative summary,
   then `- ` detail lines including validation. Keep each message line at most
   60 characters. Pass multiline messages as one double-quoted argument.
+- New tagged release commits use the exact subject `Release RAVEN vMAJOR.MINOR.PATCH`,
+  a blank line, change-detail bullets and a final nonempty `- Tests:` line for
+  executed local validation. The release helper checks the committed message
+  before tagging. Preserve existing-tag retries and historical commit identities.
 - Branch push requires clean main/master and origin; never force-push.
 - Explicit --tag-patch, --tag-minor and --tag-major push modes require master,
   bump VERSION/Cargo metadata, validate the candidate, commit, annotate and

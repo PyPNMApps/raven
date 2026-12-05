@@ -363,9 +363,9 @@
   "source_sha256": {
     ".github/workflows/ci.yml": "0828468c192966df447385a766f32821894d13de4a0a273c9657ff2f5b51b0d0",
     ".github/workflows/native-checks.yml": "4edc75bd07ed1fecc85ccf5881fe040346dc55b2041bcbb9403f4e03c81beeb1",
-    "AGENTS.md": "8307ea81467631b4a0f7f07b893f8298c117653cc60bf4d35535af2505b3cab1",
+    "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
     "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
-    "docs/development/arc-validation.json": "64a0e51477b5771c34c93bab0bc9daf48ad590ffc046ed521ca3ea37a1d1be9a",
+    "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
     "docs/development/ci.md": "35a320b9baa223fdba36245b1ec9cec389623580d4af890dba6b62dcd88dd2e1",
     "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
@@ -381,9 +381,9 @@
     "tools/ci/test_native_cache.py": "c2f63a9705631529e7bf50cc263b83235c668bc36bea532dc781cf003cd3d9e1",
     "tools/ci/test_validation.py": "e05ebdee52dd71c1dc8b482c50606da90e9d3bdf4f7a29e0c779e6801f01dfad",
     "tools/git/git-push.sh": "88bcdf3d13f088011e003aa21d6ce706494e6e4c8945f3f00d6b828ea35edbb1",
-    "tools/git/push-release.py": "6a7232a1c00e539fa1850b6bcb159982f4a05ea07f63e5f53ec230e221b60fd5",
+    "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
     "tools/git/tests/test_push.py": "f6fd125d9e2094166880e861120c7de525bad6b34e14e7d52b2906810e0b1f22",
-    "tools/git/tests/test_release.py": "e8bac86e318215352d4ac4326d81342245397206c4ceb7cc24bab0e1f36f9825",
+    "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3",
     "tools/validation/changes.py": "b171df6c9729c81f4e585488d5445d77438e464abbc2b7993522e63664a514a2",
     "tools/validation/check.py": "3366f5b8f996e886d73db9b21d495c1aeb9836be11668336903dc6e69267e7f8",
     "tools/validation/documentation.py": "e45efc72b6e9cf4bb88047dfe79dc58d5fdda23c2bd4fe5049bd03eb0abe9cef",
@@ -482,6 +482,32 @@
       },
       "full_gate_log_sha256": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5",
       "limitations": "Documentation-only revalidation; no new scientific, hosted or installed-platform acceptance. Preserve prior attestations."
+    }
+  ],
+  "release_message_revalidations": [
+    {
+      "date": "2026-12-04",
+      "scope": "Revalidate new release-message identity and parent governance metadata; classification, execution lanes, compiler profiles and existing timing measurements are unchanged.",
+      "previous_sha256": {
+        "AGENTS.md": "8307ea81467631b4a0f7f07b893f8298c117653cc60bf4d35535af2505b3cab1",
+        "docs/development/arc-validation.json": "64a0e51477b5771c34c93bab0bc9daf48ad590ffc046ed521ca3ea37a1d1be9a",
+        "tools/git/push-release.py": "6a7232a1c00e539fa1850b6bcb159982f4a05ea07f63e5f53ec230e221b60fd5",
+        "tools/git/tests/test_release.py": "e8bac86e318215352d4ac4326d81342245397206c4ceb7cc24bab0e1f36f9825"
+      },
+      "tests": {
+        "git_helpers": 32,
+        "focused_release_transactions": 26,
+        "ci": 62,
+        "arc_regressions_in_ci": 23,
+        "documentation_regressions_in_ci": 5,
+        "rust": 275,
+        "qml": 204,
+        "release_skill_paths": 3,
+        "failed": 0
+      },
+      "full_gate_seconds": 68.348,
+      "full_gate_log_sha256": "70b5ea0378e28e0a87f517fcb7fc8612bd5edd540f0b557c232d4b1067857823",
+      "limitations": "Local only. No actual RAVEN bump/tag/push/publication. Earlier historical and scientific evidence retains its scope."
     }
   ]
 }

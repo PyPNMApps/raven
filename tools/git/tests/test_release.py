@@ -89,6 +89,12 @@ esac
         self.assertEqual(synchronize(self.root, '0.1.1'), [])
         commit = self.git('rev-parse', 'HEAD').stdout.strip()
         self.assertNotEqual(commit, self.start)
+        message = self.git('show', '-s', '--format=%B', commit).stdout.rstrip('\n').splitlines()
+        self.assertEqual(message, ['Release RAVEN v0.1.1', '',
+                                  '- Synchronize VERSION and Cargo metadata',
+                                  '- Record the validated release candidate',
+                                  '- Tests: Full local release gate passed'])
+        self.assertTrue(all(len(line) <= 60 for line in message))
         self.assertEqual(self.git('status', '--porcelain').stdout, '')
         self.assertEqual(self.git('cat-file', '-t', 'v0.1.1').stdout.strip(), 'tag')
         self.assertEqual(self.git('rev-parse', 'v0.1.1^{commit}', remote=True).stdout.strip(), commit)
@@ -343,6 +349,33 @@ Changes: Initial fixture task.
         self.assertEqual((self.root / 'VERSION').read_text().strip(), '0.1.1')
         self.assertTrue(self.git('diff', '--cached', '--name-only').stdout)
         self.assert_origin_unchanged()
+
+    def test_rewritten_commit_message_blocks_tag_and_push(self):
+        """A successful hook cannot substitute an unreviewed release message."""
+        hook = self.root / '.git/hooks/commit-msg'
+        hook.write_text('#!/bin/sh\nprintf "Documentation: Fixture rewrite\\n" > "$1"\n')
+        hook.chmod(0o755)
+        result = self.run_helper('--tag-patch')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Release commit message changed', result.stderr)
+        self.assertNotEqual(self.git('rev-parse', 'HEAD').stdout.strip(), self.start)
+        self.assertEqual(self.git('tag', '--list').stdout, '')
+        self.assertEqual((self.root / 'VERSION').read_text().strip(), '0.1.1')
+        self.assert_origin_unchanged()
+
+    def test_prepared_release_subjects_without_tag_require_recovery(self):
+        """Both new and historical release commits must not be bumped twice."""
+        for subject in ('Release RAVEN v0.1.0', 'Refactor: Release RAVEN v0.1.0'):
+            with self.subTest(subject=subject):
+                self.git('commit', '--allow-empty', '-m', subject, '-m',
+                         '- Preserve the prepared candidate\n- Tests: Fixture gate passed')
+                result = self.run_helper('--tag-patch')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('release commit without its tag', result.stderr)
+                self.assertFalse(self.trace.exists())
+                self.assertEqual((self.root / 'VERSION').read_text().strip(), '0.1.0')
+                self.assertEqual(self.git('tag', '--list').stdout, '')
+                self.assert_origin_unchanged()
 
     def test_local_and_remote_tag_collisions_are_immutable(self):
         """An occupied target version fails before changing any metadata."""

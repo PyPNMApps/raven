@@ -30,6 +30,15 @@ release. Combined --tag-patch, --tag-minor and --tag-major modes explicitly
 automate versioning, checks, commit, annotated tag and atomic push when the user
 runs them. Plain push stays branch-only; the standalone bump helper stays local.
 
+New release commits use the exact first line `Release RAVEN vMAJOR.MINOR.PATCH`,
+then a blank line, meaningful change bullets and the final nonempty `- Tests:`
+line describing actual local validation. RAVEN is the canonical uppercase
+repository identity; preserve the tag's `v` prefix. The existing combined helper
+generates and verifies this message before tagging. Ordinary source/docs commits
+retain their category, and existing historical tags are not rewritten to adopt
+the convention. Recovery recognizes both the new header and the legacy
+`Refactor: Release RAVEN ...` header to prevent a second accidental bump.
+
 Before a release tag, require clean master (the tag workflow checks origin/master), verify VERSION matches
 the committed file, review validation evidence, and check local and remote tag
 availability. Never replace existing tags. Prefer the combined release modes

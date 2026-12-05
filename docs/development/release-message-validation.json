@@ -1,0 +1,58 @@
+{
+  "task": "RELEASE-MSG-01",
+  "date": "2026-12-04",
+  "scope": "Adopt the user-reviewed PDE release-subject convention in the existing RAVEN helper, skills, docs and recovery checks. PDE was inspected read-only; no cross-repository dependency introduced.",
+  "tests": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "full_suites": {
+      "ci": 62,
+      "git_helpers": 32,
+      "release_helpers": 62,
+      "installer_sdk": 92,
+      "hygiene": 10,
+      "rust": 275,
+      "qml": 204
+    },
+    "release_skill_paths": 3,
+    "arc_records": 86
+  },
+  "executed": [
+    "Disposable local Git release transactions verify exact Release RAVEN vX.Y.Z header, blank separator, populated change bullets and final executed-tests line.",
+    "A successful commit-msg hook that rewrites the generated message fails before any tag or push, preserving the local candidate.",
+    "Both Release RAVEN and legacy Refactor: Release RAVEN prepared commits without tags prevent accidental additional bumps.",
+    "Existing-tag retries, clean/changed candidate guards, atomic exact-object pushes and immutable-tag cases retain their original checks; all Git operations in tests use temporary local bare remotes.",
+    "Full local check-before-push.sh --release passes; canonical/release-skill discovery and changed-document checks pass. Final documentation/evidence metadata follows the full gate; implementation/tests are unchanged since that run."
+  ],
+  "generated_message_example": "Release RAVEN v0.7.2\n\n- Synchronize VERSION and Cargo metadata\n- Record the validated release candidate\n- Tests: Full local release gate passed",
+  "example_is_not_a_created_release": true,
+  "full_gate": {
+    "seconds": 68.348,
+    "input_sha256": "f4f129cdecded58f3ead0fe3564a8167b15b925fcbec1b140358dba6e473c2b0",
+    "summary_sha256": "8ebdeab8ac773e707b708ad3d7fc4347febf5bed9a9ebf33ed27d1a9a759fe51"
+  },
+  "local_log_sha256": {
+    "local/release-message/focused.log": "f570719e500ad538dc5862819aa9fd77c5891e9f50244e9976667c700fb39b06",
+    "local/release-message/skills.log": "e94165fe7349b07d615e58118822e36107c08828b6b696edfbe2c01058b7f7e7",
+    "local/release-message/full-gate.log": "70b5ea0378e28e0a87f517fcb7fc8612bd5edd540f0b557c232d4b1067857823"
+  },
+  "preservation": [
+    "RAVEN VERSION remains 0.7.1; no real commit/tag/release is created by these tests.",
+    "No runtime/DSP/codec/AI/Qt/parser/Python binding or MERLIN dependency/lockfile changes.",
+    "No force-push, published history rewrite, provider contact, installation or GitHub publication.",
+    "The prior documentation commit is d929d2a795a294ef2575d6ae8c1eaadbedff71b8; later release-rule work is separate and uncommitted until the supplied save command is run."
+  ],
+  "limitations": "Local helper checks do not establish hosted/native installed-platform or publication acceptance. Existing historical tag retry remains compatible; direct raw Git operations are outside helper enforcement.",
+  "source_sha256": {
+    "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
+    "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
+    "docs/development/documentation-validation.json": "7fc19156e21357dc749394ccc86fd66e90429bec4c70e4a2d202140f68e3e49d",
+    "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
+    "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
+    "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
+    "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3"
+  }
+}

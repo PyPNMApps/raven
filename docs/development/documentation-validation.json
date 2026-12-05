@@ -4161,11 +4161,11 @@
     "read_only_help_probes": 7
   },
   "source_sha256": {
-    "AGENTS.md": "8307ea81467631b4a0f7f07b893f8298c117653cc60bf4d35535af2505b3cab1",
+    "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
     "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
     "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
     "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca",
-    "docs/development/arc-validation.json": "64a0e51477b5771c34c93bab0bc9daf48ad590ffc046ed521ca3ea37a1d1be9a",
+    "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
     "docs/development/channel-estimation-collections.md": "cde0ad6940632bd8f6f9c8a0cd7c2ccb2c0488d8e93cb6ad817540589407a7e7",
     "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
     "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
@@ -4173,7 +4173,7 @@
     "docs/development/qt-measurements.md": "1326d9310fe36e89393680d9a58ca6fa05e8f18a35bf3c8763eae6b29394b88c",
     "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
     "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
-    "docs/development/validation-performance-validation.json": "0660acec724eb4abd34e147a4225f5bf00c8142a64e0eafb6cf75942adb01662",
+    "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd",
     "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
     "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
     "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
@@ -4183,7 +4183,7 @@
     "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
     "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
     "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
-    "docs/release/versioning.md": "e186470b426269f579d8fe076209b742034f5e801dd277536fdefe6318e454ed",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
     "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
     "skills/pnm-viewer-development/SKILL.md": "0bbdfba21c682787ec83ba8769328eeb37092d56de932b904a5d8a8a74d9c55e",
     "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
@@ -4254,5 +4254,31 @@
     "documentation-tests-initial.log": "b274650f93c1e596488ae74bc3b248fdfd49e5dc90efac3490949792005af4c7",
     "skill-validation.log": "58ae49469f414c69ff0caf13c2b37339f0d6a8d734babb06a275080d4fb06ab7",
     "full-gate.log": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5"
-  }
+  },
+  "release_message_revalidations": [
+    {
+      "date": "2026-12-04",
+      "scope": "Revalidate instruction/versioning and parent receipt hashes after the later authorized release-message change. Documentation inventory, moved math, historical text and 143 protected assets remain unchanged.",
+      "previous_sha256": {
+        "AGENTS.md": "8307ea81467631b4a0f7f07b893f8298c117653cc60bf4d35535af2505b3cab1",
+        "docs/development/arc-validation.json": "64a0e51477b5771c34c93bab0bc9daf48ad590ffc046ed521ca3ea37a1d1be9a",
+        "docs/development/validation-performance-validation.json": "0660acec724eb4abd34e147a4225f5bf00c8142a64e0eafb6cf75942adb01662",
+        "docs/release/versioning.md": "e186470b426269f579d8fe076209b742034f5e801dd277536fdefe6318e454ed"
+      },
+      "tests": {
+        "git_helpers": 32,
+        "focused_release_transactions": 26,
+        "ci": 62,
+        "arc_regressions_in_ci": 23,
+        "documentation_regressions_in_ci": 5,
+        "rust": 275,
+        "qml": 204,
+        "release_skill_paths": 3,
+        "failed": 0
+      },
+      "full_gate_seconds": 68.348,
+      "full_gate_log_sha256": "70b5ea0378e28e0a87f517fcb7fc8612bd5edd540f0b557c232d4b1067857823",
+      "limitations": "Local only. No actual RAVEN bump/tag/push/publication. Earlier historical and scientific evidence retains its scope."
+    }
+  ]
 }

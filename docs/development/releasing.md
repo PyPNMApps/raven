@@ -5,6 +5,14 @@
 
 ## Temporary tag delivery
 
+This section preserves the earlier Ubuntu-only rollout. It is superseded by
+[automatic multi-OS delivery](ci.md#automatic-multi-os-releases), including all six
+native targets and installed lifecycle gates. The Ubuntu-only workflow is now
+manual troubleshooting only; its old behavior below is historical context.
+
+<details>
+<summary>Original temporary-delivery notes</summary>
+
 Tag push commands are unchanged. They currently trigger only the
 [Ubuntu 22.04 development workflow](../../.github/workflows/ubuntu-deb-temp.yml)
 and produce downloadable Actions artifacts after Ubuntu checks/lifecycle tests.
@@ -15,12 +23,44 @@ release with install/upgrade notes. See
 The preserved full package workflow is manual-only against a selected tag;
 its complete multi-OS gates remain mandatory if explicitly run.
 
+</details>
+
 ## Version ownership
 
 The tracked root `VERSION` is authoritative for the CLI, Qt viewer and reusable
 crates. Cargo manifests and lockfiles require version copies; the shared version
 helper synchronizes them without updating dependencies. The CLI version, Qt
 About dialog and package filenames use this version.
+
+## Release commit identity
+
+A newly generated release commit has this format (version shown as an example):
+
+```text
+Release RAVEN v0.7.2
+
+- Synchronize VERSION and Cargo metadata
+- Record the validated release candidate
+- Tests: Full local release gate passed
+```
+
+Use the canonical uppercase repository name and exact tag, including `v`.
+The subject has no Feature/BugFix/Documentation prefix. A blank line separates
+it from meaningful change bullets; the last body line records executed local
+checks. It does not claim subsequent hosted or installed-platform acceptance.
+Ordinary development/docs commits retain their category and 60-character line
+limit. The combined release helper runs the full candidate gate, commits this
+message, verifies its actual Git contents and only then creates the annotated tag.
+A hook-modified message stops before tagging or pushing and retains local state
+for review. Existing tags are retried without rewriting their historical message.
+
+Prepared commits with either the new header or the legacy
+`Refactor: Release RAVEN ...` header require recovery instead of a second bump.
+See [failure and recovery](#failure-and-recovery); this convention does not add
+another version owner, dependency or release command.
+
+[Local message/recovery validation](release-message-validation.json) records the
+executed checks; real version/tag/publication actions remain separate.
 
 ## Combined release commands
 
