@@ -80,6 +80,15 @@ and unexecuted tests explicitly; static-only success is not native acceptance.
 The central runner serializes Cargo/wheel/Qt writers and retains each tool's
 failure diagnostics. Do not suppress or skip a required tool to obtain a pass.
 
+For unified APIs, cover every Rust-supported descriptor with typed metadata and
+records, not JSON export alone. Preserve recognized header-only and legacy
+unsupported states. Compare generic/concrete dispatch, canonical CLI output,
+independent literal anchors, fixed-point exclusion rules, source order, counters,
+original bytes and all structured error categories exercised by the format.
+Test bounded pages, unusually large nested records and ownership after facades
+are released. Before refactoring adapters, retain compatibility fingerprints;
+never regenerate expected values merely to hide a schema or numerical change.
+
 ## Installed desktop resources
 
 When changing packaging resources, test executable-relative discovery for

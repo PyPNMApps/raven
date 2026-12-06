@@ -41,7 +41,7 @@
   "source_sha256": {
     "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
     "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
-    "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
     "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8"
   },
@@ -107,6 +107,34 @@
       "previous_sha256": {
         "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca"
       }
+    }
+  ],
+  "python_api_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "PYTHON-API-01",
+      "scope": "Revalidate changed native API/documentation/skill/ARC owners and dependent receipt freshness. Preserve original attestations; no scientific/historical record migration.",
+      "checks": {
+        "ci_tooling": 79,
+        "arc_cases_in_ci": 31,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 23,
+        "python_static_files": 22,
+        "skill_paths": 36,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "f568953a8984aeab8d03bea84c2c99ea13e716962c97d8376bc2dab22f99143f",
+      "full_gate_report": "local/validation/run-1aff5r7l",
+      "full_gate_seconds": 75.867,
+      "prior_source_sha256": {
+        "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f"
+      },
+      "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
     }
   ]
 }

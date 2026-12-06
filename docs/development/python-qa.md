@@ -82,7 +82,8 @@ installs missing tools automatically; missing or wrong pinned tools fail.
 ## Execution and evidence
 
 The full local profile runs static Python checks in the existing tooling lane.
-The sole Rust writer lane builds/smokes the CLI, then builds the locked PyO3
+The sole Rust writer lane builds/smokes the CLI, then formats and runs Clippy on
+the native binding before building the locked PyO3
 workspace wheel, installs that fresh wheel into the local QA venv and runs
 isolated imports and integration/parity tests. Qt runs after both lanes join.
 There are no competing Cargo/Qt writers. Existing cancellation owns and stops
@@ -126,9 +127,11 @@ or cross-platform wheel acceptance.
 The root imports, constructors, method/property names and JSON export contract
 remain compatible. `RxMerSample` stays re-exported from `raven_pnm`; its cohesive
 presentation owner is `raven_pnm.rxmer`. That module owns lightweight unit aliases,
-nullable statistics and native JSON shape adaptation. Open metadata retains a
-recursive JSON type so unknown metadata is not discarded. It does not invent
-new measurement calculations or repeat Rust wire validation.
+nullable statistics and native JSON shape adaptation. Known metadata uses family-specific typed dictionaries, fed directly by typed
+native adapters. Bounded record-page JSON uses a recursive transport type only at
+the presentation boundary; it does not erase public measurement contracts or
+repeat Rust wire validation. The [unified design and parity matrix](features/python-pnm-api/design.md)
+record all eleven measurement identities and deliberate compatibility exceptions.
 
 Rust `pnm` owns parsing, scaling, validity, frequencies, statistics and errors;
 MERLIN owns its existing simulations. Python checks presentation types and known
@@ -137,9 +140,12 @@ Parity tests compare actual installed extension output with the actual CLI,
 independent literal anchors, original bytes, units, nulls and structured errors.
 No Rust algorithms, desktop rendering, AI behavior or scientific evidence changes.
 
-The binding materializes canonical JSON and cached frozen sample wrappers in
-O(n) time/memory per capture. It retains one native owned snapshot; explicit
-byte-returning methods copy. There is no new unbounded cache or Python sidecar.
+The generic binding shares an immutable native original input and retains typed
+native record projections. New Python record views use bounded pages; explicit
+slicing/tuple conversion materializes selected records. The existing CMTS sample
+tuple stays compatible. Canonical JSON is O(n) explicit export through Rust, with
+no additional full JSON cache. Byte-returning methods copy. See the
+[public guide](../../bindings/python/README.md#memory-and-ownership) for limits/lifetime.
 
 ## Narrow exceptions and remaining debt
 
@@ -148,7 +154,8 @@ byte-returning methods copy. There is no new unbounded cache or Python sidecar.
   lint rules remain active; no directory-wide lint exclusion exists.
 - The existing `tools.development.arc` implementation remains an untyped imported
   owner. One named mypy override and `untyped_calls_exclude` preserve that boundary;
-  its 23 ARC regressions remain mandatory. New validation modules are strict.
+  its 31 ARC regressions remain mandatory, including feature-document ownership
+  and reciprocal guide/index/ARC links. New validation modules are strict.
 - Legacy Python under other `scripts/`, `tools/` and preserved reference probes
   is not certified strict by this enrollment. Existing tests, ShellCheck and
   CodeQL still cover their established responsibilities. Enroll each materially
@@ -174,3 +181,14 @@ the original ARC remains authoritative.
 | [REQ-CODING-QA-01](../../development/requirements.md#arc-req-coding-qa-01) | [Coding-style skill](../../skills/coding-style/SKILL.md), [RxMER presentation](../../bindings/python/python/raven_pnm/rxmer.py) | Ruff/mypy, skill discovery, [public compatibility tests](../../bindings/python/tests/test_rxmer.py) |
 | [REQ-CODING-QA-02](../../development/requirements.md#arc-req-coding-qa-02) | [Central gate](../../tools/validation/check.py), [focused QA](../../tools/validation/python_qa.py), [configuration](../../pyproject.toml) | [Failure/missing-tool regressions](../../tools/ci/test_python_qa.py), [route/process regressions](../../tools/ci/test_validation.py) |
 | [REQ-CODING-QA-03](../../development/requirements.md#arc-req-coding-qa-03) | [Wheel owner](../../tools/validation/python_qa.py), [native CI](../../.github/workflows/native-checks.yml) | Fresh installed imports and [Rust/CLI parity tests](../../bindings/python/tests/test_rxmer.py); hosted execution remains unclaimed |
+
+## Unified API validation
+
+The installed suite now covers all eleven Rust-supported measurement identities,
+retaining the five original CMTS cases. It tests exact canonical serialization
+fingerprints before/after typed adapter refactoring, CLI numerical parity,
+format-specific missing values, compressed schemes, nested counters, malformed
+inputs, resource limits and retained native ownership. The existing native Rust
+workspace runs Rustfmt and Clippy with warnings denied before each fresh wheel.
+The [feature design](features/python-pnm-api/design.md) and original
+[PYTHON-API-01](../../development/checklist.md#arc-python-api-01) own its acceptance.

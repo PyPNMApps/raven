@@ -1,0 +1,115 @@
+{
+  "provenance": "Captured from the passing unified API before the typed-adapter refactor on 2026-12-06. These are compatibility fingerprints, not independent scientific vectors. CLI parity and literal anchors are separate tests.",
+  "baseline_commit": "0a3959ec0c574ad466f8a3855d243433301a3b89",
+  "cases": {
+    "PNN4": {
+      "canonical_sha256": "dffdeb629c2a21c7f987a1008fbca75605f4d93327389ee4d6cee47523ba918d",
+      "metadata_sha256": "e2b4d1f47788e87ce6367d00d5cb53a270d263e816f960955388ec690d5080e3",
+      "pages_sha256": {
+        "0": "285dbbb9d6f84ee509b11e32eddb928e641e4a5649c3f5875228caeb3f93a5cb",
+        "7477": "35f7f7d0023cdb17762a1c549463c49892eb0e0839492534203ae32f9d68fb93"
+      },
+      "record_count": 7480,
+      "fixture_sha256": "864ba70b0361bd8b4912b55f55e8db72dd7b319b478ce1988103979e0b19c98e"
+    },
+    "PNN2": {
+      "canonical_sha256": "3edb6d378a262d3961346ddbf06109022f265cb5fe68f2ba7c2c3b6f23a3a0d8",
+      "metadata_sha256": "f957f03f3a9a67d3fa44a13b8ae09d43562924bff7bac774f43de80d9e6dd8cc",
+      "pages_sha256": {
+        "0": "f83950e5f69f0e4528e66ce7339016c7cde1ee1eae85ed0fae0ba0e1134f890e",
+        "7477": "7f15aa9d5da8ade75588822de370bf053df14ca5fe67452c6340b73051447b58"
+      },
+      "record_count": 7480,
+      "fixture_sha256": "e06997c3fcc35456ebbec5d03933814f3aebb1e412afe68989850e8c506103e5"
+    },
+    "PNN3": {
+      "canonical_sha256": "fa4c70ad5f89e5e503733fde7ec577074506c449a6925e374ae59ce77b6c17e6",
+      "metadata_sha256": "d0b7d1858f754997653da984e04f10dd9ddc1d4bb5cba41a046ce57b3d623c98",
+      "pages_sha256": {
+        "0": "5f443c105b131f3ceb12b69d57ae197e5762e98565b4e9643351e043d0460a3c",
+        "8189": "368512d97eb703ce2e8cb6a3972c362af776f42cc3d581f7603a62419a2884c4"
+      },
+      "record_count": 8192,
+      "fixture_sha256": "21b818b6a3f1c2604582672b93ab34356978983fafc84a998d344435f96c5d59"
+    },
+    "PNN5": {
+      "canonical_sha256": "15140604cc69b770742dce364b3a520ab45272b8e3e819d3e155d8f41876bf20",
+      "metadata_sha256": "17447507b333ee4ecebe9428dff021db4fa930b75d75bead455aa2704654a9e4",
+      "pages_sha256": {
+        "0": "6ce833ec77523bdc0dc7e1e795db8b30a3732893a88fce8a86a3004109d67965",
+        "254": "90db1863e0729df08e44d65bc2fda9561d771a46765f10f3e033594cbf759c6f"
+      },
+      "record_count": 257,
+      "fixture_sha256": "6bc8fcf845655a8d1280214d000a52750c68132d582e3e95618affd3d97384de"
+    },
+    "PNN6": {
+      "canonical_sha256": "3777072e3d72a8983c42215ef9448e0e8b2c72ec474c696853ecab744622cf6e",
+      "metadata_sha256": "4762b66dad330c91548357bde2a65142666f98c1530537c324ee799bb406d792",
+      "pages_sha256": {
+        "0": "95399b44fd75dcc44bac0c0e051867f1be2fade8fd60675049d76fce06e4b6c4",
+        "1773": "4c3af6148385a9f87ef848604f2b870fb766f81f75604b513dd24b1caf2d6149"
+      },
+      "record_count": 1776,
+      "fixture_sha256": "179c15e74bb9565833c5182c2f9dc91da877f2da5313dc393b272cb02082f6d5"
+    },
+    "PNN7": {
+      "canonical_sha256": "8d9f02759a1348f7a9a99ee0af5090fada5838b8c4c1e09bd499b544064d02d1",
+      "metadata_sha256": "fb72f560c372c33e87f22cf811e6c24f452d1499761bf35c5b890491937ac64c",
+      "pages_sha256": {
+        "0": "718e8a4bc5d414c5ea154c39dae401b3ad918c8295497548332a1720427736d9",
+        "1773": "19a7e6269050dfa60c1afd6de7840706d46f8c43a35703cbd1518285c7dbf808"
+      },
+      "record_count": 1776,
+      "fixture_sha256": "93861ed87b6b6a38354354704b87572fb0366f2b0f963eb11c266e9ff878bb28"
+    },
+    "PNN8": {
+      "canonical_sha256": "2c2700a3bc7525ba9dff3e984334202b6a85f201b509658472d38d6a7947c7df",
+      "metadata_sha256": "70380e2c410e9767e455f4a23d75442f54a749ae1a7019deb010934d599e86cf",
+      "pages_sha256": {
+        "0": "4a959fc5631f7009f62a0b7a522db499345175e1be9b3e71c31b937edd668249",
+        "2997": "986ae11747419baa02b6f12d8461e6d3865ad30c01047bfb30bb8a033f8e97e2"
+      },
+      "record_count": 3000,
+      "fixture_sha256": "26f5d3311a9b8f76eadf6787ccdf4722ec344dafcbb67d0d654b06f111ad6ee9"
+    },
+    "PNN9": {
+      "canonical_sha256": "168d35463c288cca15d654184b8533bbea06ab2612dad118e9f2366194fbc7c7",
+      "metadata_sha256": "f1f8daef0e609f4e80c43a9af4d4d66bb3e196d03f5e371d69b06e2e13c6127b",
+      "pages_sha256": {
+        "0": "1c78f3e881af0c8b5304a64b7d0e9f2dfe5650ccc8f83d9322735f615da6d129",
+        "20733": "b1e5f2d7c8cbdbca76ad5d2cc7939bdb4c0c9c069b9d27a1494aa2b2789d68f3"
+      },
+      "record_count": 20736,
+      "fixture_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4"
+    },
+    "PNN10": {
+      "canonical_sha256": "974bb407bfe40637d0907b47ee50c378f6f37f1f92c8924246f973383747d67d",
+      "metadata_sha256": "e6d2a179720658cc2d3c04d0811f3581cedb1db4805b2e0cacfd44bbb6b88d1a",
+      "pages_sha256": {
+        "0": "ce846a063edfe5af0a476e7aae99cfd3acb8a8d6d7d5cd58865ebb060d30dc07",
+        "457": "6ce4073c5fa8ded1bd8196c27a7cc0330c065a8a5ad16e9afe9169c92781624d"
+      },
+      "record_count": 460,
+      "fixture_sha256": "bfefd266de98685fe158630c5f98c4a7a57cb22feb55bcdd92012c06135c824a"
+    },
+    "PNN105": {
+      "canonical_sha256": "2ea395fa9718ebd55796b6a9d453c409cf312f1503da925d8dbfed527aa48f05",
+      "metadata_sha256": "444d31097e8e46c0fcd0476ea9651361f9b355fda3d4b5aabda4f1a0be27ff41",
+      "pages_sha256": {
+        "0": "c29bd92d506e2e5325c547b40216bb7df91a5c01f309481c7e7f2ca98bb49220",
+        "2": "58f88fa52dd6fb9bdf54af0a3bed3866d15de06c10ca1fea9e80378e92414b8b"
+      },
+      "record_count": 5,
+      "fixture_sha256": "c800079a190cb318bdb2be7ad76dbe824720f7edcd23cb09c2442086358ee841"
+    },
+    "LLD01": {
+      "canonical_sha256": "6b4f7aa37a6d9affcc7a9483bc3d3c9e70ab6324dc3d60de37a60065a40a18a2",
+      "metadata_sha256": "8cf651d3a6984a96f64971d314776c8b063fd0714de546084fd5a42f7726f9a4",
+      "pages_sha256": {
+        "0": "9e367b95f678867e52641906ffcc066a22dba0a245b146b4fedc12391853add8"
+      },
+      "record_count": 1,
+      "fixture_source": "test_catalog._latency_bytes; existing Rust synthetic layout"
+    }
+  }
+}

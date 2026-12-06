@@ -216,6 +216,51 @@ def evidence(root, record):
                 raise ValueError(f'{record.identifier}: stale evidence fingerprint: {name}')
 
 
+def feature_documentation(root: Path, registry: dict[str, Record]) -> None:
+    """Verify optional feature owners against original ARC, audience guides and index.
+
+    root/registry identify this checkout and its existing Markdown records. Only
+    explicitly enrolled features are checked; historical legacy records remain
+    unchanged. Raise ValueError for missing reciprocal ownership or guide/index
+    links. No feature status database, PDE dependency or replacement ARC is used.
+    """
+    owners: dict[str, list[Record]] = {}
+    for record in registry.values():
+        if 'Feature documentation' not in record.fields:
+            continue
+        references = record.links('Feature documentation')
+        if len(references) != 1:
+            raise ValueError(f'{record.identifier}: feature documentation needs exactly one local owner')
+        for _, target in references:
+            feature = resolve(root, record.path, target)
+            if feature is None or not feature.endswith('.md') or feature in DOCUMENTS.values():
+                raise ValueError(f'{record.identifier}: feature owner must be subordinate Markdown')
+            owners.setdefault(feature, []).append(record)
+    for feature, records_for_feature in owners.items():
+        content = (root / feature).read_text(encoding='utf-8')
+        destinations = {(resolve(root, feature, target), urlsplit(target).fragment)
+                        for _, target in LINK.findall(content)}
+        for record in records_for_feature:
+            if (record.path, record.anchor) not in destinations:
+                raise ValueError(f'{feature}: feature back-link missing for {record.identifier}')
+        fields = dict(FIELD.findall(content))
+        for field in ('Index', 'User documentation'):
+            declared = fields.get(field, '')
+            if field == 'User documentation' and declared.startswith('Not applicable: ') and len(declared) > 24:
+                continue
+            references = LINK.findall(declared)
+            if not references:
+                raise ValueError(f'{feature}: feature needs {field} applicability/link')
+            for _, target in references:
+                destination = resolve(root, feature, target)
+                if destination is None or not destination.endswith('.md') or destination == feature:
+                    raise ValueError(f'{feature}: feature {field} must target local Markdown')
+                reverse = {resolve(root, destination, target) for _, target in
+                           LINK.findall((root / destination).read_text(encoding='utf-8'))}
+                if feature not in reverse:
+                    raise ValueError(f'{destination}: {field} back-link missing to {feature}')
+
+
 def canonical_texts(root):
     """Read only the three original regular files at this checkout's real paths.
 
@@ -241,6 +286,7 @@ def validate(root, baseline=None, changed=()):
     root = root.resolve()
     texts = canonical_texts(root)
     registry, active = records(texts)
+    feature_documentation(root, registry)
     relations, used_anchors = {}, set()
     for identifier, record in registry.items():
         anchor = (record.path, record.anchor)

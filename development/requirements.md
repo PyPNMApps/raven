@@ -688,7 +688,7 @@ Status: Active
 Contract: New and materially modified Python/Rust code MUST follow the existing coding-style owner: meaningful public documentation, explicit strict Python types, cohesive semantic model ownership, stable enum/JSON contracts, missing-value preservation, scientific provenance and bounded resource lifetimes. Reuse Rust/MERLIN calculations. Preserve public APIs and wire encodings; evaluate external validation dependencies only when justified. No broad application refactor or parallel coding standard.
 Architecture: [ARCH-CODING-QA](architecture.md#arc-arch-coding-qa)
 Tasks: [CODING-QA-01](checklist.md#arc-coding-qa-01)
-Changes: 2026-12-06 — Adopt the user-requested permanent Python/Rust engineering rules in existing discoverable skills. 2026-12-06 — Accept CODING-QA-01 after the full local gate passes 71 CI, 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and five installed-wheel tests; Ruff/mypy pass eleven enrolled files and 36 skill paths validate. Preserve earlier attestations, original ARC history and scientific assets; revalidate the affected live setup receipt without rewriting its prior assertions. Hosted CI and other native Python targets remain unverified.
+Changes: 2026-12-06 — Adopt the user-requested permanent Python/Rust engineering rules in existing discoverable skills. 2026-12-06 — Accept CODING-QA-01 after the full local gate passes 71 CI, 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and five installed-wheel tests; Ruff/mypy pass eleven enrolled files and 36 skill paths validate. Preserve earlier attestations, original ARC history and scientific assets; revalidate the affected live setup receipt without rewriting its prior assertions. Hosted CI and other native Python targets remain unverified. 2026-12-06 — Clarify the original encoded RxMER member with a semantic byte alias and member documentation; retain the public raw field, native scaling and unavailable semantics. Revalidate the affected source-bound acceptance after targeted documentation/static checks; no new commit execution is authorized by this follow-up. 2026-12-06 — Accept the member-documentation follow-up after Ruff and strict mypy pass eleven files and 23 ARC regressions pass. Retain previous full/native evidence separately; decoding, runtime field names and scientific algorithms remain unchanged. Supply the reviewed local commit command without executing it.
 
 
 <a id="arc-req-coding-qa-02"></a>
@@ -709,3 +709,47 @@ Contract: Python QA MUST distinguish static checks, installed-wheel imports, nat
 Architecture: [ARCH-CODING-QA](architecture.md#arc-arch-coding-qa)
 Tasks: [CODING-QA-01](checklist.md#arc-coding-qa-01)
 Changes: 2026-12-06 — Integrate previously manual wheel acceptance without duplicating native scientific validation in Python. 2026-12-06 — Accept CODING-QA-01 after the full local gate passes 71 CI, 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and five installed-wheel tests; Ruff/mypy pass eleven enrolled files and 36 skill paths validate. Preserve earlier attestations, original ARC history and scientific assets; revalidate the affected live setup receipt without rewriting its prior assertions. Hosted CI and other native Python targets remain unverified.
+
+
+<a id="arc-req-python-api-01"></a>
+## REQ-PYTHON-API-01 — Complete typed decoding coverage
+
+Status: Active
+Contract: Python MUST expose generic Rust-owned file identification/header inspection and automatic typed dispatch for all eleven supported PNM identities. Each measurement MUST expose usable typed metadata and family-specific records, original bytes and exact Rust canonical JSON. Preserve PNN1 header-only and unsupported/unknown/version diagnostics; never identify by filename or duplicate the binary registry/parser in Python. Preserve existing CmtsUsOfdmaRxMer imports, constructor, fields, errors and JSON. No general binary encoder.
+Architecture: [ARCH-PYTHON-API](architecture.md#arc-arch-python-api)
+Tasks: [PYTHON-API-01](checklist.md#arc-python-api-01)
+Feature documentation: [design](../docs/development/features/python-pnm-api/design.md)
+Changes: 2026-12-06 — Register complete supported-catalog API coverage, typed records and explicit unsupported identities before implementation. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.
+
+
+<a id="arc-req-python-api-02"></a>
+## REQ-PYTHON-API-02 — Bounded ownership and scientific parity
+
+Status: Active
+Contract: Rust MUST own all decoding, frequency mapping, scaling, validity, scientific analyses and serialization. The binding MUST retain one shared original-byte allocation with safe lifetimes, explicit input/record/output/page budgets, bounded Python materialization and precise errors. Tests MUST compare each installed wrapper against the actual Rust CLI and independent anchors, including nulls, fixed-point values, counters, timestamps, raw bytes, lifetime, repeated decode, truncation and budgets. Document synthetic-only evidence and complexity; do not claim zero-copy or unexecuted platforms.
+Architecture: [ARCH-PYTHON-API](architecture.md#arc-arch-python-api)
+Tasks: [PYTHON-API-01](checklist.md#arc-python-api-01)
+Feature documentation: [design](../docs/development/features/python-pnm-api/design.md)
+Changes: 2026-12-06 — Require bounded projections and explicit materialization instead of mechanically copying the legacy eager JSON snapshot across all decoders. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.
+
+
+<a id="arc-req-python-api-03"></a>
+## REQ-PYTHON-API-03 — Standards and feature traceability
+
+Status: Active
+Contract: Apply the reviewed local PDE principles selectively through RAVEN's existing coding-style owner: strict typing, meaningful private/public documentation, semantic scalar/composite returns, finite-choice contracts, distinct hierarchy responsibilities and compatibility-preserving exports. Keep one subordinate feature owner with reciprocal original ARC and public-guide links, plus a per-family parity matrix. Use existing mandatory QA and source-bound evidence. PDE remains read-only, without remote access or copied private documents. Complete with an inspected verified local helper commit only; never push, tag, merge or publish.
+Architecture: [ARCH-PYTHON-API](architecture.md#arc-arch-python-api)
+Tasks: [PYTHON-API-01](checklist.md#arc-python-api-01)
+Feature documentation: [design](../docs/development/features/python-pnm-api/design.md)
+Changes: 2026-12-06 — Adopt the current local PDE semantic-return, hierarchy and subordinate feature-documentation rules while preserving RAVEN ARC/history, public APIs and configured native QA. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.
+
+
+<a id="arc-req-python-api-04"></a>
+## REQ-PYTHON-API-04 — Typed compatible serialization adapters
+
+Status: Active
+Contract: All affected families MUST construct typed Rust metadata/record adapters from existing domain owners before serialization. Dispatch MUST select concise family adapters. Replace ambiguous optional argument bundles with named options and controlled family/Q-format identifiers with typed domain values; reuse meaningful widths/units/limits. Preserve current canonical JSON bytes and projected field names, nesting, values, nullability, units, precision and ordering. Direct native metadata access MUST avoid reparsing large JSON, while bounded JSON record pages remain an explicit transport boundary. Document the compact constellation reference summary and retain complete canonical scientific data. No parser/scientific/Qt/AI changes or new serialization framework.
+Architecture: [ARCH-PYTHON-API](architecture.md#arc-arch-python-api)
+Tasks: [PYTHON-API-01](checklist.md#arc-python-api-01)
+Feature documentation: [design and findings](../docs/development/features/python-pnm-api/design.md)
+Changes: 2026-12-06 — Integrate the user's structured-serialization prompt into the ongoing implementation; review all eleven adapters and current uncommitted PDE guidance separately from reviewed dd6df3b8d23d34940bff6dff453b036aebf4d60e. Preserve before-refactor native projections/canonical hashes for compatibility testing. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.

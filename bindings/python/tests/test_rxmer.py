@@ -96,7 +96,8 @@ class RxMerTests(unittest.TestCase):
         import raven_pnm
         from raven_pnm.rxmer import _sample
 
-        self.assertEqual(raven_pnm.__all__, ['CmtsUsOfdmaRxMer', 'RxMerSample', 'ParseFailure'])
+        self.assertEqual(raven_pnm.__all__[:3], ['CmtsUsOfdmaRxMer', 'RxMerSample', 'ParseFailure'])
+        self.assertEqual(len(raven_pnm.__all__), len(set(raven_pnm.__all__)))
         capture = CmtsUsOfdmaRxMer.from_file(FIXTURES / 'golden.bin')
         self.assertEqual([sample.status for sample in capture.samples], ['valid'] * 4 + ['unavailable'])
         for sample in capture.samples:

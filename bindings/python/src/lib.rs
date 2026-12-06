@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 //! Optional thin PyO3 boundary; all parsing and numeric semantics live in pnm.
+mod generic;
+mod projection;
+mod records;
 use pnm::{
     diagnostic::{ErrorCode, ParseError},
     pnm::{
@@ -143,6 +146,7 @@ impl NativeCapture {
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<NativeCapture>()?;
+    generic::register(module)?;
     module.add("ParseFailure", module.py().get_type::<ParseFailure>())?;
     Ok(())
 }

@@ -365,9 +365,9 @@
     ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
     "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
     "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
-    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+    "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
     "docs/development/ci.md": "9bd905c824483b66e70b66e7fc362f58448b67d5b59f917d4a0315f798b51228",
-    "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
     "docs/development/git.md": "f8aa904909b04d9ca1969b8c04f79de04f4f1b666650c941e748cd10c329e262",
     "docs/development/qt.md": "2a5b373ad97161f9f0f262e7077f76770bf86013b799daf2a4c6b0c41c3e3f3a",
@@ -541,6 +541,35 @@
         "tools/validation/documentation.py": "e45efc72b6e9cf4bb88047dfe79dc58d5fdda23c2bd4fe5049bd03eb0abe9cef",
         "tools/validation/execution.py": "2d66e8f26be459d2f5866e967fb806d2716d4626a8ae1818540e6503e72c90f7"
       }
+    }
+  ],
+  "python_api_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "PYTHON-API-01",
+      "scope": "Revalidate changed native API/documentation/skill/ARC owners and dependent receipt freshness. Preserve original attestations; no scientific/historical record migration.",
+      "checks": {
+        "ci_tooling": 79,
+        "arc_cases_in_ci": 31,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 23,
+        "python_static_files": 22,
+        "skill_paths": 36,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "f568953a8984aeab8d03bea84c2c99ea13e716962c97d8376bc2dab22f99143f",
+      "full_gate_report": "local/validation/run-1aff5r7l",
+      "full_gate_seconds": 75.867,
+      "prior_source_sha256": {
+        "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+        "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d"
+      },
+      "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
     }
   ]
 }

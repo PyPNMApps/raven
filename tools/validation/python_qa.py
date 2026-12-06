@@ -85,6 +85,13 @@ def run_native(root: Path, environment: dict[str, str]) -> None:
         native_environment['RUSTUP_HOME'] = str(root / 'local/rustup')
         native_environment['PATH'] = str(root / 'local/cargo/bin') + os.pathsep + environment.get('PATH', '')
     python = str(interpreter(root))
+    cargo = 'cargo'
+    if (root / 'local/cargo/bin/cargo').is_file():
+        cargo = str(root / 'scripts/cargo-local.sh')
+    run_stage('Python native formatting', [cargo, 'fmt', '--manifest-path',
+              'bindings/python/Cargo.toml', '--', '--check'], root, native_environment)
+    run_stage('Python native Clippy', [cargo, 'clippy', '--manifest-path',
+              'bindings/python/Cargo.toml', '--all-targets', '--locked', '--', '-D', 'warnings'], root, native_environment)
     with tempfile.TemporaryDirectory(prefix='python-wheels-', dir=root / 'local') as directory:
         run_stage('Python native wheel', [python, '-m', 'maturin', 'build',
                   '--manifest-path', 'bindings/python/Cargo.toml', '--locked', '--interpreter', python,
@@ -108,7 +115,7 @@ def run_native(root: Path, environment: dict[str, str]) -> None:
               'path=pathlib.Path(raven_pnm.__file__).resolve(); '
               'print(path); '
               'assert path.is_relative_to(pathlib.Path(sys.prefix).resolve()); '
-              'assert set(raven_pnm.__all__)=={"CmtsUsOfdmaRxMer","RxMerSample","ParseFailure"}; '
+              'assert {"CmtsUsOfdmaRxMer","RxMerSample","ParseFailure","PnmFile","DsOfdmRxMer"}<=set(raven_pnm.__all__); '
               'assert all(hasattr(raven_pnm,name) for name in raven_pnm.__all__)'], root, native_environment)
     run_stage('Python native parity tests', [python, '-I', '-m', 'unittest', 'discover',
               '-s', 'bindings/python/tests', '-v'], root, native_environment)

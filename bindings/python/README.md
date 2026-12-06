@@ -1,105 +1,213 @@
 # Optional Rust-backed Python API
 
-This standalone PyO3/maturin target depends on `crates/core`, never Qt or the
-viewer. Desktop installers do not contain Python. Version metadata follows the
-root `VERSION`; no Python package is published by this task. There was no existing
-RAVEN binding framework. PyO3 0.30.1 fits Rust1.85 and provides typed native
-exceptions; maturin1.8.3 builds the optional wheel. NumPy is unnecessary for this
-bounded scalar API. The wheel is built for the current native CPython/platform;
-other platforms need their own builds.
+`raven_pnm` provides typed access to every measurement currently decoded by
+RAVEN's Rust core. Python 3.10 or later is required. The existing PyO3/maturin
+package depends on `crates/core`, never Qt or the viewer. Desktop installers do
+not contain Python. This work builds local wheels; it does not publish a package.
 
-From the project root, using the existing development Rust prerequisites:
+## Build and installation
+
+Use the existing development Rust prerequisites and a checkout-local Python
+virtual environment. Ubuntu also needs `python3-venv` and native Python build
+headers. No administrator access or global pip installation is part of these
+commands:
 
 ```bash
-python3 -B tools/validation/python_qa.py --setup
-python3 -B tools/validation/python_qa.py --static
-scripts/cargo-local.sh build --release --locked -p pnm-decode
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
+python3 -B tools/validation/python_qa.py --setup &&
+python3 -B tools/validation/python_qa.py --static &&
+scripts/cargo-local.sh build --release --locked -p pnm-decode &&
 python3 -B tools/validation/python_qa.py --native
 ```
 
-No administrator access is needed. These are development commands; do not add
-Python, maturin or PyO3 to the desktop's dependency tree. Use the intended
-interpreter/virtual environment when building for another CPython version.
-On Ubuntu, creating the virtual environment requires the `python3-venv` package.
+The final command formats/checks the native target, builds a fresh locked wheel,
+installs it in `local/python-qa/`, and runs isolated imports and CLI parity tests.
+Run examples with `local/python-qa/bin/python`. PyO3 0.30.1 and maturin 1.8.3 are
+pinned; version metadata follows root `VERSION`. The wheel targets the current
+native CPython/platform. Ubuntu 22.04/Python 3.10 is tested locally; Windows,
+macOS and additional Python runtimes need separate native acceptance.
+
+## Identify and decode
 
 ```python
-from raven_pnm import CmtsUsOfdmaRxMer, ParseFailure
+from raven_pnm import DsOfdmRxMer, PnmFile
+
+capture = PnmFile.from_file('tests/fixtures/pypnm/tests/files/rxmer.bin')
+print(capture.file_type, capture.header)
+measurement = capture.decode()
+assert isinstance(measurement, DsOfdmRxMer)
+print(measurement.metadata)
+for sample in measurement.samples.page(0, 8):
+    print(sample.subcarrier_index, sample.frequency_hz, sample.rxmer_db)
+assert capture.decode() is measurement
+assert measurement.original_bytes() == capture.original_bytes()
+print(measurement.to_json())
+```
+
+`PnmFile.from_bytes(data)` accepts a complete binary capture. File names and
+extensions never select a decoder. Rust's registry and common-header parser
+identify the type; `decode()` returns its concrete Python measurement. Successful
+decoding is cached by the file facade. The concrete classes also provide
+`from_bytes` and `from_file`, and reject mismatched families with `ParseFailure`.
+
+`PnmFile.file_type` is a `PnmFileType` enum or `None` for unknown/short signatures.
+`diagnostic` retains the original header failure without destroying input access.
+`header` can raise that failure. PNN1 supports header inspection only; its
+`decode()` raises `UnsupportedDecoder`. Recognized legacy PNM105 remains
+`UnsupportedLayout`. There is no fallback decoder or binary encoder.
+
+## Typed measurements
+
+The measurement classes in the first column are root imports from `raven_pnm`.
+Additional record/metadata types live in the family modules linked by the
+[parity matrix](../../docs/development/features/python-pnm-api/parity.md). Common operations are
+`header`, `metadata`, `to_json()` and `original_bytes()`. Headers preserve
+`capture_time=None` for FEC and latency formats. File-format version is distinct
+from DOCSIS generation.
+
+| Class / identity | Typed access | Units and important states |
+| --- | --- | --- |
+| `DsOfdmRxMer` / PNN4 | `samples`, `raw_values` | `RxMerSample`: carrier index, Hz, encoded quarter-dB byte, nullable dB, valid/status |
+| `DsChannelEstimation` / PNN2 | `samples`, `raw_iq` | `ComplexSample`: original four octets, I/Q, validity, Hz, magnitude dB and delay seconds from existing Rust response analysis |
+| `DsConstellationDisplay` / PNN3 | `samples`, `metadata['analysis']`, `raw_iq` | Time-ordered S2.13 symbols, modulation, native MER/EVM and reference summary; no invented carrier index per symbol |
+| `DsHistogram` / PNN5 | `bins` | Separate dwell/hit series and counts; no guessed physical bin coordinates or dwell duration |
+| `UsOfdmaPreEq` / PNN6 | `samples`, `raw_iq` | Current S2.13 coefficients, CM/CMTS identity, native magnitude/delay |
+| `UsOfdmaPreEqLastUpdate` / PNN7 | `samples`, `raw_iq` | Last-update S1.14 correction; same source bits can mean a different amplitude |
+| `DsFecSummary` / PNN8 | `intervals`, profiles in `metadata` | `FecInterval`: profile, source interval index, epoch seconds and full unsigned codeword counters |
+| `SpectrumAnalysis` / PNN9 | `bins`, `raw_values` | `SpectrumBin`: Hz, signed hundredth-dBmV amplitude, original two octets, segment/bin indexes; native RBW/configuration metadata |
+| `DsModulationProfile` / PNN10 | `schemes`, profiles in `metadata` | `RangeScheme` or `SkipScheme`, typed carrier assignments/preamble and native theoretical capacity summaries |
+| `CmtsUsOfdmaRxMer` / PNN105 | `samples`, `raw_values`, `frequency_axis`, `statistics` | Existing tuple samples, nullable dB statistics and metadata remain compatible |
+| `LatencyReport` / LLD01 | `intervals`, flows in `metadata` | `LatencyInterval`: source flow/snapshot IDs, epoch seconds, integer microsecond fields, original u64 counters; flow labels are 16 bytes and edges hundredths of ms |
+
+See the [verified parity matrix](../../docs/development/features/python-pnm-api/parity.md)
+for exact Rust owners, versions, fixtures and acceptance boundaries.
+`supported_formats()` returns all 13 descriptors from the native registry,
+including explicitly unsupported identities; it is not a second Python registry.
+
+Metadata dictionaries use named `TypedDict` contracts. Records are frozen
+dataclasses. Controlled application choices have string enums; original numeric
+DOCSIS codes remain numeric, including reserved/unknown values. Shape adapters
+check native presentation values without implementing binary decoding or DSP.
+`py.typed` and the native `.pyi` declaration ship with the wheel.
+
+Missing RxMER is `None`, with its original 255 byte retained. Only channel
+estimation treats its excluded I/Q pair as missing; identical bits remain valid
+in constellation/pre-EQ formats. A failed frequency/response analysis preserves
+coefficients and exposes `frequency_status`, `frequency_error` and nullable
+response fields. It never fabricates zero frequency, delay or amplitude.
+
+Constellation `analysis.reference` intentionally summarizes order, bit loading
+and scale factor. It avoids copying the ideal grid and decision boundaries into
+normal metadata access. `to_json()` retains the complete existing canonical
+reference arrays. Measured I/Q is never normalized again by Python.
+
+## Original CMTS interface
+
+```python
+from raven_pnm import CmtsUsOfdmaRxMer
 
 capture = CmtsUsOfdmaRxMer.from_file(
     'tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin'
 )
-print(capture.header)
 print(capture.metadata['ccap_id'], capture.metadata['if_index'])
 print(capture.statistics)
-for sample in capture.samples:
-    print(sample.subcarrier_index, sample.frequency_hz,
-          sample.rxmer_db, sample.valid, sample.status)
 assert capture.raw_values[-1] == 255
 assert capture.samples[-1].rxmer_db is None
 same = CmtsUsOfdmaRxMer.from_bytes(capture.original_bytes())
 assert same.to_json() == capture.to_json()
 ```
 
-| Operation | Python API | Units / missing values |
-| --- | --- | --- |
-| Decode bytes or a file | `from_bytes(data)`, `from_file(path)` | Complete original binary input |
-| Header and identity | `header`, `metadata` | Header version is distinct from DOCSIS generation |
-| Sample records | `samples` | Typed immutable records; unavailable MER is `None` |
-| Raw octets | `raw_values` | Includes original `255` markers |
-| Frequency axis | `frequency_axis` | Tuple of carrier centers in Hz, including gaps |
-| Summary | `statistics` | Counts and descriptive arithmetic dB statistics from Rust |
-| Export | `to_json()`, `original_bytes()` | Canonical JSON or unmodified source bytes |
+The root imports `CmtsUsOfdmaRxMer`, `RxMerSample` and `ParseFailure`, constructor
+signatures, `samples` tuple, status strings, raw field and JSON contract remain
+compatible. `RxMerSample.raw` is the original encoded PNM byte, not decoded dB.
+The CMTS metadata field `measurement_type='cmts_upstream_ofdma_rxmer'` is distinct
+from the private binding family discriminator `cmts_us_ofdma_rxmer`.
 
-Rust validates before retaining one owned original byte buffer. Python parses
-canonical Rust JSON once and wraps those already-decoded records as typed frozen
-samples; it does no scaling, frequency or statistical calculation. Metadata and
-sample properties are presentation snapshots; canonical export remains the native
-immutable original result. `raw_values`/`original_bytes` explicitly allocate
-Python bytes. Sample wrappers are cached. Inputs and output sizes are bounded.
-
-`ParseFailure` exposes `code`, `field` and original byte `offset`; missing files
-raise `OSError`. No layout fallback or desktop launch occurs. Hints and `py.typed`
-ship with the package. All-unavailable statistics remain null, with zero valid
-count. This is synthetic-only acceptance, not real-CMTS interoperability.
+## Errors and budgets
 
 ```python
+from raven_pnm import DecodeLimits, ParseFailure, PnmFile
+
 try:
-    capture = CmtsUsOfdmaRxMer.from_bytes(b"bad input")
+    file = PnmFile.from_bytes(b'unknown input', limits=DecodeLimits())
+    print(file.diagnostic)
+    file.decode()
 except ParseFailure as error:
     print(error.code, error.field, error.offset)
 except OSError as error:
-    print(f"Cannot read the capture: {error}")
+    print(f'Cannot read the capture: {error}')
 ```
 
-Inputs are limited to 65,833 bytes (297 header bytes plus 65,536 samples);
-oversized input raises `ParseFailure` with `code == 'LimitExceeded'` before
-retaining an owned snapshot. Export is limited to 32 MiB. A native serialization
-failure raises `ValueError`. See the [Rust API error table](../../docs/reference/cmts-upstream-rxmer/api.md#errors-and-limits)
-for parser codes shared by both interfaces.
+`ParseFailure` preserves Rust code, source field and byte offset. Codes include
+`InvalidField`, `Truncated`, `UnsupportedType`, `UnsupportedVersion`,
+`UnsupportedLayout`, `UnsupportedDecoder`, `LimitExceeded`, `LengthMismatch` and
+`ArithmeticOverflow`. Selected-file I/O raises `OSError`; invalid policy or
+serialization/output limits raise `ValueError`. An index past the record count
+raises `IndexError`. No malformed input silently becomes empty or zero data.
 
-The checked-in examples contain nine valid scenarios. To also exercise all
-generated malformed cases, create a new output directory under `local/` and select it for the
-Python tests:
+| Budget | Default / ceiling | Behavior |
+| --- | --- | --- |
+| Generic retained input | 64 MiB / 64 MiB | Bounded regular-file read; oversized input fails before retaining the owned capture |
+| `max_samples` | 65,536 / 1,048,576 | Existing Rust policy also counts nested format containers, records, bins and edges |
+| Explicit canonical JSON | 32 MiB / 32 MiB | Bounded Rust serializer; export can fail even when binary decoding succeeds |
+| Native metadata | 1 MiB | Same admission budget for direct Python conversion and metadata JSON |
+| Native record page | 1024 records and 1 MiB | Explicit requests preserve the requested count; output-byte overflow fails |
+| Existing concrete CMTS constructor | 65,833 input bytes by default | Retains the previous 297-byte header + 65,536-sample limit; an explicit `DecodeLimits` can select the generic policy |
+
+These are application safety budgets, not protocol maxima. Policy rejects bools,
+negative values and values above the binding ceilings. Lower budgets are useful
+for untrusted inputs. Existing [Rust error/limit details](../../docs/reference/cmts-upstream-rxmer/api.md#errors-and-limits)
+remain authoritative for CMTS parsing.
+
+## Memory and ownership
+
+Native input is immutable and shared by file and decoded measurement through an
+`Arc`; borrowed core parsers never outlive it. The projection owns typed Rust
+records, not a second full JSON snapshot. Decoding/projection is O(n) in input,
+records and native analysis work; scientific algorithms retain their existing
+complexity. The generic decode releases the Python GIL while doing native work.
+
+New record collections are read-only `RecordSequence` views with bounded indexed
+access, iteration and `.page(start, count)`. Each view retains at most one cached
+page (normally 256 records); unusually large nested records shrink that internal
+cache page down to one. An explicit page can still exceed its byte cap and fail.
+Slicing, tuple conversion and the compatible CMTS `samples` tuple explicitly
+materialize the selected Python records. A view remains valid after the file or
+measurement facade is released.
+
+Metadata converts typed native fields directly to a fresh Python dictionary; it
+does not parse whole-capture JSON. Admission reuses the bounded native metadata
+serializer, avoiding a separate size-policy implementation. Record pages use
+bounded Serde JSON as an output transport. Small common-header/catalog JSON and
+one core enum's serialized scalar spelling are deliberate boundary uses.
+
+`original_bytes()`, `raw_values` and `raw_iq` explicitly allocate Python bytes.
+`to_json()` revalidates/serializes retained original input using the unchanged Rust
+canonical owner in O(n) work without caching full JSON. Metadata is a detached
+copy; changing it cannot change the native snapshot. No NumPy/runtime validation
+framework, Python sidecar, network access or unsafe core parser code is added.
+
+## Permanent quality checks
+
+Full validation requires [Ruff, strict mypy and installed-wheel tests](../../docs/development/python-qa.md).
+The installed suite covers all eleven families, canonical CLI parity, independent
+literal anchors, pre-refactor adapter fingerprints, unavailable/excluded values,
+wrong types/versions, malformed/trailing data, input/output limits and lifetime.
+Synthetic CMTS/latency cases are labeled; these do not establish instrument or
+real-CMTS interoperability. Other native Python targets remain unverified.
+
+To exercise all generated CMTS malformed cases in a new local directory:
 
 ```bash
-./scripts/cargo-local.sh run -p pnm --example cmts_rxmer_fixtures --locked -- \
-  local/python-api-fixtures
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
+scripts/cargo-local.sh run -p pnm --example cmts_rxmer_fixtures --locked -- \
+  local/python-api-fixtures &&
 RAVEN_FIXTURE_DIR="$PWD/local/python-api-fixtures" \
   local/python-qa/bin/python -m unittest discover -s bindings/python/tests -v
 ```
 
-See [wire contract](../../docs/reference/cmts-upstream-rxmer/format.md) and
-[desktop guide](../../docs/ui/measurements/cmts-upstream-rxmer/README.md).
-
-
-## Permanent quality checks
-
-Full validation now requires [Ruff, strict mypy and installed-wheel tests](../../docs/development/python-qa.md).
-Static results alone do not establish extension imports or numerical parity.
-The public root exports stay unchanged; `raven_pnm.rxmer` owns cohesive sample,
-unit and nullable-statistics presentation types. Rust remains the decoder and
-scientific owner. Public status values remain strings with stable Rust JSON
-identifiers, and unsupported presentation choices fail instead of defaulting.
-The typed JSON adapter checks shape only; it adds no PNM or statistical algorithm.
-Designated Ubuntu CI jobs run the same focused commands without adding Python
-to the desktop runtime. Other native wheel targets remain explicitly unverified.
+The fixture helper remains unchanged. `original_bytes()` is retention, not an
+encoder. See [CMTS wire contract](../../docs/reference/cmts-upstream-rxmer/format.md),
+[desktop guide](../../docs/ui/measurements/cmts-upstream-rxmer/README.md), and
+[technical ownership](../../docs/development/features/python-pnm-api/design.md).
+Canonical ARC owns acceptance.

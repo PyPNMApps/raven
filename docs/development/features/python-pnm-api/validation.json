@@ -1,0 +1,419 @@
+{
+  "task": "PYTHON-API-01",
+  "date": "2026-12-06",
+  "status": "Local implementation and mandatory QA accepted; helper commit identity is verified in the final Git handoff, avoiding self-referential commit evidence.",
+  "scope": "Unified optional Python PNM API and compatible typed serialization adapters; no core algorithms, binary layouts, Qt, AI, simulation, dependency-pin or packaging changes.",
+  "baseline": {
+    "raven_commit": "0a3959ec0c574ad466f8a3855d243433301a3b89",
+    "related_pending_files_sha256": {
+      "bindings/python/python/raven_pnm/rxmer.py": "f555f45430fc7e909a49ef786fec4ba242e87134f5fd6a21f8f6ef45435ef5ce",
+      "development/architecture.md": "032e7681fc0e224398ff4757c5194b0dc4a759ed44eedd28af6c8c2ebb2966f5",
+      "development/checklist.md": "028c7358eab8f7510ce0e45dcba4af98e1ad6a94ecbe4ad8daa12deb68cd3556",
+      "development/requirements.md": "6e559e9ae714714d9812399f1e4cbb799993ee0afdea7ea9a5ab9ed1c5fa51ba",
+      "docs/development/coding-qa-validation.json": "6c4ba0d6d2b99d7960b96659defa414a95c2dbd0214d8505d9d08dd55558dbdb"
+    }
+  },
+  "standards_review": {
+    "initial_pde_commit": "dd6df3b8d23d34940bff6dff453b036aebf4d60e",
+    "initial_clean": true,
+    "intermediate_working_guidance_observed": true,
+    "reviewed_working_source_sha256": {
+      "skills/coding-style/SKILL.md": "07829b95d1d32725ef1d48d1055c97d9741e0eb07cebf63fada25717752d5db6",
+      "skills/coding-style/references/contracts-and-domain-types.md": "000b9809cf3241dcb7c76ce5b3628cd9387e2b7c05baf3c5aa354ab6b255920f",
+      "skills/coding-style/references/python.md": "de6ba3c386a55b821a0be6b5ae46c4824dfcc73b036ac89f8496be861ab7a0f5",
+      "skills/coding-style/references/rust.md": "8bb803db9288f95a6062d41d664371394fdbeaf3e6cdbf84d3113bf98bd8e23a",
+      "skills/api-contracts/references/saved-data-and-bindings.md": "9e21c1a4a691b8307ce875c91816f8fcc8d10f1abe6b5dcb027aac895ed2bac8"
+    },
+    "final_pde_commit": "6309e550d5e97fdd54d79ef7d59367d26ac1a078",
+    "final_pde_clean": true,
+    "same_reviewed_guidance_hashes": true,
+    "ownership": "PDE was only read. External working-tree updates and subsequent commit were observed independently; no files were copied, modified or accessed remotely by this task."
+  },
+  "tests": {
+    "passed": 778,
+    "failed": 0,
+    "skipped": 0,
+    "suites": {
+      "ci_tooling": 79,
+      "arc_cases_in_ci": 31,
+      "rust": 275,
+      "qml": 204,
+      "release_helpers": 62,
+      "git_helpers": 32,
+      "installer_sdk": 93,
+      "fixture_hygiene": 10,
+      "native_python": 23,
+      "python_static_files": 22,
+      "skill_paths": 36,
+      "failed": 0
+    }
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh: full route, immutable input guard, all enabled local checks pass.",
+    "Rustfmt and warning-denied Clippy for root/Qt and the separate locked Python binding workspace.",
+    "Fresh maturin wheel built/installed in local QA venv; isolated imports verify actual package, py.typed and native .pyi.",
+    "23 installed tests: all eleven typed families, actual CLI parity, independent anchors, unavailable states, source ordering, errors, limits and safe retained views.",
+    "Canonical JSON SHA256, semantic metadata/page fingerprints and direct-metadata/Serde parity pass for all eleven pre-refactor snapshots.",
+    "Pinned Ruff and strict mypy pass the complete enrolled scope of 22 source files.",
+    "31 actual ARC regressions pass, including exact feature backlinks, single subordinate owner, index/user links and internal applicability.",
+    "36 canonical/discovery skill paths validate with matching relative symlink targets.",
+    "Separate cargo test --manifest-path bindings/python/Cargo.toml --locked succeeds; that target defines zero Rust unit tests. Actual adapter tests are the installed Python suite; core/Qt Cargo tests run in the full gate.",
+    "143 protected documentation/scientific assets and authoritative source owners remain byte-identical; original ARC history is verified by its validator."
+  ],
+  "requirements_to_tests": {
+    "REQ-PYTHON-API-01": [
+      "test_entire_native_registry_is_covered_without_python_binary_dispatch",
+      "test_generic_and_concrete_imports_dispatch_all_families_and_exact_json",
+      "test_unknown_legacy_symbol_and_version_errors_retain_inspection",
+      "test_intentional_installed_exports_and_legacy_root_imports"
+    ],
+    "REQ-PYTHON-API-02": [
+      "test_rust_numeric_json_and_raw_projection_parity",
+      "test_iq_exclusion_markers_remain_format_specific",
+      "test_fec_latency_timestamps_counters_and_absent_header_time",
+      "test_input_sample_export_and_page_budgets_are_mandatory",
+      "test_nested_record_pages_enforce_bytes_while_indexing_stays_usable",
+      "test_page_boundaries_lifetime_immutability_and_repeat_access"
+    ],
+    "REQ-PYTHON-API-03": [
+      "31 ARC cases",
+      "36 skill paths",
+      "Ruff and strict mypy",
+      "full-gate runner and installed imports; helper commit verified separately in Git"
+    ],
+    "REQ-PYTHON-API-04": [
+      "test_typed_adapters_preserve_pre_refactor_contracts",
+      "test_complex_formats_constellation_analysis_and_channel_response",
+      "test_unavailable_mer_and_invalid_grid_never_become_zero",
+      "test_profile_assignments_capacity_unknowns_and_nested_preamble",
+      "test_native_ownership_and_structured_errors_match_rust_contract"
+    ]
+  },
+  "measurement_acceptance": {
+    "PNN4": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN2": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN3": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN5": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN6": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN7": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN8": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN9": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN10": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "sanitized existing fixture"
+    },
+    "PNN105": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "synthetic"
+    },
+    "LLD01": {
+      "typed_metadata_and_records": true,
+      "canonical_bytes_unchanged": true,
+      "projection_fingerprint_passed": true,
+      "fixture_kind": "synthetic"
+    }
+  },
+  "compatibility": {
+    "legacy_root_imports": [
+      "CmtsUsOfdmaRxMer",
+      "RxMerSample",
+      "ParseFailure"
+    ],
+    "supported_measurement_identities": 11,
+    "recognized_descriptors": 13,
+    "unsupported": "PNN1 remains header-only; PNM105 legacy remains UnsupportedLayout; no new decoders/encoders.",
+    "canonical_owner": "Unchanged DecodedPnm::to_json and core Serde; original field names, nullability, units, precision, order and reference arrays retained.",
+    "constellation_summary": "Ordinary metadata keeps reference order/bits/scale only, intentionally matching pre-refactor projection. Complete canonical reference IQ/boundaries remain available.",
+    "caught_regression": "CMTS canonical measurement_type differs from the private dispatch discriminator. Restore the original metadata value without changing the frozen expectation.",
+    "transport_exceptions": [
+      "Bounded record-page JSON is explicit output transport.",
+      "Metadata admission reuses the existing bounded serializer before direct PyO3 conversion.",
+      "Small header/catalog JSON and core MER-status scalar Serde spelling are boundary uses, not generic domain models."
+    ]
+  },
+  "memory": {
+    "original": "One immutable Arc input shared by generic file and measurement; typed native record projection owned separately. No self-referential parser or full JSON snapshot retained.",
+    "python": "One bounded page cache per new sequence; explicit slice/tuple materialization. Legacy CMTS tuple preserved. Byte-returning methods copy.",
+    "limits": {
+      "generic_input_bytes": 67108864,
+      "default_samples": 65536,
+      "sample_ceiling": 1048576,
+      "json_bytes": 33554432,
+      "metadata_page_bytes": 1048576,
+      "page_records": 1024,
+      "legacy_cmts_default_input_bytes": 65833
+    },
+    "complexity": "Input/record projection scales with input/records and existing native analysis; no duplicated scientific algorithms. Canonical export re-decodes on explicit request. Metadata budget admission is bounded but serializes once."
+  },
+  "full_gate": {
+    "report": "local/validation/run-1aff5r7l",
+    "seconds": 75.867,
+    "summary": {
+      "head": "0a3959ec0c574ad466f8a3855d243433301a3b89",
+      "baseline": "6b5093b49b340aa5a5bdcdcf7ea14565d98a2995",
+      "changed": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/native-checks.yml",
+        "AGENTS.md",
+        "bindings/python/Cargo.lock",
+        "bindings/python/Cargo.toml",
+        "bindings/python/README.md",
+        "bindings/python/python/raven_pnm/__init__.py",
+        "bindings/python/python/raven_pnm/_json.py",
+        "bindings/python/python/raven_pnm/_native.pyi",
+        "bindings/python/python/raven_pnm/common.py",
+        "bindings/python/python/raven_pnm/complex.py",
+        "bindings/python/python/raven_pnm/fec.py",
+        "bindings/python/python/raven_pnm/file.py",
+        "bindings/python/python/raven_pnm/histogram.py",
+        "bindings/python/python/raven_pnm/latency.py",
+        "bindings/python/python/raven_pnm/measurement.py",
+        "bindings/python/python/raven_pnm/modulation.py",
+        "bindings/python/python/raven_pnm/rxmer.py",
+        "bindings/python/python/raven_pnm/spectrum.py",
+        "bindings/python/src/generic.rs",
+        "bindings/python/src/lib.rs",
+        "bindings/python/src/projection/complex.rs",
+        "bindings/python/src/projection/mod.rs",
+        "bindings/python/src/projection/nested.rs",
+        "bindings/python/src/projection/scalar.rs",
+        "bindings/python/src/projection/wire.rs",
+        "bindings/python/src/records.rs",
+        "bindings/python/tests/adapter-compatibility.json",
+        "bindings/python/tests/test_catalog.py",
+        "bindings/python/tests/test_rxmer.py",
+        "development/architecture.md",
+        "development/checklist.md",
+        "development/requirements.md",
+        "docs/development/README.md",
+        "docs/development/arc-validation.json",
+        "docs/development/arc.md",
+        "docs/development/ci.md",
+        "docs/development/coding-qa-validation.json",
+        "docs/development/common-command-validation.json",
+        "docs/development/documentation-validation.json",
+        "docs/development/features/README.md",
+        "docs/development/features/python-pnm-api/design.md",
+        "docs/development/features/python-pnm-api/parity.md",
+        "docs/development/project-environment-validation.json",
+        "docs/development/python-qa.md",
+        "docs/development/release-message-validation.json",
+        "docs/development/validation-performance-validation.json",
+        "docs/install/development.md",
+        "pyproject.toml",
+        "scripts/install-development.sh",
+        "scripts/tests/test_install.py",
+        "skills/README.md",
+        "skills/coding-style/SKILL.md",
+        "skills/pnm-testing/SKILL.md",
+        "skills/pnm-viewer-development/SKILL.md",
+        "skills/sw-qa-hygiene/SKILL.md",
+        "tools/ci/test_arc.py",
+        "tools/ci/test_python_qa.py",
+        "tools/development/arc.py",
+        "tools/validation/changes.py",
+        "tools/validation/check.py",
+        "tools/validation/documentation.py",
+        "tools/validation/execution.py",
+        "tools/validation/python-requirements.txt",
+        "tools/validation/python_qa.py"
+      ],
+      "route": "full",
+      "reason": "source, policy, runtime content or unknown input",
+      "status": "passed",
+      "input_sha256": "f30d63bccca080d44f6ea1f1ca0e815573cd5c2010a9bc80062a922249e39658",
+      "cpu_slots": 8,
+      "python_native_scope": "required: see native wheel/import/parity stage results",
+      "build_environment": {
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTFLAGS": null,
+        "CARGO_TARGET_DIR": null,
+        "QT_SDK_DIR": null,
+        "MACOSX_DEPLOYMENT_TARGET": null
+      },
+      "documentation": {
+        "local_links": 721,
+        "bash_examples": 14
+      },
+      "seconds": 75.867
+    },
+    "log_sha256": "f568953a8984aeab8d03bea84c2c99ea13e716962c97d8376bc2dab22f99143f"
+  },
+  "logs_sha256": {
+    "syntax-tools-git-git-push.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cli-version.log": "8d682132ef1a8010538efd23089ab320104af11959fb13d6701a6691dbebf618",
+    "git-helper-tests.log": "551b5be1c86b7551d15aec1cdb383f3935471d3fe397b5bd2f36bcc8c6ccd0c0",
+    "rust-disk-guard.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace-formatting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original-arc.log": "085828bd4da9a8fe83a6ab7a69eef8d3ea9803926464e4bfc84d9c34625b6af0",
+    "python-native-clippy.log": "540248c861e1e0a3554b676817a024a73d3712a0b7851792c4d224de07c86d47",
+    "syntax-scripts-install-cli.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-native-wheel.log": "d20e754614162f8e1d7123fdcbae917cbce883d7a3e324a34533c529e47a174c",
+    "workspace-clippy.log": "58b1a40024600846e91e9b332d728ecd55301852f6853fdfef90391903250c06",
+    "shellcheck-entry-points.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-installed-imports.log": "a6d7a3a75a5e1fd737adf19cff9ec4883ffcc0f5bc26d6d9efdb6e33e13ffebc",
+    "cli-json-smoke.log": "e936525d184dc292132ef5f62524fd60c2352c4b1c39cc596da13fd2b0925b76",
+    "syntax-scripts-install-development.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-helper-tests.log": "c5139873e3b7c29dac63ec3f5267c1eadf869110567ed0282a95fa7d77127bcf",
+    "qt-clippy.log": "02944875a0bc73f29e59cbe9b1d29ac3e5ad31f8763d07cb8c55d547b0716f0f",
+    "syntax-tools-git-git-save.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "syntax-scripts-fetch-development-dependencies.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "syntax-scripts-cargo-local.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "syntax-tools-bump-version.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture-hygiene.log": "c9c4289808f8500c8aeb76e16af79748a4a349b72f6697af86ae4c2ff7f1197c",
+    "ci-tooling-tests.log": "25c8fbc7504253c721a019e93b90987dd2aec99ece2281d6967d26330e4f32c9",
+    "syntax-scripts-sw-qa-hygiene.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qt-test.log": "885312b45458699b9f70d03bb0d181d06a19905c55081ef24bf5bd7a12d180b4",
+    "qt-build.log": "71160f74f6ec2cbcc00756de5f782e8492e436df2edec477a85f1fa8e38b212b",
+    "python-native-formatting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "syntax-scripts-check-before-push.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "installer-and-sdk-tests.log": "e22db434a1e5b3aab0f9a82e7a395e528932be0c35e294c370ed76cd628722bf",
+    "python-mypy.log": "5ca59a2361304496c36048048a43aa6f41eb23e74111d16719b962637888fc08",
+    "python-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "release-cli-build.log": "b1ea353d01e1be9a11a0f41db25acf2f331b13dc3743a51b1a147e17eb8f9aeb",
+    "python-install-wheel.log": "5746ba2876a710c73b7b94d262797b80ae24fd4ec2305c13dc66f61d673e7316",
+    "python-qa-toolchain.log": "37f0933dbcb99bdf35feeb41a0b314f620b36353d8d525c66bb66b68542a3022",
+    "syntax-install.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qt-presentation-and-native.log": "2f948feb33d1ca5eafefc47fd025c3a971e275e3dbef647a6d1c2ae8b98051a7",
+    "workspace-rust-tests.log": "d94846c22f6408228919ff8871afb2507dc48a334579f7e63afbb4fc1792d42f",
+    "syntax-scripts-qt-desktop.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qt-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version-metadata.log": "bc1a32e386f9e90dcace43aa9df23fd4f3d95c9a4ddbda46d6f5466ed4b00899",
+    "syntax-scripts-setup-qt.sh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-native-toolchain.log": "37f0933dbcb99bdf35feeb41a0b314f620b36353d8d525c66bb66b68542a3022",
+    "cli-help.log": "ceaad8aa18cf0325c8bec6b26121b17b03be5a31d32f74e5c7a8b57a2786228f",
+    "python-native-parity-tests.log": "3bc4b8879a0c9ddc61f6cea14e19ad75176d3c574cd5d4ade34fc9cb5a8aa2a1"
+  },
+  "additional_logs_sha256": {
+    "arc-tests-final.log": "9c45b416c5e02c794b7d15dd9eda9dbd58010a52a94aac2a964fa93db23d8465",
+    "skills-final.log": "cb390ce21fdb02f82afabae3f79465e4ce265339d3d585641c9f32872527fcfc",
+    "native-cargo-tests.log": "eddc1b1f6f6954f8b2d7a6bbbd5ba991b87bed86229f418f9e01ddde675b0b55"
+  },
+  "preservation": {
+    "authoritative_sources": [
+      "crates/core",
+      "crates/cli",
+      "apps/viewer",
+      "apps/qt",
+      "Cargo.toml",
+      "Cargo.lock",
+      "VERSION",
+      "tests/fixtures",
+      "LICENSES/merlin",
+      "development/specs"
+    ],
+    "git_diff_exit_code": 0,
+    "protected_assets_checked": 143,
+    "protected_manifest_sha256": "e5a4ce1eb33f3b92aa80efd685e0122a22d3d44f20b0142e779d723425d917a5",
+    "original_arc_history": "All three embedded history regions and earlier anchors/IDs remain unchanged."
+  },
+  "post_gate_updates": "Only ARC acceptance text and source-bound receipts are finalized after the full gate; rerun ARC/link/documentation and whitespace checks before saving.",
+  "remaining_work": [
+    "Other native Python runtime/platform acceptance and hosted CI execution.",
+    "External instrument/CMTS interoperability; synthetic cases are not a compliance claim.",
+    "PNN1 semantic and legacy PNM105 decoders remain intentionally unsupported.",
+    "Existing ARC-02 backfill and VALIDATION-PERF-01 hosted timing remain explicitly unfinished."
+  ],
+  "source_sha256": {
+    "bindings/python/Cargo.lock": "d3a79ff19ddfb9c48ca931712061c803ddc5a412a99af66f926cb7e1223ba097",
+    "bindings/python/Cargo.toml": "f47d28d0abc46c2dbc7b49d23db3ba05663b326fc1192ce79e130d82be80f0a1",
+    "bindings/python/README.md": "30cf2e2f514f0a974d20f43b5ca34b41382bbcb63ab3846700a1d1007d52cdc2",
+    "bindings/python/pyproject.toml": "58a797ffbd75d5fad31b1472cb9348390abf84cb72377d390660526e59221211",
+    "bindings/python/python/raven_pnm/__init__.py": "d69974b4fa804d9a30919466a160c972bd714a17c033e7003e7233c36e0efa67",
+    "bindings/python/python/raven_pnm/_json.py": "4e57f2c2f8ef0b30fcd4b37b2ad3e852f0dd1a2cf4172cb9a46a5e0fac55d562",
+    "bindings/python/python/raven_pnm/_native.pyi": "aa9609c3a3049f228dd173b956638a4d2fca814861bc5fd22cb59a830aa24745",
+    "bindings/python/python/raven_pnm/common.py": "90f9162bcf16d92b4881e5088fe3ed60f8f1d60ff9e6b75fdbbbedb8e59b06a3",
+    "bindings/python/python/raven_pnm/complex.py": "92222e423d785cad2b8b87037ae5d8c142f3ede29601a0aaff2251b2a72be4d5",
+    "bindings/python/python/raven_pnm/fec.py": "629dd50d99767d5822652b2cb80b0fe0f69611bbcc4cabc0bfbc187ac802949d",
+    "bindings/python/python/raven_pnm/file.py": "5f2325a25b501defc84de51f0ea997d4fe88a5e58bf8db46f0213d4d030d16ed",
+    "bindings/python/python/raven_pnm/histogram.py": "421f7defe230fc71bf08c044532f5f571c9287bc261de2580b2979a452fbe840",
+    "bindings/python/python/raven_pnm/latency.py": "9fb3486d06860d39f94a723552ca0f5236bc0f173fc69c9cb3dc1db398a61692",
+    "bindings/python/python/raven_pnm/measurement.py": "128835dfadb8ba299df5b61fa3d03e9300a723a0b74df3df1223e516bb0c447a",
+    "bindings/python/python/raven_pnm/modulation.py": "5e017a72d526d7cd8686414a1ebbca377bdd9081a3c3987f208ab634c4330264",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/python/raven_pnm/rxmer.py": "49f3f038a238dbd53e9cf9390889563e66b0c46e0dd5be956533c4fe73ea6905",
+    "bindings/python/python/raven_pnm/spectrum.py": "b28641248b51de5e7906ee771f7be6029bebf118d2701901f9886f8528ff7135",
+    "bindings/python/src/generic.rs": "95509c3667129996366f770ae6c883567522405bb4f2c649a09fb6f5386f0b88",
+    "bindings/python/src/lib.rs": "20478dd168b3173c8c86abb7bfa510ae78ba47654d41dad72b79f3b97ebb2c1d",
+    "bindings/python/src/projection/complex.rs": "2369fa7d6f1dbeb1a8dafff86696044eea5aaa6a7be991802f33138d8dab9845",
+    "bindings/python/src/projection/mod.rs": "127812aee8eed4086afce072b380588a461f70aea4b8daa6b5696a62732eaf71",
+    "bindings/python/src/projection/nested.rs": "d00bb81fb3ad4081198443f4785f060822fc44781e19616d708ed93101c50c7c",
+    "bindings/python/src/projection/scalar.rs": "85421769eb418bdf7024ec0383f64f7e92a6f3043fdea1cc6e1f378dea282dc5",
+    "bindings/python/src/projection/wire.rs": "429a840e106a324988a97334cce6a95b9992a3f62f538201202d20dac9ca0527",
+    "bindings/python/src/records.rs": "3f17114ca8304a583fe7a2930d57ec77073af866f5a6009d2f8523fd5036273c",
+    "bindings/python/tests/adapter-compatibility.json": "ba3f787945a8e4e4c024a0cccf4e59d6a0c746ab7e3d0f1a53749ff8ae331a26",
+    "bindings/python/tests/test_catalog.py": "51f4513f3ff32b8ff46f580c30b09645bfaec84c0814ff9211587d290f9c2a2a",
+    "bindings/python/tests/test_rxmer.py": "be1200ca6296f305fea4e1805dbc7c7ec2231f58676f279922564a073f1b209b",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/features/README.md": "9cf12c7b841542384db7e22380d5122f22e4c9586fe22ebc4df02613b77e1981",
+    "docs/development/features/python-pnm-api/design.md": "46c51909055e9d63335fd5134c4a9676c1041fdfd80b584030a2a9e1dddf938f",
+    "docs/development/features/python-pnm-api/parity.md": "d7ce912c9e99a3a03082feefe0b8670f2a43aa99191bf479368686270e5a18da",
+    "docs/development/python-qa.md": "b7e7ef7f039d34f46cc2a169fd19c0eee8447b9c3237fdc2a9d2bdb19cf6ea4a",
+    "skills/coding-style/SKILL.md": "d1aef58a067501277dda4c0f0af31e46d32cea5655171a0059e617ea962708fe",
+    "skills/pnm-testing/SKILL.md": "90801e6c18138cc8c3cce754ee6b4dac739efd2141230cdba04991728821e5ba",
+    "skills/pnm-viewer-development/SKILL.md": "13c55e07c9fc03b8f1667ea48779011d04747564b3fc1c70015a4708fb80d2cb",
+    "tools/ci/test_arc.py": "ab33f1a49c7567e9809fea4cf690c69b66334ade444d8818132b4681181d5b7e",
+    "tools/ci/test_python_qa.py": "ae62a934bd8262429cb9499fb4c81103a61cf1bd5f94e00acb3330f1da4e7246",
+    "tools/development/arc.py": "fa984bc225ff9b2e34cb66c89dc8a1cf60a6fbcedcc11827c383ccb72cb4380a",
+    "tools/validation/python_qa.py": "a3062d2c33a182df022960930a5cd1cf6f7e9861c1e4ed24a58e6a557ceaa8d2"
+  },
+  "post_acceptance_checks": {
+    "arc": "97 records; original history, reciprocal links and current evidence pass",
+    "ci_tooling": 79,
+    "documentation": "Documentation: 722 local links; 14 Bash/ShellCheck examples passed.",
+    "whitespace": "git diff --check passes after final acceptance text",
+    "source_behavior_changed_after_full_gate": false,
+    "logs_sha256": {
+      "post-acceptance-arc.log": "085828bd4da9a8fe83a6ab7a69eef8d3ea9803926464e4bfc84d9c34625b6af0",
+      "post-acceptance-docs.log": "f7152cde2d6e4f8c879b837c72554145fe69a561bc366cfc79db8f44a8be8867",
+      "post-acceptance-tooling.log": "398ed6d8dc3e7eb80bbe201eca23acfd4cbbd3a6c4d012ab980aad994efcbd19"
+    }
+  }
+}

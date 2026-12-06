@@ -230,6 +230,40 @@ validation adds value beyond existing owners. Do not add it for dataclasses,
 Rust-generated snapshots or native bindings already validated in Rust. Current
 binding presentation checks JSON shape only; it does not reimplement PNM parsing.
 
+## Typed adapters and structured serialization
+
+For a known fixed contract, construct validated domain values before encoding.
+Reuse existing semantic types, enums and Serde models; introduce a named boundary
+projection only when it has a distinct adapter responsibility. Keep dispatch
+focused on selecting that adapter. Do not build large inline JSON trees or keep
+generic JSON values as the domain model for a stable measurement schema.
+
+Keep scientific calculation, projection and external encoding separate. Preserve
+wire codes, stable application identifiers, numeric precision, nulls, units and
+source order. A canonical serialized identity and an internal dispatch identity
+can legitimately differ; verify their owners before consolidating names. Replace
+ambiguous positional optional arguments with a small named options structure
+when the roles are otherwise unclear; avoid unnecessary builders/frameworks.
+
+At native Python boundaries, prefer typed metadata access instead of parsing
+whole-capture JSON to read known fields. Bounded record JSON and dynamic extension
+content remain valid transport uses. Use the authoritative core serializer for
+canonical export, not an independently computed Python document. A foreign type's
+small scalar serialized name can be reused at the FFI boundary when its public
+API provides no equivalent accessor. Record such exceptions and output budgets.
+
+Test every affected family, not just the motivating branch: compare canonical
+bytes where promised, otherwise required fields/types/nulls and record order.
+Preserve independently sourced expectations and inspect differences before any
+golden update. Include both native memory lifetime and output/input limits.
+
+The local PDE guidance was reviewed read-only at
+`dd6df3b8d23d34940bff6dff453b036aebf4d60e` on 2026-12-06; later uncommitted
+structured-adapter guidance was reviewed separately and later committed as
+`6309e550d5e97fdd54d79ef7d59367d26ac1a078`. RAVEN owns these adapted
+rules; no external checkout or remote access is needed to apply them. Decisions
+and limitations: [Python API design](../../docs/development/features/python-pnm-api/design.md).
+
 ## Scientific naming and resource lifetime
 
 Prefer names that communicate quantity, units, source, reference plane,

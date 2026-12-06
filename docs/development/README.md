@@ -29,6 +29,7 @@ absent from a clone. Never infer completion from historical checkbox marks.
 | Component | Implementation guide | Reader-facing reference |
 | --- | --- | --- |
 | Rust parsers and numerical owners | [Rust development](rust.md), [runnable examples](../../crates/core/examples/README.md) | [Format/API/math reference](../reference/README.md) |
+| Unified optional Python API | [Feature design and inventory](features/python-pnm-api/design.md), [parity matrix](features/python-pnm-api/parity.md), [feature index](features/README.md) | [Python API guide](../../bindings/python/README.md) |
 | Native Qt desktop | [Setup and checks](qt.md), [measurement internals](qt-measurements.md) | [Measurement guides](../ui/measurements.md) |
 | OFDM profile workspace | [Workspace design](ofdm-profile-performance.md), [MERLIN FEC adapter](merlin-fec.md) | [User walkthrough](../ui/measurements/ofdm-profile-performance/README.md) |
 | Channel-estimation collections | [Complex averaging, delay and lifecycle](channel-estimation-collections.md) | [Multi Capture and Playback](../ui/measurements/channel-estimation/collections.md) |

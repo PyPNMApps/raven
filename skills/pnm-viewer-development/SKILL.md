@@ -52,6 +52,23 @@ evidence. It has no second tracking database or cross-repository dependency.
 Keep scientific algorithms, Rust/Python parity, provenance and DOCSIS authority
 with their existing owners. This governance task does not modify PDE.
 
+## Subordinate feature documentation
+
+Every substantive feature has one technical documentation owner under the
+existing developer hierarchy, normally `docs/development/features/<topic>/`.
+Extend an existing owner rather than creating another design for the same work.
+Record purpose, ownership, public contracts, compatibility, limits, evidence,
+known gaps and history; link user documentation instead of duplicating it.
+
+Declare `Feature documentation:` in the relevant original ARC records. The
+feature document links back to every declaring ARC ID and names `Index:` and
+`User documentation:` with local Markdown links; both destinations link back to
+the feature. For internal-only work, use `User documentation: Not applicable:`
+with a specific reason. The existing ARC validator checks these reciprocal links
+only for enrolled records. No second requirements/checklist/status baseline or
+PDE tooling dependency is introduced. Historical feature enrollment remains
+explicit work, not an automatic completion claim.
+
 ## Coding and QA acceptance
 
 Apply the existing [coding-style](../coding-style/SKILL.md) owner to every code

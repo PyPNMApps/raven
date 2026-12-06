@@ -84,6 +84,21 @@ file is deleted, record repo-relative backtick paths in `Removed files`; keep
 tests and JSON evidence listing those `removed_files`. Do not leave dangling
 current code links or remove the old ARC ID to make a check pass.
 
+## Feature documentation ownership
+
+Substantial new features declare `Feature documentation:` in their original
+architecture, requirement and task records, pointing to one subordinate technical
+owner in the existing developer hierarchy. That document explains the design and
+links each declaring original ARC ID, without becoming a status baseline.
+
+It names `Index:` and `User documentation:` using local Markdown links. Both
+linked documents must link back to the technical owner. An internal-only feature
+may instead state `User documentation: Not applicable:` with a substantive
+reason. The existing validator checks the declaration, exact ARC back-links,
+index and guide reciprocity. Records without this optional enrollment retain
+their historical disposition; this check does not silently certify old features.
+See the [Python PNM API example](features/python-pnm-api/design.md).
+
 ## Evidence and verification
 
 `Evidence` links to local validation JSON, reusing the existing maintenance and

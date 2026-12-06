@@ -74,6 +74,76 @@ class ArcTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message):
             ARC.validate(self.root, **kwargs)
 
+    def feature(self) -> Path:
+        """Enroll one subordinate fixture with exact ARC, index and user-guide backlinks."""
+        docs = self.root / 'docs'
+        docs.mkdir()
+        feature = docs / 'feature.md'
+        links = []
+        for identifier, path in (('ARCH-1', 'architecture'), ('REQ-1', 'requirements'), ('TASK-1', 'checklist')):
+            links.append(f'[{identifier}](../development/{path}.md#arc-{identifier.lower()})')
+            self.docs[f'development/{path}.md'] += '\nFeature documentation: [feature](../docs/feature.md)\n'
+        self.write()
+        feature.write_text('# Feature\n\n' + ' '.join(links) +
+                           '\nIndex: [index](README.md)\nUser documentation: [guide](../guide.md)\n')
+        (docs / 'README.md').write_text('[feature](feature.md)\n')
+        (self.root / 'guide.md').write_text('[design](docs/feature.md)\n')
+        return feature
+
+    def test_subordinate_feature_has_reciprocal_original_owners(self) -> None:
+        """One feature owner links canonical IDs without becoming another ARC authority."""
+        self.feature()
+        self.assertEqual(len(ARC.validate(self.root)), 3)
+
+    def test_feature_requires_exact_arc_record_backlink(self) -> None:
+        """A link to the right document but wrong record does not establish ownership."""
+        feature = self.feature()
+        feature.write_text(feature.read_text().replace('[REQ-1](../development/requirements.md#arc-req-1)', 'Unlinked requirement'))
+        self.rejects('feature back-link missing for REQ-1')
+
+    def test_feature_rejects_competing_technical_owners(self) -> None:
+        """Multiple declarations cannot establish competing subordinate design owners."""
+        self.feature()
+        self.docs['development/architecture.md'] = self.docs['development/architecture.md'].replace(
+            'Feature documentation: [feature](../docs/feature.md)',
+            'Feature documentation: [feature](../docs/feature.md), [other](../guide.md)')
+        self.write()
+        self.rejects('feature documentation needs exactly one local owner')
+
+    def test_feature_cannot_replace_an_original_arc_component(self) -> None:
+        """A canonical component cannot double as its own subordinate feature owner."""
+        self.feature()
+        self.docs['development/architecture.md'] = self.docs['development/architecture.md'].replace(
+            'Feature documentation: [feature](../docs/feature.md)',
+            'Feature documentation: [canonical](architecture.md)')
+        self.write()
+        self.rejects('feature owner must be subordinate Markdown')
+
+    def test_feature_user_guide_requires_reverse_link(self) -> None:
+        """Current reader-facing guidance must lead back to its technical owner."""
+        self.feature()
+        (self.root / 'guide.md').write_text('# Guide without ownership\n')
+        self.rejects('User documentation back-link missing')
+
+    def test_feature_index_requires_reverse_link(self) -> None:
+        """An existing index file without a feature entry cannot establish discoverability."""
+        self.feature()
+        (self.root / 'docs/README.md').write_text('# Empty index\n')
+        self.rejects('Index back-link missing')
+
+    def test_feature_requires_user_applicability(self) -> None:
+        """Unexplained missing user documentation cannot be silently exempted."""
+        feature = self.feature()
+        feature.write_text(feature.read_text().replace('User documentation: [guide](../guide.md)', ''))
+        self.rejects('feature needs User documentation')
+
+    def test_internal_feature_can_document_user_guide_inapplicability(self) -> None:
+        """A scoped internal-only reason is accepted without inventing a user guide."""
+        feature = self.feature()
+        feature.write_text(feature.read_text().replace('User documentation: [guide](../guide.md)',
+                           'User documentation: Not applicable: Internal cache ownership with no user-facing behavior.'))
+        self.assertEqual(len(ARC.validate(self.root)), 3)
+
     def test_complete_original_graph_and_evidence_pass(self):
         self.assertEqual(len(ARC.validate(self.root)), 3)
 

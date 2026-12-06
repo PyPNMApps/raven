@@ -46,10 +46,10 @@
   "limitations": "Local helper checks do not establish hosted/native installed-platform or publication acceptance. Existing historical tag retry remains compatible; direct raw Git operations are outside helper enforcement.",
   "source_sha256": {
     "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
-    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
-    "docs/development/documentation-validation.json": "64cac22664f90a22cc4aff2b466983586d2bcd7fa68454ca29df63949fb01066",
+    "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
+    "docs/development/documentation-validation.json": "f8cddad16bfa33bc6fe60348ba24fed51ac00737a1e896ee07845676267e2db3",
     "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
-    "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11",
+    "docs/development/validation-performance-validation.json": "415b2d5af6318215eb4bb65701138eeeb418261c21fd3483f806f11b68186af8",
     "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
     "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
     "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
@@ -80,6 +80,36 @@
         "docs/development/documentation-validation.json": "7fc19156e21357dc749394ccc86fd66e90429bec4c70e4a2d202140f68e3e49d",
         "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd"
       }
+    }
+  ],
+  "python_api_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "PYTHON-API-01",
+      "scope": "Revalidate changed native API/documentation/skill/ARC owners and dependent receipt freshness. Preserve original attestations; no scientific/historical record migration.",
+      "checks": {
+        "ci_tooling": 79,
+        "arc_cases_in_ci": 31,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 23,
+        "python_static_files": 22,
+        "skill_paths": 36,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "f568953a8984aeab8d03bea84c2c99ea13e716962c97d8376bc2dab22f99143f",
+      "full_gate_report": "local/validation/run-1aff5r7l",
+      "full_gate_seconds": 75.867,
+      "prior_source_sha256": {
+        "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+        "docs/development/documentation-validation.json": "64cac22664f90a22cc4aff2b466983586d2bcd7fa68454ca29df63949fb01066",
+        "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11"
+      },
+      "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
     }
   ]
 }

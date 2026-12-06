@@ -424,36 +424,36 @@
     ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
     ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
     "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
-    "bindings/python/README.md": "8edbcedc366cb07d86985c09052abdc5e7e17071eb5bbff3c0cd054fa1b72f71",
-    "bindings/python/python/raven_pnm/__init__.py": "6455d8bede04c068804ce290cc90084bb167f78d904cbc43903e7ab713718a49",
-    "bindings/python/python/raven_pnm/_native.pyi": "83bc647f64bc333e5283212d6041f7245356d0516be2793f59f5ea9f90354b73",
-    "bindings/python/python/raven_pnm/rxmer.py": "30d10fd46516ab782786d5c70761750bcc971cfccb4ab729eea60c9e48acdd1b",
-    "bindings/python/tests/test_rxmer.py": "c65dac6dd8c906051d4b12a0ff6c428c004d26981a84a8d8a656a76258521147",
-    "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f",
-    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+    "bindings/python/README.md": "30cf2e2f514f0a974d20f43b5ca34b41382bbcb63ab3846700a1d1007d52cdc2",
+    "bindings/python/python/raven_pnm/__init__.py": "d69974b4fa804d9a30919466a160c972bd714a17c033e7003e7233c36e0efa67",
+    "bindings/python/python/raven_pnm/_native.pyi": "aa9609c3a3049f228dd173b956638a4d2fca814861bc5fd22cb59a830aa24745",
+    "bindings/python/python/raven_pnm/rxmer.py": "49f3f038a238dbd53e9cf9390889563e66b0c46e0dd5be956533c4fe73ea6905",
+    "bindings/python/tests/test_rxmer.py": "be1200ca6296f305fea4e1805dbc7c7ec2231f58676f279922564a073f1b209b",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
     "docs/development/ci.md": "9bd905c824483b66e70b66e7fc362f58448b67d5b59f917d4a0315f798b51228",
-    "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d",
-    "docs/development/documentation-validation.json": "64cac22664f90a22cc4aff2b466983586d2bcd7fa68454ca29df63949fb01066",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/documentation-validation.json": "f8cddad16bfa33bc6fe60348ba24fed51ac00737a1e896ee07845676267e2db3",
     "docs/development/project-environment-validation.json": "44e1ac7ca3e49830f2809161b9f3b601ebd293bf6323f3fc1995f553cf091925",
-    "docs/development/python-qa.md": "a1a64f2d603b586e7f18ae9aaa468858c87997fd848da46bd6e353bc51e442da",
-    "docs/development/release-message-validation.json": "9055f1a9c32b32159f7de0e5ec9dc4a84a391b934183a429ab22343eb3746849",
-    "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11",
+    "docs/development/python-qa.md": "b7e7ef7f039d34f46cc2a169fd19c0eee8447b9c3237fdc2a9d2bdb19cf6ea4a",
+    "docs/development/release-message-validation.json": "f2240741ff99d80c2f4c135b7c0da08bc5d220e6b3b4d272cddf7a246096821e",
+    "docs/development/validation-performance-validation.json": "415b2d5af6318215eb4bb65701138eeeb418261c21fd3483f806f11b68186af8",
     "docs/install/development.md": "c1b09ce9ceac99a36fb2c71f19560278aae64109cd225ba33a988868913706aa",
     "pyproject.toml": "22be791c697bf26ae2d3ddd80f0b040f917863028e1a26285b715c2941980998",
     "scripts/install-development.sh": "394a970521180a7b1ed80c67bf75a47292e7662ec049ee4c7c12fb7407e235c9",
     "scripts/tests/test_install.py": "c50d6fe26724b3543baf3b13e10c5bfe63beab45a6cda1af5e2dfa06cc8cabd9",
     "skills/README.md": "8a900d4cc87a7a0e66590c96810c29c1e5e310070fcdac7f34ac601876e0b8e0",
-    "skills/coding-style/SKILL.md": "b8b9df4f38a13059a87c352a009dd081e121738ff562dc8a1aa3b086bb8e53c0",
-    "skills/pnm-testing/SKILL.md": "f366afdf65a54fc88b47598f43d40bf9a01974b363de183d219b6da2712ce12d",
-    "skills/pnm-viewer-development/SKILL.md": "f59e3bae2f9436c6a6c7de81e32befcf92450e6a142f6f12b1582fa6262baa9d",
+    "skills/coding-style/SKILL.md": "d1aef58a067501277dda4c0f0af31e46d32cea5655171a0059e617ea962708fe",
+    "skills/pnm-testing/SKILL.md": "90801e6c18138cc8c3cce754ee6b4dac739efd2141230cdba04991728821e5ba",
+    "skills/pnm-viewer-development/SKILL.md": "13c55e07c9fc03b8f1667ea48779011d04747564b3fc1c70015a4708fb80d2cb",
     "skills/sw-qa-hygiene/SKILL.md": "0f713b5286cc2c020d03e5fedf4cc9957e0401d459650faf2a4c419419d641b7",
-    "tools/ci/test_python_qa.py": "de23abef2a3784be7552e936aafadb8e104b72ee6dc553805aba07b178c4ed7b",
+    "tools/ci/test_python_qa.py": "ae62a934bd8262429cb9499fb4c81103a61cf1bd5f94e00acb3330f1da4e7246",
     "tools/validation/changes.py": "f6b5775ba5a1da2af2a099810a81e3b9a9538f3bff34b7e444fe773a777159c0",
     "tools/validation/check.py": "c458cbbfb8344801dfbdab96e9f0198a84a80c2e6e78132aa48f1a7c5be191c2",
     "tools/validation/documentation.py": "e4211bd519fe693dcbdfb974a044ca367c98c9e91266185129feb126c3ab0cd7",
     "tools/validation/execution.py": "df9006de46a37c981b801acd253e7d9d88928b5107bc10fdbf3853924659c6c2",
     "tools/validation/python-requirements.txt": "8a209a065c77458586c7f70a8e6abcb49ddbddf0497dd413f660ee5dd94a2df3",
-    "tools/validation/python_qa.py": "dfd83a5b8d57758dec2988914915eecbbe21e8dc2f2db078de639cfe41fffc5c"
+    "tools/validation/python_qa.py": "a3062d2c33a182df022960930a5cd1cf6f7e9861c1e4ed24a58e6a557ceaa8d2"
   },
   "limitations": [
     "Hosted CI configuration reviewed but not executed; CodeQL/native packages were not run locally.",
@@ -511,5 +511,74 @@
     "task": "CODING-QA-01",
     "test_mapping": "docs/development/python-qa.md#governed-acceptance-and-test-mapping",
     "evidence": "docs/development/coding-qa-validation.json"
-  }
+  },
+  "member_documentation_revalidations": [
+    {
+      "date": "2026-12-06",
+      "scope": "Documentation and equivalent int alias for RxMerSample.raw; public field, constructor, serialization and scientific processing are unchanged.",
+      "previous_sha256": {
+        "bindings/python/python/raven_pnm/rxmer.py": "30d10fd46516ab782786d5c70761750bcc971cfccb4ab729eea60c9e48acdd1b"
+      },
+      "checks": {
+        "ruff_source_files": 11,
+        "mypy_source_files": 11,
+        "arc_regressions": 23,
+        "failed": 0
+      },
+      "executed": [
+        "python3 -B tools/validation/python_qa.py --static",
+        "python3 -B -m unittest discover -s tools/ci -p test_arc.py"
+      ],
+      "scientific_owner": "crates/core/src/pnm/parser/cmts_us_ofdma_rxmer.rs values_db: 0xff becomes None; other octets are divided by 4.",
+      "logs_sha256": {
+        "static.log": "1ae93967c4ec2588cf7c8af45e23bbc0cfe786f6a7a7cc1a51e9c60a3938381b",
+        "arc-tests.log": "1a91d42bc743101f6f6d8be6505f3a0c8aa1f84558aa59aec6710acd4a83813d"
+      },
+      "limitations": "The earlier full-gate and installed-wheel records are retained as historical acceptance; no Rust, native extension, GUI, hosted or platform tests were rerun for this documentation/type-alias-only follow-up. No commit or push executed."
+    }
+  ],
+  "python_api_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "PYTHON-API-01",
+      "scope": "Revalidate changed native API/documentation/skill/ARC owners and dependent receipt freshness. Preserve original attestations; no scientific/historical record migration.",
+      "checks": {
+        "ci_tooling": 79,
+        "arc_cases_in_ci": 31,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 23,
+        "python_static_files": 22,
+        "skill_paths": 36,
+        "failed": 0
+      },
+      "full_gate_log_sha256": "f568953a8984aeab8d03bea84c2c99ea13e716962c97d8376bc2dab22f99143f",
+      "full_gate_report": "local/validation/run-1aff5r7l",
+      "full_gate_seconds": 75.867,
+      "prior_source_sha256": {
+        "bindings/python/README.md": "8edbcedc366cb07d86985c09052abdc5e7e17071eb5bbff3c0cd054fa1b72f71",
+        "bindings/python/python/raven_pnm/__init__.py": "6455d8bede04c068804ce290cc90084bb167f78d904cbc43903e7ab713718a49",
+        "bindings/python/python/raven_pnm/_native.pyi": "83bc647f64bc333e5283212d6041f7245356d0516be2793f59f5ea9f90354b73",
+        "bindings/python/python/raven_pnm/rxmer.py": "f555f45430fc7e909a49ef786fec4ba242e87134f5fd6a21f8f6ef45435ef5ce",
+        "bindings/python/tests/test_rxmer.py": "c65dac6dd8c906051d4b12a0ff6c428c004d26981a84a8d8a656a76258521147",
+        "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f",
+        "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+        "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d",
+        "docs/development/documentation-validation.json": "64cac22664f90a22cc4aff2b466983586d2bcd7fa68454ca29df63949fb01066",
+        "docs/development/python-qa.md": "a1a64f2d603b586e7f18ae9aaa468858c87997fd848da46bd6e353bc51e442da",
+        "docs/development/release-message-validation.json": "9055f1a9c32b32159f7de0e5ec9dc4a84a391b934183a429ab22343eb3746849",
+        "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11",
+        "skills/coding-style/SKILL.md": "b8b9df4f38a13059a87c352a009dd081e121738ff562dc8a1aa3b086bb8e53c0",
+        "skills/pnm-testing/SKILL.md": "f366afdf65a54fc88b47598f43d40bf9a01974b363de183d219b6da2712ce12d",
+        "skills/pnm-viewer-development/SKILL.md": "f59e3bae2f9436c6a6c7de81e32befcf92450e6a142f6f12b1582fa6262baa9d",
+        "tools/ci/test_python_qa.py": "de23abef2a3784be7552e936aafadb8e104b72ee6dc553805aba07b178c4ed7b",
+        "tools/validation/python_qa.py": "dfd83a5b8d57758dec2988914915eecbbe21e8dc2f2db078de639cfe41fffc5c"
+      },
+      "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
+    }
+  ]
 }

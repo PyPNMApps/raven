@@ -144,6 +144,8 @@ version = "0.7.1"
 dependencies = [
  "pnm",
  "pyo3",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

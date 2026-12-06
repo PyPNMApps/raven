@@ -164,19 +164,23 @@ class PythonQaTests(unittest.TestCase):
                 'PYTHONPATH': 'untrusted-import-root', 'CARGO_PROFILE_DEV_DEBUG': '1',
                 'CARGO_TARGET_DIR': 'custom-output', 'RAVEN_FIXTURE_DIR': 'private-fixtures',
             })
-        self.assertEqual([item[0] for item in commands], ['Python native wheel', 'Python install wheel',
-                         'Python installed imports', 'Python native parity tests'])
-        self.assertEqual(commands[0][2]['CARGO_PROFILE_DEV_DEBUG'], '1')
-        self.assertEqual(commands[0][2]['CARGO_PROFILE_TEST_DEBUG'], '0')
-        self.assertEqual(commands[0][2]['CARGO_INCREMENTAL'], '0')
-        self.assertEqual(commands[-1][2]['RAVEN_TEST_CLI'], str(self.root / 'custom-output/release/pnm-decode'))
-        self.assertEqual(commands[-1][2]['RAVEN_FIXTURE_DIR'], str(self.root / 'tests/fixtures/synthetic/cmts-upstream-rxmer'))
-        self.assertIn('--locked', commands[0][1])
-        self.assertIn('--no-deps', commands[1][1])
-        for _, command, environment in commands[2:]:
+        self.assertEqual([item[0] for item in commands], ['Python native formatting', 'Python native Clippy',
+                         'Python native wheel', 'Python install wheel', 'Python installed imports', 'Python native parity tests'])
+        by_label = {label: (command, environment) for label, command, environment in commands}
+        wheel_command, build_environment = by_label['Python native wheel']
+        self.assertEqual(build_environment['CARGO_PROFILE_DEV_DEBUG'], '1')
+        self.assertEqual(build_environment['CARGO_PROFILE_TEST_DEBUG'], '0')
+        self.assertEqual(build_environment['CARGO_INCREMENTAL'], '0')
+        test_environment = by_label['Python native parity tests'][1]
+        self.assertEqual(test_environment['RAVEN_TEST_CLI'], str(self.root / 'custom-output/release/pnm-decode'))
+        self.assertEqual(test_environment['RAVEN_FIXTURE_DIR'], str(self.root / 'tests/fixtures/synthetic/cmts-upstream-rxmer'))
+        self.assertIn('--locked', wheel_command)
+        self.assertIn('--no-deps', by_label['Python install wheel'][0])
+        for label in ('Python installed imports', 'Python native parity tests'):
+            command, environment = by_label[label]
             self.assertIn('-I', command)
             self.assertNotIn('PYTHONPATH', environment)
-        self.assertFalse(Path(commands[0][1][-1]).exists())
+        self.assertFalse(Path(wheel_command[-1]).exists())
 
     def test_failed_native_build_cannot_install_old_wheel(self) -> None:
         """A failed native command stops before installation/import/parity claims."""
