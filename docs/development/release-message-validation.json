@@ -45,14 +45,41 @@
   ],
   "limitations": "Local helper checks do not establish hosted/native installed-platform or publication acceptance. Existing historical tag retry remains compatible; direct raw Git operations are outside helper enforcement.",
   "source_sha256": {
-    "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
-    "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
-    "docs/development/documentation-validation.json": "7fc19156e21357dc749394ccc86fd66e90429bec4c70e4a2d202140f68e3e49d",
+    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+    "docs/development/documentation-validation.json": "64cac22664f90a22cc4aff2b466983586d2bcd7fa68454ca29df63949fb01066",
     "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
-    "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd",
+    "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11",
     "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
     "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
     "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
     "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3"
-  }
+  },
+  "coding_qa_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "CODING-QA-01",
+      "scope": "Revalidate the affected coding/QA instructions, setup and workflow wiring; preserve original task attestations and numerical/history assets.",
+      "checks": {
+        "ci_tooling": 71,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 5,
+        "failed": 0,
+        "skill_paths": 36
+      },
+      "full_gate_log_sha256": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+      "limitations": "Local Ubuntu acceptance only; no hosted CI, Windows/macOS wheel validation, publication or new scientific claim.",
+      "previous_sha256": {
+        "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
+        "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
+        "docs/development/documentation-validation.json": "7fc19156e21357dc749394ccc86fd66e90429bec4c70e4a2d202140f68e3e49d",
+        "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd"
+      }
+    }
+  ]
 }

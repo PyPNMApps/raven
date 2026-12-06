@@ -52,6 +52,15 @@ evidence. It has no second tracking database or cross-repository dependency.
 Keep scientific algorithms, Rust/Python parity, provenance and DOCSIS authority
 with their existing owners. This governance task does not modify PDE.
 
+## Coding and QA acceptance
+
+Apply the existing [coding-style](../coding-style/SKILL.md) owner to every code
+change, including specialist work. Its Python/Rust rules and mandatory SW-QA are
+not optional acceptance advice. Reuse the central runner and [documented scope](../../docs/development/python-qa.md);
+keep static, installed-wheel and parity evidence distinct. A missing tool or
+required failure blocks acceptance. Preserve source-bound receipts, existing
+Rust/Qt checks, docs-only routing and single-writer cancellation behavior.
+
 ## Preserved technical references
 
 Use root AGENTS.md and the current implementation as the active project contract.

@@ -76,7 +76,7 @@ PACKAGES=(
   libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1
   libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0
   libxcb-sync1 libgtk-3-0 libb2-1
-  wget file xz-utils unzip python3 python3-venv python3-pil shellcheck xvfb xauth
+  wget file xz-utils unzip python3 python3-dev python3-venv python3-pil shellcheck xvfb xauth
 )
 MISSING_PACKAGES=()
 for package in "${PACKAGES[@]}"; do
@@ -94,11 +94,18 @@ fi
 printf 'Host: %s (%s)\n' "$PRETTY_NAME" "$HOST_ARCH"
 printf 'Missing apt packages: %s\n' "${MISSING_PACKAGES[*]:-none}"
 printf 'Local Rust %s ready: %s\n' "$RUST_VERSION" "$RUST_READY"
+PYTHON_QA_READY=0
+if [[ "$MODE" != dry-run ]] &&
+   python3 -B "${PROJECT_DIR}/tools/validation/python_qa.py" --check-tools >/dev/null 2>&1; then
+  PYTHON_QA_READY=1
+fi
+printf 'Pinned local Python QA ready: %s\n' "$PYTHON_QA_READY"
 if [[ "$MODE" == check ]]; then
-  [[ ${#MISSING_PACKAGES[@]} == 0 && "$RUST_READY" == 1 ]]
+  [[ ${#MISSING_PACKAGES[@]} == 0 && "$RUST_READY" == 1 && "$PYTHON_QA_READY" == 1 ]]
   exit $?
 fi
 if [[ "$MODE" == dry-run ]]; then
+  printf 'Would prepare pinned Ruff, mypy and maturin in local/python-qa.\n'
   printf 'Would register the project-root export in managed Bash startup blocks.\n'
   bash "${SCRIPT_DIR}/fetch-development-dependencies.sh" --dry-run
   printf 'Would install missing Qt/build packages and Rust with rustfmt/Clippy.\nLocal tools: %s/local/; run scripts/setup-qt.sh separately for the Qt SDK.\n' "$PROJECT_DIR"
@@ -123,6 +130,9 @@ if [[ "$RUST_READY" != 1 ]]; then
   "${CARGO_HOME}/bin/rustup" toolchain install "$RUST_VERSION" --profile minimal --component rustfmt --component clippy
 fi
 bash "${SCRIPT_DIR}/fetch-development-dependencies.sh"
+if [[ "$PYTHON_QA_READY" != 1 ]]; then
+  python3 -B "${PROJECT_DIR}/tools/validation/python_qa.py" --setup
+fi
 bash "${PROJECT_DIR}/install.sh" --development --check
 bash "${PROJECT_DIR}/install.sh" --register-env
 printf 'Development tools and locked sources ready. Run scripts/cargo-local.sh test --workspace --features viewer/merlin-fec --locked.\n'

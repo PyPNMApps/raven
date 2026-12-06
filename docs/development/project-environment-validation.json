@@ -23,6 +23,30 @@
     "tools/development/project_environment.py": "031fc650d18b2705254fa607663196d1508a96ae8feed5526f39277eacfce8ae",
     "scripts/tests/test_project_environment.py": "eae818d9ee02c7a5df9d1d7dd447c99811940b4c88d269ab96e8df44a673c444",
     "install.sh": "eb89b193bce0654a8bc65460f89c0c560659d7118f8f25f98ece8ba6ac0f09cd",
-    "scripts/install-development.sh": "7c031a291e306c3a09538c3c50118fcf26998a54e59a0938bd4c30309f515428"
-  }
+    "scripts/install-development.sh": "394a970521180a7b1ed80c67bf75a47292e7662ec049ee4c7c12fb7407e235c9"
+  },
+  "coding_qa_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "CODING-QA-01",
+      "scope": "Revalidate the affected coding/QA instructions, setup and workflow wiring; preserve original task attestations and numerical/history assets.",
+      "checks": {
+        "ci_tooling": 71,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 5,
+        "failed": 0,
+        "skill_paths": 36
+      },
+      "full_gate_log_sha256": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+      "limitations": "Local Ubuntu acceptance only; no hosted CI, Windows/macOS wheel validation, publication or new scientific claim.",
+      "previous_sha256": {
+        "scripts/install-development.sh": "7c031a291e306c3a09538c3c50118fcf26998a54e59a0938bd4c30309f515428"
+      }
+    }
+  ]
 }

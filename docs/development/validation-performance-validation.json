@@ -361,13 +361,13 @@
     "local/validation-performance/docs-benchmark.json": "e30c08540c782928ae8d38e56d606d760595b2bd6ed3d1283fc8d8d8794ba6ad"
   },
   "source_sha256": {
-    ".github/workflows/ci.yml": "0828468c192966df447385a766f32821894d13de4a0a273c9657ff2f5b51b0d0",
-    ".github/workflows/native-checks.yml": "4edc75bd07ed1fecc85ccf5881fe040346dc55b2041bcbb9403f4e03c81beeb1",
-    "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
+    ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
+    ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
+    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
     "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
-    "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
-    "docs/development/ci.md": "35a320b9baa223fdba36245b1ec9cec389623580d4af890dba6b62dcd88dd2e1",
-    "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
+    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+    "docs/development/ci.md": "9bd905c824483b66e70b66e7fc362f58448b67d5b59f917d4a0315f798b51228",
+    "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
     "docs/development/git.md": "f8aa904909b04d9ca1969b8c04f79de04f4f1b666650c941e748cd10c329e262",
     "docs/development/qt.md": "2a5b373ad97161f9f0f262e7077f76770bf86013b799daf2a4c6b0c41c3e3f3a",
@@ -384,10 +384,10 @@
     "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
     "tools/git/tests/test_push.py": "f6fd125d9e2094166880e861120c7de525bad6b34e14e7d52b2906810e0b1f22",
     "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3",
-    "tools/validation/changes.py": "b171df6c9729c81f4e585488d5445d77438e464abbc2b7993522e63664a514a2",
-    "tools/validation/check.py": "3366f5b8f996e886d73db9b21d495c1aeb9836be11668336903dc6e69267e7f8",
-    "tools/validation/documentation.py": "e45efc72b6e9cf4bb88047dfe79dc58d5fdda23c2bd4fe5049bd03eb0abe9cef",
-    "tools/validation/execution.py": "2d66e8f26be459d2f5866e967fb806d2716d4626a8ae1818540e6503e72c90f7"
+    "tools/validation/changes.py": "f6b5775ba5a1da2af2a099810a81e3b9a9538f3bff34b7e444fe773a777159c0",
+    "tools/validation/check.py": "c458cbbfb8344801dfbdab96e9f0198a84a80c2e6e78132aa48f1a7c5be191c2",
+    "tools/validation/documentation.py": "e4211bd519fe693dcbdfb974a044ca367c98c9e91266185129feb126c3ab0cd7",
+    "tools/validation/execution.py": "df9006de46a37c981b801acd253e7d9d88928b5107bc10fdbf3853924659c6c2"
   },
   "regression_revalidations": [
     {
@@ -508,6 +508,39 @@
       "full_gate_seconds": 68.348,
       "full_gate_log_sha256": "70b5ea0378e28e0a87f517fcb7fc8612bd5edd540f0b557c232d4b1067857823",
       "limitations": "Local only. No actual RAVEN bump/tag/push/publication. Earlier historical and scientific evidence retains its scope."
+    }
+  ],
+  "coding_qa_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "CODING-QA-01",
+      "scope": "Revalidate the affected coding/QA instructions, setup and workflow wiring; preserve original task attestations and numerical/history assets.",
+      "checks": {
+        "ci_tooling": 71,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 5,
+        "failed": 0,
+        "skill_paths": 36
+      },
+      "full_gate_log_sha256": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+      "limitations": "Local Ubuntu acceptance only; no hosted CI, Windows/macOS wheel validation, publication or new scientific claim.",
+      "previous_sha256": {
+        ".github/workflows/ci.yml": "0828468c192966df447385a766f32821894d13de4a0a273c9657ff2f5b51b0d0",
+        ".github/workflows/native-checks.yml": "4edc75bd07ed1fecc85ccf5881fe040346dc55b2041bcbb9403f4e03c81beeb1",
+        "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
+        "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
+        "docs/development/ci.md": "35a320b9baa223fdba36245b1ec9cec389623580d4af890dba6b62dcd88dd2e1",
+        "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
+        "tools/validation/changes.py": "b171df6c9729c81f4e585488d5445d77438e464abbc2b7993522e63664a514a2",
+        "tools/validation/check.py": "3366f5b8f996e886d73db9b21d495c1aeb9836be11668336903dc6e69267e7f8",
+        "tools/validation/documentation.py": "e45efc72b6e9cf4bb88047dfe79dc58d5fdda23c2bd4fe5049bd03eb0abe9cef",
+        "tools/validation/execution.py": "2d66e8f26be459d2f5866e967fb806d2716d4626a8ae1818540e6503e72c90f7"
+      }
     }
   ]
 }

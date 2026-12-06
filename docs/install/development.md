@@ -22,7 +22,7 @@ Run as your normal user, from the repository root:
 
 The entry point also works by absolute path from another directory. No arguments
 or invalid options exit 2. Help exits 0. Check exits 0 when host packages and the
-local Rust tools are ready, 1 when incomplete; unsupported hosts exit 2. The Qt
+local Rust and pinned Python QA tools are ready, 1 when incomplete; unsupported hosts exit 2. The Qt
 SDK has its own setup/check commands in the [Qt guide](../development/qt.md).
 Dry run prints the plan and exits 0 on a supported host even when dependencies
 are missing. Both inspection modes avoid network access, sudo and filesystem
@@ -51,10 +51,12 @@ download failures stop setup and propagate a nonzero exit status.
   libraries including libxcb-cursor0, GTK 3 for the native Linux file chooser,
   and libb2. The exact package list lives in `scripts/install-development.sh`.
 - Utilities: Git, CA certificates, curl, wget, file, xz-utils, unzip, Python 3,
-  Python venv and ShellCheck. Python supports repository tooling, not the app.
+  Python development headers, venv and ShellCheck. Python supports repository tooling, not the app.
 - Rust: the channel from `rust-toolchain.toml`, with rustfmt and Clippy, installed
   into `local/cargo` and `local/rustup`. Bootstrap uses the official HTTPS rustup
   installer at https://sh.rustup.rs without modifying shell profiles.
+- Python QA: pinned Ruff, strict mypy and the existing maturin wheel builder
+  in `local/python-qa/`; see [scope and commands](../development/python-qa.md).
 - Qt SDK: pinned project-local Qt/CXX-Qt setup, documented in the
   [Qt development guide](../development/qt.md#linux-development).
 
@@ -83,7 +85,7 @@ scripts/fetch-development-dependencies.sh --dry-run
 scripts/fetch-development-dependencies.sh
 ```
 
-`--development --check` checks host packages and Rust tools only; it does not
+`--development --check` checks host packages, Rust tools and pinned local Python QA tools; it does not
 verify dependency-cache completeness or fetch sources. The dry run and check
 modes remain read-only. See the [MERLIN adapter design](../development/merlin-fec.md)
 for the pinned revision, release-update helper and feature-enabled test commands.

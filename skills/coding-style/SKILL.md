@@ -1,9 +1,9 @@
 ---
 name: coding-style
-description: Apply PNM Viewer coding conventions when writing, modifying, or reviewing project-owned code, including SPDX headers, full public-function documentation banners, multiline branches and PyPNM-aligned Rust modules.
+description: Apply RAVEN Python/Rust conventions, strict typing, scientific and resource ownership, public documentation and mandatory scoped SW-QA when changing source, scripts or tests.
 ---
 
-# PNM Viewer coding style
+# RAVEN coding style
 
 Adapted from OSCAR-UI's `skills/coding-style/SKILL.md` on 2026-11-03.
 Source checkout HEAD: `4dfe461eab736a71a7dd35e71491fd83f74c4eb3` (working-tree skill reviewed).
@@ -188,6 +188,83 @@ For JSON changes, verify both core serialization and actual CLI output, keep
 unavailable values explicit, and regenerate the linked JSON examples. Expose
 Rust-derived metadata to UI components rather than reading values back from
 exported JSON or recomputing them for chips/tables.
+
+## Python public APIs and domain ownership
+
+Apply strict typing to new and materially modified Python functions, including
+explicit parameter/return types and relevant class attributes. Validate optional
+states before use; keep `T | None` when absence is meaningful. Unavailable
+scientific measurements are distinct from zero. Avoid `Any`, `object`, broad
+unions and unchecked casts as substitutes for a meaningful model. A recursive
+JSON value is appropriate for genuinely open canonical metadata, not a shortcut
+for a known sample/statistics structure.
+
+Document public modules, classes, constructors, functions, methods and properties.
+Describe relevant inputs, outputs, units, errors, side effects, ownership and
+limits. Generated dataclass constructors do not need handwritten duplicates;
+document their fields/contracts on the class. Do not repeat self-evident details.
+Keep explicit `__all__` synchronized with supported imports; format larger lists
+readably (about two names per line) without exporting internal implementation.
+
+Inspect existing models before adding types. The native package's RxMER
+presentation types belong in `bindings/python/python/raven_pnm/rxmer.py`; preserve
+root re-exports. Keep other reusable models in cohesive domain modules and
+private implementation types with their owner. Do not build one global type bag
+or wrap every primitive. Reuse Rust and MERLIN vocabulary/semantics; aliases name
+units but do not enforce validation. Preserve public names and imports.
+
+Use typed `Enum`, string enums or equivalent models for finite controlled choices.
+Application JSON uses stable documented strings; DOCSIS numeric wire encodings
+stay unchanged. Reject unsupported values rather than silently defaulting. Test
+serialization, deserialization, invalid choices and public compatibility. Where a
+public field already promises `str`, preserve its runtime representation.
+
+Python may present validated Rust results, but must not independently decode or
+calculate RxMER scaling, channel estimates, delay, grids, FEC or aggregation.
+Preserve units, missing/validity states, precision, provenance and error contracts;
+use Rust/CLI parity tests for affected interfaces. Keep native desktop builds
+independent of Python, its virtual environment and optional binding dependencies.
+
+Evaluate Pydantic v2 only for external structured-data boundaries where runtime
+validation adds value beyond existing owners. Do not add it for dataclasses,
+Rust-generated snapshots or native bindings already validated in Rust. Current
+binding presentation checks JSON shape only; it does not reimplement PNM parsing.
+
+## Scientific naming and resource lifetime
+
+Prefer names that communicate quantity, units, source, reference plane,
+algorithmic responsibility, ownership and operation. `data`, `item`, `value` and
+`result` are acceptable in small clear contexts; avoid ambiguous public names or
+tautological parameter/method combinations. Preserve compatible public APIs.
+Comments explain assumptions, derivations, DOCSIS interpretation, numerical
+constraints and compatibility choices rather than narrating statements.
+
+For substantial algorithms or transformations, assess time/memory complexity,
+input-size scaling, buffers, copies/borrows, cached-result lifetimes, cancellation
+and cleanup. State reference planes and assumptions. This matters for captures,
+multi-capture collections, RxMER series, channel estimates, FFT/IFFT, delay,
+simulation results and native Python transfers. Prefer bounded, streaming,
+borrowed or lazy access when justified; avoid premature optimization. Preserve
+scientific correctness and deterministic behavior. Native binding JSON/materialized
+samples are O(n), cached per capture; byte-returning methods explicitly copy.
+
+## Mandatory Software Quality Assurance
+
+Use the existing `scripts/check-before-push.sh` central gate; its focused Python
+owner is `tools/validation/python_qa.py`. Follow [coverage, setup and exceptions](../../docs/development/python-qa.md).
+Full validation requires pinned Ruff, strict mypy, existing unit tests and supported
+installed-wheel/parity tests in addition to all existing Rust/Qt/ARC/hygiene checks.
+The conservative docs route retains its optimization. Python-only inputs select
+full validation; Rust success alone cannot establish Python API acceptance.
+
+Missing mandatory tooling or any configured-tool failure is unsuccessful
+validation. Do not disable tools, arbitrarily narrow scope, broadly suppress
+findings, lower thresholds or claim an unexecuted tool passed. Preserve individual
+logs/status and distinguish baseline debt from new defects. Use local venv setup,
+never global Python installs. Document any narrow exception, its reason and tests.
+Before accepting an unenrolled Python change, evaluate its affected scope for
+strict enrollment; do not silently claim repository-wide typing from the initial
+native-package/validation scope. Preserve cancellation and a single Cargo writer.
 
 ## UI component ownership
 

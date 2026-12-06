@@ -11,14 +11,10 @@ other platforms need their own builds.
 From the project root, using the existing development Rust prerequisites:
 
 ```bash
-python3 -m venv local/python-api
-local/python-api/bin/python -m pip install maturin==1.8.3
-RUSTUP_HOME="$PWD/local/rustup" CARGO_HOME="$PWD/local/cargo" \
-PATH="$PWD/local/cargo/bin:$PATH" local/python-api/bin/maturin build \
-  --manifest-path bindings/python/Cargo.toml --locked --out local/python-wheels
-local/python-api/bin/python -m pip install --no-deps local/python-wheels/*.whl
-./scripts/cargo-local.sh build -p pnm-decode --locked
-local/python-api/bin/python -m unittest discover -s bindings/python/tests -v
+python3 -B tools/validation/python_qa.py --setup
+python3 -B tools/validation/python_qa.py --static
+scripts/cargo-local.sh build --release --locked -p pnm-decode
+python3 -B tools/validation/python_qa.py --native
 ```
 
 No administrator access is needed. These are development commands; do not add
@@ -89,8 +85,21 @@ Python tests:
 ./scripts/cargo-local.sh run -p pnm --example cmts_rxmer_fixtures --locked -- \
   local/python-api-fixtures
 RAVEN_FIXTURE_DIR="$PWD/local/python-api-fixtures" \
-  local/python-api/bin/python -m unittest discover -s bindings/python/tests -v
+  local/python-qa/bin/python -m unittest discover -s bindings/python/tests -v
 ```
 
 See [wire contract](../../docs/reference/cmts-upstream-rxmer/format.md) and
 [desktop guide](../../docs/ui/measurements/cmts-upstream-rxmer/README.md).
+
+
+## Permanent quality checks
+
+Full validation now requires [Ruff, strict mypy and installed-wheel tests](../../docs/development/python-qa.md).
+Static results alone do not establish extension imports or numerical parity.
+The public root exports stay unchanged; `raven_pnm.rxmer` owns cohesive sample,
+unit and nullable-statistics presentation types. Rust remains the decoder and
+scientific owner. Public status values remain strings with stable Rust JSON
+identifiers, and unsupported presentation choices fail instead of defaulting.
+The typed JSON adapter checks shape only; it adds no PNM or statistical algorithm.
+Designated Ubuntu CI jobs run the same focused commands without adding Python
+to the desktop runtime. Other native wheel targets remain explicitly unverified.

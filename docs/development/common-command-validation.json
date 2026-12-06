@@ -41,7 +41,7 @@
   "source_sha256": {
     "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
     "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
-    "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca",
+    "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f",
     "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8"
   },
@@ -83,6 +83,30 @@
       },
       "full_gate_log_sha256": "d5d920e3a73bfcbd18886cc0dc033a53cddc189d763c5c809f2082b8a84b5eb5",
       "limitations": "Documentation-only revalidation; no new scientific, hosted or installed-platform acceptance. Preserve prior attestations."
+    }
+  ],
+  "coding_qa_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "CODING-QA-01",
+      "scope": "Revalidate the affected coding/QA instructions, setup and workflow wiring; preserve original task attestations and numerical/history assets.",
+      "checks": {
+        "ci_tooling": 71,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 5,
+        "failed": 0,
+        "skill_paths": 36
+      },
+      "full_gate_log_sha256": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+      "limitations": "Local Ubuntu acceptance only; no hosted CI, Windows/macOS wheel validation, publication or new scientific claim.",
+      "previous_sha256": {
+        "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca"
+      }
     }
   ]
 }

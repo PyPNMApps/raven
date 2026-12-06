@@ -127,7 +127,14 @@ to the task, including their documentation and validation requirements. Identify
 newly applied skills in the progress update. Keep changes scoped to the task;
 do not load or apply unrelated skills merely because they are available.
 
-- Apply the coding-style skill for source, tests and scripts.
+- Apply skills/coding-style/SKILL.md for source, tests and scripts. It is the
+  single Python/Rust standard for public documentation, strict typing, semantic
+  model ownership, enums, scientific authority and resource lifetime.
+- Full validation requires configured Python QA as well as Rust/Qt checks; missing
+  tools or failures cannot pass. Use tools/validation/python_qa.py through the
+  central runner, with repository-local pinned tools. Coverage and narrowly
+  justified baseline exceptions: docs/development/python-qa.md. Preserve the
+  docs-only route and report native-wheel evidence separately from static checks.
 - Use the full multiline copyright/SPDX file banner from coding-style, not a
   standalone SPDX line. Preserve upstream notices and the component license.
 - Project-owned development tooling uses Apache-2.0; desktop/UI uses GPL-3.0-only.

@@ -654,3 +654,14 @@ predates these changes; measure the next compatible hosted run before claiming
 an end-to-end improvement. All six native jobs and installed lifecycle checks
 passed. Apple Silicon packaging took 14m19s, including a 9m17s optimized GUI
 compile; SDK deployment and DMG creation account for most of the remainder.
+
+
+## Python quality and installed-wheel checks
+
+The [Python QA guide](python-qa.md) records the baseline, exact source scope,
+pins, required Ruff/mypy commands and Ubuntu wheel integration. These checks use
+the same focused owner as full local validation. Documentation-only routing,
+CodeQL and existing Rust/Qt/native/release checks remain required as before.
+Static analysis is distinct from installed imports and Rust/CLI parity; failed or
+missing tools cannot report success. Full native runs build the wheel once on
+the designated Ubuntu 22.04 job rather than repeating the quality-job build.

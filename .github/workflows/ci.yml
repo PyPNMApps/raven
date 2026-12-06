@@ -76,6 +76,16 @@ jobs:
           ./scripts/sw-qa-hygiene.sh
           python3 -m unittest discover -s tools/ci -p 'test_*.py'
           python3 -m unittest discover -s scripts/tests -p 'test_disk_guard.py'
+      - name: Set up pinned project-local Python QA
+        if: steps.validation-route.outputs.route != 'docs'
+        run: python3 -B tools/validation/python_qa.py --setup
+      - name: Lint and strictly type Python
+        if: steps.validation-route.outputs.route != 'docs'
+        env:
+          RAVEN_VALIDATION_LOG_DIR: local/python-validation
+        run: |
+          mkdir -p local/python-validation
+          python3 -B tools/validation/python_qa.py --static
       - name: Load pinned Rust toolchain
         if: steps.validation-route.outputs.route != 'docs'
         run: rustup show
@@ -87,6 +97,25 @@ jobs:
       - name: Clippy
         if: steps.validation-route.outputs.route != 'docs'
         run: cargo clippy --workspace --all-targets --features viewer/merlin-fec --locked -- -D warnings
+      - name: Test installed Python binding on Ubuntu
+        # Full native runs perform this once on their Ubuntu 22.04 host.
+        if: steps.validation-route.outputs.route != 'docs' && inputs.run_native_checks != true
+        env:
+          RAVEN_VALIDATION_LOG_DIR: local/python-validation
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_PROFILE_TEST_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+        run: |
+          cargo build --release --locked -p pnm-decode
+          python3 -B tools/validation/python_qa.py --native
+      - name: Retain individual Python QA results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: python-qa-quality
+          path: local/python-validation/
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Check scripts and versions
         run: |
           python3 tools/release/versions.py

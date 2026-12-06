@@ -5,9 +5,10 @@
 """Test an installed native wheel against literal anchors, manifests and the real Rust CLI."""
 import json
 import os
-from pathlib import Path
 import subprocess
 import unittest
+from pathlib import Path
+
 from raven_pnm import CmtsUsOfdmaRxMer, ParseFailure
 from raven_pnm._native import NativeCapture
 
@@ -15,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = Path(os.environ.get('RAVEN_FIXTURE_DIR', ROOT / 'tests/fixtures/synthetic/cmts-upstream-rxmer'))
 
 class RxMerTests(unittest.TestCase):
-    def test_bytes_file_and_rust_cli_are_equivalent(self):
+    """Installed Rust/Python parity with fixed independent expected values."""
+    def test_bytes_file_and_rust_cli_are_equivalent(self) -> None:
         """Compare independent processes and exact literal values, retaining nulls and raw bytes."""
         path = FIXTURES / 'golden.bin'
         capture = CmtsUsOfdmaRxMer.from_file(path)
@@ -31,7 +33,7 @@ class RxMerTests(unittest.TestCase):
         result = subprocess.run([str(cli), str(path), '--stdout'], check=True, capture_output=True, text=True)
         self.assertEqual(json.loads(capture.to_json()), json.loads(result.stdout))
 
-    def test_every_manifest_and_typed_errors(self):
+    def test_every_manifest_and_typed_errors(self) -> None:
         """Verify every synthetic scenario through the actual installed extension."""
         for path in sorted(FIXTURES.glob('*.bin')):
             with self.subTest(path=path.name):
@@ -47,7 +49,7 @@ class RxMerTests(unittest.TestCase):
                     self.assertIsInstance(failure.exception.offset, int)
                     self.assertIsInstance(failure.exception.field, str)
 
-    def test_native_ownership_and_structured_errors_match_rust_contract(self):
+    def test_native_ownership_and_structured_errors_match_rust_contract(self) -> None:
         """Keep owned bytes after temporary input expires and inspect error attributes directly."""
         path = FIXTURES / 'golden.bin'
         native = NativeCapture.from_bytes(path.read_bytes())
@@ -74,7 +76,7 @@ class RxMerTests(unittest.TestCase):
                     self.assertEqual(failure.exception.field, 'ccap_id_encoding')
                     self.assertEqual(failure.exception.offset, 14)
 
-    def test_limits_and_missing_input(self):
+    def test_limits_and_missing_input(self) -> None:
         """Keep filesystem and bounded parser failures distinct."""
         with self.assertRaises(OSError):
             CmtsUsOfdmaRxMer.from_file(FIXTURES / 'missing.bin')
@@ -87,6 +89,25 @@ class RxMerTests(unittest.TestCase):
             self.assertIsNone(summary['minimum_db'])
             self.assertIsNone(summary['arithmetic_mean_db'])
             self.assertIsNone(summary['maximum_db'])
+
+
+    def test_exports_enum_roundtrip_and_public_compatibility(self) -> None:
+        """Keep root imports, constructor fields and native status strings compatible."""
+        import raven_pnm
+        from raven_pnm.rxmer import _sample
+
+        self.assertEqual(raven_pnm.__all__, ['CmtsUsOfdmaRxMer', 'RxMerSample', 'ParseFailure'])
+        capture = CmtsUsOfdmaRxMer.from_file(FIXTURES / 'golden.bin')
+        self.assertEqual([sample.status for sample in capture.samples], ['valid'] * 4 + ['unavailable'])
+        for sample in capture.samples:
+            serialized = json.loads(json.dumps(sample.__dict__))
+            self.assertEqual(_sample(serialized), sample)
+            self.assertIs(type(sample.status), str)
+        invalid = dict(capture.samples[0].__dict__, status='unsupported')
+        with self.assertRaises(ValueError):
+            _sample(invalid)
+        self.assertEqual(capture.statistics['valid_count'], 4)
+        self.assertIsNone(CmtsUsOfdmaRxMer.from_file(FIXTURES / 'empty.bin').statistics['minimum_db'])
 
 if __name__ == '__main__':
     unittest.main()

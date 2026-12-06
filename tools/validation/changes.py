@@ -6,9 +6,10 @@
 """Classify complete Git input ranges and fingerprint validation inputs."""
 import hashlib
 import os
-from pathlib import Path
 import stat
 import subprocess
+from pathlib import Path
+from typing import TypedDict
 
 DOC_FILES = frozenset({
     'README.md', 'docs/README.md', 'development/architecture.md',
@@ -22,7 +23,17 @@ DOC_FILES = frozenset({
 DOC_DIRECTORIES = ('docs/development/', 'docs/ui/', 'docs/install/', 'docs/history/')
 
 
-def git(root, *arguments):
+class ChangeSelection(TypedDict):
+    """Verified Git inputs and conservative full/docs route; not test results."""
+
+    head: str
+    baseline: str | None
+    changed: list[str]
+    route: str
+    reason: str
+
+
+def git(root: Path, *arguments: str) -> bytes:
     """Read Git in root without optional index writes or external diff helpers.
 
     Return raw stdout; propagate Git errors rather than infer a safe baseline.
@@ -32,12 +43,12 @@ def git(root, *arguments):
         env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'), stderr=subprocess.PIPE)
 
 
-def paths(output):
+def paths(output: bytes) -> set[str]:
     """Decode NUL-delimited Git paths without losing spaces or newlines."""
     return {os.fsdecode(value) for value in output.split(b'\0') if value}
 
 
-def documentation_path(name):
+def documentation_path(name: str) -> bool:
     """Allow only reviewed human documentation and non-runtime receipts.
 
     Unknown paths, schemas, policy, fixtures, assets and packaged CLI usage
@@ -49,7 +60,7 @@ def documentation_path(name):
     return name in DOC_FILES or (name.endswith('.md') and name.startswith(DOC_DIRECTORIES))
 
 
-def classify(root, release=False, base_ref=None):
+def classify(root: Path, release: bool = False, base_ref: str | None = None) -> ChangeSelection:
     """Select docs/full using all incoming commits and local working inputs.
 
     root is a Git checkout; release always selects full. An explicit base_ref
@@ -83,7 +94,7 @@ def classify(root, release=False, base_ref=None):
     return {'head': head, 'baseline': baseline, 'changed': sorted(changed), 'route': route, 'reason': reason}
 
 
-def snapshot(root):
+def snapshot(root: Path) -> str:
     """Hash HEAD/branch/index and actual tracked/untracked working-file bytes.
 
     Exclude ignored generated output. Hash symlink spellings, not external

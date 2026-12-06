@@ -4025,7 +4025,7 @@
     "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
     "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
     "docs/development/merlin-v0.6.0/validation.json": "f79b9d33544541ad732785476f68b1347910bb233e9dd6746463ad6d61f00f61",
-    "docs/development/project-environment-validation.json": "3fd234039873597369181c1e5c49c9a0b3e1f11ff396e8f2f1f105cedd92baba",
+    "docs/development/project-environment-validation.json": "44e1ac7ca3e49830f2809161b9f3b601ebd293bf6323f3fc1995f553cf091925",
     "docs/history/bootstrap-review.md": "b4d1c4b025a34c15556ac54b4f2305386e388e30b9a2c35086c468340edcefa5",
     "docs/history/source-review.md": "c9aef6249662a3649911bfad1c5dbbcc4d452d0630de0777a14df92fe74a1fd5",
     "docs/images/raven-favicon-dark.ico": "3e552b28ac7bd93bf6b5af9cdffac14eddc140db2ab7589b17a35f0811b4bccf",
@@ -4161,19 +4161,19 @@
     "read_only_help_probes": 7
   },
   "source_sha256": {
-    "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
+    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
     "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
     "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
-    "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca",
-    "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
+    "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f",
+    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
     "docs/development/channel-estimation-collections.md": "cde0ad6940632bd8f6f9c8a0cd7c2ccb2c0488d8e93cb6ad817540589407a7e7",
-    "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
+    "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d",
     "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
     "docs/development/documentation.md": "51309482223c3c57e9ecbdddd866b6a0b03f4c16bd8b87b3a807c57cc30d25c3",
     "docs/development/qt-measurements.md": "1326d9310fe36e89393680d9a58ca6fa05e8f18a35bf3c8763eae6b29394b88c",
     "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
     "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
-    "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd",
+    "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11",
     "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
     "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
     "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
@@ -4185,7 +4185,7 @@
     "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
     "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
     "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
-    "skills/pnm-viewer-development/SKILL.md": "0bbdfba21c682787ec83ba8769328eeb37092d56de932b904a5d8a8a74d9c55e",
+    "skills/pnm-viewer-development/SKILL.md": "f59e3bae2f9436c6a6c7de81e32befcf92450e6a142f6f12b1582fa6262baa9d",
     "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
   },
   "limitations": [
@@ -4279,6 +4279,41 @@
       "full_gate_seconds": 68.348,
       "full_gate_log_sha256": "70b5ea0378e28e0a87f517fcb7fc8612bd5edd540f0b557c232d4b1067857823",
       "limitations": "Local only. No actual RAVEN bump/tag/push/publication. Earlier historical and scientific evidence retains its scope."
+    }
+  ],
+  "coding_qa_revalidations": [
+    {
+      "date": "2026-12-06",
+      "task": "CODING-QA-01",
+      "scope": "Revalidate the affected coding/QA instructions, setup and workflow wiring; preserve original task attestations and numerical/history assets.",
+      "checks": {
+        "ci_tooling": 71,
+        "rust": 275,
+        "qml": 204,
+        "release_helpers": 62,
+        "git_helpers": 32,
+        "installer_sdk": 93,
+        "fixture_hygiene": 10,
+        "native_python": 5,
+        "failed": 0,
+        "skill_paths": 36
+      },
+      "full_gate_log_sha256": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+      "limitations": "Local Ubuntu acceptance only; no hosted CI, Windows/macOS wheel validation, publication or new scientific claim.",
+      "previous_sha256": {
+        "AGENTS.md": "ad839c35d635185a188b35563d59c70a2755517b085b819bf88b4ee5b7556af4",
+        "docs/development/README.md": "1c0a87ea141fed65ef647f41aa6a47f1ea23955e78f57da404bacce522b43aca",
+        "docs/development/arc-validation.json": "c2cd7b0c5c685d66ce2065de86c087a65e273b5164a5e300cff75800e0292f56",
+        "docs/development/common-command-validation.json": "a0df53ab25528c51366f128f70aa41d3f947d1a9135f57b5a48b88cbb358c345",
+        "docs/development/validation-performance-validation.json": "5992797913fe4dbeb9c8976a8056a136fca310aea4ef031428840e85c93d89fd",
+        "skills/pnm-viewer-development/SKILL.md": "0bbdfba21c682787ec83ba8769328eeb37092d56de932b904a5d8a8a74d9c55e"
+      },
+      "protected_live_receipt_revalidation": {
+        "previous_sha256": {
+          "docs/development/project-environment-validation.json": "3fd234039873597369181c1e5c49c9a0b3e1f11ff396e8f2f1f105cedd92baba"
+        },
+        "reason": "The previously protected live setup receipt binds the installer now extended with mandatory Python QA. Append its tested revalidation; preserve its original assertions and predecessor source hashes. Scientific, MERLIN, vector, schema and screenshot assets are unchanged."
+      }
     }
   ]
 }

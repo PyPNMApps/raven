@@ -56,6 +56,7 @@ results or authorizes outbound data.
 
 | Work | Guide |
 | --- | --- |
+| Python/Rust coding standards and native Python QA | [Permanent coding-style owner](../../skills/coding-style/SKILL.md), [Python QA coverage and setup](python-qa.md) |
 | Run and interpret required checks | [CI](ci.md), [validation design and measured results](validation-performance-plan.md) |
 | Prepare versions and releases | [Release preparation](releasing.md), [release policy and templates](../release/README.md) |
 | Reclaim inactive development caches | [Guarded manual cleanup](disk-cleanup.md), [automatic 95% guard](maintenance.md) |

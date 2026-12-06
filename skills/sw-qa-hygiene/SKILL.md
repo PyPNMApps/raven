@@ -26,6 +26,14 @@ changing captures does not change existing pixels or old Git history/releases.
 
 See [tool details](../../tools/security/README.md) for commands and limits.
 
+## Engineering QA boundary
+
+Fixture hygiene is one required check, not the entire SW-QA gate. Apply the
+[coding-style](../coding-style/SKILL.md) owner and central validation runner for
+Python/Rust source changes; see [actual Python coverage](../../docs/development/python-qa.md).
+Preserve read-only fixture checking alongside lint, typing, unit and native
+parity checks. A hygiene pass cannot substitute for an unexecuted quality tool.
+
 ## Installer demo archives
 
 Keep approved demo sources expanded under `tests/fixtures/demos/`, registered in

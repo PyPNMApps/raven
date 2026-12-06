@@ -5,9 +5,10 @@
 #
 """Check changed documentation with the existing ARC link/anchor owner."""
 import argparse
-from pathlib import Path
-import sys
 import subprocess
+import sys
+from collections.abc import Sequence
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,7 +17,7 @@ from tools.development import arc
 from tools.validation.changes import git, paths
 
 
-def check(root, changed):
+def check(root: Path, changed: Sequence[str]) -> dict[str, int]:
     """Validate changed Markdown links and Bash examples without running examples.
 
     root/changed identify repository inputs. Preserve historical ARC regions.
@@ -32,7 +33,8 @@ def check(root, changed):
         text = path.read_text(encoding='utf-8')
         if name in arc.DOCUMENTS.values():
             _, text = arc.history(text)
-        fence, example = None, []
+        fence: tuple[str, str] | None = None
+        example: list[str] = []
         prose = []
         for line in text.splitlines():
             stripped = line.lstrip()
@@ -80,7 +82,7 @@ def check(root, changed):
     return {'local_links': links, 'bash_examples': blocks}
 
 
-def main():
+def main() -> None:
     """Lint changed documentation for CI without claiming application validation.
 
     --base-ref identifies the immutable CI event baseline. Fail on invalid links

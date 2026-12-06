@@ -1,0 +1,6 @@
+# Project-local QA tools only; never desktop/runtime dependencies.
+ruff==0.11.13
+mypy==1.15.0
+mypy_extensions==1.1.0
+typing_extensions==4.13.2
+maturin==1.8.3

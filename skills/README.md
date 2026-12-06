@@ -9,9 +9,9 @@ current task; a skill does not expand user authorization.
 | Task | Skill |
 | --- | --- |
 | Architecture and preserved development references | [pnm-viewer-development](pnm-viewer-development/SKILL.md) |
-| Source, script and test conventions | [coding-style](coding-style/SKILL.md) |
+| Python/Rust standards and mandatory SW-QA | [coding-style](coding-style/SKILL.md) |
 | Explicit development cache cleanup | [disk-cleanup](disk-cleanup/SKILL.md) |
-| Rust parser and numerical tests | [pnm-testing](pnm-testing/SKILL.md) |
+| Rust parser, numerical and native Python tests | [pnm-testing](pnm-testing/SKILL.md) |
 | DOCSIS 3.1 OSSI evidence | [docsis-cm-ossi-3-1-i27](docsis-cm-ossi-3-1-i27/SKILL.md) |
 | DOCSIS 4.0 OSSI evidence | [docsis-cm-ossi-4-0-i13](docsis-cm-ossi-4-0-i13/SKILL.md) |
 | Measurement chart and interaction design | [measurement-visualization](measurement-visualization/SKILL.md) |

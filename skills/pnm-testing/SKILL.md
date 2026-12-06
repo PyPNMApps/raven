@@ -64,6 +64,22 @@ Report actual checks and evidence limits. A passing decoder test does not prove
 DOCSIS compliance, DSP accuracy outside tested cases, or desktop functionality.
 Follow the coding-style skill for banners and descriptive identifiers.
 
+## Native Python acceptance
+
+Follow [coding-style](../coding-style/SKILL.md) and the
+[Python QA guide](../../docs/development/python-qa.md) for the optional PyO3 package.
+Ruff/mypy are mandatory for the enrolled scope in full validation, but do not
+prove imports or native parity. Build a fresh locked wheel, install it in the
+project-local QA venv, import with isolated Python and test against the actual
+Rust CLI. Preserve nulls, units, raw bytes, structured errors, finite-choice JSON
+and supported root exports. Add parity cases for affected public interfaces;
+never implement a second scientific algorithm to generate expected values.
+
+Ubuntu is the designated wheel CI environment. Report unsupported native targets
+and unexecuted tests explicitly; static-only success is not native acceptance.
+The central runner serializes Cargo/wheel/Qt writers and retains each tool's
+failure diagnostics. Do not suppress or skip a required tool to obtain a pass.
+
 ## Installed desktop resources
 
 When changing packaging resources, test executable-relative discovery for

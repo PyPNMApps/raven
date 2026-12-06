@@ -1,0 +1,515 @@
+{
+  "task": "CODING-QA-01",
+  "date": "2026-12-06",
+  "status": "passed",
+  "scope": "Permanent coding policy and mandatory enrolled Python QA only; no Rust algorithms, Qt behavior, MERLIN pin, AI behavior or release packaging changes.",
+  "baseline": {
+    "commit": "6b5093b49b340aa5a5bdcdcf7ea14565d98a2995",
+    "clean": true,
+    "ruff_probe": {
+      "command": "ruff check --select E4,E7,E9,F,I,D1,ANN bindings/python tools/validation",
+      "findings": 59
+    },
+    "mypy_probe": {
+      "command": "mypy --strict bindings/python/python tools/validation",
+      "checked_files": 6,
+      "error_files": 5,
+      "findings": 78
+    },
+    "prior_pylint_configuration": false,
+    "prior_binding_tests": "Four manually invoked installed-wheel tests; no Python static/CI gate."
+  },
+  "tests": {
+    "passed": 752,
+    "failed": 0,
+    "skipped": 0,
+    "suites": {
+      "ci_tooling": 71,
+      "rust": 275,
+      "qml": 204,
+      "release_helpers": 62,
+      "git_helpers": 32,
+      "installer_sdk": 93,
+      "fixture_hygiene": 10,
+      "native_python": 5
+    },
+    "arc_cases_in_ci": 23,
+    "python_qa_cases_in_ci": 9,
+    "python_static_files": 11,
+    "skill_paths": 36
+  },
+  "tools": {
+    "ruff": "0.11.13",
+    "mypy": "1.15.0",
+    "maturin": "1.8.3",
+    "mypy_extensions": "1.1.0",
+    "typing_extensions": "4.13.2"
+  },
+  "coverage": {
+    "static": [
+      "bindings/python/python",
+      "bindings/python/tests",
+      "tools/validation",
+      "tools/ci/test_python_qa.py",
+      "scripts/tests/test_install.py"
+    ],
+    "native": "Fresh locked wheel, isolated installed imports, exports, strings/enums, null statistics, exact source bytes, structured errors and real release-CLI parity on Ubuntu 22.04/CPython 3.10.",
+    "deferred": "Unenrolled legacy Python and Windows/macOS native Python wheels. Existing desktop matrix and CodeQL remain required; no hosted execution claimed."
+  },
+  "exceptions": [
+    {
+      "scope": "tools.development.arc",
+      "reason": "Existing unmodified untyped imported ARC owner; one mypy override and named untyped-call exclusion, with 23 mandatory ARC regressions.",
+      "remediation": "Enroll the ARC owner when it is materially modified; do not broaden suppression."
+    },
+    {
+      "scope": "Three executable validation entry points",
+      "reason": "Exact-file E402 exceptions for existing checkout-root import bootstrap; all other Ruff rules remain active."
+    }
+  ],
+  "executed": [
+    "bash scripts/check-before-push.sh --release: complete local gate passed after final implementation changes.",
+    "python3 -B tools/validation/python_qa.py --setup: real isolated setup/pin check passed.",
+    "python3 -B tools/validation/python_qa.py --static: Ruff and strict mypy pass on all eleven enrolled sources.",
+    "Fresh native wheel imports plus five installed tests pass; no source-tree import substituted.",
+    "Nine adversarial QA cases prove failure propagation, missing/version-mismatched tools, required full/docs routes, retained diagnostics, serial Cargo/native/Qt ordering, fresh wheels and unsupported-platform reporting.",
+    "Real Ruff unused-import and mypy wrong-return fixtures both exit 1; fixture children in propagation tests deliberately exit 23 and cannot set successful summaries.",
+    "All 36 skill paths validate; changed Markdown links/examples and protected original ARC regions pass."
+  ],
+  "full_gate": {
+    "command": "bash scripts/check-before-push.sh --release",
+    "status": "passed",
+    "seconds": 119.63,
+    "report_directory": "local/validation/run-l6wvqq2r",
+    "log_sha256": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+    "stages": {
+      "Release helper tests": {
+        "stage": "Release helper tests",
+        "seconds": 19.097,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/fetch-development-dependencies.sh": {
+        "stage": "Syntax scripts/fetch-development-dependencies.sh",
+        "seconds": 0.003,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python native wheel": {
+        "stage": "Python native wheel",
+        "seconds": 1.37,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/check-before-push.sh": {
+        "stage": "Syntax scripts/check-before-push.sh",
+        "seconds": 0.003,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python installed imports": {
+        "stage": "Python installed imports",
+        "seconds": 0.076,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Fixture hygiene": {
+        "stage": "Fixture hygiene",
+        "seconds": 1.698,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python native toolchain": {
+        "stage": "Python native toolchain",
+        "seconds": 0.11,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python install wheel": {
+        "stage": "Python install wheel",
+        "seconds": 0.989,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax install.sh": {
+        "stage": "Syntax install.sh",
+        "seconds": 0.005,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Rust disk guard": {
+        "stage": "Rust disk guard",
+        "seconds": 0.124,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax tools/git/git-push.sh": {
+        "stage": "Syntax tools/git/git-push.sh",
+        "seconds": 0.008,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python native parity tests": {
+        "stage": "Python native parity tests",
+        "seconds": 0.239,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/install-development.sh": {
+        "stage": "Syntax scripts/install-development.sh",
+        "seconds": 0.003,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "CLI JSON smoke": {
+        "stage": "CLI JSON smoke",
+        "seconds": 0.338,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Qt build": {
+        "stage": "Qt build",
+        "seconds": 0.88,
+        "rebuilt_units": 0,
+        "fresh_units": 262,
+        "exit_code": 0,
+        "compile_seconds": 0.835,
+        "execution_seconds": 0.045
+      },
+      "ShellCheck entry points": {
+        "stage": "ShellCheck entry points",
+        "seconds": 0.343,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "CLI version": {
+        "stage": "CLI version",
+        "seconds": 0.301,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "CI tooling tests": {
+        "stage": "CI tooling tests",
+        "seconds": 17.746,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Qt clippy": {
+        "stage": "Qt clippy",
+        "seconds": 0.819,
+        "rebuilt_units": 0,
+        "fresh_units": 269,
+        "exit_code": 0,
+        "compile_seconds": 0.782,
+        "execution_seconds": 0.037
+      },
+      "Qt fmt": {
+        "stage": "Qt fmt",
+        "seconds": 1.039,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Git helper tests": {
+        "stage": "Git helper tests",
+        "seconds": 25.385,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python Ruff": {
+        "stage": "Python Ruff",
+        "seconds": 0.169,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Version metadata": {
+        "stage": "Version metadata",
+        "seconds": 0.034,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Original ARC": {
+        "stage": "Original ARC",
+        "seconds": 1.888,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "CLI help": {
+        "stage": "CLI help",
+        "seconds": 0.262,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/cargo-local.sh": {
+        "stage": "Syntax scripts/cargo-local.sh",
+        "seconds": 0.006,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/install-cli.sh": {
+        "stage": "Syntax scripts/install-cli.sh",
+        "seconds": 0.01,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Release CLI build": {
+        "stage": "Release CLI build",
+        "seconds": 0.314,
+        "rebuilt_units": 0,
+        "fresh_units": 26,
+        "exit_code": 0,
+        "compile_seconds": 0.308,
+        "execution_seconds": 0.006
+      },
+      "Syntax tools/bump-version.sh": {
+        "stage": "Syntax tools/bump-version.sh",
+        "seconds": 0.028,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/setup-qt.sh": {
+        "stage": "Syntax scripts/setup-qt.sh",
+        "seconds": 0.005,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Workspace formatting": {
+        "stage": "Workspace formatting",
+        "seconds": 1.124,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Installer and SDK tests": {
+        "stage": "Installer and SDK tests",
+        "seconds": 28.372,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax scripts/qt-desktop.sh": {
+        "stage": "Syntax scripts/qt-desktop.sh",
+        "seconds": 0.004,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Python mypy": {
+        "stage": "Python mypy",
+        "seconds": 1.19,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Qt test": {
+        "stage": "Qt test",
+        "seconds": 0.499,
+        "rebuilt_units": 0,
+        "fresh_units": 263,
+        "exit_code": 0,
+        "compile_seconds": 0.455,
+        "execution_seconds": 0.044
+      },
+      "Python QA toolchain": {
+        "stage": "Python QA toolchain",
+        "seconds": 0.173,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Workspace Rust tests": {
+        "stage": "Workspace Rust tests",
+        "seconds": 67.628,
+        "rebuilt_units": 0,
+        "fresh_units": 283,
+        "exit_code": 0,
+        "compile_seconds": 0.841,
+        "execution_seconds": 66.786
+      },
+      "Qt presentation and native": {
+        "stage": "Qt presentation and native",
+        "seconds": 20.596,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Syntax tools/git/git-save.sh": {
+        "stage": "Syntax tools/git/git-save.sh",
+        "seconds": 0.017,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      },
+      "Workspace Clippy": {
+        "stage": "Workspace Clippy",
+        "seconds": 1.291,
+        "rebuilt_units": 0,
+        "fresh_units": 287,
+        "exit_code": 0,
+        "compile_seconds": 1.165,
+        "execution_seconds": 0.126
+      },
+      "Syntax scripts/sw-qa-hygiene.sh": {
+        "stage": "Syntax scripts/sw-qa-hygiene.sh",
+        "seconds": 0.006,
+        "rebuilt_units": 0,
+        "fresh_units": 0,
+        "exit_code": 0
+      }
+    }
+  },
+  "preservation": {
+    "rust_source_and_cargo_metadata_unchanged": true,
+    "original_arc_history_unchanged": true,
+    "protected_assets": 143,
+    "protected_assets_byte_unchanged": 142,
+    "live_receipt_revalidated": "docs/development/project-environment-validation.json; original attestations and old source fingerprints retained.",
+    "other_repositories_unchanged": "No writes to PDE, MERLIN, PyPNM or OSCAR."
+  },
+  "logs_sha256": {
+    "full-gate.log": "8dc747818e1e186a9b88dfbb508f490207fdb5cc2bd2136bde96e00869501b2f",
+    "installer-final.log": "b9aeee8a4dcc7c9cf51744a132eb819961c3aa7af7da5a7554701c6ee250fc46",
+    "static-final.log": "c9fb6b303e46e729bb4c057410228ec9046f228657e02666c4a69c8200c92d64",
+    "negative-ruff.log": "70e0d57b9d98a213ec66b00de4d31c11f6f3a6eca76742d224010033695b7c6b",
+    "full-gate-final.log": "8b7e39a31bd0e9df2f97b97e20d7c7efbabf7bd0306117b60f5f6bd3e4ff37e3",
+    "skills.log": "5f0b961927eff70748476c81bdc7f0f5ee00d1cd6ca70e601a1f30229290f6be",
+    "docs-final.log": "655fe9d6f107d6dbf108383a5b968408fe4e432149eb5c425b50fa2fb70f87f8",
+    "setup.log": "70bd4f8624a46aa4da8403a7b978e0c6bf4f56387e16e8fdcc1042cd7f462b02",
+    "focused.log": "21f928fce3ea151e5b7ded6aaf2e1e5c135c0edd501153d6ea91083b5236dabe",
+    "negative-mypy.log": "1d0c069aad1b2d6ddd669800e11d558499a3c2ce27d52c427650531a7f4077d3",
+    "ruff-repairs.log": "e1e5f1a743cbe32ff5f783a099049cd764e164ca7e389624bb18ac625f6d82d9",
+    "ci-final.log": "12936039b59291b526a1ec124e114934700a8708ebd6f98e1b1b3e3439781d61",
+    "git.log": "9635cacde18fc54c8eb4b370fb7df95e4ac831a6326d6a3c19ff1c51e4e0c87a",
+    "baseline-ruff.log": "0d39761c21ed6fb431da603c6a0ac47002bc027bc47f53573be790723008feed",
+    "focused-initial.log": "82216f67715fdb18878ae8fc8a46318bad6b861adef7cb4f2db4614b6a778de6",
+    "ci-initial.log": "a2bb59924bfcf26957dead7c0a4b58ea9758a041bc867a4b15c06f817c938ae8",
+    "installer.log": "52e99b9332ce01c3d25b4778301e15a1eae92f027f391d1acebecb384aa737cf",
+    "environment.log": "eb4d5335f4ce5bbb93a195a36a7238d7a4d082be4a25ae4251b41dcb95a4f5e8",
+    "arc-initial.log": "6acddebdc7463ca6534a9a608c9de9a1892a225304c93fd4c197d529bb064431",
+    "baseline-mypy.log": "60f3dab0fd18ff5e3cea129218f261a6fc1a4e90d6f2714b2e1a825e5b00d7cd",
+    "native-initial.log": "40f35a96d0b322f47034f075d2bb20cb84640343a3abea1a59f0cad4fc803f65",
+    "ci.log": "aef9d64c9b8659084da9f0901d003303334da9680ba46fb59d0be8f04dd97f89",
+    "tool-install.log": "02847c5bd255d8793617e1f70799b4ce456c9c13fb0bf1568ad6b80a795de854",
+    "mypy-initial.log": "167c0d3234b5370a1d6da57bdffa12c506425cc7f23cb0c472476a594c152ece",
+    "static.log": "153c55fbe2a15a425b87d3fdc10b5d6b464151d4a38ec53b93bf0d9f27101377",
+    "docs-initial.log": "655fe9d6f107d6dbf108383a5b968408fe4e432149eb5c425b50fa2fb70f87f8"
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
+    ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
+    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+    "bindings/python/README.md": "8edbcedc366cb07d86985c09052abdc5e7e17071eb5bbff3c0cd054fa1b72f71",
+    "bindings/python/python/raven_pnm/__init__.py": "6455d8bede04c068804ce290cc90084bb167f78d904cbc43903e7ab713718a49",
+    "bindings/python/python/raven_pnm/_native.pyi": "83bc647f64bc333e5283212d6041f7245356d0516be2793f59f5ea9f90354b73",
+    "bindings/python/python/raven_pnm/rxmer.py": "30d10fd46516ab782786d5c70761750bcc971cfccb4ab729eea60c9e48acdd1b",
+    "bindings/python/tests/test_rxmer.py": "c65dac6dd8c906051d4b12a0ff6c428c004d26981a84a8d8a656a76258521147",
+    "docs/development/README.md": "622f326dcf9c6ffd66893ce7efde09d962cf552211a429ef91ccc75ed758ee5f",
+    "docs/development/arc-validation.json": "f61491f3f613b1559ecdf962b4f608281a3a9dd0b78339f3b600ab78191ec3c4",
+    "docs/development/ci.md": "9bd905c824483b66e70b66e7fc362f58448b67d5b59f917d4a0315f798b51228",
+    "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d",
+    "docs/development/documentation-validation.json": "64cac22664f90a22cc4aff2b466983586d2bcd7fa68454ca29df63949fb01066",
+    "docs/development/project-environment-validation.json": "44e1ac7ca3e49830f2809161b9f3b601ebd293bf6323f3fc1995f553cf091925",
+    "docs/development/python-qa.md": "a1a64f2d603b586e7f18ae9aaa468858c87997fd848da46bd6e353bc51e442da",
+    "docs/development/release-message-validation.json": "9055f1a9c32b32159f7de0e5ec9dc4a84a391b934183a429ab22343eb3746849",
+    "docs/development/validation-performance-validation.json": "4e323154b3a634c20c4a8fc5713fc1e77d44f5ffa64276288b6dde9f2979de11",
+    "docs/install/development.md": "c1b09ce9ceac99a36fb2c71f19560278aae64109cd225ba33a988868913706aa",
+    "pyproject.toml": "22be791c697bf26ae2d3ddd80f0b040f917863028e1a26285b715c2941980998",
+    "scripts/install-development.sh": "394a970521180a7b1ed80c67bf75a47292e7662ec049ee4c7c12fb7407e235c9",
+    "scripts/tests/test_install.py": "c50d6fe26724b3543baf3b13e10c5bfe63beab45a6cda1af5e2dfa06cc8cabd9",
+    "skills/README.md": "8a900d4cc87a7a0e66590c96810c29c1e5e310070fcdac7f34ac601876e0b8e0",
+    "skills/coding-style/SKILL.md": "b8b9df4f38a13059a87c352a009dd081e121738ff562dc8a1aa3b086bb8e53c0",
+    "skills/pnm-testing/SKILL.md": "f366afdf65a54fc88b47598f43d40bf9a01974b363de183d219b6da2712ce12d",
+    "skills/pnm-viewer-development/SKILL.md": "f59e3bae2f9436c6a6c7de81e32befcf92450e6a142f6f12b1582fa6262baa9d",
+    "skills/sw-qa-hygiene/SKILL.md": "0f713b5286cc2c020d03e5fedf4cc9957e0401d459650faf2a4c419419d641b7",
+    "tools/ci/test_python_qa.py": "de23abef2a3784be7552e936aafadb8e104b72ee6dc553805aba07b178c4ed7b",
+    "tools/validation/changes.py": "f6b5775ba5a1da2af2a099810a81e3b9a9538f3bff34b7e444fe773a777159c0",
+    "tools/validation/check.py": "c458cbbfb8344801dfbdab96e9f0198a84a80c2e6e78132aa48f1a7c5be191c2",
+    "tools/validation/documentation.py": "e4211bd519fe693dcbdfb974a044ca367c98c9e91266185129feb126c3ab0cd7",
+    "tools/validation/execution.py": "df9006de46a37c981b801acd253e7d9d88928b5107bc10fdbf3853924659c6c2",
+    "tools/validation/python-requirements.txt": "8a209a065c77458586c7f70a8e6abcb49ddbddf0497dd413f660ee5dd94a2df3",
+    "tools/validation/python_qa.py": "dfd83a5b8d57758dec2988914915eecbbe21e8dc2f2db078de639cfe41fffc5c"
+  },
+  "limitations": [
+    "Hosted CI configuration reviewed but not executed; CodeQL/native packages were not run locally.",
+    "Python typing is enforced for the explicit enrolled scope, not certified repository-wide.",
+    "No Pydantic/Pylint introduced; native desktop remains independent of Python.",
+    "Final ARC acceptance/receipt metadata is validated separately; canonical ARC is not fingerprinted to avoid circular evidence.",
+    "Local helper commit is authorized; no push, tag, merge or publication."
+  ],
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/native-checks.yml",
+    "AGENTS.md",
+    "bindings/python/README.md",
+    "bindings/python/python/raven_pnm/__init__.py",
+    "bindings/python/python/raven_pnm/_native.pyi",
+    "bindings/python/python/raven_pnm/rxmer.py",
+    "bindings/python/tests/test_rxmer.py",
+    "development/architecture.md",
+    "development/checklist.md",
+    "development/requirements.md",
+    "docs/development/README.md",
+    "docs/development/arc-validation.json",
+    "docs/development/ci.md",
+    "docs/development/coding-qa-validation.json",
+    "docs/development/common-command-validation.json",
+    "docs/development/documentation-validation.json",
+    "docs/development/project-environment-validation.json",
+    "docs/development/python-qa.md",
+    "docs/development/release-message-validation.json",
+    "docs/development/validation-performance-validation.json",
+    "docs/install/development.md",
+    "pyproject.toml",
+    "scripts/install-development.sh",
+    "scripts/tests/test_install.py",
+    "skills/README.md",
+    "skills/coding-style/SKILL.md",
+    "skills/pnm-testing/SKILL.md",
+    "skills/pnm-viewer-development/SKILL.md",
+    "skills/sw-qa-hygiene/SKILL.md",
+    "tools/ci/test_python_qa.py",
+    "tools/validation/changes.py",
+    "tools/validation/check.py",
+    "tools/validation/documentation.py",
+    "tools/validation/execution.py",
+    "tools/validation/python-requirements.txt",
+    "tools/validation/python_qa.py"
+  ],
+  "traceability": {
+    "architecture": "ARCH-CODING-QA",
+    "requirements": [
+      "REQ-CODING-QA-01",
+      "REQ-CODING-QA-02",
+      "REQ-CODING-QA-03"
+    ],
+    "task": "CODING-QA-01",
+    "test_mapping": "docs/development/python-qa.md#governed-acceptance-and-test-mapping",
+    "evidence": "docs/development/coding-qa-validation.json"
+  }
+}

@@ -155,6 +155,22 @@ jobs:
           "$binary" --help
           "$binary" tests/fixtures/pypnm/tests/files/rxmer.bin --output "$RUNNER_TEMP/rxmer.json"
           test -s "$RUNNER_TEMP/rxmer.json"
+      - name: Test installed Python binding on designated Ubuntu host
+        if: matrix.os == 'ubuntu-22.04'
+        env:
+          RAVEN_VALIDATION_LOG_DIR: local/python-validation
+        run: |
+          mkdir -p local/python-validation
+          python -B tools/validation/python_qa.py --setup
+          python -B tools/validation/python_qa.py --native
+      - name: Retain Python native integration results
+        if: always() && matrix.os == 'ubuntu-22.04'
+        uses: actions/upload-artifact@v6
+        with:
+          name: python-qa-native-ubuntu-22.04
+          path: local/python-validation/
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Identify pinned native Qt SDK
         id: qt-sdk-key
         run: python scripts/qt-sdk.py cache-key
