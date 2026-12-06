@@ -818,7 +818,7 @@ Contract: RAVEN MUST generate specification-backed deterministic aligned PNN105 
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P2](checklist.md#arc-raven-p2)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Map roadmap phase 2 to the original ARC without a competing status baseline.
+Changes: 2026-12-06 — Map roadmap phase 2 to the original ARC without a competing status baseline. 2026-12-06 — Select 3800 active carriers, physical indices 148–3947, within the 4096-point upstream FFT; preserve source and CM/interface distinctions.
 
 
 <a id="arc-req-direction-03"></a>

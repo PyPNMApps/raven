@@ -140,12 +140,6 @@ fn nominal_mer_profile() -> Vec<u8> {
     }
 
     // Fixed-seed ordering is only for repeatable visual examples, not physical noise.
-    let mut shuffle_state = 0x36_00_07_50u32;
-    for index in (1..values.len()).rev() {
-        shuffle_state ^= shuffle_state << 13;
-        shuffle_state ^= shuffle_state >> 17;
-        shuffle_state ^= shuffle_state << 5;
-        values.swap(index, shuffle_state as usize % (index + 1));
-    }
+    pnm_fixtures::generation::shuffle_samples(&mut values, 0x36_00_07_50);
     values
 }

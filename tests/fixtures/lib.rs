@@ -6,6 +6,9 @@
 //! Binary inputs retain their upstream license and provenance in pypnm/.
 #![forbid(unsafe_code)]
 
+#[path = "synthetic/generation.rs"]
+pub mod generation;
+
 /// Explicitly synthetic CCAP RxMER binaries and independent expected manifests.
 pub const CMTS_RXMER_FIXTURE_DIRECTORY: &str =
     concat!(env!("CARGO_MANIFEST_DIR"), "/synthetic/cmts-upstream-rxmer");
@@ -76,3 +79,7 @@ pub const CODEC_CMTS: &[u8] = include_bytes!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/synthetic/cmts-upstream-rxmer/golden.bin"
 ));
+
+/// Coherent synthetic 4K/25 kHz upstream foundation and its reviewed manifest.
+pub const UPSTREAM_FOUNDATION_DIRECTORY: &str =
+    concat!(env!("CARGO_MANIFEST_DIR"), "/synthetic/upstream-foundation");

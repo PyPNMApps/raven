@@ -129,3 +129,18 @@ not real time-series measurement data. See [the guide](measurements/spectrum-ana
 Open `channel-estimation/multiple-captures.zip` from **DS Channel Estimation →
 Multi Capture**. The 75 real sanitized lab captures cover two channels. See the
 [walkthrough and screenshots](measurements/channel-estimation/collections.md).
+
+## Aligned upstream foundation
+
+Source checkouts include a deterministic 95 MHz upstream set under
+`tests/fixtures/synthetic/upstream-foundation/`: a 36 dB RxMER capture, two
+current Pre-EQ captures and a separate last update. Open each with **Open**, or
+use **Upstream → CM Pre-EQ → Compare** with `pre-eq-a-current.bin` as original
+and `pre-eq-b-last-update.bin` as the attachment, selecting **Set**.
+The current B file is a separate current capture, not a last update.
+
+These are synthetic examples on the same 4K/25 kHz, 3800-carrier grid. The
+[dataset guide and manifest](../../tests/fixtures/synthetic/upstream-foundation/README.md)
+explain the encoded values, time/identity mapping and reproduction command.
+They are development fixtures, not an added installer payload.
+Engineering reference: [direction/upstream design](../development/features/direction-workspaces/design.md).

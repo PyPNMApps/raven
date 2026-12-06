@@ -98,3 +98,29 @@ historical attestations. Screenshots and guides reflect tested behavior.
 small projection as `navigation_json`; canonical analysis JSON and Python wire
 contracts remain unchanged. A successful replacement advances `capture_revision`
 even when chart metadata is identical. Closing a capture clears direction to neutral.
+
+## Synthetic upstream fixture implementation
+
+The [dataset guide](../../../../tests/fixtures/synthetic/upstream-foundation/README.md)
+and manifest pin the actual geometry, raw encoding, controlled response and source
+hashes. The existing 1024-carrier nominal CMTS example is retained; it was not a
+full upstream channel. The new 3800-carrier set uses 4K/25 kHz mode and allowed
+physical indices 148–3947 from PHYv3.1 I20 §7.2.5.3 / §7.3.2 Table 7, pages 47–48.
+This clear local extract corrects the suggested 2048/25 kHz combination.
+
+`apps/viewer/examples/upstream_fixtures.rs` generates typed wire documents and
+calls the core codec, using existing SHA-256/Serde dependencies. The fixture
+package owns the shared deterministic shuffle; the older CMTS generator delegates
+to it and must reproduce all nine checked-in valid binaries unchanged. Native
+core tests independently assert header octets, lengths, grid, histogram moments,
+Q-format anchors and correction behavior, then exact binary/text cycles. Viewer
+tests exercise actual plots and current/last-update role checks. Installed Python
+tests compare hashes and exact output from the separate Rust codec driver; no
+Python decoder, coefficient generation or scientific algorithm is introduced.
+
+The generation workload is fixed at four captures, with O(N) samples and bounded
+O(N) output/memory for N=3800. Output must be a newly created directory inside
+ignored local/; reviewed source captures cannot be overwritten by the generator.
+Synthetic ifIndex/channel and CCAP/CMTS-MAC associations are explicit manifest
+metadata, never inferred protocol equivalence. PNN7 is an extra Set demonstration;
+its mode/application success are not present in the binary format.

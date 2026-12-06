@@ -626,9 +626,10 @@ Requirements: [REQ-CODEC-01](requirements.md#arc-req-codec-01)
 Depends on: None
 Code: [core](../crates/core), [CLI](../crates/cli), [binding](../bindings/python), [golden fixtures](../tests/fixtures), [validation](../tools/validation), [Git](../tools/git), [skills](../skills), [guidance](../AGENTS.md), [configuration](../pyproject.toml), [documentation](../docs), [fixture hygiene](../tools/security)
 Tests: [core tests](../crates/core/tests), [installed tests](../bindings/python/tests), [gate regressions](../tools/ci), [Git tests](../tools/git/tests)
-Evidence: [local validation](../docs/development/features/pnm-codec/codec-validation.json)
+Historical evidence: [local validation](../docs/development/features/pnm-codec/codec-validation.json)
+Evidence: [current local revalidation](../docs/development/features/direction-workspaces/phase2-codec-01.json)
 Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
-Changes: 2026-12-06 — Begin after clean baseline and local standards/specification inventory; completion requires actual execution. 2026-12-06 — Accept executed local codec work after full gate success (814 cases), optimized native and standalone-wheel parity, independent goldens, gate failures, private smoke/full measurements and 36 skill paths. Preserve all 143 assets and original history; native Windows/macOS execution remains deferred. Verify the authorized helper commit in the final Git handoff; no push/tag/publication.
+Changes: 2026-12-06 — Begin after clean baseline and local standards/specification inventory; completion requires actual execution. 2026-12-06 — Accept executed local codec work after full gate success (814 cases), optimized native and standalone-wheel parity, independent goldens, gate failures, private smoke/full measurements and 36 skill paths. Preserve all 143 assets and original history; native Windows/macOS execution remains deferred. Verify the authorized helper commit in the final Git handoff; no push/tag/publication. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Revalidate unchanged implementation against current supporting documents/fixture ownership with the full local gate and native upstream smokes; retain previous acceptance receipts unchanged.
 
 
 <a id="arc-codec-gates-01"></a>
@@ -697,30 +698,32 @@ Changes: 2026-12-06 — Retain the user-requested platform delivery boundary exp
 ## RAVEN-P1 — Direction workspaces
 
 Status: Complete
+Milestone commit: b415f18702c60cb951fa1ff1fb395eac83d96ced — local, unpushed
 Acceptance: Route by Rust identity, distinguish RF direction from collection point, preserve neutral fallback and loaded sessions, and relocate downstream FEC to the sidebar without changing the simulator. Pass applicable native/static/documentation/ARC/hygiene checks with source-bound evidence and verify a local git-save commit before the next phase.
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Requirements: [REQ-DIRECTION-01](requirements.md#arc-req-direction-01)
 Depends on: None
 Code: [core](../crates/core), [viewer](../apps/viewer), [Qt](../apps/qt), [fixtures](../tests/fixtures), [bindings](../bindings/python), [tools](../tools), [documentation](../docs)
 Tests: [core](../crates/core/tests), [viewer](../apps/viewer/tests), [Qt](../apps/qt/tests), [Python](../bindings/python/tests), [tooling](../tools/ci)
-Evidence: [local acceptance](../docs/development/features/direction-workspaces/phase1-validation.json)
+Historical evidence: [local acceptance](../docs/development/features/direction-workspaces/phase1-validation.json)
+Evidence: [current local revalidation](../docs/development/features/direction-workspaces/phase2-raven-p1.json)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Register dependency-ordered roadmap milestone; completion requires executed evidence and a verified local commit. 2026-12-06 — Accept executed local navigation/FEC regression evidence; full SHA is verified immediately after the mandatory helper commit, before Phase 2.
+Changes: 2026-12-06 — Register dependency-ordered roadmap milestone; completion requires executed evidence and a verified local commit. 2026-12-06 — Accept executed local navigation/FEC regression evidence; full SHA is verified immediately after the mandatory helper commit, before Phase 2. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Revalidate unchanged implementation against current supporting documents/fixture ownership with the full local gate and native upstream smokes; retain previous acceptance receipts unchanged.
 
 
 <a id="arc-raven-p2"></a>
 ## RAVEN-P2 — Synthetic upstream measurements
 
-Status: Planned
+Status: Complete
 Acceptance: Generate specification-backed deterministic aligned PNN105 and current PNN6 fixtures, mean 36 dB and population SD 0.75 dB within quarter-dB quantization, with raw provenance and exact codec/Python parity. Pass applicable native/static/documentation/ARC/hygiene checks with source-bound evidence and verify a local git-save commit before the next phase.
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Requirements: [REQ-DIRECTION-02](requirements.md#arc-req-direction-02)
 Depends on: [RAVEN-P1](checklist.md#arc-raven-p1)
 Code: [core](../crates/core), [viewer](../apps/viewer), [Qt](../apps/qt), [fixtures](../tests/fixtures), [bindings](../bindings/python), [tools](../tools), [documentation](../docs)
 Tests: [core](../crates/core/tests), [viewer](../apps/viewer/tests), [Qt](../apps/qt/tests), [Python](../bindings/python/tests), [tooling](../tools/ci)
-Evidence: None
+Evidence: [local acceptance](../docs/development/features/direction-workspaces/phase2-validation.json)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Register dependency-ordered roadmap milestone; completion requires executed evidence and a verified local commit.
+Changes: 2026-12-06 — Register dependency-ordered roadmap milestone; completion requires executed evidence and a verified local commit. 2026-12-06 — Begin after verified Phase 1 local commit b415f18702c60cb951fa1ff1fb395eac83d96ced; add aligned current/last fixtures and executed golden/native parity evidence. 2026-12-06 — Accept actual specification-backed raw/statistical, lossless, installed-parity, full-gate and native rendering evidence; verify the mandatory local helper commit before Phase 3.
 
 
 <a id="arc-raven-p3"></a>
