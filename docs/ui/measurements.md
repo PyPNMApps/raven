@@ -20,3 +20,5 @@ Each file type has its own guide and dark/light screenshots.
 
 Screenshots use the sanitized bundled examples. These show the native Ubuntu
 application; hosted Windows/macOS verification is recorded separately.
+
+See [Downstream and Upstream workspaces](direction-workspaces.md) for navigation.

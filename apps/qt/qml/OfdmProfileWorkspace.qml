@@ -21,6 +21,16 @@ ColumnLayout {
     readonly property bool popupVisible: inputs.visible || results.visible || (!!aiAnalysis.item && aiAnalysis.item.visible)
     function openInputs() { inputs.open() }
     function openResults() { results.open() }
+    readonly property bool fecAvailable: service.prepared && (!service.busy || service.running)
+    /** Opens the existing results/run path; missing inputs use the native selector. */
+    function openFecPerformance() {
+        if (!fecAvailable) {
+            if (!service.busy) inputs.open()
+            return
+        }
+        results.open()
+        if (!service.busy && !JSON.parse(service.result_json).status) service.run()
+    }
     function previewAiQuestion() { if (aiAnalysis.item) aiAnalysis.item.previewRequest() }
     function openAiAnalysis() { if (aiAnalysis.item) aiAnalysis.item.open() }
     function closeDialogs() { inputs.close(); results.close(); if (aiAnalysis.item) aiAnalysis.item.close() }
@@ -37,14 +47,6 @@ ColumnLayout {
             onClicked: aiAnalysis.item.open()
         }
         ThemeButton { objectName:"ofdmOpenInputs";theme:workspace.theme;text:"Select captures…";enabled:!workspace.service.busy;onClicked:inputs.open() }
-        ThemeButton {
-            objectName:"ofdmFecPerformance";theme:workspace.theme;text:"FEC Performance"
-            enabled:workspace.service.prepared && (!workspace.service.busy || workspace.service.running)
-            onClicked: {
-                results.open()
-                if (!workspace.service.busy && !JSON.parse(workspace.service.result_json).status) workspace.service.run()
-            }
-        }
     }
     Flow {
         Layout.fillWidth:true;Layout.preferredHeight:childrenRect.height;spacing:8

@@ -1,0 +1,50 @@
+{
+  "task": "RAVEN-P1",
+  "date": "2026-12-06",
+  "scope": "Local Ubuntu 22.04 acceptance; no push, tag, release, dependency update or Windows/macOS execution",
+  "tests": {
+    "passed": 826,
+    "failed": 0
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh: full gate passed; workspace Rustfmt/Clippy, 290 Rust cases, CLI, 92 CI, 62 release, 32 Git, 93 installer/SDK, 10 hygiene, 28 optimized installed-Python cases; Ruff and strict mypy passed",
+    "bash scripts/qt-desktop.sh check after successful-open revision fix: 212 QML and 7 Qt adapter cases, formatting, Clippy, native build and unchanged offline-build reuse passed",
+    "Native offscreen SmokeTest: downstream RxMER, CMTS RxMER and current Pre-EQ each reopened the identical capture after switching workspace and returned UI_SMOKE_OK with Rust direction routing",
+    "Native OFDM smoke with MCE and selected profiles 0,1,2,3: all Complete, positive compared bits and zero observed post-FEC bit errors; existing counters and provenance retained",
+    "Native home and OFDM screenshots captured and visually reviewed in dark/light themes; existing 143 protected evidence/historical assets remain byte-identical",
+    "31 focused ARC regressions, 36 canonical/discovery skill validations, documentation local links/anchors and 23 Bash/ShellCheck examples, seven help probes, read-only xdpyinfo and git diff --check passed"
+  ],
+  "limitations": [
+    "Native Windows/macOS interaction and installed lifecycle for these changes remain unexecuted",
+    "Benchmark smoke comparison is unestablished; detailed timings and host history stay ignored/local",
+    "Pending README branding is parked outside this milestone, to be restored without committing it"
+  ],
+  "source_sha256": {
+    "README.md": "f6b6cf04d909805f44ea5caa82f1588f0711e51d69cc76cc677c58ab72b8d2db",
+    "apps/qt/build.rs": "2729d50281b5742c4e0fdb913083ab5f6c5903ddfbb6f1ffd74a5bb5a8aae8e2",
+    "apps/qt/qml/DirectionNavigation.qml": "f9c8122b7488c4074e9ef5e113bc13a55bc1f7f97958886aac8114edcbe2b449",
+    "apps/qt/qml/Main.qml": "068813044c8b54b70dcf414f683ac2a245cfbb7be9edbaafe8e6d098ec5f1b8c",
+    "apps/qt/qml/OfdmProfileWorkspace.qml": "a066c677202681ef3f376be6ff8d228f146b1b0445e066294f430a2088a18bb9",
+    "apps/qt/qml/SmokeTest.qml": "da395a153ac3405d8ff5d0d92c248706c5af5e22698c5cd7283b00cdabea4b60",
+    "apps/qt/src/backend.rs": "07f3e6925afb714c56bceb17272b25fef5f6234ceb0457c5f08a18eb123f3032",
+    "apps/qt/tests/tst_direction_navigation.qml": "ca893b752c332f58513272a2b52fd762c1cfa779250169727bd98bbbea358c4a",
+    "apps/qt/tests/tst_ofdm_profile.qml": "2a9fb598a9fd5807437b12949317f0a796d4579e94a3c9516f6fd6690ba0821c",
+    "apps/viewer/src/capture/file.rs": "5dc4f9bc2b4c2e9abcf155e564d8f35872c1b6b729410357743e4b5b4e27ec12",
+    "apps/viewer/tests/measurement_identity.rs": "76a777cd78368aa1f6d66f017fec865b39c0b82ac1af4973da3abb8cae43fc4d",
+    "crates/core/src/pnm/parser/measurement_identity.rs": "faa087613595b84401643b7bca0c6dc6ba5e33ee7e43be53168d4aca3f69b6f5",
+    "crates/core/src/pnm/parser/mod.rs": "73c2e2285832e306a6a42635f34dfbab13e8ac56b1ce4753072455331b124fb5",
+    "crates/core/tests/measurement_identity.rs": "40e5953322ed0f3d3d1187097f289e973d4becf4bb5bd739ffa27656923faaf1",
+    "docs/development/features/README.md": "d2e66c5a85fef969cc5e6ffec21fec0e48d3ebbbd26814cfa63d1282a80001eb",
+    "docs/development/features/direction-workspaces/design.md": "aa6aebc1f758937753a4821a53f8161da3e6ac7eda8a6655bba84253223b52d0",
+    "docs/development/ofdm-profile-performance.md": "c252edd0c49c5201d86e47a22cd50544546cc30241df5d0ab2df0cc113f501d2",
+    "docs/ui/README.md": "d3b06da0d98edc1748d3c21cea0c8e67a317afd4561f5ffea2418875b500b864",
+    "docs/ui/direction-workspaces.md": "a805830f033f57d4ee207ebef8b5363b88ff6adf1ef775059f5c091fd039fe3b",
+    "docs/ui/examples.md": "e961e21caa6319eb1f0847eeee0326a78d3b085fc835ec8c47de6ddc46f568b8",
+    "docs/ui/images/home/direction-home-dark.png": "1a675f14d2362d4b0d0400844239bc76593741a402e6c283cdafb73c9ffb8e81",
+    "docs/ui/images/home/direction-home-light.png": "dce52d4c85a507d2e3d76089b7495e7e6f77257b6c6fc6f3743ff9aa01746da9",
+    "docs/ui/measurements.md": "1d85419a20d4a98978d44fa3639738018a0b386a18ffc78ac5d7ccfb3e126d4a",
+    "docs/ui/measurements/ofdm-profile-performance/README.md": "aed85771d1c8b60a8fce0a6b188c4df93b26b59cc95806476b5d8ddd10c42d0e",
+    "docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png": "189e2d1c7caee003167ee76ba2ecc311cbbb55f943c248d3a52dde92bf733b26",
+    "docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-light.png": "667316bee4165ed56a7c9fa8c5700ebfb74a20055d2a000624c3b6206dd21ee3"
+  }
+}

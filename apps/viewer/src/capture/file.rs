@@ -87,6 +87,22 @@ impl Capture {
         capture.decoded()?;
         Ok(capture)
     }
+    /// Returns validated Rust identity for navigation without changing analysis JSON.
+    ///
+    /// # Returns
+    /// Direction, collection point and registry tag derived from the source header.
+    /// # Errors
+    /// Propagates header recognition/version failures; filenames are never inspected.
+    pub fn measurement_identity(
+        &self,
+    ) -> Result<pnm::pnm::parser::measurement_identity::MeasurementIdentity, Diagnostic> {
+        let source = PnmFile::from_bytes(&self.bytes);
+        let header = source
+            .header()
+            .map_err(|error| Diagnostic::from(error.clone()))?;
+        Ok(header.descriptor().measurement_identity())
+    }
+
     /// Exports complete decoded JSON to a newly created destination.
     ///
     /// # Arguments

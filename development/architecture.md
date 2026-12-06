@@ -745,3 +745,14 @@ Code: [core](../crates/core), [binding](../bindings/python), [validation](../too
 Requirements: [REQ-CODEC-04](requirements.md#arc-req-codec-04), [REQ-CODEC-01](requirements.md#arc-req-codec-01), [REQ-CODEC-02](requirements.md#arc-req-codec-02), [REQ-CODEC-03](requirements.md#arc-req-codec-03)
 Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
 Changes: 2026-12-06 — Register the user-authorized codec, source-bound Git gates and local benchmark infrastructure after clean baseline/PDE review; preserve original ARC/history and existing API.
+
+
+<a id="arc-arch-direction"></a>
+## ARCH-DIRECTION — Direction workspaces and upstream integration
+
+Status: Active
+Owner: Extend the existing Rust identity registry, viewer measurements/collection and MERLIN simulation adapters, Qt shell and shared report renderer. RF direction and collection source are independent typed concepts. One shell preserves sessions across navigation; no filename routing, duplicated DSP or alternative collection framework. Six dependency-ordered milestones remain below v1.0 and require independently verified local helper commits. PDE and MERLIN are read-only references; no push/tag/publication.
+Code: [identity](../crates/core/src/pnm/parser), [viewer](../apps/viewer/src), [Qt](../apps/qt), [fixtures](../tests/fixtures), [bindings](../bindings/python), [validation](../tools/validation)
+Requirements: [REQ-DIRECTION-01](requirements.md#arc-req-direction-01), [REQ-DIRECTION-02](requirements.md#arc-req-direction-02), [REQ-DIRECTION-03](requirements.md#arc-req-direction-03), [REQ-DIRECTION-04](requirements.md#arc-req-direction-04), [REQ-DIRECTION-05](requirements.md#arc-req-direction-05), [REQ-DIRECTION-06](requirements.md#arc-req-direction-06)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Establish the user-authorized six-phase roadmap after inspecting current owners, accepted v0.7.2 and local PDE guidance; preserve existing history and pending branding edits.

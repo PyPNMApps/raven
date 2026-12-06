@@ -42,12 +42,13 @@ and packaged installation remain unverified.
 
 The left navigation pane opens by default. Use the pane button at the top right
 to hide or show it. Choose a workflow from the [workspace navigation](#workspaces).
-Expand **RxMER** or **Spectrum Analyzer** for **Min-Avg-Max** and **Playback**.
+Expand **Downstream**, **Upstream** or **Shared**, then select a measurement.
+See [direction navigation](direction-workspaces.md) for the full layout.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home/home-light.png">
-  <img alt="Starting screen with OFDM Profile Performance in the open navigation pane and the Open, Settings and About toolbar" src="images/home/home-dark.png" width="1000">
+  <source media="(prefers-color-scheme: dark)" srcset="images/home/direction-home-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/home/direction-home-light.png">
+  <img alt="Starting screen with Downstream, Upstream and Shared folders and the Open, Settings, Reports and About toolbar" src="images/home/direction-home-dark.png" width="1000">
 </picture>
 
 1. Drop one local capture file anywhere on the window, or choose **Open capture**,
@@ -70,8 +71,8 @@ input files are never overwritten. Canceling a picker or opening an invalid file
 keeps the current capture. Unsupported measurements can still be decoded with
 [the CLI](../cli/usage.md) where [format support](../reference/formats.md) allows.
 
-The left sidebar starts open, with RxMER, Spectrum Analyzer and US Pre-EQ
-groups collapsed. Select a group heading to expand its tools.
+The left sidebar starts open, with Downstream, Upstream and Shared
+folders collapsed. Select a group heading to expand its tools.
 
 ## AI Assistance setup
 
@@ -203,14 +204,14 @@ by MAC → capture settings → capture time.
 
 ### OFDM Profile Performance
 
-1. Select **OFDM Profile Performance** in the left pane.
+1. Select **Downstream → OFDM Profile Performance** in the left pane.
 2. Browse for modulation-profile and RxMER binary PNM files. Optionally add
    channel estimation and enable **Use MCE** for receiver pilot-based correction.
 3. Check the captured profiles to prepare, then press **Continue**. The inputs
    must pass device, channel, frequency-grid and capture-time checks.
 4. Use **Profiles to test** to choose any combination of prepared profiles.
    Each checkbox controls its graph trace and inclusion in the next simulation.
-5. Press **FEC Performance**. Results show a separate row for each tested profile.
+5. Select **Downstream → Downstream FEC Performance**. Results show a separate row for each tested profile.
    **Stop** requests cancellation; **Run again** starts a new batch.
 
 Clearing every profile disables testing. Changing a selection clears previous

@@ -797,3 +797,69 @@ Architecture: [ARCH-CODEC](architecture.md#arc-arch-codec)
 Tasks: [CODEC-PACKAGE-01](checklist.md#arc-codec-package-01), [CODEC-PACKAGE-02](checklist.md#arc-codec-package-02)
 Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
 Changes: 2026-12-06 — Integrate the user-requested standalone OS packages within the same canonical feature and retain core/CLI-only desktop scope.
+
+
+<a id="arc-req-direction-01"></a>
+## REQ-DIRECTION-01 — Direction workspaces
+
+Status: Active
+Contract: RAVEN MUST route by Rust identity, distinguish RF direction from collection point, preserve neutral fallback and loaded sessions, and relocate downstream FEC to the sidebar without changing the simulator.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P1](checklist.md#arc-raven-p1)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Map roadmap phase 1 to the original ARC without a competing status baseline.
+
+
+<a id="arc-req-direction-02"></a>
+## REQ-DIRECTION-02 — Synthetic upstream measurements
+
+Status: Active
+Contract: RAVEN MUST generate specification-backed deterministic aligned PNN105 and current PNN6 fixtures, mean 36 dB and population SD 0.75 dB within quarter-dB quantization, with raw provenance and exact codec/Python parity.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P2](checklist.md#arc-raven-p2)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Map roadmap phase 2 to the original ARC without a competing status baseline.
+
+
+<a id="arc-req-direction-03"></a>
+## REQ-DIRECTION-03 — CMTS RxMER collections
+
+Status: Active
+Contract: RAVEN MUST reuse bounded import, aggregation, decimation and playback; isolate upstream source/interface/grid identities, preserve missing values, and provide native import, zoom, export, reports and prepared questions.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P3](checklist.md#arc-raven-p3)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Map roadmap phase 3 to the original ARC without a competing status baseline.
+
+
+<a id="arc-req-direction-04"></a>
+## REQ-DIRECTION-04 — Upstream IUC performance
+
+Status: Active
+Contract: RAVEN MUST review and pin an immutable public MERLIN upstream API only when this phase starts; validate associations and delegate all OFDMA/FEC science, cancellation and results. Record precise upstream blockers instead of duplicating algorithms.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P4](checklist.md#arc-raven-p4)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Map roadmap phase 4 to the original ARC without a competing status baseline.
+
+
+<a id="arc-req-direction-05"></a>
+## REQ-DIRECTION-05 — Cross-direction validation
+
+Status: Active
+Contract: RAVEN MUST execute scientific, codec, installed Python, Qt, report, cancellation and resource regressions plus existing local optimized benchmarks; preserve historical evidence and keep machine histories ignored.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P5](checklist.md#arc-raven-p5)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Map roadmap phase 5 to the original ARC without a competing status baseline.
+
+
+<a id="arc-req-direction-06"></a>
+## REQ-DIRECTION-06 — Feature-completeness assessment
+
+Status: Active
+Contract: RAVEN MUST assess verified, insufficiently validated, in-progress, deferred and blocked capabilities against original ARC, scientific, API, platform, documentation and release gaps. Do not claim v1 readiness or publish.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P6](checklist.md#arc-raven-p6)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Map roadmap phase 6 to the original ARC without a competing status baseline.

@@ -1,0 +1,37 @@
+{
+  "task": "DEV-ENV-01",
+  "date": "2026-12-06",
+  "scope": "Current source/documentation revalidation against unchanged historical acceptance; no new hosted/platform assertion",
+  "tests": {
+    "passed": 826,
+    "failed": 0
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh: full gate passed; workspace Rustfmt/Clippy, 290 Rust cases, CLI, 92 CI, 62 release, 32 Git, 93 installer/SDK, 10 hygiene, 28 optimized installed-Python cases; Ruff and strict mypy passed",
+    "bash scripts/qt-desktop.sh check after successful-open revision fix: 212 QML and 7 Qt adapter cases, formatting, Clippy, native build and unchanged offline-build reuse passed",
+    "Native offscreen SmokeTest: downstream RxMER, CMTS RxMER and current Pre-EQ each reopened the identical capture after switching workspace and returned UI_SMOKE_OK with Rust direction routing",
+    "Native OFDM smoke with MCE and selected profiles 0,1,2,3: all Complete, positive compared bits and zero observed post-FEC bit errors; existing counters and provenance retained",
+    "Native home and OFDM screenshots captured and visually reviewed in dark/light themes; existing 143 protected evidence/historical assets remain byte-identical",
+    "31 focused ARC regressions, 36 canonical/discovery skill validations, documentation local links/anchors and 23 Bash/ShellCheck examples, seven help probes, read-only xdpyinfo and git diff --check passed"
+  ],
+  "limitations": [
+    "Native Windows/macOS interaction and installed lifecycle for these changes remain unexecuted",
+    "Benchmark smoke comparison is unestablished; detailed timings and host history stay ignored/local",
+    "Pending README branding is parked outside this milestone, to be restored without committing it"
+  ],
+  "source_sha256": {
+    "README.md": "f6b6cf04d909805f44ea5caa82f1588f0711e51d69cc76cc677c58ab72b8d2db",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
+    "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
+    "install.sh": "eb89b193bce0654a8bc65460f89c0c560659d7118f8f25f98ece8ba6ac0f09cd",
+    "scripts/install-development.sh": "394a970521180a7b1ed80c67bf75a47292e7662ec049ee4c7c12fb7407e235c9",
+    "scripts/tests/test_project_environment.py": "eae818d9ee02c7a5df9d1d7dd447c99811940b4c88d269ab96e8df44a673c444",
+    "tools/development/project_environment.py": "031fc650d18b2705254fa607663196d1508a96ae8feed5526f39277eacfce8ae"
+  },
+  "historical_evidence": [
+    "docs/development/project-environment-validation.json",
+    "docs/development/common-command-validation.json"
+  ]
+}

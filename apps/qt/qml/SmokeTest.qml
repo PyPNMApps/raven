@@ -23,6 +23,8 @@ Timer {
     readonly property real viewIndex: Qt.application.arguments[argumentIndex + 5] === "--view"
         ? Number(Qt.application.arguments[argumentIndex + 6]) : 0
     readonly property bool densityCapture: Qt.application.arguments[Qt.application.arguments.length - 1] === "--density"
+    property bool replayChecked: false
+    property int previousCaptureRevision: 0
     property int stage: 0
     property int ticks: 0
     interval: 150
@@ -109,6 +111,20 @@ Timer {
                 Qt.exit(1)
                 return
             }
+            const identity = JSON.parse(viewerBackend.navigation_json)
+            if (!identity.tag || applicationWindow.captureDirection !== identity.direction) {
+                console.error("UI_SMOKE_FAILED: Rust direction was not routed")
+                stop(); Qt.exit(1); return
+            }
+
+            // A new open must route even when every chart metadata field is identical.
+            if (!screenshots && !replayChecked) {
+                previousCaptureRevision = viewerBackend.capture_revision
+                applicationWindow.selectWorkspace("ofdm")
+                viewerBackend.open_file(Qt.application.arguments[argumentIndex + 1])
+                stage = 16
+                return
+            }
             if (screenshots && viewIndex > 0) {
                 const metadata = JSON.parse(viewerBackend.metadata_json)
                 if (viewIndex >= (metadata.views || []).length) {
@@ -123,6 +139,13 @@ Timer {
                 viewerBackend.export_json(Qt.application.arguments[argumentIndex + 2])
                 stage = 2
             }
+        } else if (stage === 16 && !viewerBackend.busy) {
+            if (viewerBackend.capture_revision === previousCaptureRevision || applicationWindow.ofdmSelected) {
+                console.error("UI_SMOKE_FAILED: identical-metadata open did not route")
+                stop(); Qt.exit(1); return
+            }
+            replayChecked = true
+            stage = 1
         } else if (stage === 6 && !viewerBackend.busy) {
             viewerBackend.export_json(Qt.application.arguments[argumentIndex + 2])
             stage = 2

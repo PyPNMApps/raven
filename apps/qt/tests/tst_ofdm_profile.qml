@@ -123,16 +123,29 @@ RenderTestCase {
         compare(service.selectedProfiles,[3])
         service.prepared=true;service.busy=false
         service.chart_json=JSON.stringify({available_profiles:[0,3],selected_profiles:[3],viewport:{start:0,count:0,total:0,points:[]},profiles:[]})
-        const run=findChild(workspace,"ofdmFecPerformance")
-        verify(run.enabled)
+        verify(workspace.fecAvailable)
         tryVerify(function(){return findChild(workspace,"ofdmRunProfile3")!==null})
         const third=findChild(workspace,"ofdmRunProfile3")
         verify(waitForFrame(third))
         mouseClick(third)
-        tryCompare(run,"enabled",false)
+        tryCompare(workspace,"fecAvailable",false)
         mouseClick(findChild(workspace,"ofdmRunProfile0"))
-        tryCompare(run,"enabled",true)
+        tryCompare(workspace,"fecAvailable",true)
         compare(JSON.parse(service.chart_json).selected_profiles,[0])
+    }
+    function test_sidebar_fec_entry_requires_prepared_inputs_and_retains_results() {
+        workspace.openFecPerformance()
+        verify(workspace.inputsVisible)
+        compare(service.runs,0)
+        workspace.closeDialogs()
+        service.busy=true
+        workspace.openFecPerformance()
+        verify(!workspace.popupVisible)
+        service.busy=false;service.prepared=true
+        service.result_json=JSON.stringify({status:"Complete",entries:[]})
+        workspace.openFecPerformance()
+        verify(workspace.popupVisible)
+        compare(service.runs,0)
     }
     function test_fec_results_preserve_independent_profile_rows(){
         workspace.openResults()
@@ -145,16 +158,15 @@ RenderTestCase {
         compare(findChild(workspace.resultsSurface,"ofdmFecProfile3Column2").text,"—")
     }
     function test_chart_has_overlay_and_results_require_successful_preflight(){
-        const fec=findChild(workspace,"ofdmFecPerformance")
-        verify(!fec.enabled)
+        verify(!workspace.fecAvailable)
         service.chart_json=JSON.stringify({available_profiles:[0,3],selected_profiles:[3],plc:[{first_hz:101000000,last_hz:102000000}],
             viewport:{start:0,count:3,total:3,points:[{sample_index:0,frequency_hz:100000000,value:40},{sample_index:1,frequency_hz:101000000,value:38},{sample_index:2,frequency_hz:102000000,value:41}]},
             profiles:[{profile_id:3,points:[{sample_index:0,frequency_hz:100000000,value:36},{sample_index:1,frequency_hz:101000000,value:null},{sample_index:2,frequency_hz:102000000,value:36}]}]})
         service.prepared=true
-        tryCompare(fec,"enabled",true)
+        tryCompare(workspace,"fecAvailable",true)
         const chart=findChild(workspace,"ofdmProfileChart")
         compare(chart.extraSeries.length,1);compare(chart.shadedBands.length,1)
-        mouseClick(fec)
+        workspace.openFecPerformance()
         compare(service.runs,1)
         verify(service.running)
     }

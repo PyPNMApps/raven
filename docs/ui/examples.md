@@ -61,7 +61,7 @@ and hashes. See the [source provenance](../../tests/fixtures/pypnm/README.md).
 
 ## OFDM Profile Performance
 
-Choose **OFDM Profile Performance** in the left pane. In its input popup, select
+Choose **Downstream → OFDM Profile Performance** in the left pane. In its input popup, select
 these files from **files → demo → ofdm-profile-performance**:
 
 | Input | Example |
@@ -81,7 +81,7 @@ captures, with their license, notices and provenance. It is included in the next
 release installers; existing installations gain it after upgrading.
 
 Keep the default capture-time tolerance for this example. Check the profiles to
-prepare and press **Continue**, then choose **FEC Performance** to test them.
+prepare and press **Continue**, then select **Downstream → Downstream FEC Performance** to test them.
 Enable **Use MCE** with the channel-estimation file to exercise pilot-based
 receiver correction. Without that file, leave MCE off to use a unity channel.
 

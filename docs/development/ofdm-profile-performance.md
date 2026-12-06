@@ -223,3 +223,11 @@ For native bypass validation, append `--ignore-channel --ofdm-view-only` to the
 three-capture smoke command and omit `--mce`. The smoke checks unity is used while
 the channel remains attached. Normal smoke preparation uses the same selection
 operation as the input dialog.
+
+## Direction navigation
+
+[Direction workspace design](features/direction-workspaces/design.md) owns the
+Downstream/Upstream shell. The Downstream FEC sidebar action calls the existing
+workspace result/run path; no FEC button remains in the workspace top action row.
+Profile selection, capture preflight, worker cancellation and report/AI ownership
+are unchanged.

@@ -31,6 +31,8 @@ mod bridge {
         #[qproperty(bool, busy)]
         #[qproperty(bool, loaded)]
         #[qproperty(QString, metadata_json)]
+        #[qproperty(QString, navigation_json)]
+        #[qproperty(u32, capture_revision)]
         #[qproperty(QString, rxmer_analysis_json)]
         #[qproperty(QString, rxmer_analysis_error)]
         #[qproperty(bool, rxmer_analysis_busy)]
@@ -248,6 +250,8 @@ pub struct ViewerBackendRust {
     busy: bool,
     loaded: bool,
     metadata_json: QString,
+    navigation_json: QString,
+    capture_revision: u32,
     viewport_json: QString,
     spectrum_workspace_json: QString,
     spectrum_workspace: spectrum::Workspace,
@@ -275,6 +279,7 @@ pub struct ViewerBackendRust {
 struct LoadedCapture {
     capture: Arc<Capture>,
     metadata: String,
+    navigation: String,
     viewport: String,
 }
 impl Default for ViewerBackendRust {
@@ -288,6 +293,8 @@ impl Default for ViewerBackendRust {
             busy: false,
             loaded: false,
             metadata_json: QString::from("{}"),
+            navigation_json: QString::from("{}"),
+            capture_revision: 0,
             viewport_json: QString::from("{\"start\":0,\"total\":0,\"points\":[]}"),
             status: QString::from("Ready to open a local capture"),
             error_message: QString::default(),
@@ -381,6 +388,8 @@ pub(crate) fn local_path(url: &QUrl) -> Result<PathBuf, Diagnostic> {
 }
 fn load_capture(path: PathBuf) -> Result<LoadedCapture, Diagnostic> {
     let capture = Arc::new(Capture::read(&path)?);
+    let navigation = serde_json::to_string(&capture.measurement_identity()?)
+        .map_err(|error| Diagnostic::new("Json", error))?;
     let chart_metadata = capture.chart_metadata()?;
     let metadata =
         serde_json::to_string(&chart_metadata).map_err(|error| Diagnostic::new("Json", error))?;
@@ -389,6 +398,7 @@ fn load_capture(path: PathBuf) -> Result<LoadedCapture, Diagnostic> {
     Ok(LoadedCapture {
         capture,
         metadata,
+        navigation,
         viewport,
     })
 }
@@ -467,6 +477,11 @@ impl bridge::ViewerBackend {
                                 .set_viewport_json(QString::from(&loaded.viewport));
                             backend.as_mut().reset_spectrum_workspace();
                             backend.as_mut().set_loaded(true);
+                            backend
+                                .as_mut()
+                                .set_navigation_json(QString::from(&loaded.navigation));
+                            let capture_revision = backend.capture_revision().wrapping_add(1);
+                            backend.as_mut().set_capture_revision(capture_revision);
                             backend
                                 .as_mut()
                                 .set_status(QString::from("Capture decoded locally"));
@@ -881,6 +896,7 @@ impl bridge::ViewerBackend {
         self.as_mut().rust_mut().view = MeasurementView::Default;
         self.as_mut().set_loaded(false);
         self.as_mut().set_metadata_json(QString::from("{}"));
+        self.as_mut().set_navigation_json(QString::from("{}"));
         self.as_mut()
             .set_viewport_json(QString::from("{\"start\":0,\"total\":0,\"points\":[]}"));
         self.as_mut().set_error_message(QString::default());
@@ -898,6 +914,17 @@ mod tests {
     #[test]
     fn reject_remote_urls() {
         assert!(local_path(&QUrl::from("https://example.invalid/capture.bin")).is_err());
+    }
+    #[test]
+    fn loaded_route_uses_validated_content_with_no_filename_assumptions() {
+        let fixture =
+            std::path::Path::new(pnm_fixtures::CMTS_RXMER_FIXTURE_DIRECTORY).join("golden.bin");
+        let loaded = load_capture(fixture).unwrap();
+        let route: serde_json::Value = serde_json::from_str(&loaded.navigation).unwrap();
+        assert_eq!(route["direction"], "upstream");
+        assert_eq!(route["source"], "cmts");
+        assert_eq!(route["tag"], "PNN105");
+        assert!(serde_json::from_str::<serde_json::Value>(&loaded.viewport).is_ok());
     }
     #[test]
     fn bounded_contract_preserves_metadata() {

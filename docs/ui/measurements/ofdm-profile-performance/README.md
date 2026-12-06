@@ -2,7 +2,7 @@
 
 [User guide](../../README.md) · [Technical design](../../../development/ofdm-profile-performance.md)
 
-Use **OFDM Profile Performance** in the left navigation to test a captured
+Use **Downstream → OFDM Profile Performance** in the left navigation to test a captured
 modulation profile against measured RxMER, with optional channel estimation.
 This is a decoder simulation rather than counters collected from your modem.
 
@@ -46,7 +46,7 @@ the next test. Clearing every box disables FEC Performance; selecting a box enab
 it again. Changing the selection clears previous results. To include a profile
 that was not prepared, reopen Select captures and check it before Continue.
 
-Choose **FEC Performance** to run all checked profiles sequentially. The popup
+Choose **Downstream → Downstream FEC Performance** in the sidebar to run all checked profiles sequentially. The popup
 keeps separate FEC and LDPC table rows for each profile; it does not pool their
 counters or BER. It displays:
 
@@ -59,7 +59,7 @@ counters or BER. It displays:
 The current observation is 10 ms per profile, with a 300-second host limit per
 profile. A multi-profile run may take longer because it simulates
 transmission, acquisition and decoding. **Stop** requests cancellation. Closing
-the results popup leaves the run active; reopen it with FEC Performance after
+the results popup leaves the run active; reopen it with Downstream FEC Performance after
 completion or select Run again in the popup for a new run of all checked profiles. Change inputs through
 Select captures and Continue before testing a different profile or receiver mode.
 
@@ -74,9 +74,9 @@ Select captures and Continue before testing a different profile or receiver mode
 ## Workspace
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/ofdm-profile-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/ofdm-profile-light.png">
-  <img alt="OFDM Profile Performance with measured RxMER, profile reference, PLC shading and MCE selected" src="images/ofdm-profile-dark.png" width="1000">
+  <source media="(prefers-color-scheme: dark)" srcset="images/direction-ofdm-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/direction-ofdm-light.png">
+  <img alt="OFDM Profile Performance with measured RxMER, profile reference, PLC shading and MCE selected" src="images/direction-ofdm-dark.png" width="1000">
 </picture>
 
 ## FEC and LDPC results

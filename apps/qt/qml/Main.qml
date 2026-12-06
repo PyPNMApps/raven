@@ -110,6 +110,7 @@ ApplicationWindow {
         target: appTheme
         function onDarkChanged() { backend.set_dark_icon(appTheme.dark) }
     }
+    property string captureDirection: "neutral"
     readonly property var metadata: JSON.parse(backend.metadata_json)
     readonly property var viewport: JSON.parse(backend.viewport_json)
     property var spectrumPresentations: ({})
@@ -125,6 +126,13 @@ ApplicationWindow {
         function onError_messageChanged() { fileError.showError(backend.error_message) }
         function onPre_eq_errorChanged() { fileError.showError(backend.pre_eq_error) }
 
+        function onLoadedChanged() { if (!backend.loaded) window.captureDirection = "neutral" }
+        function onCapture_revisionChanged() {
+            const identity = JSON.parse(backend.navigation_json)
+            window.captureDirection = identity.direction || "neutral"
+            directionNavigation.reveal(window.captureDirection)
+            window.selectWorkspace("single")
+        }
         function onMetadata_jsonChanged() {
             window.selectWorkspace("single")
             window.spectrumPresentations = ({})
@@ -371,7 +379,7 @@ ApplicationWindow {
         spacing: 0
         Rectangle {
             visible: window.navigationVisible
-            Layout.preferredWidth: (window.rxmerCollectionSelected || window.spectrumCollectionSelected || window.channelEstimationSelected) ? 340 : 220
+            Layout.preferredWidth: (window.rxmerCollectionSelected || window.spectrumCollectionSelected || window.channelEstimationSelected) ? 340 : 300
             Layout.fillHeight: true
             color: appTheme.sidebar
             ScrollView {
@@ -450,87 +458,30 @@ ApplicationWindow {
 
                 Label { text: "WORKSPACE"; color: appTheme.muted; font.pixelSize: 10 }
                 Label { text: window.ofdmSelected ? "OFDM Profile Performance" : window.comparisonSelected ? "US Pre-EQ" : window.channelEstimationSelected ? "DS Channel Estimation" : window.spectrumCollectionSelected ? "Spectrum Analyzer" : window.rxmerCollectionSelected ? "RxMER" : backend.loaded ? (window.metadata.title || "Measurement") : "Home"; color: appTheme.accent; Layout.fillWidth: true; wrapMode: Text.Wrap }
-                ThemeButton {
-                    objectName:"showSingleCapture"
-                    theme:appTheme;text:"Single Capture";Layout.fillWidth:true
-                    borderHighlighted:!window.ofdmSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.comparisonSelected
-                    onClicked:window.selectWorkspace("single")
-                }
-                ThemeButton {
-                    objectName: "showOfdmProfilePerformance"
+                DirectionNavigation {
+                    id: directionNavigation
+                    Layout.fillWidth: true
                     theme: appTheme
-                    text: "OFDM Profile Performance"
-                    Layout.fillWidth: true
-                    borderHighlighted: window.ofdmSelected
-                    onClicked: {
+                    busy: window.blocked
+                    activeDirection: window.ofdmSelected || window.rxmerCollectionSelected || window.channelEstimationSelected
+                        ? "downstream" : window.comparisonSelected ? "upstream"
+                        : window.spectrumCollectionSelected ? "neutral" : window.captureDirection
+                    onSingleRequested: {
+                        window.selectWorkspace("single")
+                        openDialog.open()
+                    }
+                    onWorkspaceRequested: (name, playback) => {
+                        window.rxmerPlaybackSelected = playback
+                        if (name === "spectrum") window.spectrumPlaybackSelected = playback
+                        window.selectWorkspace(name)
+                        if (name === "channel-estimation") channelEstimationCollection.playbackMode = playback
+                        if (name === "ofdm" && !ofdmBackend.prepared && !ofdmBackend.busy) ofdmWorkspace.openInputs()
+                    }
+                    onFecRequested: {
                         window.selectWorkspace("ofdm")
-                        if (!ofdmBackend.prepared && !ofdmBackend.busy) ofdmWorkspace.openInputs()
+                        ofdmWorkspace.openFecPerformance()
                     }
                 }
-                ToolButton {
-                    id: rxmerToolGroup
-                    objectName: "toggleRxmerTools"
-                    text: (checked ? "▾  " : "▸  ")+"RxMER"
-                    Accessible.name: "RxMER tools"
-                    checkable: true
-                    checked: false
-                    Layout.fillWidth: true
-                    contentItem: Label {
-                        text: rxmerToolGroup.text
-                        color: appTheme.text
-                        font.bold: true
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                }
-                ColumnLayout {
-                    visible: rxmerToolGroup.checked
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 14
-                    spacing: 8
-                    ThemeButton {
-                        objectName: "showRxmerMinAvgMax"
-                        theme: appTheme
-                        text: "Min-Avg-Max"
-                        enabled: !backend.rxmer_collection_busy
-                        Layout.fillWidth: true
-                        borderHighlighted: window.rxmerCollectionSelected && !window.rxmerPlaybackSelected
-                        onClicked: { window.rxmerPlaybackSelected=false; window.selectWorkspace("rxmer") }
-                    }
-                    ThemeButton {
-                        objectName: "showRxmerPlayback"
-                        theme: appTheme
-                        text: "Playback"
-                        enabled: !backend.rxmer_collection_busy
-                        Layout.fillWidth: true
-                        borderHighlighted: window.rxmerCollectionSelected && window.rxmerPlaybackSelected
-                        onClicked: { window.rxmerPlaybackSelected=true; window.selectWorkspace("rxmer") }
-                    }
-
-                }
-                ToolButton {
-                    id:channelEstimationToolGroup; objectName:"toggleChannelEstimationTools"; text:(checked ? "▾  " : "▸  ")+"DS Channel Estimation"; checkable:true; checked:false; Layout.fillWidth:true
-                    contentItem:Label { text:channelEstimationToolGroup.text; color:appTheme.text; font.bold:true; verticalAlignment:Text.AlignVCenter }
-                }
-                ColumnLayout {
-                    visible:channelEstimationToolGroup.checked; Layout.fillWidth:true; Layout.leftMargin:14
-                    ThemeButton { objectName:"showChannelEstimationMulti"; enabled:!channelEstimationBackend.busy; theme:appTheme; text:"Multi Capture"; Layout.fillWidth:true; borderHighlighted:window.channelEstimationSelected && !channelEstimationCollection.playbackMode; onClicked:{window.selectWorkspace("channel-estimation");channelEstimationCollection.playbackMode=false} }
-                    ThemeButton { objectName:"showChannelEstimationPlayback"; enabled:!channelEstimationBackend.busy; theme:appTheme; text:"Playback"; Layout.fillWidth:true; borderHighlighted:window.channelEstimationSelected && channelEstimationCollection.playbackMode; onClicked:{window.selectWorkspace("channel-estimation");channelEstimationCollection.playbackMode=true} }
-                }
-                ToolButton {
-                    id:spectrumToolGroup;objectName:"toggleSpectrumTools";text:(checked ? "▾  " : "▸  ")+"Spectrum Analyzer";checkable:true;checked:false;Layout.fillWidth:true
-                    contentItem:Label {text:spectrumToolGroup.text;color:appTheme.text;font.bold:true;verticalAlignment:Text.AlignVCenter}
-                }
-                ColumnLayout {
-                    visible:spectrumToolGroup.checked;Layout.fillWidth:true;Layout.leftMargin:14;spacing:8
-                    ThemeButton {objectName:"showSpectrumMinAvgMax";Accessible.name:"Spectrum Min-Avg-Max";theme:appTheme;text:"Min-Avg-Max";Layout.fillWidth:true;borderHighlighted:window.spectrumCollectionSelected && !window.spectrumPlaybackSelected;onClicked:{window.spectrumPlaybackSelected=false;window.selectWorkspace("spectrum")}}
-                    ThemeButton {objectName:"showSpectrumPlayback";Accessible.name:"Spectrum Playback";theme:appTheme;text:"Playback";Layout.fillWidth:true;borderHighlighted:window.spectrumCollectionSelected && window.spectrumPlaybackSelected;onClicked:{window.spectrumPlaybackSelected=true;window.selectWorkspace("spectrum")}}
-
-                }
-                ToolButton {
-                    id:preEqToolGroup;objectName:"togglePreEqTools";text:(checked ? "▾  " : "▸  ")+"US Pre-EQ";checkable:true;checked:false;Layout.fillWidth:true
-                    contentItem:Label {text:preEqToolGroup.text;color:appTheme.text;font.bold:true;verticalAlignment:Text.AlignVCenter}
-                }
-                ThemeButton {objectName:"showUsPreEqCompare";Accessible.name:"US Pre-EQ Compare";visible:preEqToolGroup.checked;theme:appTheme;text:"Compare";Layout.fillWidth:true;Layout.leftMargin:14;borderHighlighted:window.comparisonSelected;onClicked:window.selectWorkspace("pre-eq")}
                     RxMerCollectionTree {
                         visible: window.rxmerCollectionSelected && (catalog.groups || []).length>0
                         Layout.fillWidth: true

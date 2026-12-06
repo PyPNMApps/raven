@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 pub mod cm_ds_ofdm_rx_mer;
+pub mod measurement_identity;
 pub mod model;
 pub mod pnm_file;
 pub mod pnm_file_type;

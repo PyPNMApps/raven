@@ -100,6 +100,7 @@ fn main() {
             ],
             qml_files: &[
                 "qml/Main.qml",
+                "qml/DirectionNavigation.qml",
                 "qml/AiAssistanceChip.qml",
                 "qml/AiServicesDialog.qml",
                 "qml/ai/connection/AiProviderSettingsDialog.qml",

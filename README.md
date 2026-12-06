@@ -29,9 +29,9 @@ An offline desktop viewer for DOCSIS PNM capture files. Open a capture, explore
 its graph, and export decoded JSON. The native Qt interface uses a Rust backend.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/ui/images/home/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/ui/images/home/home-light.png">
-  <img alt="RAVEN starting screen with Single Capture, OFDM Profile Performance, RxMER, Spectrum Analyzer and US Pre-EQ navigation" src="docs/ui/images/home/home-dark.png" width="1000">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ui/images/home/direction-home-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/ui/images/home/direction-home-light.png">
+  <img alt="RAVEN starting screen with Downstream, Upstream and Shared measurement folders" src="docs/ui/images/home/direction-home-dark.png" width="1000">
 </picture>
 
 ## Start here
@@ -41,6 +41,7 @@ its graph, and export decoded JSON. The native Qt interface uses a Rust backend.
 [Launch the viewer](docs/ui/README.md#launch) ·
 [User guide](docs/ui/README.md) ·
 [Workspaces](docs/ui/README.md#workspaces) ·
+[Downstream / Upstream](docs/ui/direction-workspaces.md) ·
 [Screenshots and measurements](docs/ui/measurements.md)
 
 ## Workspaces
@@ -65,9 +66,9 @@ results. You review and approve the data before sending; Rust and MERLIN own all
 calculations. See the [AI Assistance guide](docs/ui/ai-assistance.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-light.png">
-  <img alt="OFDM workspace with profile checkboxes, RxMER overlay and shaded PLC carriers" src="docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-dark.png" width="1000">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-light.png">
+  <img alt="OFDM workspace with profile checkboxes, RxMER overlay and shaded PLC carriers" src="docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png" width="1000">
 </picture>
 
 ## Supported views
