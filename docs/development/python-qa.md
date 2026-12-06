@@ -192,3 +192,23 @@ inputs, resource limits and retained native ownership. The existing native Rust
 workspace runs Rustfmt and Clippy with warnings denied before each fresh wheel.
 The [feature design](features/python-pnm-api/design.md) and original
 [PYTHON-API-01](../../development/checklist.md#arc-python-api-01) own its acceptance.
+
+## Lossless codec and standalone wheels
+
+The [codec design](features/pnm-codec/design.md) extends the original decoder
+acceptance without changing its analysis JSON contract. The installed codec
+suite covers all eleven immutable goldens, including CMTS PNN105 major 2, exact
+binary/text cycles, Rust parity, raw edits, padding, limits and CLI behavior.
+It is reused by the fast save gate and full push gate.
+
+Native QA builds the shared optimized Rust parity driver and a fresh optimized
+locked wheel through `tools/validation/python_package.py`. It audits the stable
+ABI, archive paths, budget, API files and preserved notices, installs the wheel
+and checks isolated imports/parity. Source and artifact hashes bind subsequent
+benchmarks to that tested build. The static scope also includes the focused
+codec, package and policy regression tests. Missing tooling is a failure.
+
+The manual [standalone wheel workflow](../../.github/workflows/python-package.yml)
+prepares Ubuntu, Windows and macOS artifacts without Qt or publishing. Ubuntu
+installation is validated locally; configured other targets require their own
+native execution. See [installation and codec usage](../reference/pnm-codec.md).

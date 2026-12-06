@@ -1,0 +1,179 @@
+{
+  "task": "CODEC-01",
+  "date": "2026-12-06",
+  "scope": "Local implementation acceptance; final helper commit identity is verified in Git handoff, not embedded self-referentially.",
+  "baseline": {
+    "raven_commit": "18e35f115082531d23a975746da4ac0fe3a6effa",
+    "raven_clean": true,
+    "pde_reviewed_commit": "6309e550d5e97fdd54d79ef7d59367d26ac1a078",
+    "pde_preexisting_worktree_changes": true,
+    "later_observed_pde_commit": "75875e2e110312d235b52fb519f7fc6cc3583f62",
+    "pde_access": "Local read-only guidance; independent working changes preserved; no remote access or document copying"
+  },
+  "tests": {
+    "passed": 46,
+    "failed": 0,
+    "skipped": 0
+  },
+  "executed": [
+    "Independent codec golden audit: 11 immutable binary/hash/table cases",
+    "Rust codec integration: 16 passed; CLI codec integration: 2 passed",
+    "Optimized installed Python suite: 28 passed, including all eleven canonical serialization fingerprints",
+    "Additional existing 36 dB / 0.75 dB CMTS binary: exact Rust/Python codec parity"
+  ],
+  "full_gate": {
+    "command": "bash scripts/check-before-push.sh --release",
+    "passed": 814,
+    "failed": 0,
+    "suites": {
+      "ci_tooling": 92,
+      "arc_cases_in_ci": 31,
+      "rust": 293,
+      "qml": 204,
+      "release_helpers": 62,
+      "git_helpers": 32,
+      "installer_sdk": 93,
+      "fixture_hygiene": 10,
+      "native_python": 28
+    },
+    "python_static_files": 31,
+    "skill_paths": 36,
+    "scope": "Ubuntu 22.04 native local gate; no hosted, Windows or macOS execution"
+  },
+  "details": {
+    "coverage": [
+      {
+        "file_type": "PNN4",
+        "major": 1,
+        "minor": 0,
+        "sha256": "864ba70b0361bd8b4912b55f55e8db72dd7b319b478ce1988103979e0b19c98e"
+      },
+      {
+        "file_type": "PNN2",
+        "major": 1,
+        "minor": 0,
+        "sha256": "e06997c3fcc35456ebbec5d03933814f3aebb1e412afe68989850e8c506103e5"
+      },
+      {
+        "file_type": "PNN3",
+        "major": 1,
+        "minor": 0,
+        "sha256": "21b818b6a3f1c2604582672b93ab34356978983fafc84a998d344435f96c5d59"
+      },
+      {
+        "file_type": "PNN5",
+        "major": 1,
+        "minor": 0,
+        "sha256": "6bc8fcf845655a8d1280214d000a52750c68132d582e3e95618affd3d97384de"
+      },
+      {
+        "file_type": "PNN6",
+        "major": 1,
+        "minor": 0,
+        "sha256": "179c15e74bb9565833c5182c2f9dc91da877f2da5313dc393b272cb02082f6d5"
+      },
+      {
+        "file_type": "PNN7",
+        "major": 1,
+        "minor": 0,
+        "sha256": "93861ed87b6b6a38354354704b87572fb0366f2b0f963eb11c266e9ff878bb28"
+      },
+      {
+        "file_type": "PNN8",
+        "major": 1,
+        "minor": 0,
+        "sha256": "26f5d3311a9b8f76eadf6787ccdf4722ec344dafcbb67d0d654b06f111ad6ee9"
+      },
+      {
+        "file_type": "PNN9",
+        "major": 1,
+        "minor": 0,
+        "sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4"
+      },
+      {
+        "file_type": "PNN10",
+        "major": 1,
+        "minor": 0,
+        "sha256": "bfefd266de98685fe158630c5f98c4a7a57cb22feb55bcdd92012c06135c824a"
+      },
+      {
+        "file_type": "PNN105",
+        "major": 2,
+        "minor": 0,
+        "sha256": "c800079a190cb318bdb2be7ad76dbe824720f7edcd23cb09c2442086358ee841"
+      },
+      {
+        "file_type": "LLD01",
+        "major": 1,
+        "minor": 0,
+        "sha256": "0bdd3995bca41d1215ea183cdf094c601281607a6bccec7cc694edb660766a2a"
+      }
+    ],
+    "fidelity": "Exact B0=B1=B2, D1=D1R=D2, T1=T2; unchanged native analysis JSON",
+    "unsupported": [
+      "PNN1 semantic payloads",
+      "legacy PNM105",
+      "real-device CMTS/latency interoperability (synthetic acceptance only)"
+    ]
+  },
+  "preservation": {
+    "protected_assets_unchanged": 143,
+    "canonical_history_sha256": {
+      "development/architecture.md": "fa6566a665f05439277b1a4851ab0803304f1f540039243cb86a0d9e66f9a3fc",
+      "development/requirements.md": "41403bbe7a67d07ac93474a99bc8b4672da392f71085a8396fd82f9453dc2408",
+      "development/checklist.md": "77d3ec0ca22e91ad4596378a584caad9bc07c48f1c78a9fcf1d8228b4e0855db"
+    },
+    "scientific_owners": "Existing Rust parser/analysis and MERLIN remain authoritative; no Qt runtime behavior changes"
+  },
+  "source_sha256": {
+    "bindings/python/python/raven_pnm/codec.py": "840462ad5408aa175009d11ee3b63190c07acf6591425c3063ac2a0ea6cf5783",
+    "bindings/python/python/raven_pnm/codec_cli.py": "f93fc9f998c5c2235b52133c16b54a8475258645ebf6e44c4b3a8693494870dc",
+    "bindings/python/python/raven_pnm/file.py": "cf353e490b5fc6d4bf20c40fefbd5a52a91be98b8fbf9fcfe8db79c93632cd53",
+    "bindings/python/python/raven_pnm/measurement.py": "71fc43d48d63a0bb52e07ee77156985059fdc403aaf9e262c90c47b62db03a6f",
+    "bindings/python/src/codec.rs": "81c83de214142542dec1653cde6c117472a1a7c29ec040e2035881673744c1c1",
+    "bindings/python/src/lib.rs": "fa3bf20040f800ca97b1c7df51c6aba0f29118eac16ad6c36f1f6ed6f3a3e1fa",
+    "bindings/python/tests/test_codec.py": "1d01c882245167ee1a4bc1ae0e120a3a237601c177e749afb031319bb27c03d1",
+    "crates/cli/man/pnm-decode.1": "e141540d2824bb7078a66951b299b341646adc3fa043308bddb4cf303a5f1314",
+    "crates/cli/src/codec.rs": "e420bde2bf70af2f6cc9b825155eec77d10cdeb01b2d8e45fd3a3c3d457cd816",
+    "crates/cli/src/main.rs": "bfef0859b426daf864f09cb022e686b47375ba8ee3ac664d60ea5774ffe06ef9",
+    "crates/cli/src/output.rs": "6935ce6794ae54901b9141b9e495312c80714b1f1caa7a67ebe7243fd98ceabe",
+    "crates/cli/tests/codec_cli.rs": "669d919a420e3797969646bc4bcb28b080e91ea9431c7b249bffaec78eff922d",
+    "crates/core/src/pnm/codec/mod.rs": "99b8302f0e9950c8c8c3554561d602538c3ae961d5d34df806b798c1b2a6933d",
+    "crates/core/src/pnm/codec/model.rs": "697839f9a5d5956fe8854ed19f926cbdc1eb1caa5fe9c551fde7069da0294582",
+    "crates/core/src/pnm/codec/projection.rs": "44c520ba5cca59e73bc1d0fea7c1a016e670c0dd64a2618119ae3daa7e24f08d",
+    "crates/core/src/pnm/codec/writer.rs": "33e63fd23c56a74d85f0eb2f218b811bc5e995d05a8ff8501cce8858bd018523",
+    "crates/core/tests/test_pnm_codec.rs": "bf2f973749c32472fc6e373cb0bc261b654cd56ad489740f06077972370856d8",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tests/fixtures/codec/latency.bin": "0bdd3995bca41d1215ea183cdf094c601281607a6bccec7cc694edb660766a2a",
+    "tests/fixtures/lib.rs": "71274b7851b95a4c330aaada2c6972c2c3650a83f0923d2a97ae73b032fc3ec5",
+    "tests/fixtures/pypnm/tests/files/channel_estimation.bin": "e06997c3fcc35456ebbec5d03933814f3aebb1e412afe68989850e8c506103e5",
+    "tests/fixtures/pypnm/tests/files/const_display.bin": "21b818b6a3f1c2604582672b93ab34356978983fafc84a998d344435f96c5d59",
+    "tests/fixtures/pypnm/tests/files/fec_summary.bin": "26f5d3311a9b8f76eadf6787ccdf4722ec344dafcbb67d0d654b06f111ad6ee9",
+    "tests/fixtures/pypnm/tests/files/histogram.bin": "6bc8fcf845655a8d1280214d000a52750c68132d582e3e95618affd3d97384de",
+    "tests/fixtures/pypnm/tests/files/modulation_profile.bin": "bfefd266de98685fe158630c5f98c4a7a57cb22feb55bcdd92012c06135c824a",
+    "tests/fixtures/pypnm/tests/files/rxmer.bin": "864ba70b0361bd8b4912b55f55e8db72dd7b319b478ce1988103979e0b19c98e",
+    "tests/fixtures/pypnm/tests/files/spectrum_analyzer.bin": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+    "tests/fixtures/pypnm/tests/files/us_pre_equalizer_coef.bin": "179c15e74bb9565833c5182c2f9dc91da877f2da5313dc393b272cb02082f6d5",
+    "tests/fixtures/pypnm/tests/files/us_pre_equalizer_coef_last.bin": "93861ed87b6b6a38354354704b87572fb0366f2b0f963eb11c266e9ff878bb28",
+    "tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin": "c800079a190cb318bdb2be7ad76dbe824720f7edcd23cb09c2442086358ee841",
+    "tests/fixtures/synthetic/cmts-upstream-rxmer/mer-36db-sd-0p75db.bin": "5c2b2891d8f9febcd5bab7c915ef0e795d90b2b39fc492387c17e7ee6b0f810b",
+    "tools/validation/codec_golden.py": "b305d74340a4048dcba4f319108447d74f71b009fecc9b2a6abf6fe0e5cf660c"
+  },
+  "limitations": [
+    "Native Windows/macOS wheel execution remains CODEC-PACKAGE-02 Deferred",
+    "No PyPI publication, desktop controls or new Pydantic dependency",
+    "No new rendered-PDF verification or full DOCSIS interoperability claim"
+  ],
+  "final_documentation_validation": {
+    "arc_records": 107,
+    "arc_regressions": 31,
+    "documentation_regressions": 5,
+    "local_links": 882,
+    "bash_shellcheck_examples": 26,
+    "skill_discovery_paths": 36,
+    "python_static_files": 31,
+    "failed": 0
+  }
+}

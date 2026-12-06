@@ -68,3 +68,10 @@ were changed by the API/adaptor work.
 | Unknown, truncated or unsupported-version header | Existing first-tier error preserved | Inspect original bytes/diagnostic; header/decode raise the original structured failure |
 
 No general binary encoder, extra decoder version or Python DSP is added.
+
+## Subsequent codec coverage
+
+This decoder parity record remains historical evidence for the original scope.
+The [codec design](../pnm-codec/design.md) and its immutable eleven-format golden
+manifest own later binary reconstruction, independent wire audits and installed
+Rust/Python codec parity. Analysis JSON compatibility remains covered here.

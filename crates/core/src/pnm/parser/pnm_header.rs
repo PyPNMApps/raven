@@ -10,9 +10,11 @@ use super::{
 use crate::common::reader::Reader;
 use crate::diagnostic::{ErrorCode, ParseError};
 use crate::pnm::data_type::{CaptureTime, FileVersionComponent, PnmFileType};
+use serde::{Deserialize, Serialize};
 
 /// File-format version, distinct from DOCSIS version and file identity.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PnmFormatVersion {
     pub major: FileVersionComponent,
     pub minor: FileVersionComponent,

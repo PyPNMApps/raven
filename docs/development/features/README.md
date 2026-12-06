@@ -7,3 +7,5 @@ architecture, requirements and checklist records remain the status authority.
 
 - [Unified Python PNM API design and inventory](python-pnm-api/design.md)
 - [Python/Rust measurement parity matrix](python-pnm-api/parity.md)
+
+- [PNM lossless codec design and baseline](pnm-codec/design.md)

@@ -5,6 +5,7 @@
 //! Standalone offline PNM conversion; core owns format detection and decoding.
 #![forbid(unsafe_code)]
 mod analysis;
+mod codec;
 mod output;
 mod pre_eq;
 use pnm::{
@@ -33,6 +34,8 @@ Options:
   -o, --output PATH   Write JSON to PATH (default: INPUT with .json extension)
       --stdout        Write JSON to stdout instead of a file
       --header-only   Export common header metadata only
+      --codec-json    Export exact versioned reconstruction JSON
+      --encode-codec  Encode lossless codec JSON to binary PNM
       --rxmer-bit-loading  Analyze uniform RxMER modulation and gross rate
       --model NAME    webui_mer_heuristic (default), ossi_candidate_defaults,
                       or ideal_shannon
@@ -54,6 +57,7 @@ struct Arguments {
     output: Option<PathBuf>,
     stdout: bool,
     header_only: bool,
+    codec: Option<codec::Operation>,
     analysis: analysis::Options,
     pre_eq: pre_eq::Options,
 }
@@ -131,6 +135,20 @@ fn parse_arguments(
                 );
                 continue;
             }
+            if argument == "--codec-json" || argument == "--encode-codec" {
+                let operation = if argument == "--codec-json" {
+                    codec::Operation::Decode
+                } else {
+                    codec::Operation::Encode
+                };
+                if parsed.codec.replace(operation).is_some() {
+                    return Err(Failure(
+                        USAGE_ERROR,
+                        "choose only one codec direction".into(),
+                    ));
+                }
+                continue;
+            }
             if argument == "--stdout" {
                 parsed.stdout = true;
                 continue;
@@ -183,8 +201,14 @@ fn run() -> Result<(), Failure> {
     let Some(arguments) = parse_arguments(std::env::args_os().skip(1))? else {
         return Ok(());
     };
-    let input = arguments.input.expect("argument parser requires input");
-    let bytes = read_input(&input)?;
+    let input = arguments
+        .input
+        .as_ref()
+        .expect("argument parser requires input");
+    let bytes = read_input(input)?;
+    if let Some(operation) = arguments.codec {
+        return codec::run(operation, input, &bytes, &arguments);
+    }
     let file = PnmFile::from_bytes(&bytes);
     let json = if arguments.pre_eq.correction.is_some() {
         Ok(arguments

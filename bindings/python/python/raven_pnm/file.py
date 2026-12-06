@@ -4,7 +4,7 @@
 #
 """Generic file identification and typed presentation dispatch from native Rust results."""
 from os import PathLike
-from typing import TypeAlias
+from typing import TYPE_CHECKING, TypeAlias
 
 from ._native import NativeMeasurement, NativePnmFile
 from .common import (
@@ -28,6 +28,9 @@ from .latency import LatencyReport
 from .modulation import DsModulationProfile
 from .rxmer import CmtsUsOfdmaRxMer, DsOfdmRxMer
 from .spectrum import SpectrumAnalysis
+
+if TYPE_CHECKING:
+    from .codec import CodecDocument
 
 DecodedMeasurement: TypeAlias = (
     DsOfdmRxMer | DsChannelEstimation | DsConstellationDisplay | DsHistogram |
@@ -119,6 +122,16 @@ class PnmFile:
         if self._decoded is None:
             self._decoded = _measurement(self._native.decode())
         return self._decoded
+
+    def to_codec(self, *, limits: DecodeLimits | None = None) -> 'CodecDocument':
+        """Copy exact native wire fields into an owned, validated reconstruction model.
+
+        This explicit O(n) conversion is distinct from original-byte retention.
+        The new codec operation uses its explicit limits or default DecodeLimits.
+        Unsupported input retains the existing structured Rust diagnostics.
+        """
+        from .codec import CodecDocument
+        return CodecDocument.from_bytes(self.original_bytes(), limits=limits)
 
     def original_bytes(self) -> bytes:
         """Return an explicit independent copy, even for unknown or malformed headers."""

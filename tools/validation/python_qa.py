@@ -18,7 +18,7 @@ from tools.validation.execution import install_termination_handler, run_stage
 # One explicit scope for both tools; no generated files, copied fixtures or SDKs.
 SOURCES = (
     'bindings/python/python', 'bindings/python/tests', 'tools/validation',
-    'tools/ci/test_python_qa.py', 'scripts/tests/test_install.py',
+    'tools/ci/test_python_qa.py', 'tools/ci/test_python_package.py', 'tools/ci/test_codec_gate.py', 'scripts/tests/test_install.py',
 )
 REQUIREMENTS = 'tools/validation/python-requirements.txt'
 
@@ -63,7 +63,7 @@ def run_static(root: Path, environment: dict[str, str]) -> None:
     run_stage('Python mypy', [python, '-m', 'mypy', '--config-file', 'pyproject.toml', *SOURCES], root, environment)
 
 
-def run_native(root: Path, environment: dict[str, str]) -> None:
+def run_native(root: Path, environment: dict[str, str], *, pattern: str = 'test_*.py') -> None:
     """Build/install a fresh wheel and test actual imports, errors and CLI parity.
 
     The caller owns the sole Cargo lane and must first build the release CLI.
@@ -75,6 +75,8 @@ def run_native(root: Path, environment: dict[str, str]) -> None:
     if not sys.platform.startswith('linux'):
         raise RuntimeError('Python native integration requires the designated Ubuntu environment')
     check_tools(root, environment, label='Python native toolchain')
+    from tools.validation.codec import source_identity
+    before_source = source_identity(root, environment)
     native_environment = environment.copy()
 
     # Match the central/Cargo helper defaults while preserving explicit overrides.
@@ -92,20 +94,19 @@ def run_native(root: Path, environment: dict[str, str]) -> None:
               'bindings/python/Cargo.toml', '--', '--check'], root, native_environment)
     run_stage('Python native Clippy', [cargo, 'clippy', '--manifest-path',
               'bindings/python/Cargo.toml', '--all-targets', '--locked', '--', '-D', 'warnings'], root, native_environment)
+    run_stage('Rust codec parity driver', [cargo, 'build', '--release', '--locked',
+              '-p', 'pnm', '--example', 'pnm_codec'], root, native_environment)
     with tempfile.TemporaryDirectory(prefix='python-wheels-', dir=root / 'local') as directory:
-        run_stage('Python native wheel', [python, '-m', 'maturin', 'build',
-                  '--manifest-path', 'bindings/python/Cargo.toml', '--locked', '--interpreter', python,
-                  '--out', directory], root, native_environment)
-        wheels = list(Path(directory).glob('*.whl'))
-        if len(wheels) != 1:
-            raise RuntimeError('Expected exactly one freshly built native wheel')
+        from tools.validation.python_package import build_wheel
+        wheel = build_wheel(root, Path(python), Path(directory), native_environment)
         run_stage('Python install wheel', [python, '-m', 'pip', 'install', '--no-deps',
-                  '--force-reinstall', str(wheels[0])], root, native_environment)
+                  '--force-reinstall', str(wheel)], root, native_environment)
     native_environment.pop('PYTHONPATH', None)
     native_environment['PYTHONNOUSERSITE'] = '1'
     target = Path(environment.get('CARGO_TARGET_DIR', str(root / 'target')))
     if not target.is_absolute():
         target = root / target
+    native_environment['RAVEN_CODEC_DRIVER'] = str(target / 'release/examples' / ('pnm_codec.exe' if os.name == 'nt' else 'pnm_codec'))
     native_environment['RAVEN_TEST_CLI'] = str(target / 'release/pnm-decode')
 
     # Always test the registered tracked fixtures; never inherit a private set.
@@ -118,7 +119,11 @@ def run_native(root: Path, environment: dict[str, str]) -> None:
               'assert {"CmtsUsOfdmaRxMer","RxMerSample","ParseFailure","PnmFile","DsOfdmRxMer"}<=set(raven_pnm.__all__); '
               'assert all(hasattr(raven_pnm,name) for name in raven_pnm.__all__)'], root, native_environment)
     run_stage('Python native parity tests', [python, '-I', '-m', 'unittest', 'discover',
-              '-s', 'bindings/python/tests', '-v'], root, native_environment)
+              '-s', 'bindings/python/tests', '-p', pattern, '-v'], root, native_environment)
+    from tools.validation.codec import record_build
+    if source_identity(root, environment) != before_source:
+        raise RuntimeError('Native codec source changed during build/test; refusing stale artifacts')
+    record_build(root,native_environment)
 
 
 def main() -> int:

@@ -67,3 +67,12 @@ pub const MERLIN_CL_RXMER_NOTCH: &[u8] = merlin_capture!("rxmer-notch-10db.json"
 pub const MERLIN_CL_RXMER_FLAT: &[u8] = merlin_capture!("rxmer-flat-42db.json");
 /// Frequency-adapted complex channel shape; not a field capture at this grid.
 pub const MERLIN_CL_CHANNEL: &[u8] = merlin_capture!("channel-estimation-adapted.json");
+
+/// Independent spec-derived latency golden; field provenance lives in codec/golden.json.
+pub const CODEC_LATENCY: &[u8] =
+    include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/codec/latency.bin"));
+/// Existing synthetic CCAP golden, retaining its independent adjacent manifest.
+pub const CODEC_CMTS: &[u8] = include_bytes!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/synthetic/cmts-upstream-rxmer/golden.bin"
+));

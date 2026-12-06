@@ -160,3 +160,11 @@ all-family structured-serialization review within the same original ARC task.
 The ARC regressions additionally reject competing feature owners and canonical
 ARC components used as subordinate feature documents. Installed-wheel export
 checks verify both `py.typed` and native declarations are physically present.
+
+## Later lossless codec extension
+
+The original acceptance above covered decoding and excluded a general encoder.
+The separately authorized [codec feature](../pnm-codec/design.md) adds typed raw
+reconstruction and standalone packaging under REQ-CODEC-01 through 04. It
+preserves this design and its historical evidence; existing analysis JSON stays
+unchanged. Current acceptance is recorded separately in the original ARC.

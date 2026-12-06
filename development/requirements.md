@@ -715,11 +715,11 @@ Changes: 2026-12-06 — Integrate previously manual wheel acceptance without dup
 ## REQ-PYTHON-API-01 — Complete typed decoding coverage
 
 Status: Active
-Contract: Python MUST expose generic Rust-owned file identification/header inspection and automatic typed dispatch for all eleven supported PNM identities. Each measurement MUST expose usable typed metadata and family-specific records, original bytes and exact Rust canonical JSON. Preserve PNN1 header-only and unsupported/unknown/version diagnostics; never identify by filename or duplicate the binary registry/parser in Python. Preserve existing CmtsUsOfdmaRxMer imports, constructor, fields, errors and JSON. No general binary encoder.
+Contract: Python MUST expose generic Rust-owned file identification/header inspection and automatic typed dispatch for all eleven supported PNM identities. Each measurement MUST expose usable typed metadata and family-specific records, original bytes and exact Rust canonical JSON. Preserve PNN1 header-only and unsupported/unknown/version diagnostics; never identify by filename or duplicate the binary registry/parser in Python. Preserve existing CmtsUsOfdmaRxMer imports, constructor, fields, errors and JSON. Binary encoding was outside this decoder-only acceptance; the later [REQ-CODEC-01](requirements.md#arc-req-codec-01) separately governs the explicit codec extension.
 Architecture: [ARCH-PYTHON-API](architecture.md#arc-arch-python-api)
 Tasks: [PYTHON-API-01](checklist.md#arc-python-api-01)
 Feature documentation: [design](../docs/development/features/python-pnm-api/design.md)
-Changes: 2026-12-06 — Register complete supported-catalog API coverage, typed records and explicit unsupported identities before implementation. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.
+Changes: 2026-12-06 — Register complete supported-catalog API coverage, typed records and explicit unsupported identities before implementation. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff. 2026-12-06 — Separately authorized REQ-CODEC-01 adds lossless encoding after the original decoder-only acceptance; retain this original scope and its evidence.
 
 
 <a id="arc-req-python-api-02"></a>
@@ -753,3 +753,47 @@ Architecture: [ARCH-PYTHON-API](architecture.md#arc-arch-python-api)
 Tasks: [PYTHON-API-01](checklist.md#arc-python-api-01)
 Feature documentation: [design and findings](../docs/development/features/python-pnm-api/design.md)
 Changes: 2026-12-06 — Integrate the user's structured-serialization prompt into the ongoing implementation; review all eleven adapters and current uncommitted PDE guidance separately from reviewed dd6df3b8d23d34940bff6dff453b036aebf4d60e. Preserve before-refactor native projections/canonical hashes for compatibility testing. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.
+
+
+<a id="arc-req-codec-01"></a>
+## REQ-CODEC-01 — Lossless typed binary contract
+
+Status: Active
+Contract: Rust MUST encode verified supported PNM formats from explicit typed protocol fields and raw values using checked widths, lengths, counts, padding and output limits. Preserve existing decoders, canonical analysis JSON, scientific results and Python compatibility. Expose equivalent Rust/Python lossless text/encoding and structured errors. Independently verified golden fixtures MUST prove B0=B1=B2, typed reconstruction/semantic equality and T1=T2 in memory. Unsupported/unverified formats remain explicit.
+Architecture: [ARCH-CODEC](architecture.md#arc-arch-codec)
+Tasks: [CODEC-01](checklist.md#arc-codec-01)
+Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
+Changes: 2026-12-06 — Register the verified implementation and acceptance boundary before source changes.
+
+
+<a id="arc-req-codec-02"></a>
+## REQ-CODEC-02 — Mandatory source-bound codec gates
+
+Status: Active
+Contract: Every relevant git-save MUST run fast golden/error/limit and installed Python parity checks before committing, preserving hygiene and message behavior. git-push MUST retain the central correctness gate and run bounded performance smoke for codec-related changes. Use the same authoritative tests and reject missing tools, failures, unknown classifier states and stale source receipts. Preserve docs routing and never stage private benchmark history. Test success/failure/stale/no-network behavior in isolated repositories.
+Architecture: [ARCH-CODEC](architecture.md#arc-arch-codec)
+Tasks: [CODEC-GATES-01](checklist.md#arc-codec-gates-01)
+Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
+Changes: 2026-12-06 — Register the verified implementation and acceptance boundary before source changes.
+
+
+<a id="arc-req-codec-03"></a>
+## REQ-CODEC-03 — Local equivalent performance evidence
+
+Status: Active
+Contract: Rust/Python benchmarks MUST use equivalent operations, identical golden inputs and optimized builds, excluding build/loading/setup from timing. Measure warm multiple-sample latency, throughput, meaningful quantiles and repeated memory behavior; document unsupported allocation measurements and allocator effects. Compare only compatible accepted local baselines; absent/noisy baselines are unestablished/inconclusive. Keep all machine-specific results ignored/local, never publish them or require private artifacts in fresh clones.
+Architecture: [ARCH-CODEC](architecture.md#arc-arch-codec)
+Tasks: [CODEC-PERF-01](checklist.md#arc-codec-perf-01)
+Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
+Changes: 2026-12-06 — Register the verified implementation and acceptance boundary before source changes.
+
+
+<a id="arc-req-codec-04"></a>
+## REQ-CODEC-04 — Standalone native Python distribution
+
+Status: Active
+Contract: The existing raven-pnm package MUST expose codec functionality without Qt, the desktop executable or an entire UI source download. Prepare architecture-specific native CPython wheels for Ubuntu/Linux x64, Windows x64 and macOS arm64/x64 with the existing pinned PyO3/maturin stack. Use the CPython 3.10 stable ABI where supported, audit package contents and test actual installed imports. Provide reproducible build/install/CLI docs and manually invokable build-only CI; no package publication or cross-platform runtime claim without execution. Desktop controls remain deferred by explicit user selection.
+Architecture: [ARCH-CODEC](architecture.md#arc-arch-codec)
+Tasks: [CODEC-PACKAGE-01](checklist.md#arc-codec-package-01), [CODEC-PACKAGE-02](checklist.md#arc-codec-package-02)
+Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
+Changes: 2026-12-06 — Integrate the user-requested standalone OS packages within the same canonical feature and retain core/CLI-only desktop scope.

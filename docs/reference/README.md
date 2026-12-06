@@ -11,6 +11,7 @@ ownership lives in the [developer guide](../development/README.md).
 - [Supported formats, JSON fields, limits and evidence](formats.md)
 - CMTS upstream OFDMA RxMER: [wire format](cmts-upstream-rxmer/format.md),
   [Rust API](cmts-upstream-rxmer/api.md), [validation and consumer contract](cmts-upstream-rxmer/validation.md)
+- [Lossless binary codec](pnm-codec.md)
 - [Optional Python decoding API](../../bindings/python/README.md)
 - [CLI behavior](../cli/usage.md), [complete JSON and synthetic HEX examples](../cli/examples/README.md)
 - [Core Rust examples](../../crates/core/examples/README.md)

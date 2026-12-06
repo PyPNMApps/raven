@@ -4,6 +4,7 @@
 #
 """Typed optional Python facade over the authoritative native Rust PNM catalog."""
 from ._native import ParseFailure
+from .codec import CodecDocument
 from .common import (
     DecodeLimits,
     FormatDescriptor,
@@ -44,5 +45,5 @@ __all__ = [
     'HistogramBin', 'FecInterval',
     'SpectrumBin', 'RangeScheme',
     'SkipScheme', 'LatencyInterval',
-    'DecodedMeasurement',
+    'DecodedMeasurement', 'CodecDocument',
 ]

@@ -363,13 +363,13 @@
   "source_sha256": {
     ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
     ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
-    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
     "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
-    "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
     "docs/development/ci.md": "9bd905c824483b66e70b66e7fc362f58448b67d5b59f917d4a0315f798b51228",
     "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
     "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
-    "docs/development/git.md": "f8aa904909b04d9ca1969b8c04f79de04f4f1b666650c941e748cd10c329e262",
+    "docs/development/git.md": "f654f3f263e78f9b09c5b53b103f54aca3965f371c41d6d81b648c49ccb10ad2",
     "docs/development/qt.md": "2a5b373ad97161f9f0f262e7077f76770bf86013b799daf2a4c6b0c41c3e3f3a",
     "docs/development/validation-performance-plan.md": "5a1066b47a8a36e7012e431bcef3c4dcf3157f7125dce420814b6b55f4075183",
     "scripts/cargo-local.sh": "8aeaa200d6ec82bb72edeee10c5b1e42fae2d97015a65a2b7f0c2c844f0dedc6",
@@ -385,7 +385,7 @@
     "tools/git/tests/test_push.py": "f6fd125d9e2094166880e861120c7de525bad6b34e14e7d52b2906810e0b1f22",
     "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3",
     "tools/validation/changes.py": "f6b5775ba5a1da2af2a099810a81e3b9a9538f3bff34b7e444fe773a777159c0",
-    "tools/validation/check.py": "c458cbbfb8344801dfbdab96e9f0198a84a80c2e6e78132aa48f1a7c5be191c2",
+    "tools/validation/check.py": "ff2876b868479a1cb4b1763e4f2a949b0f8d9d7d61342cb13ff66ecbb5f8fff8",
     "tools/validation/documentation.py": "e4211bd519fe693dcbdfb974a044ca367c98c9e91266185129feb126c3ab0cd7",
     "tools/validation/execution.py": "df9006de46a37c981b801acd253e7d9d88928b5107bc10fdbf3853924659c6c2"
   },
@@ -570,6 +570,77 @@
         "docs/development/common-command-validation.json": "1da5e73c72416666401de29ff29f5d33c6e48522c94478729d4bc107eb1b9e6d"
       },
       "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
+    }
+  ],
+  "codec_revalidations": [
+    {
+      "date": "2026-12-06",
+      "reason": "Revalidate affected source/API/Git guidance after the separately authorized codec extension; retain prior acceptance as history.",
+      "prior_source_sha256": {
+        ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
+        ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
+        "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+        "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
+        "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
+        "docs/development/ci.md": "9bd905c824483b66e70b66e7fc362f58448b67d5b59f917d4a0315f798b51228",
+        "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+        "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
+        "docs/development/git.md": "f8aa904909b04d9ca1969b8c04f79de04f4f1b666650c941e748cd10c329e262",
+        "docs/development/qt.md": "2a5b373ad97161f9f0f262e7077f76770bf86013b799daf2a4c6b0c41c3e3f3a",
+        "docs/development/validation-performance-plan.md": "5a1066b47a8a36e7012e431bcef3c4dcf3157f7125dce420814b6b55f4075183",
+        "scripts/cargo-local.sh": "8aeaa200d6ec82bb72edeee10c5b1e42fae2d97015a65a2b7f0c2c844f0dedc6",
+        "scripts/check-before-push.sh": "32c777a9cf96ae4a8ba8d7a6b4567eb42725e73905c7ec5594db79597cb062c4",
+        "scripts/ci/native_cache.py": "20cda71c0736fe358807e2c7ad7bac57a9dd370dfd3f6e154069285c5bb7cdbb",
+        "scripts/qt-sdk.py": "cb6259c6fbc44355e8947c05cd11aa4850328922079a3195af2f61e9bb4c3515",
+        "scripts/tests/test_qt_sdk.py": "5d1555e3f8bca876445f043c83778271c7bc85f616bdaa13207cf7f2a36212ca",
+        "tools/__init__.py": "2303063bff593876ff72ea21d1c1f73047badb56f3f2c7784ef14cc9ba118585",
+        "tools/ci/test_native_cache.py": "c2f63a9705631529e7bf50cc263b83235c668bc36bea532dc781cf003cd3d9e1",
+        "tools/ci/test_validation.py": "e05ebdee52dd71c1dc8b482c50606da90e9d3bdf4f7a29e0c779e6801f01dfad",
+        "tools/git/git-push.sh": "88bcdf3d13f088011e003aa21d6ce706494e6e4c8945f3f00d6b828ea35edbb1",
+        "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
+        "tools/git/tests/test_push.py": "f6fd125d9e2094166880e861120c7de525bad6b34e14e7d52b2906810e0b1f22",
+        "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3",
+        "tools/validation/changes.py": "f6b5775ba5a1da2af2a099810a81e3b9a9538f3bff34b7e444fe773a777159c0",
+        "tools/validation/check.py": "c458cbbfb8344801dfbdab96e9f0198a84a80c2e6e78132aa48f1a7c5be191c2",
+        "tools/validation/documentation.py": "e4211bd519fe693dcbdfb974a044ca367c98c9e91266185129feb126c3ab0cd7",
+        "tools/validation/execution.py": "df9006de46a37c981b801acd253e7d9d88928b5107bc10fdbf3853924659c6c2"
+      },
+      "executed": [
+        "Full central release-profile local gate",
+        "Ruff/mypy for 31 enrolled files",
+        "36 canonical/discovery skill validations",
+        "Original ARC and documentation revalidation after evidence updates"
+      ],
+      "results": {
+        "command": "bash scripts/check-before-push.sh --release",
+        "passed": 814,
+        "failed": 0,
+        "suites": {
+          "ci_tooling": 92,
+          "arc_cases_in_ci": 31,
+          "rust": 293,
+          "qml": 204,
+          "release_helpers": 62,
+          "git_helpers": 32,
+          "installer_sdk": 93,
+          "fixture_hygiene": 10,
+          "native_python": 28
+        },
+        "python_static_files": 31,
+        "skill_paths": 36,
+        "scope": "Ubuntu 22.04 native local gate; no hosted, Windows or macOS execution"
+      },
+      "preservation": "Original attestation remains unchanged; current live fingerprints bind the successful revalidation. Protected assets and pre-ARC history retained.",
+      "final_documentation_validation": {
+        "arc_records": 107,
+        "arc_regressions": 31,
+        "documentation_regressions": 5,
+        "local_links": 882,
+        "bash_shellcheck_examples": 26,
+        "skill_discovery_paths": 36,
+        "python_static_files": 31,
+        "failed": 0
+      }
     }
   ]
 }

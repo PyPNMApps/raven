@@ -123,3 +123,12 @@ Precheck-only excludes update-mode. These options exclude header-only and RxMER 
 Default outputs use .precheck.json or .pre-eq-comparison.json.
 Results are hypothetical; file-time order does not establish update adjacency
 or application status. No clipping, rejection or modem normalization is simulated.
+
+.SH LOSSLESS CODEC
+.B --codec-json
+exports versioned raw reconstruction fields instead of analysis JSON.
+.B --encode-codec
+reads that contract and emits exact PNM binary, with no newline on binary stdout.
+These modes cannot be combined with header or analysis modes. Existing output
+files are never replaced. Supported file identities include CMTS PNN105 major 2;
+symbol payloads and legacy PNM105 remain unsupported.

@@ -734,3 +734,14 @@ Code: [Rust dispatch](../crates/core/src/pnm/parser/pnm_file.rs), [native/Python
 Requirements: [REQ-PYTHON-API-01](requirements.md#arc-req-python-api-01), [REQ-PYTHON-API-02](requirements.md#arc-req-python-api-02), [REQ-PYTHON-API-03](requirements.md#arc-req-python-api-03), [REQ-PYTHON-API-04](requirements.md#arc-req-python-api-04)
 Feature documentation: [design and inventory](../docs/development/features/python-pnm-api/design.md)
 Changes: 2026-12-06 — Inspect the existing ten Rust routes/eleven identities and manual compatibility surface. Review clean local PDE dd6df3b8d23d34940bff6dff453b036aebf4d60e read-only through its registered environment; adapt generic typing, hierarchy and feature-documentation principles without copying private files or replacing RAVEN governance. 2026-12-06 — Integrate the all-family typed-serialization review, named complex options, direct metadata bridge, compatible projection snapshots and reviewed current PDE working guidance; retain one implementation task and original ARC. 2026-12-06 — Accept PYTHON-API-01 locally after the full gate passes 79 CI (31 ARC), 275 Rust, 204 QML, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 23 installed-wheel cases; Ruff/mypy pass 22 source files and 36 skill paths validate. All eleven canonical byte/adapter fingerprints pass. Preserve all 143 protected assets, original ARC history and existing CMTS contracts. Revalidate affected parent receipts without replacing prior attestations. Other native Python targets and hosted CI remain unverified; verify the authorized local helper commit in Git handoff.
+
+
+<a id="arc-arch-codec"></a>
+## ARCH-CODEC — Lossless PNM binary codec and validation
+
+Status: Active
+Owner: Rust pnm owns existing parsing, scientific interpretation and a distinct typed lossless wire model with checked encoders. Existing PyO3 exposes the same codec; analysis JSON and desktop behavior remain unchanged. Existing central validation owns golden suites and mandatory save/push checks; benchmark infrastructure records machine results only in ignored local storage.
+Code: [core](../crates/core), [binding](../bindings/python), [validation](../tools/validation), [Git helpers](../tools/git)
+Requirements: [REQ-CODEC-04](requirements.md#arc-req-codec-04), [REQ-CODEC-01](requirements.md#arc-req-codec-01), [REQ-CODEC-02](requirements.md#arc-req-codec-02), [REQ-CODEC-03](requirements.md#arc-req-codec-03)
+Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
+Changes: 2026-12-06 — Register the user-authorized codec, source-bound Git gates and local benchmark infrastructure after clean baseline/PDE review; preserve original ARC/history and existing API.

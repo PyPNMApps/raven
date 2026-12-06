@@ -1,0 +1,102 @@
+{
+  "task": "CODEC-PERF-01",
+  "date": "2026-12-06",
+  "scope": "Local implementation acceptance; final helper commit identity is verified in Git handoff, not embedded self-referentially.",
+  "baseline": {
+    "raven_commit": "18e35f115082531d23a975746da4ac0fe3a6effa",
+    "raven_clean": true,
+    "pde_reviewed_commit": "6309e550d5e97fdd54d79ef7d59367d26ac1a078",
+    "pde_preexisting_worktree_changes": true,
+    "later_observed_pde_commit": "75875e2e110312d235b52fb519f7fc6cc3583f62",
+    "pde_access": "Local read-only guidance; independent working changes preserved; no remote access or document copying"
+  },
+  "tests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "executed": [
+    "Benchmark baseline/noise/regression and memory interpretation policy: 2 passed (CI subset)",
+    "Bounded optimized central smoke: 11 goldens, Rust then Python, unestablished",
+    "local/python-qa/bin/python -m tools.validation.codec_benchmark --full: completed both APIs and all eleven goldens"
+  ],
+  "full_gate": {
+    "command": "bash scripts/check-before-push.sh --release",
+    "passed": 814,
+    "failed": 0,
+    "suites": {
+      "ci_tooling": 92,
+      "arc_cases_in_ci": 31,
+      "rust": 293,
+      "qml": 204,
+      "release_helpers": 62,
+      "git_helpers": 32,
+      "installer_sdk": 93,
+      "fixture_hygiene": 10,
+      "native_python": 28
+    },
+    "python_static_files": 31,
+    "skill_paths": 36,
+    "scope": "Ubuntu 22.04 native local gate; no hosted, Windows or macOS execution"
+  },
+  "details": {
+    "operations": [
+      "binary_decode",
+      "typed_record_access",
+      "analysis_json",
+      "codec_json",
+      "text_deserialize",
+      "binary_encode",
+      "round_trip"
+    ],
+    "full_workload": {
+      "samples": 21,
+      "iterations": 3,
+      "memory_cycles_per_fixture_api": 64,
+      "fixture_count": 11,
+      "api_count": 2
+    },
+    "comparison": "unestablished; no accepted local baseline",
+    "memory_conclusion": "All 22 fixture/API late RSS windows overlap in this bounded full run; this does not prove leak freedom. Native allocation counts unavailable; Python tracemalloc excludes native allocations.",
+    "history_policy": "All machine-specific measurements, identities, reports and baselines remain Git-ignored under local/benchmarks/pnm-codec/. Fresh clones require only tracked infrastructure, not local histories."
+  },
+  "preservation": {
+    "protected_assets_unchanged": 143,
+    "canonical_history_sha256": {
+      "development/architecture.md": "fa6566a665f05439277b1a4851ab0803304f1f540039243cb86a0d9e66f9a3fc",
+      "development/requirements.md": "41403bbe7a67d07ac93474a99bc8b4672da392f71085a8396fd82f9453dc2408",
+      "development/checklist.md": "77d3ec0ca22e91ad4596378a584caad9bc07c48f1c78a9fcf1d8228b4e0855db"
+    },
+    "scientific_owners": "Existing Rust parser/analysis and MERLIN remain authoritative; no Qt runtime behavior changes"
+  },
+  "source_sha256": {
+    "bindings/python/python/raven_pnm/codec.py": "840462ad5408aa175009d11ee3b63190c07acf6591425c3063ac2a0ea6cf5783",
+    "bindings/python/src/codec.rs": "81c83de214142542dec1653cde6c117472a1a7c29ec040e2035881673744c1c1",
+    "crates/core/examples/pnm_codec.rs": "003a4c33798fced9a555b86db6307a5a94e46c2d9c2d7255f362d7e10162e852",
+    "crates/core/src/pnm/codec/mod.rs": "99b8302f0e9950c8c8c3554561d602538c3ae961d5d34df806b798c1b2a6933d",
+    "crates/core/src/pnm/codec/model.rs": "697839f9a5d5956fe8854ed19f926cbdc1eb1caa5fe9c551fde7069da0294582",
+    "crates/core/src/pnm/codec/projection.rs": "44c520ba5cca59e73bc1d0fea7c1a016e670c0dd64a2618119ae3daa7e24f08d",
+    "crates/core/src/pnm/codec/writer.rs": "33e63fd23c56a74d85f0eb2f218b811bc5e995d05a8ff8501cce8858bd018523",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "e09f076b2d89e2dfeeb24d0be740c79b87ae67bc3b2cb86f811d0b8ff6f66ea9",
+    "tools/validation/codec.py": "0224b1611b387fe8f85002ad81109a28c014a1d6f8ea0d12e956601bdd5f4b48",
+    "tools/validation/codec_benchmark.py": "61c30fb740ee4eef251115db009ec7795f39fe48854c2ef532ff00d4b2d05138"
+  },
+  "limitations": [
+    "Native Windows/macOS wheel execution remains CODEC-PACKAGE-02 Deferred",
+    "No PyPI publication, desktop controls or new Pydantic dependency",
+    "No new rendered-PDF verification or full DOCSIS interoperability claim"
+  ],
+  "final_documentation_validation": {
+    "arc_records": 107,
+    "arc_regressions": 31,
+    "documentation_regressions": 5,
+    "local_links": 882,
+    "bash_shellcheck_examples": 26,
+    "skill_discovery_paths": 36,
+    "python_static_files": 31,
+    "failed": 0
+  }
+}

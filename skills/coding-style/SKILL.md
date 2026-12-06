@@ -284,6 +284,14 @@ samples are O(n), cached per capture; byte-returning methods explicitly copy.
 
 ## Mandatory Software Quality Assurance
 
+For lossless PNM reconstruction, reuse the existing Rust parser, semantic types
+and serializers. Keep raw wire fields in a distinct typed contract; analysis
+JSON is not an encoding input. Python delegates through PyO3 and performs no
+second scientific implementation. Pydantic remains optional future boundary
+work, not a requirement for already Rust-validated native models. Explain
+copies, allocation bounds and revalidation costs. The shared codec gate is
+mandatory on applicable saves/pushes; detailed benchmark history stays ignored.
+
 Use the existing `scripts/check-before-push.sh` central gate; its focused Python
 owner is `tools/validation/python_qa.py`. Follow [coverage, setup and exceptions](../../docs/development/python-qa.md).
 Full validation requires pinned Ruff, strict mypy, existing unit tests and supported

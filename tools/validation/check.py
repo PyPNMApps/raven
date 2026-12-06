@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.validation.changes import ChangeSelection, classify, snapshot
+from tools.validation.codec import performance as codec_performance
+from tools.validation.codec import related as codec_related
 from tools.validation.documentation import check as check_documentation
 from tools.validation.execution import (
     CargoStageResult,
@@ -44,6 +46,7 @@ class ValidationReport(ChangeSelection, total=False):
     error: str
     seconds: float
     python_native_scope: str
+    codec_performance_selected: bool
 
 
 def full(root: Path, environment: dict[str, str]) -> None:
@@ -71,6 +74,7 @@ def full(root: Path, environment: dict[str, str]) -> None:
         stage('ShellCheck entry points', ['shellcheck', *SHELL_SCRIPTS])
         stage('Version metadata', [sys.executable, 'tools/release/versions.py'])
     def rust() -> None:
+        stage('Codec golden evidence', [sys.executable, '-m', 'tools.validation.codec_golden'])
         stage('Workspace formatting', [*cargo, 'fmt', '--all', '--', '--check'])
         stage('Workspace Clippy', [*cargo, 'clippy', '--workspace', '--all-targets', '--features', 'viewer/merlin-fec', '--locked', '--', '-D', 'warnings'])
         stage('Workspace Rust tests', [*cargo, 'test', '--workspace', '--features', 'viewer/merlin-fec', '--locked'])
@@ -82,6 +86,8 @@ def full(root: Path, environment: dict[str, str]) -> None:
             json.loads((Path(temporary) / 'rxmer.json').read_text())
         if sys.platform.startswith('linux'):
             run_native(root, environment)
+            if environment.get('RAVEN_CODEC_PERFORMANCE') == '1':
+                codec_performance(root, environment)
         else:
             print('Python native integration: unsupported locally; required on Ubuntu CI.', flush=True)
     parallel(tooling, rust)
@@ -129,6 +135,8 @@ def main() -> int:
     directory = Path(tempfile.mkdtemp(prefix='run-', dir=destination))
     environment = os.environ.copy()
     environment['RAVEN_VALIDATION_LOG_DIR'] = str(directory)
+    selection['codec_performance_selected'] = codec_related(selected)
+    environment['RAVEN_CODEC_PERFORMANCE'] = '1' if selection['codec_performance_selected'] else '0'
     for key, value in (('CARGO_PROFILE_DEV_DEBUG', '0'), ('CARGO_PROFILE_TEST_DEBUG', '0'), ('CARGO_INCREMENTAL', '0')):
         environment.setdefault(key, value)
     assert before is not None

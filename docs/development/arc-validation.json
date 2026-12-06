@@ -24,12 +24,12 @@
   "source_sha256": {
     ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
     ".gitignore": "ca8799dc1e9d41e131207b48ae5a5a670f3207d950a55f6c01590cf10955070b",
-    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
     "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
     "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
     "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
     "scripts/check-before-push.sh": "32c777a9cf96ae4a8ba8d7a6b4567eb42725e73905c7ec5594db79597cb062c4",
-    "skills/pnm-viewer-development/SKILL.md": "13c55e07c9fc03b8f1667ea48779011d04747564b3fc1c70015a4708fb80d2cb",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
     "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
     "tools/ci/test_arc.py": "ab33f1a49c7567e9809fea4cf690c69b66334ade444d8818132b4681181d5b7e",
     "tools/development/arc.py": "fa984bc225ff9b2e34cb66c89dc8a1cf60a6fbcedcc11827c383ccb72cb4380a",
@@ -181,6 +181,63 @@
         "tools/development/arc.py": "2a8d0e5c8262679a7dd0fe71cc0fa61c12b282fb44654ee7b227f230fc4e78dd"
       },
       "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
+    }
+  ],
+  "codec_revalidations": [
+    {
+      "date": "2026-12-06",
+      "reason": "Revalidate affected source/API/Git guidance after the separately authorized codec extension; retain prior acceptance as history.",
+      "prior_source_sha256": {
+        ".github/workflows/ci.yml": "44bbc51601c4776396537d08114b31794b630e0a2afa1d8aa3bb0071ed9818fb",
+        ".gitignore": "ca8799dc1e9d41e131207b48ae5a5a670f3207d950a55f6c01590cf10955070b",
+        "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+        "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+        "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+        "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
+        "scripts/check-before-push.sh": "32c777a9cf96ae4a8ba8d7a6b4567eb42725e73905c7ec5594db79597cb062c4",
+        "skills/pnm-viewer-development/SKILL.md": "13c55e07c9fc03b8f1667ea48779011d04747564b3fc1c70015a4708fb80d2cb",
+        "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
+        "tools/ci/test_arc.py": "ab33f1a49c7567e9809fea4cf690c69b66334ade444d8818132b4681181d5b7e",
+        "tools/development/arc.py": "fa984bc225ff9b2e34cb66c89dc8a1cf60a6fbcedcc11827c383ccb72cb4380a",
+        "tools/git/push-release.py": "2e10b1d5e7e28aa27d2bf3e22bbf524bf42bf092703d49a130588fce8423a4ab",
+        "tools/git/tests/test_release.py": "99e4d5aa98de99da0d81768b4cb02869e7d02cd496eae28acdeda2d4cd4276e3"
+      },
+      "executed": [
+        "Full central release-profile local gate",
+        "Ruff/mypy for 31 enrolled files",
+        "36 canonical/discovery skill validations",
+        "Original ARC and documentation revalidation after evidence updates"
+      ],
+      "results": {
+        "command": "bash scripts/check-before-push.sh --release",
+        "passed": 814,
+        "failed": 0,
+        "suites": {
+          "ci_tooling": 92,
+          "arc_cases_in_ci": 31,
+          "rust": 293,
+          "qml": 204,
+          "release_helpers": 62,
+          "git_helpers": 32,
+          "installer_sdk": 93,
+          "fixture_hygiene": 10,
+          "native_python": 28
+        },
+        "python_static_files": 31,
+        "skill_paths": 36,
+        "scope": "Ubuntu 22.04 native local gate; no hosted, Windows or macOS execution"
+      },
+      "preservation": "Original attestation remains unchanged; current live fingerprints bind the successful revalidation. Protected assets and pre-ARC history retained.",
+      "final_documentation_validation": {
+        "arc_records": 107,
+        "arc_regressions": 31,
+        "documentation_regressions": 5,
+        "local_links": 882,
+        "bash_shellcheck_examples": 26,
+        "skill_discovery_paths": 36,
+        "python_static_files": 31,
+        "failed": 0
+      }
     }
   ]
 }

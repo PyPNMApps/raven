@@ -211,3 +211,39 @@ encoder. See [CMTS wire contract](../../docs/reference/cmts-upstream-rxmer/forma
 [desktop guide](../../docs/ui/measurements/cmts-upstream-rxmer/README.md), and
 [technical ownership](../../docs/development/features/python-pnm-api/design.md).
 Canonical ARC owns acceptance.
+
+## Lossless binary codec and standalone wheels
+
+`CodecDocument` adds exact binary reconstruction to the existing typed decoding
+API. `measurement.to_json()` remains analysis JSON. `CodecDocument.to_json()`
+is the separate versioned lossless contract, retaining original raw codes,
+fixed-point octets, counts, reserved fields and identifier padding.
+
+```python
+from raven_pnm import CodecDocument, PnmFile
+
+capture = PnmFile.from_file('cmts-rxmer.bin')
+codec = capture.to_codec()
+restored = CodecDocument.from_json(codec.to_json())
+assert restored.to_bytes() == capture.original_bytes()
+print(restored.decode().metadata)
+```
+
+All eleven current decoder identities have verified lossless encoders, including
+CMTS PNN105 major 2. No Python encoder or scientific calculation is added.
+PNN1 and legacy PNM105 semantic payloads remain unsupported. Full contracts,
+limits, error behavior and [CLI/wheel installation](../../docs/reference/pnm-codec.md)
+are maintained in the codec guide; [technical ownership](../../docs/development/features/pnm-codec/design.md)
+remains subordinate to original ARC.
+
+The standalone `raven-pnm` native wheel requires CPython 3.10 or later compatible
+with its stable ABI, with local runtime evidence currently limited to 3.10 on
+Ubuntu 22.04. It includes API/stubs and dependency notices, without Qt, the
+RAVEN desktop or captures. No full UI checkout, Rust compiler or maturin is
+needed to install a prebuilt wheel. Windows and both macOS architectures have
+prepared manual build/test jobs; their runtime results and publication remain
+separate. No wheels are published by this task.
+
+The wheel installs `raven-pnm-codec`; `python -m raven_pnm.codec_cli` is equivalent.
+Source developers build with the existing pinned setup and
+`python3 -m tools.validation.python_package --output dist/python` from the checkout.

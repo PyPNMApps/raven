@@ -71,6 +71,14 @@ explicit work, not an automatic completion claim.
 
 ## Coding and QA acceptance
 
+Keep historical acceptance distinct from later extensions: the initial unified
+Python decoder excluded a general encoder; REQ-CODEC-01 separately authorizes
+the subsequent codec. Reopen affected source-bound tasks, preserve earlier
+attestations and append current revalidation rather than rewriting history.
+Core/Python/CLI codec coverage, performance infrastructure and prepared native
+packaging each need their own evidence. A configured workflow is not an executed
+Windows/macOS installation, and a local run is not hosted CI or publication.
+
 Apply the existing [coding-style](../coding-style/SKILL.md) owner to every code
 change, including specialist work. Its Python/Rust rules and mandatory SW-QA are
 not optional acceptance advice. Reuse the central runner and [documented scope](../../docs/development/python-qa.md);

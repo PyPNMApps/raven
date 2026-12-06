@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 //! Optional thin PyO3 boundary; all parsing and numeric semantics live in pnm.
+mod codec;
 mod generic;
 mod projection;
 mod records;
@@ -147,6 +148,7 @@ impl NativeCapture {
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<NativeCapture>()?;
     generic::register(module)?;
+    module.add_class::<codec::NativeCodec>()?;
     module.add("ParseFailure", module.py().get_type::<ParseFailure>())?;
     Ok(())
 }

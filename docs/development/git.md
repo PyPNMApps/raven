@@ -119,3 +119,21 @@ tools/git/git-push.sh --help
 ```
 
 For MAJOR.MINOR.PATCH bumps and release tags, see [release workflow](../release/versioning.md).
+
+## Mandatory codec correctness
+
+Save stages all non-ignored changes as before, then validates original ARC and
+applicable independent goldens, Rust codec/CLI tests and a freshly built installed
+Python codec suite. The exact HEAD/index/working-source fingerprint is checked
+after tests and immediately before commit. Failure, missing tools or changed
+inputs block the commit; no old success receipt can authorize it. Save runs no
+performance or sustained-memory workload.
+
+Proven documentation and unrelated desktop/packaging changes preserve existing
+routing. Shared/core/binding/golden/Git/configuration or unknown inputs select
+codec checks conservatively. Full codec-related pushes retain every central
+check and add bounded optimized sequential Rust/Python performance smoke.
+See the [codec design](features/pnm-codec/design.md#git-selection-and-source-identity)
+for selection, failure tests and freshness. Detailed measurements, host identity,
+accepted baselines and histories remain in ignored `local/benchmarks/pnm-codec/`;
+a missing compatible accepted baseline is explicitly **unestablished**.

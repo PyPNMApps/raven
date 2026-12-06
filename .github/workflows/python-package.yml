@@ -1,0 +1,46 @@
+name: Standalone Python wheels
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheel:
+    name: Python API · ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, windows-2022, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+      - name: Prepare pinned Python build tools
+        run: python tools/validation/python_qa.py --setup
+      - name: Build standalone release wheel without Qt
+        run: python -m tools.validation.python_package --output dist/python
+      - name: Build the shared Rust parity driver
+        run: cargo build --release --locked -p pnm --example pnm_codec
+      - name: Test a fresh installation with no desktop dependencies
+        shell: python
+        run: |
+          import os
+          import pathlib
+          import subprocess
+          import sys
+          root = pathlib.Path.cwd()
+          subprocess.run([sys.executable, '-m', 'venv', 'local/wheel-smoke'], check=True)
+          binary = root / 'local/wheel-smoke' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+          wheel = next((root / 'dist/python').glob('*.whl'))
+          subprocess.run([str(binary), '-m', 'pip', 'install', '--no-index', '--no-deps', str(wheel)], check=True)
+          subprocess.run([str(binary), '-I', '-m', 'unittest', 'discover', '-s', 'bindings/python/tests', '-p', 'test_codec.py', '-v'], check=True)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: raven-pnm-${{ matrix.runner }}
+          path: dist/python/*.whl
+          retention-days: 3
+          if-no-files-found: error

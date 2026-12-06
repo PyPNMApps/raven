@@ -102,4 +102,13 @@ git -C "${PROJECT_DIR}" diff --cached --stat
 echo
 echo "Commit message: ${COMMIT_MSG}"
 
+# Bind fast codec correctness to the exact staged/working source before committing.
+mkdir -p "${PROJECT_DIR}/local/validation"
+CODEC_RECEIPT="$(mktemp "${PROJECT_DIR}/local/validation/codec-save-receipt-XXXXXX.json")"
+(
+  cd "${PROJECT_DIR}"
+  python3 -m tools.validation.codec --save --receipt "${CODEC_RECEIPT}"
+  python3 -m tools.validation.codec --verify --receipt "${CODEC_RECEIPT}"
+)
+
 git -C "${PROJECT_DIR}" commit -m "${COMMIT_MSG}"

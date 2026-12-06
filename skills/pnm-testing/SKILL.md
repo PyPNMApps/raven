@@ -64,6 +64,31 @@ Report actual checks and evidence limits. A passing decoder test does not prove
 DOCSIS compliance, DSP accuracy outside tested cases, or desktop functionality.
 Follow the coding-style skill for banners and descriptive identifiers.
 
+## Lossless binary codecs
+
+Reuse the existing Rust parsers as the validation/scientific owner. Use a typed
+wire reconstruction document, separate from analysis JSON; do not encode by
+returning a saved original buffer or reverse-converting rounded measurements.
+Preserve raw sentinels, reserved fields, padded identifiers and protocol codes.
+An encoder needs pinned layout evidence and independently checked immutable
+goldens. Never regenerate expectations from the encoder under test.
+
+After one fixture load, compare B0 → D1 → T1 → D1R → B1 → D2 → T2 → B2 in memory:
+exact binary equality, typed equivalence and stable lossless text plus unchanged
+canonical analysis. Cover all implemented identities, including CMTS PNN105
+major 2, without a UI dependency. Keep legacy PNM105 and symbol payloads explicitly
+unsupported. Add constructed edits, resource, width/count, version and failure
+cases; self-consistency alone is not specification/interoperability evidence.
+
+Save and push reuse the same suites through the existing validator. Save is
+correctness-only; relevant pushes add bounded optimized sequential Rust/Python
+performance smoke. Retain detailed history only in ignored local storage.
+Compare compatible distributions, confirm gross regressions and label missing
+baselines unestablished. RSS growth alone is not a leak. Standalone wheel audit
+and fresh installation must prove no desktop dependency; prepared OS workflows
+do not establish native runtime acceptance. See the
+[codec design](../../docs/development/features/pnm-codec/design.md).
+
 ## Native Python acceptance
 
 Follow [coding-style](../coding-style/SKILL.md) and the

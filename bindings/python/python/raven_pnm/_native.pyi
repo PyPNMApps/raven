@@ -101,3 +101,21 @@ class NativeMeasurement:
 def catalog_json() -> str:
     """Describe the authoritative Rust registry and binding application budgets."""
     ...
+
+
+class NativeCodec:
+    """Immutable Rust lossless reconstruction model; all binary work stays native."""
+    @staticmethod
+    def from_bytes(data: bytes, max_input_bytes: int, max_samples: int, max_json_bytes: int) -> NativeCodec:
+        """Decode exact wire fields under explicit budgets."""
+        ...
+    @staticmethod
+    def from_json(text: str, max_input_bytes: int, max_samples: int, max_json_bytes: int) -> NativeCodec:
+        """Reconstruct and validate strict versioned codec JSON."""
+        ...
+    def to_json(self) -> str:
+        """Return bounded native codec JSON, preserving encoded integer values."""
+        ...
+    def to_bytes(self) -> bytes:
+        """Encode a complete independent binary with structured native diagnostics."""
+        ...

@@ -4161,11 +4161,11 @@
     "read_only_help_probes": 7
   },
   "source_sha256": {
-    "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
     "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
     "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
     "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
-    "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
     "docs/development/channel-estimation-collections.md": "cde0ad6940632bd8f6f9c8a0cd7c2ccb2c0488d8e93cb6ad817540589407a7e7",
     "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
     "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
@@ -4173,11 +4173,11 @@
     "docs/development/qt-measurements.md": "1326d9310fe36e89393680d9a58ca6fa05e8f18a35bf3c8763eae6b29394b88c",
     "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
     "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
-    "docs/development/validation-performance-validation.json": "415b2d5af6318215eb4bb65701138eeeb418261c21fd3483f806f11b68186af8",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
     "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
     "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
     "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
-    "docs/reference/README.md": "9109d356c71da94d3230fea3c3d7a199342ee1acf4aa67f063a3b0e8e220949f",
+    "docs/reference/README.md": "04d7a1cf75d95d3165d20318d1627d93854849c65526aa462b36a79f2dc39d12",
     "docs/reference/formats.md": "e38d34f9408108a2219b9d3716e17b91710ce2e31df66776a1d10398fd82c1d1",
     "docs/reference/spectrum-collections.md": "6c4ad3a198deb8155e8ddfc7828cd136ccd37956d4bd0f1c7c2b8b4a6af295a9",
     "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
@@ -4185,7 +4185,7 @@
     "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
     "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
     "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
-    "skills/pnm-viewer-development/SKILL.md": "13c55e07c9fc03b8f1667ea48779011d04747564b3fc1c70015a4708fb80d2cb",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
     "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
   },
   "limitations": [
@@ -4216,7 +4216,7 @@
         "range-tabs-and-ownership",
         "spectrum-range-integration-in-dbmv",
         "validation",
-        "voltage-mean-square-voltage-and-75-\u03c9"
+        "voltage-mean-square-voltage-and-75-ω"
       ],
       "preservation": "Exact original body; old path retains section-link compatibility page"
     },
@@ -4346,6 +4346,76 @@
         "skills/pnm-viewer-development/SKILL.md": "f59e3bae2f9436c6a6c7de81e32befcf92450e6a142f6f12b1582fa6262baa9d"
       },
       "limits": "Ubuntu 22.04 / CPython 3.10 local evidence. No hosted/native-other-platform acceptance, external interoperability, actual release, GUI redesign or PDE mutation."
+    }
+  ],
+  "codec_revalidations": [
+    {
+      "date": "2026-12-06",
+      "reason": "Revalidate affected source/API/Git guidance after the separately authorized codec extension; retain prior acceptance as history.",
+      "prior_source_sha256": {
+        "AGENTS.md": "19e60c337b600be952b46138732f42a92eec85da72d05394990162b5035737cc",
+        "README.md": "ea0e73d63c954cdbc08cf64746712ee07209e22012846e3a24a7537c29e6f908",
+        "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+        "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+        "docs/development/arc-validation.json": "e290eb3ce8b0f62fb2d7646e3253096606ab773c99b241d4939cb85e547d188b",
+        "docs/development/channel-estimation-collections.md": "cde0ad6940632bd8f6f9c8a0cd7c2ccb2c0488d8e93cb6ad817540589407a7e7",
+        "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+        "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
+        "docs/development/documentation.md": "51309482223c3c57e9ecbdddd866b6a0b03f4c16bd8b87b3a807c57cc30d25c3",
+        "docs/development/qt-measurements.md": "1326d9310fe36e89393680d9a58ca6fa05e8f18a35bf3c8763eae6b29394b88c",
+        "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
+        "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
+        "docs/development/validation-performance-validation.json": "415b2d5af6318215eb4bb65701138eeeb418261c21fd3483f806f11b68186af8",
+        "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
+        "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
+        "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
+        "docs/reference/README.md": "9109d356c71da94d3230fea3c3d7a199342ee1acf4aa67f063a3b0e8e220949f",
+        "docs/reference/formats.md": "e38d34f9408108a2219b9d3716e17b91710ce2e31df66776a1d10398fd82c1d1",
+        "docs/reference/spectrum-collections.md": "6c4ad3a198deb8155e8ddfc7828cd136ccd37956d4bd0f1c7c2b8b4a6af295a9",
+        "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+        "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
+        "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
+        "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+        "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
+        "skills/pnm-viewer-development/SKILL.md": "13c55e07c9fc03b8f1667ea48779011d04747564b3fc1c70015a4708fb80d2cb",
+        "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
+      },
+      "executed": [
+        "Full central release-profile local gate",
+        "Ruff/mypy for 31 enrolled files",
+        "36 canonical/discovery skill validations",
+        "Original ARC and documentation revalidation after evidence updates"
+      ],
+      "results": {
+        "command": "bash scripts/check-before-push.sh --release",
+        "passed": 814,
+        "failed": 0,
+        "suites": {
+          "ci_tooling": 92,
+          "arc_cases_in_ci": 31,
+          "rust": 293,
+          "qml": 204,
+          "release_helpers": 62,
+          "git_helpers": 32,
+          "installer_sdk": 93,
+          "fixture_hygiene": 10,
+          "native_python": 28
+        },
+        "python_static_files": 31,
+        "skill_paths": 36,
+        "scope": "Ubuntu 22.04 native local gate; no hosted, Windows or macOS execution"
+      },
+      "preservation": "Original attestation remains unchanged; current live fingerprints bind the successful revalidation. Protected assets and pre-ARC history retained.",
+      "final_documentation_validation": {
+        "arc_records": 107,
+        "arc_regressions": 31,
+        "documentation_regressions": 5,
+        "local_links": 882,
+        "bash_shellcheck_examples": 26,
+        "skill_discovery_paths": 36,
+        "python_static_files": 31,
+        "failed": 0
+      }
     }
   ]
 }

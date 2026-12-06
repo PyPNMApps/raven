@@ -1,0 +1,104 @@
+{
+  "task": "CODEC-PACKAGE-01",
+  "date": "2026-12-06",
+  "scope": "Local implementation acceptance; final helper commit identity is verified in Git handoff, not embedded self-referentially.",
+  "baseline": {
+    "raven_commit": "18e35f115082531d23a975746da4ac0fe3a6effa",
+    "raven_clean": true,
+    "pde_reviewed_commit": "6309e550d5e97fdd54d79ef7d59367d26ac1a078",
+    "pde_preexisting_worktree_changes": true,
+    "later_observed_pde_commit": "75875e2e110312d235b52fb519f7fc6cc3583f62",
+    "pde_access": "Local read-only guidance; independent working changes preserved; no remote access or document copying"
+  },
+  "tests": {
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "executed": [
+    "Standalone archive/workflow policy: 4 passed (CI subset)",
+    "Fresh optimized abi3 wheel built and audited with pinned maturin and --locked",
+    "Fresh Python-only venv: isolated installed imports and all 28 API tests passed; console entry point exercised"
+  ],
+  "full_gate": {
+    "command": "bash scripts/check-before-push.sh --release",
+    "passed": 814,
+    "failed": 0,
+    "suites": {
+      "ci_tooling": 92,
+      "arc_cases_in_ci": 31,
+      "rust": 293,
+      "qml": 204,
+      "release_helpers": 62,
+      "git_helpers": 32,
+      "installer_sdk": 93,
+      "fixture_hygiene": 10,
+      "native_python": 28
+    },
+    "python_static_files": 31,
+    "skill_paths": 36,
+    "scope": "Ubuntu 22.04 native local gate; no hosted, Windows or macOS execution"
+  },
+  "details": {
+    "artifact": {
+      "file": "raven_pnm-0.7.1-cp310-abi3-manylinux_2_35_x86_64.whl",
+      "bytes": 791798,
+      "sha256": "423d44592eca6899c1e7291578f85d5c2653987bc53ad2daa2868eec866e7d8d",
+      "python": "3.10.12",
+      "installed_path_within_venv": true,
+      "installed_api_tests": 28,
+      "desktop_dependencies": []
+    },
+    "platform": "Executed Ubuntu 22.04 x64 / CPython 3.10.12 only",
+    "prepared_unexecuted": [
+      "Windows x64",
+      "macOS arm64",
+      "macOS x64"
+    ],
+    "publication": "No workflow dispatch, push, upload to a registry, tag or release"
+  },
+  "preservation": {
+    "protected_assets_unchanged": 143,
+    "canonical_history_sha256": {
+      "development/architecture.md": "fa6566a665f05439277b1a4851ab0803304f1f540039243cb86a0d9e66f9a3fc",
+      "development/requirements.md": "41403bbe7a67d07ac93474a99bc8b4672da392f71085a8396fd82f9453dc2408",
+      "development/checklist.md": "77d3ec0ca22e91ad4596378a584caad9bc07c48f1c78a9fcf1d8228b4e0855db"
+    },
+    "scientific_owners": "Existing Rust parser/analysis and MERLIN remain authoritative; no Qt runtime behavior changes"
+  },
+  "source_sha256": {
+    ".github/workflows/python-package.yml": "23071b7f85f6ade18e848c20e8f121d95d1506d8b6dca636a4872745a6e3caa1",
+    "bindings/python/Cargo.lock": "d3a79ff19ddfb9c48ca931712061c803ddc5a412a99af66f926cb7e1223ba097",
+    "bindings/python/Cargo.toml": "a1fe28ca0a807b83dd14a605b2d54752c8e235f50d50ad46aa54fef6ff1d58dc",
+    "bindings/python/LICENSE": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "bindings/python/README.md": "4a83d82267b56181b253028b957fb92da03d511e9cf445a1418ce25095e14b99",
+    "bindings/python/pyproject.toml": "a1eb9873b62fc8bee122e1aec5ba962fdff59f8f4edd3112c51aad89d3b6c0b4",
+    "bindings/python/python/raven_pnm/NOTICE": "562d89bede02098c3ffdbfde2eca854699737e293f89a2a9f9e482d139ebd9b0",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e",
+    "bindings/python/python/raven_pnm/__init__.py": "3b2c054bbbed2df11381e1f13feb959af99c5da68ccb5c51c9a6f531f6646c10",
+    "bindings/python/python/raven_pnm/_native.pyi": "9b0cac7db606d681f64a26814039ff1c989b70187a2c7f603535993301ab2dfa",
+    "bindings/python/python/raven_pnm/license-provenance.json": "960f2dcb8b1effdf3753f04f26ce6c81b29128cf320c1838dffe20bb8f8a68c5",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/tests/test_codec.py": "1d01c882245167ee1a4bc1ae0e120a3a237601c177e749afb031319bb27c03d1",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_python_package.py": "66544955f1ed85e9a640d72137139e766f7769780279a22825149da211662aa6",
+    "tools/validation/python_package.py": "57a166948ca2c6add6a3bdca686a0c6c8cb05c697d82757d9fcc622b6b7f15fe"
+  },
+  "limitations": [
+    "Native Windows/macOS wheel execution remains CODEC-PACKAGE-02 Deferred",
+    "No PyPI publication, desktop controls or new Pydantic dependency",
+    "No new rendered-PDF verification or full DOCSIS interoperability claim"
+  ],
+  "final_documentation_validation": {
+    "arc_records": 107,
+    "arc_regressions": 31,
+    "documentation_regressions": 5,
+    "local_links": 882,
+    "bash_shellcheck_examples": 26,
+    "skill_discovery_paths": 36,
+    "python_static_files": 31,
+    "failed": 0
+  }
+}

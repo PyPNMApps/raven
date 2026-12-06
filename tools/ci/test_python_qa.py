@@ -17,7 +17,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.validation import check as gate
-from tools.validation import python_qa
+from tools.validation import python_package, python_qa
 from tools.validation.changes import classify
 from tools.validation.execution import CargoStageResult, run_stage
 
@@ -159,13 +159,17 @@ class PythonQaTests(unittest.TestCase):
                 Path(command[-1], 'fresh.whl').write_bytes(b'fixture wheel')
             return {'stage': label, 'seconds': 0.0, 'rebuilt_units': 0, 'fresh_units': 0, 'exit_code': 0}
         with patch.object(python_qa, 'check_tools'), patch.object(sys, 'platform', 'linux'), \
-                patch.object(python_qa, 'run_stage', side_effect=record):
+                patch.object(python_qa, 'run_stage', side_effect=record), \
+                patch.object(python_package, 'run_stage', side_effect=record), \
+                patch.object(python_package, 'audit_wheel'), \
+                patch('tools.validation.codec.record_build'), \
+                patch('tools.validation.codec.source_identity', return_value='fixed'):
             python_qa.run_native(self.root, {
                 'PYTHONPATH': 'untrusted-import-root', 'CARGO_PROFILE_DEV_DEBUG': '1',
                 'CARGO_TARGET_DIR': 'custom-output', 'RAVEN_FIXTURE_DIR': 'private-fixtures',
             })
         self.assertEqual([item[0] for item in commands], ['Python native formatting', 'Python native Clippy',
-                         'Python native wheel', 'Python install wheel', 'Python installed imports', 'Python native parity tests'])
+                         'Rust codec parity driver', 'Python native wheel', 'Python install wheel', 'Python installed imports', 'Python native parity tests'])
         by_label = {label: (command, environment) for label, command, environment in commands}
         wheel_command, build_environment = by_label['Python native wheel']
         self.assertEqual(build_environment['CARGO_PROFILE_DEV_DEBUG'], '1')
@@ -186,7 +190,8 @@ class PythonQaTests(unittest.TestCase):
         """A failed native command stops before installation/import/parity claims."""
         (self.root / 'local').mkdir()
         with patch.object(python_qa, 'check_tools'), patch.object(sys, 'platform', 'linux'), \
-                patch.object(python_qa, 'run_stage', side_effect=subprocess.CalledProcessError(7, ['maturin'])) as stage:
+                patch.object(python_qa, 'run_stage', side_effect=subprocess.CalledProcessError(7, ['maturin'])) as stage, \
+                patch('tools.validation.codec.source_identity', return_value='fixed'):
             with self.assertRaises(subprocess.CalledProcessError):
                 python_qa.run_native(self.root, {})
         self.assertEqual(stage.call_count, 1)

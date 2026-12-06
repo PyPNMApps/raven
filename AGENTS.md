@@ -71,6 +71,14 @@ the incoming Git baseline. See docs/development/arc.md for record/evidence rules
 
 - Use `tools/git/git-save.sh --commit-msg "..."` for local commits and
   `tools/git/git-push.sh` for pushes. Inspect the helpers before constructing commands.
+- Save must pass the original ARC and applicable shared codec golden/native
+  correctness suites against the exact staged/working source. Verify that
+  fingerprint again before commit. Missing tools, failures or stale evidence
+  block saving; save runs no benchmark or sustained-memory workload.
+- Codec-related full pushes also run bounded optimized performance smoke tests
+  through the existing central runner. Keep detailed measurements, host identity,
+  baselines and histories under ignored local/benchmarks/pnm-codec/. Unknown
+  changes select validation conservatively; never add a correctness bypass.
 - Supply copy/paste commands unless the user explicitly asks to execute a commit
   or push. Begin command blocks with `cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&`.
 - Before writing a commit message, inspect `git status --short`, `git diff --stat`,
@@ -164,6 +172,14 @@ reporting requirements.
 
 Apply `skills/pnm-testing/SKILL.md` for Rust parser and numeric work. Keep one
 integration-test file per concrete parser and independent math/Q-format tests.
+
+Lossless PNM encoding belongs in the existing Rust core; Python and CLI adapters
+delegate to it. Preserve analysis JSON separately from the versioned lossless
+wire representation, immutable golden provenance, exact binary cycles and raw
+missing/reserved states. Include CMTS RxMER file-layer tests without requiring
+a desktop view. Standalone Python wheels must not depend on Qt or the desktop;
+native OS acceptance requires actual installed-wheel evidence. See
+docs/reference/pnm-codec.md and its linked feature design.
 
 ## Documentation layout
 

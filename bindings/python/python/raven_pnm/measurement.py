@@ -12,6 +12,9 @@ from ._json import JsonObject, JsonValue, array_value
 from ._native import NativeMeasurement, NativePnmFile
 from .common import MAX_PAGE_RECORDS, DecodeLimits, MeasurementKind, PnmHeader, _header
 
+if TYPE_CHECKING:
+    from .codec import CodecDocument
+
 RecordT = TypeVar('RecordT', covariant=True)
 MeasurementT = TypeVar('MeasurementT', bound='Measurement')
 
@@ -136,6 +139,16 @@ class Measurement:
         does not cache an additional full JSON representation.
         """
         return self._native.to_json()
+
+    def to_codec(self, *, limits: DecodeLimits | None = None) -> 'CodecDocument':
+        """Copy exact native wire fields into an owned, validated reconstruction model.
+
+        This explicit O(n) conversion is distinct from original-byte retention.
+        The new codec operation uses its explicit limits or default DecodeLimits.
+        Unsupported input retains the existing structured Rust diagnostics.
+        """
+        from .codec import CodecDocument
+        return CodecDocument.from_bytes(self.original_bytes(), limits=limits)
 
     def original_bytes(self) -> bytes:
         """Return an explicit independent copy of the complete original capture."""

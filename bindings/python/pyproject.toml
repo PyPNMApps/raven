@@ -6,8 +6,11 @@ build-backend = "maturin"
 name = "raven-pnm"
 dynamic = ["version"]
 requires-python = ">=3.10"
-description = "Optional native Rust PNM decoding for Python"
+description = "Standalone Rust PNM decoding and lossless binary codec for Python"
 license = {file = "LICENSE"}
+
+[project.scripts]
+raven-pnm-codec = "raven_pnm.codec_cli:main"
 
 [tool.maturin]
 python-source = "python"

@@ -2,7 +2,7 @@
  * Copyright 2026 PNM Viewer contributors
  * SPDX-License-Identifier: Apache-2.0
  */
-//! Publish complete JSON without replacing an existing destination.
+//! Publish complete text or binary output without replacing an existing destination.
 use std::{
     fs::{self, OpenOptions},
     io::{self, Write},
@@ -31,6 +31,20 @@ impl Drop for TemporaryFile {
 /// A hard link publishes the complete sibling file atomically without a replace
 /// race. Filesystems without hard-link support fail safely, without a fallback.
 pub fn save(destination: &Path, json: &[u8]) -> io::Result<()> {
+    publish(destination, json, true)
+}
+/// Publishes exact binary bytes without the text API's trailing newline.
+/// # Arguments
+/// * `destination` - New user-selected output path; existing entries are preserved.
+/// * `bytes` - Complete independently encoded binary, unchanged during publication.
+/// # Returns
+/// Success after atomic no-overwrite publication.
+/// # Errors
+/// Propagates the same I/O/cleanup errors as text publication.
+pub fn save_binary(destination: &Path, bytes: &[u8]) -> io::Result<()> {
+    publish(destination, bytes, false)
+}
+fn publish(destination: &Path, bytes: &[u8], append_newline: bool) -> io::Result<()> {
     if fs::symlink_metadata(destination).is_ok() {
         return Err(io::Error::new(
             io::ErrorKind::AlreadyExists,
@@ -50,8 +64,10 @@ pub fn save(destination: &Path, json: &[u8]) -> io::Result<()> {
             Err(error) => return Err(error),
         };
         let cleanup = TemporaryFile(path);
-        temporary.write_all(json)?;
-        temporary.write_all(b"\n")?;
+        temporary.write_all(bytes)?;
+        if append_newline {
+            temporary.write_all(b"\n")?;
+        }
         temporary.sync_all()?;
         drop(temporary);
         fs::hard_link(&cleanup.0, destination)?;
