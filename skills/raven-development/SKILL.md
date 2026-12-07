@@ -27,6 +27,9 @@ Deferred records must explain what remains and cannot be accepted as Complete.
 For documentation changes, follow the [audience and ownership guide](../../docs/development/documentation.md).
 It distinguishes current implementation guides from dated reviews and protected
 evidence without replacing the original ARC.
+When authoring, revising, reviewing or publishing equations, apply its
+[mathematical documentation review](../../docs/development/documentation.md#review-mathematical-notation).
+Record the numerical owner and the actual publishing renderer used for inspection.
 
 The lead owns canonical edits and acceptance. Specialists/subagents report the
 applicable architecture sections, requirement/task IDs, implementation paths,

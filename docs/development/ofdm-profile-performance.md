@@ -76,12 +76,13 @@ acquisition/drain and is not the observation duration.
 ## Overlay and counters
 
 RxMER is plotted in dB against the selected profile's existing Rust-computed
-Shannon reference, also in dB. The latter is a theoretical reference rather than
-an empirical decoding threshold:
+Shannon reference, also in dB. Here $b$ is the positive number of data bits per
+QAM symbol. The Rust calculation gives the ideal AWGN bound for that loading.
+A zero bit count has no finite reference. [Rust calculation](../../crates/core/src/common/signal_processing/shannon.rs)
 
-\[
+$$
 \mathrm{MER}_{\mathrm{Shannon},b}=10\log_{10}(2^b-1).
-\]
+$$
 
 The modulation trace uses steps; non-data assignments remain gaps. The protected 6 MHz PLC neighborhood comes from MERLIN's validated physical
 layout and is shaded behind both traces; its geometry is not recalculated in Qt.

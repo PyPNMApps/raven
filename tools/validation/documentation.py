@@ -57,6 +57,8 @@ def check(root: Path, changed: Sequence[str]) -> dict[str, int]:
             if fence is not None:
                 example.append(line)
             else:
+                if not line.expandtabs(4).startswith('    ') and stripped.rstrip() in (r'\[', r'\]'):
+                    raise ValueError(f'{name}: use $$ or a math fence for GitHub display math')
                 prose.append(line)
         if fence is not None:
             raise ValueError(f'Unclosed code fence: {name}')

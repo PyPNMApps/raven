@@ -35,12 +35,16 @@ flowchart LR
 
 ## Complex mean before group delay
 
-For the finite, available snapshots at carrier $k$:
+At carrier $k$, let $V_k$ contain the snapshot indices $m$ with finite,
+available I/Q pairs. Each pair contributes one linear complex coefficient,
+with real component $I_{m,k}$ and imaginary component $Q_{m,k}$. Here $j$ is
+the imaginary unit. For a nonempty set of size $N_k$, the complex mean and
+its magnitude in dB are
 
-$$
+```math
 \overline{H}_k=\frac{1}{N_k}\sum_{m\in V_k}(I_{m,k}+jQ_{m,k}),\qquad
 A_k=20\log_{10}|\overline{H}_k|.
-$$
+```
 
 The implementation uses an online mean of I and Q. It preserves per-carrier
 counts $N_k$. The minimum/maximum magnitude envelope is calculated from the
@@ -48,12 +52,14 @@ individual valid snapshot magnitudes, while **Avg I/Q** is the magnitude of the
 complex mean. It is not an arithmetic mean of dB values and can fall below the
 minimum snapshot magnitude when phases cancel.
 
-Group delay uses the unwrapped phase of that mean:
+Across each contiguous run of valid carriers, unwrap the phase of the mean
+in radians. Group delay is the negative phase slope with respect to frequency
+in Hz, divided by two pi. [Rust calculation](../../crates/core/src/pnm/analysis/downstream/channel_estimation/mod.rs)
 
-$$
-\phi_k=\operatorname{unwrap}(\arg\overline{H}_k),\qquad
+```math
+\phi_k=\mathrm{unwrap}(\arg\overline{H}_k),\qquad
 \tau_k=-\frac{1}{2\pi}\frac{d\phi_k}{df}.
-$$
+```
 
 For a uniform grid of spacing $\Delta f$, interior derivatives use
 $(\phi_{k+1}-\phi_{k-1})/(2\Delta f)$. The first/last carriers use forward/backward

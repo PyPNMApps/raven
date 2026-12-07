@@ -7,18 +7,19 @@ in **dBmV**, displayed to one decimal place. The viewer does not convert to dBm.
 
 ## Voltage, mean-square voltage and 75 Ω
 
-A bin level is defined by RMS voltage:
+For source bin $i$, $V_i$ is its positive RMS voltage and $L_i$ its level in dBmV.
+The reference voltage is 1 mV.
 
-\[
-L_i = 20\log_{10}(V_i / 1\text{ mV}),\qquad
-V_i = 10^{L_i/20}\text{ mV}.
-\]
+```math
+L_i = 20\log_{10}\!\left(\frac{V_i}{1\,\mathrm{mV}}\right),\qquad
+V_i = 10^{L_i/20}\,(1\,\mathrm{mV}).
+```
 
-Power at a fixed resistance is proportional to squared RMS voltage:
+With $V_i$ in volts and resistance $R$ in ohms, $P_i$ is power in watts.
 
-\[
-P_i=V_i^2/R,\qquad (V_i/1\text{ mV})^2=10^{L_i/10}.
-\]
+```math
+P_i=\frac{V_i^2}{R},\qquad \left(\frac{V_i}{1\,\mathrm{mV}}\right)^2=10^{L_i/10}.
+```
 
 Consequently, integration adds **mean-square voltage**, not coherent amplitudes.
 Use a factor of 10 with the logarithm of that sum. Equivalently, take its square
@@ -31,31 +32,33 @@ Reference: [Analog Devices: CATV dBm, dBmV and dBµV conversions](https://www.an
 
 ## ENBW-corrected integration
 
-Let Δf be the original source-bin spacing and B_ENBW the acquisition filter's
-equivalent noise bandwidth, both in Hz. The existing spectrum helper derives:
+Let $S$ be segment span in Hz, $n$ the number of bins per segment, and $e$ the
+encoded ENBW in hundredths of a bin. The original bin spacing and equivalent
+noise bandwidth are both in Hz. Integration requires positive, finite values.
 
-\[
-\Delta f=\frac{\text{segment span}}{\text{bins per segment}},\qquad
-B_{\mathrm{ENBW}}=\Delta f\frac{\text{encoded ENBW}}{100}.
-\]
+```math
+\Delta f=\frac{S}{n},\qquad
+B_{\mathrm{ENBW}}=\Delta f\,\frac{e}{100}.
+```
 
-Treat each bin as a constant mean-square spectral-density cell centered at f_i.
-For the requested band [f_start, f_stop], the contributing width is:
+Treat each bin as a constant mean-square spectral-density cell centered at $f_i$.
+For the requested band from $f_{\mathrm{start}}$ to $f_{\mathrm{stop}}$, the contributing width $w_i$ is in Hz.
 
-\[
+```math
 w_i=\max\left(0,
 \min(f_{\mathrm{stop}},f_i+\Delta f/2)
 -\max(f_{\mathrm{start}},f_i-\Delta f/2)\right).
-\]
+```
 
-The integrated result is:
+Sum over original bins with positive overlap, using their linear mean-square
+ratios without averaging by the number of bins.
 
-\[
+```math
 L_{\mathrm{band,dBmV}}=
-10\log_{10}\left(\sum_i10^{L_i/10}\frac{w_i}{B_{\mathrm{ENBW}}}\right).
-\]
+10\log_{10}\left(\sum_{i:\,w_i>0}10^{L_i/10}\frac{w_i}{B_{\mathrm{ENBW}}}\right).
+```
 
-For complete bins, w_i = Δf. The overlap handles fractional boundary bins without
+For complete bins, $w_i=\Delta f$. The overlap handles fractional boundary bins without
 snapping the integration band to bin centers. This is a bin-cell integration
 approximation, not recovery of spectral detail finer than the acquisition ENBW.
 It assumes the supplied levels represent calibrated mean-square bin measurements;

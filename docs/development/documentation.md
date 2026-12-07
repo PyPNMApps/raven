@@ -64,3 +64,50 @@ an evidence fingerprint only after its relevant checks pass; preserve the
 previous attestation and scope. Use the documented Git helper for an authorized
 local commit and verify its actual SHA/message. A commit request is separate
 from push, tag, merge or publication authorization.
+
+## Review mathematical notation
+
+Identify where readers will see an equation before choosing its notation.
+RAVEN publishes repository Markdown on GitHub, which uses MathJax. Use
+`$...$` for inline math. For display math, use `$$` delimiters on separate
+lines with blank lines around the block, or a fenced `math` block. A fenced
+`latex` example shows source to copy. If Markdown consumes a TeX backslash
+before punctuation, use a fenced `math` block and inspect the result again.
+Other targets, including Sphinx, MkDocs, notebooks and embedded Markdown views,
+have their own configuration. When republishing, check the new target's
+documentation and enabled extensions, then repeat the visual review there.
+[GitHub math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)
+
+Identify the implementation or specification that owns the calculation. Define
+the symbols, constants, units, index bounds, accepted inputs and missing-value
+handling where the reader encounters the expression. For an aggregate, state
+which samples contribute, the weighting or normalization, and whether the
+operation uses linear or logarithmic values.
+
+For example, take an unweighted arithmetic mean of valid samples in linear units.
+Number the included samples consecutively after excluding missing values.
+
+$$
+\bar{x} = \frac{1}{N}\sum_{i=1}^{N} x_i
+$$
+
+Here $x_i$ is the value of included sample $i$, and $N$ is the number of
+included samples. The result has the input unit. With zero valid samples the
+mean is undefined. Match these choices to the calculation being documented.
+
+Open the complete edited document in the target's preview and inspect the
+typeset output beside its surrounding prose. Check fractions, operator grouping,
+sum limits, indices, exponents, missing glyphs, literal TeX and clipping at the
+intended reading width. If a command fails, identify the expression and renderer
+context, substitute equivalent notation and render it again. Preserve precedence,
+units and population. A failure in one context does not justify banning a command
+such as `\operatorname` elsewhere.
+
+Use the following fields in the review or ARC evidence:
+
+| Record | What to capture |
+| --- | --- |
+| Target and method | Platform, renderer and available version, document revision and sections, and how the full Markdown and typeset output were inspected. |
+| Numerical check | Owning source or specification, example inputs and expected result, and any notation or mathematical correction. |
+| Visual result | Which expressions and widths passed, or the exact error, literal source or layout defect observed. |
+| Outstanding checks | Mark target inspection **Blocked** or **Pending** when unavailable. Identify any other renderer or syntax check separately. |

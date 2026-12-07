@@ -9,11 +9,13 @@ import os
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.development import arc
+from tools.validation.documentation import check
 
 TEMPLATES = {
     'docs/release/release-notes.md', 'docs/release/partial-notes.md',
@@ -66,6 +68,20 @@ def links(source):
 
 class DocumentationTests(unittest.TestCase):
     """Verify actual paths/anchors and navigation instead of matching prose."""
+
+    def test_github_display_delimiters_and_literal_examples(self) -> None:
+        """Catch TeX-only display delimiters in prose while preserving literal examples."""
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            page = root / 'guide.md'
+            page.write_text('Inline $x_i$.\n\n$$\nx_i\n$$\n\n```math\nx_i\n```\n\n'
+                            '```latex\n\\[\nx_i\n\\]\n```\n\n    \\[\n    \\]\n', encoding='utf-8')
+            check(root, [page.name])
+            for delimiter in (r'\[', r'\]', r'  \[', r'   \]'):
+                with self.subTest(delimiter=delimiter):
+                    page.write_text(delimiter + '\n', encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'GitHub display math'):
+                        check(root, [page.name])
 
     def test_all_local_links_and_html_images_resolve(self):
         """Check the whole docs tree and changed entry/skill pages, offline."""
