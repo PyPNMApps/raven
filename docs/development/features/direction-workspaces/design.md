@@ -201,3 +201,15 @@ does not close those original tasks or authorize v1.0. P7 follows this review.
 The [ownership migration review](migration-review.md) records the original/new
 paths and inbound references before implementation, deliberate compatibility
 facades, Qt resource registration and regression obligations.
+
+## IUC profile chart and CMTS receiver settings
+
+After admission, the Rust IUC adapter reads each case's selected MERLIN profile,
+physical minislot starts, loading and numerology. It clips the profile to the
+original probe window, retains the endpoints of constant-loading runs and uses
+the shared Shannon conversion. The profile describes configured ordinary data
+cells within each minislot, independent of pilot locations and probe availability.
+The controls switch quantities or mute traces without modifying the simulation.
+The read-only receiver view uses MERLIN's admitted estimator and decoder policy.
+For frame-flat LS it also shows the original setup's inactive pilot-gap setting.
+Per-IUC result chips fill the workspace width and wrap on narrow displays.

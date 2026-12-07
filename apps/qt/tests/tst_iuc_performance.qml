@@ -37,13 +37,14 @@ RenderTestCase {
     IucPerformanceWorkspace {id:workspace;anchors.fill:parent;theme:appearance;service:service;demoFolder:"file:///tmp/raven-examples"}
     function init(){
         findChild(workspace,"iucInputDialog").close()
+        workspace.closeReceiverSettings()
         service.inputs_json="{}";service.chart_json="{}";service.result_json="{}";service.error_message=""
         service.prepared=false;service.busy=false;service.running=false;service.runCount=0;service.cancellations=0;service.selection=[];service.range=[]
-        workspace.ignorePreEq=false
+        workspace.ignorePreEq=false;workspace.bitLoading=false;workspace.hiddenIucs=[]
     }
     function load(){
         service.inputs_json=JSON.stringify({setup:"explicit-setup.json",rxmer:"probe.bin",pre_eq:"current.bin",iucs:[12,13]})
-        service.chart_json=JSON.stringify({start:0,count:3,total:3,points:[{sample_index:0,frequency_hz:13700000,value:36},{sample_index:1,frequency_hz:13725000,value:null},{sample_index:2,frequency_hz:13750000,value:36.25}]})
+        service.chart_json=JSON.stringify({start:0,count:3,total:3,receiver:{estimator:"Frame-flat LS",maximum_pilot_gap:64,pilot_gap_active:false,reference_variance:0.02,equalizer_power_floor:1e-12,ldpc_iterations:50},profiles:[{iuc:12,uniform_bits_per_symbol:8,uniform_shannon_mer_db:24.0654,points:[{frequency_hz:13700000,bits_per_symbol:8,shannon_mer_db:24.0654}]},{iuc:13,points:[{frequency_hz:13700000,bits_per_symbol:4,shannon_mer_db:11.7609}]}],points:[{sample_index:0,frequency_hz:13700000,value:36},{sample_index:1,frequency_hz:13725000,value:null},{sample_index:2,frequency_hz:13750000,value:36.25}]})
     }
     function test_native_selection_and_explicit_iuc_apply_data(){return[{tag:"dark",theme:1},{tag:"light",theme:2}]}
     function test_native_selection_and_explicit_iuc_apply(data){
@@ -76,10 +77,48 @@ RenderTestCase {
     function test_probe_reuses_zoom_units_and_excludes_downstream_capacity(){
         load();service.prepared=true
         const chart=findChild(workspace,"iucProbeChart")
-        compare(chart.unit,"dB");compare(chart.axisLabel,"Probe RxMER")
+        compare(chart.unit,"dB");compare(chart.axisLabel,"Probe RxMER / ideal Shannon MER")
         verify(!chart.modulationAnalysisEnabled)
         const reset=findChild(workspace,"iucResetZoom")
         verify(waitForFrame(reset));mouseClick(reset);compare(service.range,[0,0])
+    }
+    function test_profile_modes_trace_controls_and_receiver_data(){return [{tag:"dark",theme:1},{tag:"light",theme:2}]}
+    function test_profile_modes_trace_controls_and_receiver(data){
+        appearance.preference=data.theme
+        load();service.prepared=true
+        const chart=findChild(workspace,"iucProbeChart")
+        compare(chart.extraSeries.length,2);compare(chart.extraSeries[0].points[0].value,24.0654)
+        const metric=findChild(workspace,"iucLoadingMode")
+        verify(waitForFrame(metric));mouseClick(metric)
+        tryCompare(chart,"unit","bits/symbol");verify(!chart.showPrimaryTrace)
+        compare(chart.extraSeries[0].points[0].value,8)
+        const toggle=findChild(workspace,"iucTrace12")
+        compare(toggle.text,"IUC 12 · 8 bits/symbol")
+        mouseClick(toggle);compare(chart.extraSeries.length,1);compare(chart.extraSeries[0].points[0].value,4)
+        mouseClick(toggle);compare(chart.extraSeries.length,2)
+        const button=findChild(workspace,"iucReceiverSettings")
+        mouseClick(button)
+        const dialog=findChild(workspace,"iucReceiverDialog")
+        tryCompare(dialog,"opened",true);verify(workspace.popupVisible)
+        compare(dialog.settings.estimator,"Frame-flat LS")
+        verify(dialog.contentItem.height>60)
+        dialog.close()
+    }
+    function test_metric_chips_fill_wide_and_wrapped_rows(){
+        service.result_json=JSON.stringify({entries:[{iuc:12,status:"Completed",compared_source_bits:156504,bit_errors:0,ber:0,fec:{total_cw:11,ccw:0,ufec:0,mean_iterations:0}}]})
+        const grid=findChild(workspace,"iucMetrics12")
+        const first=findChild(grid,"iucMetricChip0")
+        const last=findChild(grid,"iucMetricChip6")
+        tryCompare(grid,"columns",7)
+        verify(waitForFrame(grid))
+        compare(first.y,last.y);verify(Math.abs(last.x+last.width-grid.width)<2)
+        const originalWidth=testCase.width
+        try {
+            testCase.width=600
+            tryCompare(grid,"columns",4)
+            verify(waitForFrame(grid))
+            verify(last.y>first.y);verify(Math.abs(last.x+last.width-grid.width)<2)
+        } finally { testCase.width=originalWidth }
     }
     function test_unstarted_result_is_available_for_export_without_fabricated_counters(){
         service.result_json=JSON.stringify({entries:[{iuc:12,status:null,started:false,compared_source_bits:null,bit_errors:null,ber:null,fec:null,error:null}]})

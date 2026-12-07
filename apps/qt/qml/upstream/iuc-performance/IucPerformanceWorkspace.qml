@@ -18,16 +18,26 @@ ColumnLayout {
     readonly property var inputs: JSON.parse(service.inputs_json)
     readonly property var results: JSON.parse(service.result_json)
     readonly property var viewport: JSON.parse(service.chart_json)
-    readonly property bool popupVisible: inputDialog.visible || captureDialog.visible || exportDialog.visible
+    readonly property bool popupVisible: receiverDialog.visible || inputDialog.visible || captureDialog.visible || exportDialog.visible
     property alias capturePicker: captureDialog
     property var selectedIucs: []
     property string iucCatalogKey: ""
     property bool ignorePreEq: false
+    property bool bitLoading: false
+    property var hiddenIucs: []
+    readonly property var profiles: viewport.profiles || []
+    function toggleTrace(iuc) {
+        hiddenIucs = hiddenIucs.includes(iuc) ? hiddenIucs.filter(value => value !== iuc) : hiddenIucs.concat(iuc)
+    }
+    onIucCatalogKeyChanged: hiddenIucs = []
+
     function openInputs() {
         if (service.busy) return
         syncCatalog()
         inputDialog.open()
     }
+    function openReceiverSettings() { receiverDialog.open() }
+    function closeReceiverSettings() { receiverDialog.close() }
     function closeInputs() { inputDialog.close() }
     function chooseRole(role) {
         captureDialog.inputRole=role
@@ -48,6 +58,7 @@ ColumnLayout {
         ThemeButton {objectName:"iucSelectInputs";theme:workspace.theme;text:"Select inputs…";enabled:!workspace.service.busy;onClicked:workspace.openInputs()}
         ThemeButton {objectName:"iucRun";theme:workspace.theme;text:"Run selected IUCs";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.service.run()}
         ThemeButton {objectName:"iucCancel";theme:workspace.theme;text:"Cancel";visible:workspace.service.busy;onClicked:workspace.service.cancel()}
+        ThemeButton {objectName:"iucReceiverSettings";theme:workspace.theme;text:"CMTS receiver settings…";enabled:workspace.service.prepared;onClicked:workspace.openReceiverSettings()}
         ThemeButton {objectName:"iucExport";theme:workspace.theme;text:"Export JSON";enabled:!workspace.service.busy && (workspace.results.entries || []).length>0;onClicked:exportDialog.open()}
         ThemeButton {objectName:"iucResetZoom";theme:workspace.theme;text:"Reset zoom";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.service.show_range(0,0)}
         Basic.BusyIndicator {running:workspace.service.busy;visible:running;implicitWidth:28;implicitHeight:28}
@@ -57,19 +68,86 @@ ColumnLayout {
         text:"Choose a simulation setup and CMTS RxMER capture. Current Pre-EQ is optional."
         color:workspace.theme.muted;wrapMode:Text.Wrap;Layout.fillWidth:true
     }
+    Flow {
+        Layout.fillWidth: true
+        Layout.preferredHeight: childrenRect.height
+        spacing: 8
+        visible: workspace.profiles.length > 0
+        ThemeButton {
+            objectName: "iucShannonMode"
+            theme: workspace.theme
+            text: "RxMER + Shannon MER"
+            highlighted: !workspace.bitLoading
+            onClicked: workspace.bitLoading = false
+        }
+        ThemeButton {
+            objectName: "iucLoadingMode"
+            theme: workspace.theme
+            text: "IUC bit loading"
+            highlighted: workspace.bitLoading
+            onClicked: workspace.bitLoading = true
+        }
+        MeasurementToggle {
+            id: probeToggle
+            objectName: "iucProbeToggle"
+            text: "Probe RxMER"
+            theme: workspace.theme
+            visible: !workspace.bitLoading
+            checked: true
+        }
+        Repeater {
+            model: workspace.profiles
+            delegate: MeasurementToggle {
+                required property var modelData
+                required property int index
+                objectName: "iucTrace" + modelData.iuc
+                theme: workspace.theme
+                traceColor: theme.profileColor(index + 1)
+                readonly property var uniformLevel: workspace.bitLoading ? modelData.uniform_bits_per_symbol : modelData.uniform_shannon_mer_db
+                text: "IUC " + modelData.iuc + (uniformLevel == null ? "" : " · " +
+                    (workspace.bitLoading ? uniformLevel + " bits/symbol" : uniformLevel.toFixed(2) + " dB"))
+                implicitWidth: Math.max(108, contentItem.implicitWidth + leftPadding + rightPadding)
+                checked: !workspace.hiddenIucs.includes(modelData.iuc)
+                onClicked: workspace.toggleTrace(modelData.iuc)
+            }
+        }
+    }
+    CmtsReceiverSettingsDialog {
+        id: receiverDialog
+        objectName: "iucReceiverDialog"
+        parent: Overlay.overlay
+        theme: workspace.theme
+        settings: workspace.viewport.receiver || null
+    }
     MeasurementChart {
         objectName:"iucProbeChart"
         Layout.fillWidth:true;Layout.fillHeight:true;Layout.minimumHeight:220
         theme:workspace.theme;viewport:workspace.viewport.points ? workspace.viewport : ({points:[],total:0,start:0,count:0})
-        axisLabel:"Probe RxMER";unit:"dB";rxmerEnabled:true;modulationAnalysisEnabled:false
+        axisLabel: workspace.bitLoading ? "IUC bit loading" : "Probe RxMER / ideal Shannon MER"
+        unit: workspace.bitLoading ? "bits/symbol" : "dB"
+        maximum: workspace.bitLoading ? 12 : 64
+        showPrimaryTrace: !workspace.bitLoading && probeToggle.checked
+        modulationAnalysisEnabled: false
+        extraSeries: {
+            const traces = []
+            workspace.profiles.forEach((profile, index) => {
+                if (!workspace.hiddenIucs.includes(profile.iuc)) {
+                    traces.push({color: workspace.theme.profileColor(index + 1), step: true,
+                        points: profile.points.map(point => ({frequency_hz: point.frequency_hz,
+                            value: workspace.bitLoading ? point.bits_per_symbol : point.shannon_mer_db}))})
+                }
+            })
+            return traces
+        }
         onRangeRequested:(start,count)=>workspace.service.show_range(start,count)
     }
     Basic.ScrollView {
+        id: resultsScroll
         Layout.fillWidth:true
         Layout.preferredHeight:Math.min(300,outcomes.implicitHeight+12)
         clip:true;contentWidth:availableWidth
         ColumnLayout {
-            id:outcomes;width:parent.width;spacing:12
+            id:outcomes;width:resultsScroll.availableWidth;spacing:12
             Repeater {
                 model:workspace.results.entries || []
                 delegate:ColumnLayout {
@@ -79,15 +157,37 @@ ColumnLayout {
                         text:"IUC "+modelData.iuc+" · "+(modelData.status || (modelData.error ? "Failed before execution" : "Not started"))
                         textFormat:Text.PlainText;color:workspace.theme.text;font.bold:true
                     }
-                    Flow {
-                        Layout.fillWidth:true;spacing:8
-                        SpectrumPowerChip {theme:workspace.theme;title:"Compared bits";value:modelData.compared_source_bits===null ? "—" : String(modelData.compared_source_bits)}
-                        SpectrumPowerChip {theme:workspace.theme;title:"Bit errors";value:modelData.bit_errors===null ? "—" : String(modelData.bit_errors)}
-                        SpectrumPowerChip {theme:workspace.theme;title:"Payload BER";value:modelData.ber===null ? "—" : String(modelData.ber)}
-                        SpectrumPowerChip {theme:workspace.theme;title:"LDPC words";value:modelData.fec ? String(modelData.fec.total_cw) : "—"}
-                        SpectrumPowerChip {theme:workspace.theme;title:"Corrected";value:modelData.fec ? String(modelData.fec.ccw) : "—"}
-                        SpectrumPowerChip {theme:workspace.theme;title:"Uncorrectable";value:modelData.fec ? String(modelData.fec.ufec) : "—"}
-                        SpectrumPowerChip {theme:workspace.theme;title:"Mean iterations";value:modelData.fec && modelData.fec.mean_iterations!==null ? String(modelData.fec.mean_iterations) : "—"}
+                    GridLayout {
+                        id: metricsGrid
+                        objectName: "iucMetrics" + modelData.iuc
+                        Layout.fillWidth: true
+                        columnSpacing: 8
+                        rowSpacing: 8
+                        uniformCellWidths: true
+                        readonly property int minimumChipWidth: 116
+                        columns: Math.max(1, Math.min(7, Math.floor((resultsScroll.availableWidth + columnSpacing) / (minimumChipWidth + columnSpacing))))
+                        readonly property var metrics: [
+                            {title: "Compared bits", value: modelData.compared_source_bits},
+                            {title: "Bit errors", value: modelData.bit_errors},
+                            {title: "Payload BER", value: modelData.ber},
+                            {title: "LDPC words", value: modelData.fec && modelData.fec.total_cw},
+                            {title: "Corrected", value: modelData.fec && modelData.fec.ccw},
+                            {title: "Uncorrectable", value: modelData.fec && modelData.fec.ufec},
+                            {title: "Mean iterations", value: modelData.fec && modelData.fec.mean_iterations}
+                        ]
+                        Repeater {
+                            model: metricsGrid.metrics
+                            delegate: SpectrumPowerChip {
+                                required property var modelData
+                                required property int index
+                                objectName: "iucMetricChip" + index
+                                Layout.fillWidth: true
+                                Layout.columnSpan: index === metricsGrid.metrics.length - 1 ? metricsGrid.columns - index % metricsGrid.columns : 1
+                                theme: workspace.theme
+                                title: modelData.title
+                                value: modelData.value == null ? "—" : String(modelData.value)
+                            }
+                        }
                     }
                     Label {visible:!!modelData.error;text:modelData.error ? modelData.error.message : "";textFormat:Text.PlainText;color:workspace.theme.text;wrapMode:Text.Wrap;Layout.fillWidth:true}
                 }

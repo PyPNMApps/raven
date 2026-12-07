@@ -1,0 +1,27 @@
+{
+  "task": "RAVEN-P6",
+  "date": "2026-12-06",
+  "scope": "Documentation-only freshness for restored pre-existing README branding; runtime milestone remains verified at its recorded local commit. These branding changes and this receipt remain uncommitted for the user.",
+  "milestone_commit": "455317689d7150e857095062973d7a2f38bca7a6",
+  "tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "executed": [
+    "Five documentation navigation/link/history cases and 31 ARC validator regressions passed after restoring the original branding changes",
+    "Only README and canonical documentation changed; every prior runtime/source fingerprint is unchanged, with README as the only possible source-hash difference",
+    "Original milestone full-gate/native/scientific acceptance remains preserved in immutable historical evidence; no runtime tests are claimed rerun for this marketing-only follow-up"
+  ],
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase7-raven-p6.json"
+  ],
+  "limitations": [
+    "DOCS-01 and DEV-ENV-01 retain their original pending branding-follow-up state; no commit or push was executed for the restored branding",
+    "Existing native-platform, real-source, package and performance-baseline gaps remain unchanged"
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/completeness-review.md": "741652c1c6af0321f87f7b26b945382d526685132e2d9b7b7e22a665f13939c4",
+    "docs/development/features/direction-workspaces/design.md": "bb5023e5f980f3a0a6e47eca4fba94a9f1bcf262de5608503345c4aa9c3950eb"
+  }
+}

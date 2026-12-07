@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Upstream measured-input admission and IUC execution through pinned public MERLIN APIs.
+mod chart;
+pub use chart::IucChart;
 mod results;
 pub mod workspace;
 use crate::{capture::Diagnostic, Capture};
@@ -45,6 +47,7 @@ pub struct IucSession {
     rxmer_sha256: String,
     pre_eq_sha256: Option<String>,
     ignored_pre_eq_sha256: Option<String>,
+    configured_pilot_gap: usize,
     cases: Vec<(IucId, engine::Simulation)>,
     probe: Arc<Capture>,
 }
@@ -224,6 +227,7 @@ impl IucSession {
             pre_eq_sha256: pre_eq
                 .map(|capture| format!("{:x}", Sha256::digest(capture.original_source().1))),
             ignored_pre_eq_sha256: None,
+            configured_pilot_gap: setup.configuration.simulation.maximum_pilot_gap,
             cases,
             probe: rxmer,
         })

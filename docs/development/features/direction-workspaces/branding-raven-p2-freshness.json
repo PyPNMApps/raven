@@ -1,0 +1,39 @@
+{
+  "task": "RAVEN-P2",
+  "date": "2026-12-06",
+  "scope": "Documentation-only freshness for restored pre-existing README branding; runtime milestone remains verified at its recorded local commit. These branding changes and this receipt remain uncommitted for the user.",
+  "milestone_commit": "1d5b22a321502d36e4c97bac255ad6959563aad0",
+  "tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "executed": [
+    "Five documentation navigation/link/history cases and 31 ARC validator regressions passed after restoring the original branding changes",
+    "Only README and canonical documentation changed; every prior runtime/source fingerprint is unchanged, with README as the only possible source-hash difference",
+    "Original milestone full-gate/native/scientific acceptance remains preserved in immutable historical evidence; no runtime tests are claimed rerun for this marketing-only follow-up"
+  ],
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase7-raven-p2.json"
+  ],
+  "limitations": [
+    "DOCS-01 and DEV-ENV-01 retain their original pending branding-follow-up state; no commit or push was executed for the restored branding",
+    "Existing native-platform, real-source, package and performance-baseline gaps remain unchanged"
+  ],
+  "source_sha256": {
+    "apps/viewer/examples/upstream_fixtures.rs": "e666e1169d79b76ee87b4c3d6e84dcf28326e26c51d5c8d09267b955f8f56604",
+    "apps/viewer/tests/upstream_foundation.rs": "7382668024a356bd1a402b41b3cea35244911b772d610129e8ca92eb0f6ca38c",
+    "bindings/python/tests/test_upstream_foundation.py": "03727c7c6f373bb478411384f5631de41aa2515dd0e180c18c42069e6ebc5401",
+    "crates/core/examples/cmts_rxmer_fixtures.rs": "ff5d75560bd0614798c78d869d481a816a91ba2d9a30d18048d8c483be6fbe8a",
+    "crates/core/tests/test_upstream_foundation.rs": "d64245598b9df31aaf320438eb5adaf199e958ca1b2ff952e9cd28a217ed4584",
+    "docs/development/features/direction-workspaces/design.md": "bb5023e5f980f3a0a6e47eca4fba94a9f1bcf262de5608503345c4aa9c3950eb",
+    "docs/ui/examples.md": "d18073598f3d97226895f261b14f773f4dbabfc923affdd6a3a4fe001bd764e8",
+    "tests/fixtures/lib.rs": "f9ce1e127da6d39c5ed471a3f96bebfa7513a1241af246199524c905fb72b5d6",
+    "tests/fixtures/synthetic/generation.rs": "6cd69c6418d7645f28ebaedc417a347ad084a87b293a126d6fe5ec0b30e03c58",
+    "tests/fixtures/synthetic/upstream-foundation/README.md": "c5be60bef8f0f6c82d2c1ccb1d6534aac9c29b2226ea6224624e961a755ffe80",
+    "tests/fixtures/synthetic/upstream-foundation/manifest.json": "43a6ac68e94a5c786916d7c46538852804936628887ad14943ff410a9c9af528",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-current.bin": "1e319a9893c612c244abb15cbb81a3ad553e0e40e3d27544b1ce2d9564fe47e2",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-last-update.bin": "48ff12c9015f501be1e752592bcaa2c6d0817b7a9ecc266779a99f7aa12e2da7",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be"
+  }
+}

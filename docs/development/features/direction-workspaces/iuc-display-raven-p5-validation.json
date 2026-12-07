@@ -1,0 +1,25 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-06",
+  "scope": "IUC presentation follow-up and shared-source regression on Ubuntu 22.04",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/branding-raven-p5-freshness.json"
+  ],
+  "tests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate including Rust workspace and Qt adapter tests, QML, Clippy, native build, Python QA, installed-wheel parity, ARC and fixture hygiene.",
+    "Included focused cases: seven upstream integration tests, one Rust unit test for zero/unassigned loading, ten Qt IUC cases, plus one independent offline native IUC smoke with the shipped source fixture.",
+    "Compared both native IUC FEC/BER summaries and all 4096 per-carrier rows per IUC to the accepted Phase 7 export. Captured physical chart views, receiver settings and results in light and dark themes."
+  ],
+  "limitations": [
+    "Ubuntu development build with the synthetic IUC setup. Additional platform, package and field-evidence gates retain their recorded scope."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/design.md": "d0a6cbbbdd029e736bafbd56c23eccfe0deae3a68e9380c90c753f4f66a2b8f2",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

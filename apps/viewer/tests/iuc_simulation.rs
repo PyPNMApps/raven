@@ -197,3 +197,70 @@ fn input_replacement_and_ignored_bank_provenance_remain_explicit() {
         "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24"
     );
 }
+
+#[test]
+fn configured_loading_and_receiver_share_physical_grid_before_running() {
+    let mut setup = IucSetup::from_json(&setup()).unwrap();
+    let groups = setup.configuration.presets[0].channel.bursts[0]
+        .data_profile
+        .as_mut()
+        .unwrap();
+    let mut first = groups[0].clone();
+    first.additional_minislots = 0;
+    first.modulation_index = 2;
+    groups[0].additional_minislots -= 1;
+    groups.insert(0, first);
+    setup.configuration.simulation.estimator = "frame_pilot_linear".into();
+    setup.configuration.simulation.maximum_pilot_gap = 17;
+    setup.configuration.simulation.ldpc_iterations = 23;
+    let session = IucSession::prepare(
+        &serde_json::to_vec(&setup).unwrap(),
+        capture("rxmer-baseline.bin"),
+        None,
+        vec![13, 12],
+    )
+    .unwrap();
+    let chart = serde_json::to_value(session.performance_chart(0, 0).unwrap()).unwrap();
+    let points = chart["profiles"][0]["points"].as_array().unwrap();
+    assert_eq!(points.len(), 6);
+    for (point, (hz, bits)) in points.iter().zip([
+        (13_700_000, Some(2)),
+        (14_075_000, Some(2)),
+        (14_100_000, Some(8)),
+        (108_475_000, Some(8)),
+        (108_500_000, None),
+        (108_675_000, None),
+    ]) {
+        assert_eq!(point["frequency_hz"], hz);
+        assert_eq!(point["bits_per_symbol"].as_u64(), bits);
+    }
+    assert_eq!(chart["profiles"][0]["iuc"], 12);
+    assert_eq!(chart["profiles"][1]["iuc"], 13);
+    assert!(chart["profiles"][0]["uniform_bits_per_symbol"].is_null());
+    assert_eq!(chart["profiles"][1]["uniform_bits_per_symbol"], 4);
+    assert!((points[2]["shannon_mer_db"].as_f64().unwrap() - 24.0654).abs() < 0.0001);
+    assert!(points.last().unwrap()["shannon_mer_db"].is_null());
+    let second = &chart["profiles"][1]["points"][0];
+    assert_eq!(second["bits_per_symbol"], 4);
+    assert!((second["shannon_mer_db"].as_f64().unwrap() - 11.7609).abs() < 0.0001);
+    let zoom = serde_json::to_value(session.performance_chart(15, 2).unwrap()).unwrap();
+    assert_eq!(zoom["profiles"][0]["points"][0], points[1]);
+    assert_eq!(zoom["profiles"][0]["points"][1], points[2]);
+    let receiver = &chart["receiver"];
+    assert_eq!(receiver["estimator"], "Frame pilot-linear");
+    assert_eq!(receiver["maximum_pilot_gap"], 17);
+    assert_eq!(receiver["pilot_gap_active"], true);
+    assert_eq!(receiver["ldpc_iterations"], 23);
+}
+#[test]
+fn demo_receiver_displays_accepted_flat_policy_and_inactive_gap() {
+    let session =
+        IucSession::prepare(&setup(), capture("rxmer-baseline.bin"), None, vec![13]).unwrap();
+    let chart = serde_json::to_value(session.performance_chart(3799, 1).unwrap()).unwrap();
+    assert_eq!(
+        chart["receiver"],
+        serde_json::json!({"estimator":"Frame-flat LS","maximum_pilot_gap":64,"pilot_gap_active":false,"reference_variance":0.02,"equalizer_power_floor":1e-12,"ldpc_iterations":50})
+    );
+    assert_eq!(chart["profiles"].as_array().unwrap().len(), 1);
+    assert!(chart["profiles"][0]["points"][0]["bits_per_symbol"].is_null());
+}

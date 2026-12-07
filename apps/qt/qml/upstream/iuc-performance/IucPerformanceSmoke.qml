@@ -80,7 +80,16 @@ Timer {
             theme.preference=1;stage=12
         }else if(stage===12){snapshot("-results-dark.png",13)
         }else if(stage===13){theme.preference=2;stage=14
-        }else if(stage===14){snapshot("-results-light.png",15)
+        }else if(stage===14){snapshot("-results-light.png",20)
+        }else if(stage===20){workspace.bitLoading=true;theme.preference=1;stage=21
+        }else if(stage===21){snapshot("-loading-dark.png",22)
+        }else if(stage===22){theme.preference=2;stage=23
+        }else if(stage===23){snapshot("-loading-light.png",24)
+        }else if(stage===24){workspace.openReceiverSettings();stage=25
+        }else if(stage===25){snapshot("-receiver-light.png",26)
+        }else if(stage===26){theme.preference=1;stage=27
+        }else if(stage===27){snapshot("-receiver-dark.png",28)
+        }else if(stage===28){workspace.closeReceiverSettings();workspace.bitLoading=false;stage=15
         }else if(stage===15){
             applicationWindow.openEngineeringReport()
             if(!reportDialog.visible){fail("Offline report did not open");return}

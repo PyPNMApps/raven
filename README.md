@@ -1,10 +1,6 @@
-# RAVEN
+# RAVEN - See the signal. Reveal the impairment.
 
-**RF Analysis, Visualization & Engineering Navigator**
-
-*A cross-platform DOCSIS 3.1/4.0 PNM analysis and visualization toolkit.*
-
-**Under development.** See the signal. Reveal the impairment.
+## RF Analysis, Visualization & Engineering Navigator
 
 <p align="center">
   <picture>
@@ -14,6 +10,7 @@
   </picture>
 </p>
 
+[![Under development](https://img.shields.io/badge/status-under%20development-orange)](docs/release/maturity.md)
 [![CI](https://github.com/PyPNMApps/raven/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/PyPNMApps/raven/actions/workflows/ci.yml)
 [![Native releases](https://github.com/PyPNMApps/raven/actions/workflows/release.yml/badge.svg)](https://github.com/PyPNMApps/raven/actions/workflows/release.yml)
 [![Ubuntu matrix](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04%20%7C%2026.04-E95420?logo=ubuntu)](docs/development/ci.md)

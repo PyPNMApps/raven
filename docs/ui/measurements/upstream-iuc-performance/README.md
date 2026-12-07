@@ -18,6 +18,25 @@ initial current bank. A setup's association evidence must describe the actual
 exporter's interpretation; do not substitute the synthetic example's statement
 for evidence about a real capture.
 
+After **Continue**, the default **RxMER + Shannon MER** chart overlays the probe
+with one ideal reference per selected IUC. Choose **IUC bit loading** for bits
+per data symbol at each physical carrier. Each IUC button shows or hides its
+trace. Switching charts retains the zoom. Unassigned carriers appear as gaps.
+An explicitly zero-loaded minislot shows zero bits and has no finite MER reference.
+
+For a loading of $b$ bits per data symbol, the ideal AWGN reference is
+$10\log_{10}(2^b-1)$ dB. In the demo, IUC 12 uses 8 bits (256-QAM, **24.07 dB**)
+and IUC 13 uses 4 bits (16-QAM, **11.76 dB**). The reference describes ideal
+capacity. The probe trace shows the CMTS observation. The decoder counters below
+the chart describe what happened in the simulation.
+
+Open **CMTS receiver settings…** to inspect the MERLIN receiver configuration
+shared by the selected IUCs. It shows the received-pilot estimator, maximum
+pilot bracket gap in physical carriers, reference complex variance, equalizer
+response-power floor and LDPC iteration limit. A frame-flat estimator leaves
+the configured pilot gap inactive. To change settings, edit the simulation setup
+JSON and load it again.
+
 Press **Run selected IUCs** to run independent cases. **Cancel** requests a
 cooperative stop; the UI waits for the actual partial result. Cases that never
 started have unavailable counters. The probe graph shows the original measured
@@ -89,5 +108,18 @@ example on Ubuntu with the real Qt/Rust backend:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/results-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/results-light.png">
-  <img src="images/results-dark.png" alt="Original probe RxMER and separate native IUC payload and LDPC results" width="1000">
+  <img src="images/results-dark.png" alt="Probe RxMER, ideal Shannon references and per-IUC LDPC results" width="1000">
+</picture>
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/loading-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/loading-light.png">
+  <img src="images/loading-dark.png" alt="Configured IUC 12 and 13 bit loading over the selected frequency range" width="1000">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/receiver-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/receiver-light.png">
+  <img src="images/receiver-dark.png" alt="CMTS receiver settings from the accepted MERLIN simulation" width="1000">
 </picture>

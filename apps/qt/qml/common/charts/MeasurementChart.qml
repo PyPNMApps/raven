@@ -12,6 +12,8 @@ ColumnLayout {
     id: chart
     required property Theme theme
     property var viewport: ({start: 0, total: 0, points: []})
+    property bool showPrimaryTrace: true
+    onShowPrimaryTraceChanged: plot.requestPaint()
     property var extraSeries: []
     property var shadedBands: []
     onExtraSeriesChanged: plot.requestPaint()
@@ -250,7 +252,7 @@ ColumnLayout {
             context.fillText("Frequency · MHz", leftMargin + plotWidth / 2, height - 3)
             const overlays = chart.viewport.modulation_profiles
             const statistics = chart.viewport.rxmer_statistics || chart.viewport.spectrum_statistics || chart.viewport.channel_estimation_statistics
-            const traces = overlays ? overlays.series : (statistics && !chart.showRxmerAverage ? [] : [{points: chart.viewport.points, color: statistics ? chart.theme.rxmerAverage : chart.theme.chartLineColor}])
+            const traces = overlays ? overlays.series : (!chart.showPrimaryTrace || (statistics && !chart.showRxmerAverage) ? [] : [{points: chart.viewport.points, color: statistics ? chart.theme.rxmerAverage : chart.theme.chartLineColor}])
             if (statistics) {
                 if (chart.showRxmerMinimum) traces.push({points: statistics.minimum, color: chart.theme.rxmerMinimum})
                 if (chart.showRxmerMaximum) traces.push({points: statistics.maximum, color: chart.theme.rxmerMaximum})
@@ -293,7 +295,7 @@ ColumnLayout {
                     const point = points[index]
                     const isolated = (index === 0 || points[index - 1].value === null)
                         && (index === points.length - 1 || points[index + 1].value === null)
-                    if (point.value !== null && (isolated || (!overlays && traceIndex === 0 && index === chart.selectedIndex))) {
+                    if (point.value !== null && (isolated || (chart.showPrimaryTrace && !overlays && traceIndex === 0 && index === chart.selectedIndex))) {
                         const horizontal = lastHz === firstHz ? leftMargin + plotWidth / 2
                             : leftMargin + (point.frequency_hz - firstHz) / (lastHz - firstHz) * plotWidth
                         const vertical = topMargin + (chart.maximum - point.value) / (chart.maximum - chart.minimum) * plotHeight

@@ -208,7 +208,7 @@ impl bridge::IucPerformanceBackend {
                     .prepare(selection, ignore_pre_eq)
                     .and_then(|session| {
                         session
-                            .probe_chart(0, 0)
+                            .performance_chart(0, 0)
                             .map(|chart| (Arc::new(Mutex::new(session)), chart))
                     });
                 let _ = thread.queue(move |mut backend| {
@@ -318,7 +318,7 @@ impl bridge::IucPerformanceBackend {
         let result = session
             .lock()
             .map_err(|_| Diagnostic::new("IucSession", "The native IUC session is unavailable."))
-            .and_then(|session| session.probe_chart(start as usize, count as usize))
+            .and_then(|session| session.performance_chart(start as usize, count as usize))
             .and_then(|chart| {
                 serde_json::to_string(&chart).map_err(|error| Diagnostic::new("IucJson", error))
             });
