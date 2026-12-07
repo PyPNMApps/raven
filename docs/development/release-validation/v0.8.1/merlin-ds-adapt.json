@@ -1,0 +1,44 @@
+{
+  "task": "MERLIN-DS-ADAPT",
+  "date": "2026-12-06",
+  "release_candidate": "v0.8.1",
+  "baseline_commit": "545255e4180c3dde0f7f9b9797f0f1ae069e5ba6",
+  "scope": "Local candidate revalidation for version-only Cargo metadata changes. Prior scientific and platform evidence remains in its original record.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.0/merlin-ds-adapt.json",
+    "sha256": "63195556fa5c4d235d0ed6c9d7640a836eba776519a838dc2f5a65b478c3f6ad"
+  },
+  "changed_version_files": [
+    "Cargo.lock",
+    "apps/qt/Cargo.lock",
+    "apps/qt/Cargo.toml",
+    "apps/viewer/Cargo.toml"
+  ],
+  "tests": {
+    "passed": 900,
+    "failed": 0
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed for the v0.8.1 candidate, including Rust, Qt/QML, Python installed-wheel parity, tooling and codec performance smoke."
+  ],
+  "source_sha256": {
+    "Cargo.lock": "294750ca5ec9a472f0b14b27b51b1d9bd856548c04c9d8acfa2ca398c84d9bf8",
+    "LICENSES/merlin/NOTICE": "f6ce8bac6a558f8b222742d88825ef9986efa4292907355214b3e89ed1567557",
+    "LICENSES/merlin/SOURCE.txt": "f001d8d7aae76ebf9f88ee3d2b3733621b6210073bdd632b65d68782ba7b21c8",
+    "apps/qt/Cargo.lock": "274642f9accdb993e156b4b449040716be2606149025f2f799b00259399d2212",
+    "apps/qt/Cargo.toml": "a1cc5dae1cbf035d40757e8ed4193dc80b0c64d1912ce0d919ed642cf6fc4e73",
+    "apps/viewer/Cargo.toml": "904c369cabc4c42a8f08aad68a8f09b5b46b828c1d91952db1ad0a0a2084500f",
+    "apps/viewer/src/simulation/fec/mod.rs": "d1ed92fb7e9bbec17261103b491f21d0c1a1a48d3bf73b5a2d3d52bada757c38",
+    "apps/viewer/src/simulation/fec/results.rs": "858b8ce2f228163c0b46b70fc923f37648be2de5a573a4c1982b631c5f4cbab4",
+    "apps/viewer/src/simulation/fec/workspace.rs": "7dd31e05101f3031e10080fe3dc118eda250f177263655d438f5dd7eea04d0dc",
+    "apps/viewer/tests/fec_simulation.rs": "f38fad0b1aa760a1f9b87dd7b69a8aecc83645cc6a15d9e907324609da31039a",
+    "apps/viewer/tests/fec_workspace.rs": "f3de59e6268be0f71c5b64afd8f8b11c22854854fde0261bedb90addc318d62d",
+    "docs/development/merlin-fec.md": "77d257f214d2a89cb2583a772b2add23858e50f21abd8b91388480c23d8eef5a",
+    "docs/development/merlin-v0.6.0/README.md": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+    "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+    "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+    "docs/development/ofdm-profile-performance.md": "c252edd0c49c5201d86e47a22cd50544546cc30241df5d0ab2df0cc113f501d2",
+    "scripts/tests/test_update_merlin.py": "6ce146ebb299ed1aa1ddaf5778ab84e47d0c753f527952cb462b3ffa8340c538",
+    "tools/development/update-merlin.py": "955f5c288a22db5c4f00168a1e43d85a901b6ce7da4d6521dc27498a18f97e9d"
+  }
+}

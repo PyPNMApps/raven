@@ -1,0 +1,66 @@
+{
+  "task": "PYTHON-API-01",
+  "date": "2026-12-06",
+  "release_candidate": "v0.8.1",
+  "baseline_commit": "545255e4180c3dde0f7f9b9797f0f1ae069e5ba6",
+  "scope": "Local candidate revalidation for version-only Cargo metadata changes. Prior scientific and platform evidence remains in its original record.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.0/python-api-01.json",
+    "sha256": "7f24fdfd9cc5f8311316ebb6762807e73418f739bf5aeaf03b424327ed68b2ae"
+  },
+  "changed_version_files": [
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml"
+  ],
+  "tests": {
+    "passed": 900,
+    "failed": 0
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed for the v0.8.1 candidate, including Rust, Qt/QML, Python installed-wheel parity, tooling and codec performance smoke."
+  ],
+  "source_sha256": {
+    "bindings/python/Cargo.lock": "ba605008934eb25a742886b6e8ca858093530e552527b96f7ba44450cb966bee",
+    "bindings/python/Cargo.toml": "2cb1740119f1a3b512ae16872a24f1fcdbfac4bbcd013d23fd7c1dc3c17daeb9",
+    "bindings/python/README.md": "4a83d82267b56181b253028b957fb92da03d511e9cf445a1418ce25095e14b99",
+    "bindings/python/pyproject.toml": "a1eb9873b62fc8bee122e1aec5ba962fdff59f8f4edd3112c51aad89d3b6c0b4",
+    "bindings/python/python/raven_pnm/__init__.py": "3b2c054bbbed2df11381e1f13feb959af99c5da68ccb5c51c9a6f531f6646c10",
+    "bindings/python/python/raven_pnm/_json.py": "4e57f2c2f8ef0b30fcd4b37b2ad3e852f0dd1a2cf4172cb9a46a5e0fac55d562",
+    "bindings/python/python/raven_pnm/_native.pyi": "9b0cac7db606d681f64a26814039ff1c989b70187a2c7f603535993301ab2dfa",
+    "bindings/python/python/raven_pnm/common.py": "90f9162bcf16d92b4881e5088fe3ed60f8f1d60ff9e6b75fdbbbedb8e59b06a3",
+    "bindings/python/python/raven_pnm/complex.py": "92222e423d785cad2b8b87037ae5d8c142f3ede29601a0aaff2251b2a72be4d5",
+    "bindings/python/python/raven_pnm/fec.py": "629dd50d99767d5822652b2cb80b0fe0f69611bbcc4cabc0bfbc187ac802949d",
+    "bindings/python/python/raven_pnm/file.py": "cf353e490b5fc6d4bf20c40fefbd5a52a91be98b8fbf9fcfe8db79c93632cd53",
+    "bindings/python/python/raven_pnm/histogram.py": "421f7defe230fc71bf08c044532f5f571c9287bc261de2580b2979a452fbe840",
+    "bindings/python/python/raven_pnm/latency.py": "9fb3486d06860d39f94a723552ca0f5236bc0f173fc69c9cb3dc1db398a61692",
+    "bindings/python/python/raven_pnm/measurement.py": "71fc43d48d63a0bb52e07ee77156985059fdc403aaf9e262c90c47b62db03a6f",
+    "bindings/python/python/raven_pnm/modulation.py": "5e017a72d526d7cd8686414a1ebbca377bdd9081a3c3987f208ab634c4330264",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/python/raven_pnm/rxmer.py": "49f3f038a238dbd53e9cf9390889563e66b0c46e0dd5be956533c4fe73ea6905",
+    "bindings/python/python/raven_pnm/spectrum.py": "b28641248b51de5e7906ee771f7be6029bebf118d2701901f9886f8528ff7135",
+    "bindings/python/src/generic.rs": "c42c268d9ca558a9b7600f971696732c2bef1c9886d70e287ede445a07cbda5a",
+    "bindings/python/src/lib.rs": "747844f8d37c70c5218412043378d122506590dbc76a6e4e91b5ab0dcd335dab",
+    "bindings/python/src/projection/complex.rs": "3a5a53076996b0a56d0297c7547253cda20c606b4f84bfd78d6c3ee1f817bd48",
+    "bindings/python/src/projection/mod.rs": "127812aee8eed4086afce072b380588a461f70aea4b8daa6b5696a62732eaf71",
+    "bindings/python/src/projection/nested.rs": "dbd2b68ba2f5ae425546f61c724f120c951750b3e0f6c437518fe57b35a80629",
+    "bindings/python/src/projection/scalar.rs": "a399e37a9168049ab0b3b028fe1ca2cb151200097277fdf932e2ffce5028c9c6",
+    "bindings/python/src/projection/wire.rs": "8afa553f37408bb835fbcf1a3aafc3dbef9dae9a7d085230bbb0e3419b94fa08",
+    "bindings/python/src/records.rs": "3f17114ca8304a583fe7a2930d57ec77073af866f5a6009d2f8523fd5036273c",
+    "bindings/python/tests/adapter-compatibility.json": "ba3f787945a8e4e4c024a0cccf4e59d6a0c746ab7e3d0f1a53749ff8ae331a26",
+    "bindings/python/tests/test_catalog.py": "51f4513f3ff32b8ff46f580c30b09645bfaec84c0814ff9211587d290f9c2a2a",
+    "bindings/python/tests/test_rxmer.py": "be1200ca6296f305fea4e1805dbc7c7ec2231f58676f279922564a073f1b209b",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/python-pnm-api/design.md": "54ef9854cea149f7a26c97df81ce31e96e2b9f69f04fb2493e6093a81da12d99",
+    "docs/development/features/python-pnm-api/parity.md": "81fffa776620111af20e154d9bfde10232caacd760d6362c55db68636e5076f0",
+    "docs/development/python-qa.md": "0d3f6cb2b2e9f36b34ba64b87d017e549cf47b9f84e5ebaa137b9009c556d10f",
+    "skills/coding-style/SKILL.md": "02d3735a67160e8678c79d0c0dd2aeab5635b45969fb5c93a07bcdf991e6e302",
+    "skills/pnm-testing/SKILL.md": "f6086afa9fc4df72b5b0e66412d4b23a381b5d3f21c532964c037df87b9f9a02",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
+    "tools/ci/test_arc.py": "ab33f1a49c7567e9809fea4cf690c69b66334ade444d8818132b4681181d5b7e",
+    "tools/ci/test_python_qa.py": "9f76f4925396bd6dbb8d893f85dd21465c90df92eaf649209d9ace48acf411fb",
+    "tools/development/arc.py": "fa984bc225ff9b2e34cb66c89dc8a1cf60a6fbcedcc11827c383ccb72cb4380a",
+    "tools/validation/python_qa.py": "e6c838e472e63f090962491c95b1fa50a84a90874d123463f64436b63fe62ae2"
+  }
+}
