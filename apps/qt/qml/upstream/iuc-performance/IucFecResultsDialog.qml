@@ -16,7 +16,7 @@ Basic.Dialog {
     readonly property var metricTitles: ["Compared bits", "Bit errors", "Payload BER", "LDPC words",
                                          "Corrected", "Uncorrectable", "Mean iterations"]
     property ThemePalette themePalette: ThemePalette { targetControl: dialog; theme: dialog.theme }
-    title: "IUC FEC results"
+    title: "IUC Performance Results"
     modal: true
     anchors.centerIn: parent
     width: Math.min(1120, parent.width - 32)

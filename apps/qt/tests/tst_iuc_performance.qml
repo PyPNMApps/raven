@@ -114,16 +114,24 @@ RenderTestCase {
         const amount=findChild(dialog.contentItem, "iucTrafficAmount")
         const unit=findChild(dialog.contentItem, "iucTrafficUnit")
         const next=findChild(dialog.footer, "iucContinue")
+        function verifyLabelFits(combo) {
+            verify(waitForFrame(combo))
+            const label = combo.contentItem
+            verify(label.contentWidth <= label.width - label.leftPadding - label.rightPadding,
+                   combo.currentText + " exceeds its available width")
+        }
         try {
+            verifyLabelFits(mode)
             compare(mode.currentIndex, 0); verify(!amount.visible)
             mouseClick(next); compare(service.traffic, ["","allocation"])
             mode.currentIndex=1; verify(amount.visible)
+            verifyLabelFits(mode)
             for (const invalid of ["", "0", "-1", "1.5"]) {
                 amount.text=invalid; verify(!next.enabled)
             }
             amount.text="9007199254740993"
             for (let index=0; index<4; index++) {
-                unit.currentIndex=index; verify(next.enabled); mouseClick(next)
+                unit.currentIndex=index; verifyLabelFits(unit); verify(next.enabled); mouseClick(next)
                 compare(service.traffic, [amount.text, unit.currentText])
                 compare(service.selection,[12,13])
             }
@@ -241,6 +249,11 @@ RenderTestCase {
     }
     function test_fec_popup_compares_every_iuc_and_hover_shows_its_modulation(){
         const button=findChild(workspace,"iucFecResults")
+        compare(button.text, "IUC Performance Results")
+        const start = findChild(workspace, "iucStart")
+        verify(waitForFrame(start))
+        compare(button.parent, start.parent)
+        compare(button.x + button.width + start.parent.spacing, start.x)
         verify(!button.enabled)
         const chart=findChild(workspace,"iucProbeChart")
         verify(waitForFrame(chart))
@@ -253,6 +266,7 @@ RenderTestCase {
             {iuc:13,started:false}
         ]})
         const dialog=openResults()
+        compare(dialog.title, button.text)
         function control(name){return findChild(dialog.contentItem,name)}
         for(const [iuc,modulation] of [[5,"256QAM"],[9,"16QAM"],[12,"MixModulation"],[13,"No data loading"]]){
             const chip=control("iucFecChip"+iuc)

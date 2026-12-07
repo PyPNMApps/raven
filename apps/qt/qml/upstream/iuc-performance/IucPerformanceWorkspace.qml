@@ -87,6 +87,13 @@ ColumnLayout {
             color: workspace.theme.text
         }
         ThemeButton {
+            objectName: "iucFecResults"
+            theme: workspace.theme
+            text: "IUC Performance Results"
+            enabled: !workspace.service.busy && fecDialog.entries.length > 0
+            onClicked: fecDialog.open()
+        }
+        ThemeButton {
             objectName: "iucStart"
             theme: workspace.theme
             text: "Start"
@@ -105,13 +112,6 @@ ColumnLayout {
         Layout.fillWidth:true;spacing:8
         ThemeButton {objectName:"iucSelectInputs";theme:workspace.theme;text:"Select inputs…";enabled:!workspace.service.busy;onClicked:workspace.openInputs()}
         ThemeButton {objectName:"iucReceiverSettings";theme:workspace.theme;text:"CMTS receiver settings…";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.openReceiverSettings()}
-        ThemeButton {
-            objectName: "iucFecResults"
-            theme: workspace.theme
-            text: "IUC FEC results…"
-            enabled: !workspace.service.busy && fecDialog.entries.length > 0
-            onClicked: fecDialog.open()
-        }
         ThemeButton {objectName:"iucExport";theme:workspace.theme;text:"Export JSON";enabled:!workspace.service.busy && (workspace.results.entries || []).length>0;onClicked:exportDialog.open()}
         ThemeButton {objectName:"iucResetZoom";theme:workspace.theme;text:"Reset zoom";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.service.show_range(0,0)}
         Basic.BusyIndicator {running:workspace.service.busy && !workspace.service.running;visible:running;implicitWidth:28;implicitHeight:28}
@@ -281,6 +281,7 @@ ColumnLayout {
                     id: trafficMode
                     objectName: "iucTrafficMode"
                     theme: workspace.theme
+                    implicitContentWidthPolicy: Basic.ComboBox.WidestTextWhenCompleted
                     Accessible.name: "Traffic per IUC"
                     model: ["Configured grants", "Fixed payload"]
                 }

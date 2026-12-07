@@ -55,7 +55,7 @@ An explicitly zero-loaded minislot shows zero bits and has no finite MER referen
 For a loading of $b$ bits per data symbol, the ideal AWGN reference is
 $10\log_{10}(2^b-1)$ dB. In the demo, IUC 12 uses 8 bits (256-QAM, **24.07 dB**)
 and IUC 13 uses 4 bits (16-QAM, **11.76 dB**). The reference describes ideal
-capacity. The probe trace shows the CMTS observation. The decoder counters in **IUC FEC results…**
+capacity. The probe trace shows the CMTS observation. The decoder counters in **IUC Performance Results**
 describe what happened in the simulation.
 
 Open **CMTS receiver settings…** to inspect the MERLIN receiver configuration
@@ -74,7 +74,8 @@ started have unavailable counters. The probe graph shows the original measured
 input in dB versus MHz; it is not a simulated receiver-MER curve. Drag to zoom
 and double-click or choose **Reset zoom** to restore all source carriers.
 
-Open **IUC FEC results…** after the run to see all selected IUCs together.
+After the run, choose **IUC Performance Results** to the left of **Start**
+to compare all selected IUCs.
 Each row starts with an **IUC chip** and its outcome. Hover over the chip for
 the configured modulation, such as **256QAM** or **MixModulation**. Read down
 a counter column to compare IUCs. A dash (—) means that counter is unavailable. BER uses only
@@ -150,7 +151,7 @@ example on Ubuntu with the real Qt/Rust backend:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/results-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/results-light.png">
-  <img src="images/results-dark.png" alt="Probe RxMER and ideal Shannon references with the IUC FEC results button" width="1000">
+  <img src="images/results-dark.png" alt="Probe RxMER and ideal Shannon references with the IUC Performance Results button" width="1000">
 </picture>
 
 

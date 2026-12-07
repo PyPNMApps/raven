@@ -28,7 +28,7 @@ RenderTestCase {
             spacing: 10
             ThemeTextArea { id: report; theme: appearance; width: 400; height: 100; readOnly: true; text: "Accepted: 311\nDuplicates: 56\nSkipped: 3" }
             ThemeTextField { id: input; theme: appearance; width: 300; placeholderText: "Frequency"; text: "827.600" }
-            ThemeComboBox { id: choice; theme: appearance; width: 300; model: ["Channel 193", "Channel 194"] }
+            ThemeComboBox { id: choice; theme: appearance; width: 300; model: ["Configured grants", "Fixed payload"] }
         }
     }
     RxMerCollectionView { id: rxmer; theme: appearance; visible: false; width: 1000; height: 700 }
@@ -113,6 +113,8 @@ RenderTestCase {
             verifyTextSurface(input)
             verify(waitForFrame(choice))
             const image = grabImage(choice)
+            compare(image.pixel(10, 3), appearance.button)
+            verify(contrast(choice.indicator.color, appearance.button) >= 4.5)
             verify(contrast(choice.contentItem.color, image.pixel(10, 3)) >= 4.5,
                    "Dropdown text must contrast with its rendered background")
         }
@@ -136,15 +138,31 @@ RenderTestCase {
     function test_dropdown_popup_palette_data() { return modes() }
     function test_dropdown_popup_palette(data) {
         setMode(data)
-        choice.popup.open()
+        choice.currentIndex = 0
+        choice.forceActiveFocus()
+        keyClick(Qt.Key_Space)
         tryCompare(choice.popup, "opened", true)
         verify(waitForFrame(choice.popup.contentItem))
+        const menu = choice.popup.contentItem
+        for (let index = 0; index < choice.count; index++) {
+            const row = menu.itemAtIndex(index)
+            verify(row !== null)
+            compare(row.text, choice.textAt(index))
+            if (index > 0) keyClick(Qt.Key_Down)
+            tryCompare(choice, "highlightedIndex", index)
+            verify(waitForFrame(row))
+            const frame = grabImage(row)
+            verify(contrast(row.contentItem.color, frame.pixel(frame.width - 10, frame.height / 2)) >= 4.5)
+        }
         compare(choice.popup.palette.window, appearance.background)
         compare(choice.popup.palette.text, appearance.text)
         const image = grabImage(choice.popup.background)
         const background = image.pixel(image.width - 12, image.height - 4)
         verify(contrast(choice.palette.text, background) >= 4.5,
                "Popup text " + choice.palette.text + " background " + background)
+        keyClick(Qt.Key_Return)
+        tryCompare(choice.popup, "opened", false)
+        compare(choice.currentText, "Fixed payload")
     }
     function test_both_collection_reports_data() { return modes() }
     function test_both_collection_reports(data) {
