@@ -58,16 +58,53 @@ ColumnLayout {
     }
     onInputsChanged: syncCatalog()
     spacing: 10
-    Label {text:"Upstream IUC Performance";color:workspace.theme.text;font.bold:true;font.pixelSize:22}
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 8
+        Label {
+            Layout.fillWidth: true
+            text: "Upstream IUC Performance"
+            color: workspace.theme.text
+            font.bold: true
+            font.pixelSize: 22
+            wrapMode: Text.Wrap
+        }
+        Basic.BusyIndicator {
+            objectName: "iucRunActivity"
+            running: workspace.service.running
+            visible: running
+            implicitWidth: 28
+            implicitHeight: 28
+            palette.dark: workspace.theme.accent
+        }
+        Label {
+            objectName: "iucRunStatus"
+            visible: workspace.service.running
+            text: workspace.service.stopping ? "Stopping…" : "Running…"
+            color: workspace.theme.text
+        }
+        ThemeButton {
+            objectName: "iucStart"
+            theme: workspace.theme
+            text: "Start"
+            enabled: workspace.service.prepared && !workspace.service.busy && !workspace.popupVisible
+            onClicked: workspace.service.run()
+        }
+        ThemeButton {
+            objectName: "iucStop"
+            theme: workspace.theme
+            text: "Stop"
+            enabled: workspace.service.running && !workspace.service.stopping
+            onClicked: workspace.service.cancel()
+        }
+    }
     Flow {
         Layout.fillWidth:true;spacing:8
         ThemeButton {objectName:"iucSelectInputs";theme:workspace.theme;text:"Select inputs…";enabled:!workspace.service.busy;onClicked:workspace.openInputs()}
-        ThemeButton {objectName:"iucRun";theme:workspace.theme;text:"Run selected IUCs";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.service.run()}
-        ThemeButton {objectName:"iucCancel";theme:workspace.theme;text:"Cancel";visible:workspace.service.busy;onClicked:workspace.service.cancel()}
-        ThemeButton {objectName:"iucReceiverSettings";theme:workspace.theme;text:"CMTS receiver settings…";enabled:workspace.service.prepared;onClicked:workspace.openReceiverSettings()}
+        ThemeButton {objectName:"iucReceiverSettings";theme:workspace.theme;text:"CMTS receiver settings…";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.openReceiverSettings()}
         ThemeButton {objectName:"iucExport";theme:workspace.theme;text:"Export JSON";enabled:!workspace.service.busy && (workspace.results.entries || []).length>0;onClicked:exportDialog.open()}
         ThemeButton {objectName:"iucResetZoom";theme:workspace.theme;text:"Reset zoom";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.service.show_range(0,0)}
-        Basic.BusyIndicator {running:workspace.service.busy;visible:running;implicitWidth:28;implicitHeight:28}
+        Basic.BusyIndicator {running:workspace.service.busy && !workspace.service.running;visible:running;implicitWidth:28;implicitHeight:28}
     }
     Label {
         visible:!workspace.service.prepared

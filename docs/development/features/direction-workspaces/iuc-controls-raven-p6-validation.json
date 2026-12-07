@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P6",
+  "date": "2026-12-06",
+  "scope": "IUC Start/Stop and running feedback; shared native Ubuntu desktop regression",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/iuc-traffic-raven-p6-validation.json"
+  ],
+  "tests": {
+    "passed": 894,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate including Rust, Qt, QML, tooling, fixture hygiene and installed Python wheel parity.",
+    "Rendered Qt tests exercised right-edge placement at wide and narrow widths, unconfigured and idle states, modal input selection, busy non-run operations, single stop request and readiness after acknowledgement.",
+    "The Ubuntu native smoke clicked Start on a prepared measured session. MERLIN compared 262144 bits per IUC with zero errors. A second real run exercised Running and Stopping, partial outcomes and re-enabling Start.",
+    "Verified native running indicator and Start/Stop controls in dark and light screenshots against the documented synthetic demo."
+  ],
+  "limitations": [
+    "Native runtime and screenshots verified on Ubuntu 22.04 using synthetic upstream inputs. Windows and macOS runtime and packaging were not exercised."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/completeness-review.md": "741652c1c6af0321f87f7b26b945382d526685132e2d9b7b7e22a665f13939c4",
+    "docs/development/features/direction-workspaces/design.md": "0f3c588682b09b0543b3f67077f155fa08e11551f303546d1a1a30227ae0ab2d"
+  }
+}

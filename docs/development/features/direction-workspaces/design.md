@@ -243,3 +243,13 @@ on completion, cancellation and timeout.
 About shows the release tag recorded by the MERLIN dependency updater and the
 short Git revision used by the simulation adapter. The native identity test
 checks that revision against the desktop Cargo lock and bundled source notice.
+
+### IUC run controls
+
+The upper-right Start and Stop buttons share the native IUC session state.
+Start requires an admitted session, an idle worker and closed input and export
+dialogs. Stop is active while MERLIN is executing. A stop request signals the
+existing cooperative cancellation handle. The native adapter exposes the
+pending stop until the worker delivers its payload counters or an error.
+The activity indicator stays visible through this interval. File import,
+preparation and export use the separate busy state.

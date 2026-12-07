@@ -31,7 +31,7 @@ In **Select inputs → Traffic per IUC**, leave **Configured grants** selected
 to run the allocation from the setup. To compare IUCs with the same amount
 of data, choose **Fixed payload**, enter a positive whole number, and choose
 **bits**, **bytes**, **KiB**, or **MiB**. Press **Continue**, then
-**Run selected IUCs**.
+**Start** at the upper right.
 
 For example, **32 KiB** requests **262,144 payload bits for each IUC**.
 The workspace shows the accepted target above the chart. After the run,
@@ -59,8 +59,11 @@ response-power floor and LDPC iteration limit. A frame-flat estimator leaves
 the configured pilot gap inactive. To change settings, edit the simulation setup
 JSON and load it again.
 
-Press **Run selected IUCs** to run independent cases. **Cancel** requests a
-cooperative stop; the UI waits for the actual partial result. Cases that never
+**Start** becomes available after **Continue** accepts the configuration. During
+a run, a spinner and **Running…** appear beside **Stop**. Press **Stop** to end
+the run early. Both buttons stay disabled while **Stopping…** is visible.
+Once MERLIN returns, you can inspect the partial results or press **Start**
+again with the same configuration. Cases that never
 started have unavailable counters. The probe graph shows the original measured
 input in dB versus MHz; it is not a simulated receiver-MER curve. Drag to zoom
 and double-click or choose **Reset zoom** to restore all source carriers.
@@ -125,6 +128,12 @@ example on Ubuntu with the real Qt/Rust backend:
   <source media="(prefers-color-scheme: dark)" srcset="images/inputs-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/inputs-light.png">
   <img src="images/inputs-dark.png" alt="IUC input dialog with a 32 KiB fixed payload per IUC" width="1000">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/running-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/running-light.png">
+  <img src="images/running-dark.png" alt="Running IUC simulation with the activity indicator and Stop button at the upper right" width="1000">
 </picture>
 
 <picture>

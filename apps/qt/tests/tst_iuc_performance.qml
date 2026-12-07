@@ -22,6 +22,7 @@ RenderTestCase {
         property bool prepared:false
         property bool busy:false
         property bool running:false
+        property bool stopping:false
         property int runCount:0
         property int cancellations:0
         property var dropped: []
@@ -30,8 +31,8 @@ RenderTestCase {
         property var range:[]
         property var traffic: []
         function prepare(selected,ignore,amount,unit){selection=JSON.parse(selected);ignored=ignore;traffic=[amount,unit]}
-        function run(){runCount++}
-        function cancel(){cancellations++}
+        function run(){runCount++;busy=true;running=true}
+        function cancel(){cancellations++;if(running) stopping=true}
         function choose_file(role,url){}
         function drop_files(urls,ignore){dropped=Array.from(urls, url => url.toString());ignored=ignore}
         function show_range(start,count){range=[start,count]}
@@ -42,7 +43,7 @@ RenderTestCase {
         findChild(workspace,"iucInputDialog").close()
         workspace.closeReceiverSettings()
         service.inputs_json="{}";service.chart_json="{}";service.result_json="{}";service.error_message=""
-        service.prepared=false;service.busy=false;service.running=false;service.runCount=0;service.cancellations=0;service.selection=[];service.range=[]
+        service.prepared=false;service.busy=false;service.running=false;service.stopping=false;service.runCount=0;service.cancellations=0;service.selection=[];service.range=[]
         service.dropped=[]
         workspace.ignorePreEq=false;workspace.bitLoading=false;workspace.hiddenIucs=[]
     }
@@ -131,15 +132,55 @@ RenderTestCase {
             compare(service.runCount,0)
         } finally {mode.currentIndex=0;amount.text="1";unit.currentIndex=2}
     }
-    function test_busy_state_and_missing_sources_cannot_start_run(){
-        const run=findChild(workspace,"iucRun")
-        verify(!run.enabled)
-        load();service.prepared=true
-        verify(waitForFrame(run));mouseClick(run);compare(service.runCount,1)
-        service.busy=true
-        verify(!run.enabled);verify(!findChild(workspace,"iucSelectInputs").enabled)
-        const cancel=findChild(workspace,"iucCancel")
-        verify(waitForFrame(cancel));mouseClick(cancel);compare(service.cancellations,1)
+    function test_start_stop_follow_the_worker_lifecycle() {
+        const start=findChild(workspace,"iucStart")
+        const stop=findChild(workspace,"iucStop")
+        const activity=findChild(workspace,"iucRunActivity")
+        const status=findChild(workspace,"iucRunStatus")
+        verify(start.visible && stop.visible)
+        verify(!start.enabled && !stop.enabled && !status.visible && !activity.running)
+        load()
+        verify(!start.enabled && !stop.enabled)
+        service.prepared=true; service.busy=true
+        verify(!start.enabled && !stop.enabled && !status.visible)
+        service.busy=false
+        workspace.openInputs()
+        tryCompare(findChild(workspace,"iucInputDialog"),"opened",true)
+        verify(!start.enabled && !stop.enabled)
+        workspace.closeInputs()
+        tryVerify(() => start.enabled)
+        verify(!stop.enabled && waitForFrame(start))
+        mouseClick(start)
+        compare(service.runCount,1)
+        verify(!start.enabled && stop.enabled && activity.running)
+        verify(status.visible);compare(status.text,"Running…")
+        mouseClick(start);compare(service.runCount,1)
+        verify(!findChild(workspace,"iucSelectInputs").enabled)
+        mouseClick(stop);compare(service.cancellations,1)
+        verify(!start.enabled && !stop.enabled && activity.running)
+        compare(status.text,"Stopping…")
+        mouseClick(stop);compare(service.cancellations,1)
+        service.running=false;service.stopping=false;service.busy=false
+        verify(start.enabled && !stop.enabled && !status.visible && !activity.running)
+        service.prepared=false
+        verify(!start.enabled && !stop.enabled)
+    }
+    function test_run_buttons_stay_at_the_right_edge_data() {
+        return [{tag:"wide",width:1180},{tag:"narrow",width:520}]
+    }
+    function test_run_buttons_stay_at_the_right_edge(data) {
+        const originalWidth=testCase.width
+        try {
+            testCase.width=data.width
+            service.prepared=true;service.busy=true;service.running=true
+            const start=findChild(workspace,"iucStart")
+            const stop=findChild(workspace,"iucStop")
+            tryVerify(() => Math.abs(stop.mapToItem(workspace,stop.width,0).x-workspace.width)<2)
+            verify(waitForFrame(stop))
+            const status=findChild(workspace,"iucRunStatus")
+            verify(status.visible && status.x+status.width<=start.x)
+            verify(start.x+start.width<=stop.x);compare(start.y,stop.y)
+        } finally {testCase.width=originalWidth}
     }
     function test_probe_reuses_zoom_units_and_excludes_downstream_capacity(){
         load();service.prepared=true

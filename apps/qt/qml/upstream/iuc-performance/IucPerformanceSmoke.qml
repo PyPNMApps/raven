@@ -85,7 +85,10 @@ Timer {
             service.show_range(50,101)
             if(JSON.parse(service.chart_json).start!==50){fail("Source-index zoom failed");return}
             service.show_range(0,0)
-            service.run();stage=11
+            const start=findControl(workspace,"iucStart")
+            const stop=findControl(workspace,"iucStop")
+            if(!start.enabled || stop.enabled){fail("Prepared controls are incorrect");return}
+            start.click();stage=11
         }else if(stage===11 && !service.busy && JSON.parse(service.result_json).entries){
             const entries=JSON.parse(service.result_json).entries
             if(entries.length!==2 || !entries.every(function(row){return row.started && row.status==="Completed" && row.compared_source_bits===262144 && row.bit_errors===0 && row.fec && row.fec.total_cw>0})){fail("Native IUC outcomes are incomplete");return}
@@ -119,13 +122,27 @@ Timer {
         }else if(stage===31 && !service.busy){
             if(!service.error_message || service.result_json!==savedResults || JSON.parse(service.chart_json).requested_bits_per_iuc!=="262144"){fail("Rejected traffic replaced a valid run");return}
             errorDialog.close();service.error_message=""
-            service.prepare("[12,13]",false,"","allocation");service.cancel();service.prepare("[12,13]",false,"","allocation")
+            service.prepare("[12,13]",false,"","allocation");service.cancel();service.prepare("[12,13]",false,"4","MiB")
             stage=18
         }else if(stage===18 && !service.busy && service.prepared){
-            service.run();service.cancel();stage=19
+            theme.preference=1
+            findControl(workspace,"iucStart").click()
+            stage=32
+        }else if(stage===32 || stage===33){
+            const status=findControl(workspace,"iucRunStatus")
+            if(!service.running || !status.visible || status.text!=="Running…" || !findControl(workspace,"iucStop").enabled){fail("Missing active run controls");return}
+            if(stage===32)snapshot("-running-dark.png",34)
+            else snapshot("-running-light.png",35)
+        }else if(stage===34){theme.preference=2;stage=33
+        }else if(stage===35){
+            const stop=findControl(workspace,"iucStop")
+            stop.click()
+            if(!service.stopping || stop.enabled || findControl(workspace,"iucStart").enabled){fail("Stop was not acknowledged");return}
+            stage=19
         }else if(stage===19 && !service.busy && JSON.parse(service.result_json).entries){
             const entries=JSON.parse(service.result_json).entries
             if(entries.length!==2 || entries.some(function(row){return !row.started && (row.fec!==null || row.ber!==null)})){fail("Cancelled work fabricated outcomes");return}
+            if(service.running || service.stopping || !findControl(workspace,"iucStart").enabled || findControl(workspace,"iucStop").enabled){fail("Run controls did not return to ready");return}
             if(downstreamService.metadata_json!==savedDownstream || collectionService.rxmer_collection_view!==savedCollection){fail("IUC work changed another workspace");return}
             console.log("IUC_SMOKE_OK");stop();Qt.quit()
         }

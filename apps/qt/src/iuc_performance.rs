@@ -23,6 +23,7 @@ mod bridge {
         #[qproperty(bool, busy)]
         #[qproperty(bool, prepared)]
         #[qproperty(bool, running)]
+        #[qproperty(bool, stopping)]
         type IucPerformanceBackend = super::IucPerformanceState;
         /// Loads one fixed native input role without running simulation.
         #[qinvokable]
@@ -111,6 +112,7 @@ pub struct IucPerformanceState {
     busy: bool,
     prepared: bool,
     running: bool,
+    stopping: bool,
     inputs: Inputs,
     session: Option<Arc<Mutex<IucSession>>>,
     results: Option<Arc<IucResults>>,
@@ -130,6 +132,7 @@ impl Default for IucPerformanceState {
             busy: false,
             prepared: false,
             running: false,
+            stopping: false,
             inputs: Inputs::default(),
             session: None,
             results: None,
@@ -156,6 +159,7 @@ impl bridge::IucPerformanceBackend {
         self.as_mut()
             .set_error_message(QString::from(message.to_string()));
         self.as_mut().set_running(false);
+        self.as_mut().set_stopping(false);
         self.set_busy(false);
     }
     /// Loads a fixed upstream role transactionally using the existing local-URL boundary.
@@ -373,6 +377,7 @@ impl bridge::IucPerformanceBackend {
                                 .as_mut()
                                 .set_result_json(QString::from(summary.to_string()));
                             backend.as_mut().set_running(false);
+                            backend.as_mut().set_stopping(false);
                             backend.set_busy(false);
                         }
                         Err(error) => backend.fail(error.message),
@@ -389,7 +394,9 @@ impl bridge::IucPerformanceBackend {
     /// invalidates queued generations without clearing the last accepted session.
     pub fn cancel(mut self: Pin<&mut Self>) {
         self.rust().control.cancel();
-        if !self.rust().running {
+        if self.rust().running {
+            self.set_stopping(true);
+        } else {
             self.as_mut().rust_mut().generation = self.rust().generation.wrapping_add(1);
             self.set_busy(false);
         }
