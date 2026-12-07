@@ -90,9 +90,9 @@ class InstallerSampleTests(unittest.TestCase):
         """Check all registered sources without opening or generating a ZIP."""
         with patch.object(zipfile, 'ZipFile', side_effect=AssertionError('Unexpected ZIP access')):
             datasets = samples.check_sources()
-        self.assertEqual(len(datasets), 6)
+        self.assertEqual(len(datasets), 7)
         self.assertEqual(sum(len([item for item in entry['files'] if item['path'].endswith('.bin')])
-                             for entry in datasets), 456)
+                             for entry in datasets), 458)
 
     def test_generated_zips_repeat_and_installed_resources_match(self):
         """Bundle deterministic ZIPs and verify deployed bytes on each OS layout."""
@@ -204,6 +204,37 @@ class SamplePackageTests(unittest.TestCase):
                 (destination / 'single/rxmer.bin').write_bytes(b'corrupt')
                 with self.assertRaisesRegex(ValueError, 'modified: rxmer.bin'):
                     samples.installed_directory(root / executable)
+
+    def test_installed_iuc_demo_uses_the_canonical_inputs(self):
+        """Check published input names, source identity and independent validation.
+
+        Dropping an input and its inventory row must still fail the release gate.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            destination = root / 'files/demo'
+            samples.bundle(destination)
+            demo = destination / 'ofdma-iuc-performance'
+            canonical = ROOT / 'tests/fixtures/synthetic'
+            sources = {
+                'setup.json': 'upstream-iuc/setup.json',
+                'rxmer-baseline.bin': 'upstream-foundation/rxmer-baseline.bin',
+                'pre-eq-a-current.bin': 'upstream-foundation/pre-eq-a-current.bin',
+                'provenance/upstream-iuc.json': 'upstream-iuc/manifest.json',
+                'provenance/upstream-foundation.json': 'upstream-foundation/manifest.json',
+            }
+            for installed, source in sources.items():
+                self.assertEqual((demo / installed).read_bytes(), (canonical / source).read_bytes())
+            self.assertIn('Upstream → IUC Performance', (demo / 'README.md').read_text(encoding='utf-8'))
+            probe = demo / 'rxmer-baseline.bin'
+            probe.unlink()
+            manifest = destination / 'manifest.json'
+            inventory = json.loads(manifest.read_text())
+            inventory['files'] = [item for item in inventory['files']
+                                  if item['path'] != probe.relative_to(destination).as_posix()]
+            manifest.write_text(json.dumps(inventory))
+            with self.assertRaises(ValueError):
+                samples.installed_directory(root / 'raven.exe')
 
     def test_profile_demo_is_verified_independently_of_its_inventory(self):
         """Reject corrupt performance inputs even if their inventory was rewritten."""

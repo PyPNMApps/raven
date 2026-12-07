@@ -1,0 +1,39 @@
+{
+  "task": "RAVEN-P2",
+  "date": "2026-12-06",
+  "scope": "Revalidate user-guide changes for the OFDMA IUC desktop demo. Original scientific acceptance remains in the prior receipt.",
+  "baseline_commit": "1ffa3e672e06882ad750f0ecc22100e9ffc76060",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/iuc-fec-table-raven-p2-validation.json",
+    "sha256": "b61070553e3dd9fc5a39cb47899a528f73e5d0ff17f2993e526479efbf02d0b6"
+  },
+  "changed_guide_files": [
+    "docs/ui/examples.md"
+  ],
+  "tests": {
+    "passed": 900,
+    "failed": 0
+  },
+  "executed": [
+    "Full local release validation passed on Ubuntu, including Rust, QML, Python and release tooling.",
+    "Generated desktop sample payload and exercised both IUCs with its setup, CMTS RxMER and current Pre-EQ in the native Ubuntu Qt application. Both IUCs completed, each with 262144 compared bits and zero bit errors.",
+    "Verified missing-input rejection and deployed paths in installer layout tests. The original public Windows v0.8.0 MSI omitted these inputs; a new native MSI was not built locally."
+  ],
+  "source_sha256": {
+    "apps/viewer/examples/upstream_fixtures.rs": "e666e1169d79b76ee87b4c3d6e84dcf28326e26c51d5c8d09267b955f8f56604",
+    "apps/viewer/tests/upstream_foundation.rs": "7382668024a356bd1a402b41b3cea35244911b772d610129e8ca92eb0f6ca38c",
+    "bindings/python/tests/test_upstream_foundation.py": "03727c7c6f373bb478411384f5631de41aa2515dd0e180c18c42069e6ebc5401",
+    "crates/core/examples/cmts_rxmer_fixtures.rs": "ff5d75560bd0614798c78d869d481a816a91ba2d9a30d18048d8c483be6fbe8a",
+    "crates/core/tests/test_upstream_foundation.rs": "d64245598b9df31aaf320438eb5adaf199e958ca1b2ff952e9cd28a217ed4584",
+    "docs/development/features/direction-workspaces/design.md": "1070237be4824af61bfabf665d4a92816865d4588fed2a854cdfcc581c7a9595",
+    "docs/ui/examples.md": "bb81c887972cc806f90e1751a60817068f7050ffa332ee6ee346909f058b0445",
+    "tests/fixtures/lib.rs": "f9ce1e127da6d39c5ed471a3f96bebfa7513a1241af246199524c905fb72b5d6",
+    "tests/fixtures/synthetic/generation.rs": "6cd69c6418d7645f28ebaedc417a347ad084a87b293a126d6fe5ec0b30e03c58",
+    "tests/fixtures/synthetic/upstream-foundation/README.md": "c5be60bef8f0f6c82d2c1ccb1d6534aac9c29b2226ea6224624e961a755ffe80",
+    "tests/fixtures/synthetic/upstream-foundation/manifest.json": "43a6ac68e94a5c786916d7c46538852804936628887ad14943ff410a9c9af528",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-current.bin": "1e319a9893c612c244abb15cbb81a3ad553e0e40e3d27544b1ce2d9564fe47e2",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-last-update.bin": "48ff12c9015f501be1e752592bcaa2c6d0817b7a9ecc266779a99f7aa12e2da7",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be"
+  }
+}

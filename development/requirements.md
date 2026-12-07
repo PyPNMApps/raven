@@ -200,10 +200,10 @@ Changes: 2026-12-02 — Enroll the existing requirement in the original baseline
 ## REQ-RELEASE-01 — Gated release delivery
 
 Status: Active
-Contract: RAVEN MUST use root VERSION, synchronized three-component metadata and gated native delivery; public assets remain immutable and publishing requires session authorization or an already authorized workflow. Product maturity MUST be development below 1.0.0 and stable from 1.0.0; do not call stable releases legacy or change complete/partial publication gates.
+Contract: RAVEN MUST use root VERSION, synchronized three-component metadata and gated native delivery; public assets remain immutable and publishing requires session authorization or an already authorized workflow. Product maturity MUST be development below 1.0.0 and stable from 1.0.0; do not call stable releases legacy or change complete/partial publication gates. Desktop delivery MUST include the matched synthetic setup, CMTS RxMER and optional current Pre-EQ under files/demo/ofdma-iuc-performance and validate them against their source fixtures.
 Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
 Tasks: [RELEASE-01](checklist.md#arc-release-01)
-Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged. 2026-12-04 — Confirm the product maturity threshold without changing native acceptance or latest/prerelease rules. 2026-12-04 — Prepare candidate v0.7.0; publication/installed acceptance is not asserted. 2026-12-04 — Prepare candidate v0.7.1; publication/installed acceptance is not asserted. 2026-12-06 — Prepare candidate v0.7.2; publication/installed acceptance is not asserted. 2026-12-06 — Prepare candidate v0.8.0; publication/installed acceptance is not asserted.
+Changes: 2026-12-02 — Retain historical draft-first delivery as superseded; current established automatic multi-OS gates and authorization remain unchanged. 2026-12-04 — Confirm the product maturity threshold without changing native acceptance or latest/prerelease rules. 2026-12-04 — Prepare candidate v0.7.0; publication/installed acceptance is not asserted. 2026-12-04 — Prepare candidate v0.7.1; publication/installed acceptance is not asserted. 2026-12-06 — Prepare candidate v0.7.2; publication/installed acceptance is not asserted. 2026-12-06 — Prepare candidate v0.8.0; publication/installed acceptance is not asserted. 2026-12-06 — Require the three upstream IUC demo inputs in each desktop package.
 
 
 

@@ -24,6 +24,8 @@ The application does not require an administrator account to run or modify PATH.
 Capture, archive and folder selection starts in the bundled [demo files](../ui/examples.md)
 under `files\demo` in the application directory. Navigation is retained for
 the current viewer session; export JSON to your own writable folder.
+For Upstream IUC Performance, open `files\demo\ofdma-iuc-performance`.
+If you installed v0.8.0, [download the IUC demo inputs](../ui/examples.md#ofdma-iuc-performance).
 
 Unattended installs create the desktop shortcut by default. Use
 `CREATE_DESKTOP_SHORTCUT=0` to opt out, or `CREATE_DESKTOP_SHORTCUT=1` to

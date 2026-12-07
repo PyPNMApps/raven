@@ -71,7 +71,8 @@ def check_sources():
         directory = DEMO_ROOT / source_name
         if directory.is_symlink() or not directory.is_dir() or len(source_name.parts) != 1:
             raise ValueError('Invalid expanded demo source')
-        if str(output) in outputs or output.parts[0] not in ('rxmer', 'spectrum', 'us-pre-eq', 'channel-estimation'):
+        if str(output) in outputs or output.parts[0] not in (
+                'rxmer', 'spectrum', 'us-pre-eq', 'channel-estimation', 'ofdma-iuc-performance'):
             raise ValueError('Duplicate or invalid demo output')
         outputs.add(str(output))
         if entry['archive'] != str(output).endswith('.zip'):
@@ -186,6 +187,7 @@ def bundle(destination):
             '# Demo PNM captures\n\n'
             '- single/: nine captures; open with the main Open action.\n'
             '- ofdm-profile-performance/: matching profile, RxMER and optional channel estimation; use OFDM Profile Performance.\n'
+            '- ofdma-iuc-performance/: setup, CMTS RxMER and optional current Pre-EQ; use Upstream IUC Performance.\n'
             '- rxmer/: ZIP collections for Min-Avg-Max and Playback.\n'
             '- spectrum/: explicitly synthetic standard PNN9 temporal demo.\n'
             '- channel-estimation/: real sanitized multi-capture channel estimates.\n'
@@ -239,7 +241,7 @@ def installed_directory(gui):
             else:
                 for item in entry['files']:
                     if digest(output / item['path']) != item['sha256']:
-                        raise ValueError('Bundled comparison checksum mismatch')
+                        raise ValueError(f'Bundled demo checksum mismatch: {entry["output"]}/{item["path"]}')
         return directory
     raise ValueError('Installed examples folder missing')
 

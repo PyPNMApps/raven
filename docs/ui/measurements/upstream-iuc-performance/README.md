@@ -91,12 +91,14 @@ LLR and waveform histories stay native and are outside this export. The existing
 **Reports** opens the shared offline report with a versioned upstream question.
 This feature does not enable a live AI provider route.
 
-## Development example
+## Demo inputs
 
-Use `tests/fixtures/synthetic/upstream-iuc/setup.json`, plus
+Open **files → demo → ofdma-iuc-performance** in desktop packages built with
+the demo. For v0.8.0, use the [three downloadable inputs](../../examples.md#ofdma-iuc-performance).
+
+In a source checkout, use `tests/fixtures/synthetic/upstream-iuc/setup.json`, plus
 `tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin` and optionally
-`pre-eq-a-current.bin` from the same folder. These are synthetic source-checkout
-examples; installer inclusion is not claimed. The
+`pre-eq-a-current.bin` from the same folder. The
 [fixture guide](../../../../tests/fixtures/synthetic/upstream-iuc/README.md)
 explains its explicit assignments, eight unused carriers and regeneration.
 

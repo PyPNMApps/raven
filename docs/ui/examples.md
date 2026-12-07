@@ -1,6 +1,6 @@
 # Bundled example captures
 
-Desktop installers include single captures, an OFDM Profile Performance demo,
+Desktop installers include single captures, OFDM Profile Performance and OFDMA IUC Performance demos,
 RxMER, Spectrum and channel-estimation collections, and an upstream pre-EQ comparison pair. No download, modem or server is required.
 
 Capture, archive and folder selection starts in **files → demo**. Choose
@@ -28,6 +28,11 @@ files/demo/
 │   ├── rxmer.bin
 │   ├── channel_estimation.bin
 │   └── README.md, LICENSE, NOTICE, provenance.json
+├── ofdma-iuc-performance/
+│   ├── setup.json
+│   ├── rxmer-baseline.bin
+│   ├── pre-eq-a-current.bin
+│   └── README.md, provenance/
 ├── rxmer/
 │   ├── single-channel.zip
 │   ├── multiple-channels.zip
@@ -89,6 +94,20 @@ Source-checkout copies are under `tests/fixtures/pypnm/tests/files/`. The
 [OFDM guide](measurements/ofdm-profile-performance/README.md) explains the overlay,
 profile checkboxes, cancellation and separate per-profile results.
 
+## OFDMA IUC Performance
+
+In **Upstream → IUC Performance → Select inputs…**, open the
+`ofdma-iuc-performance` folder under the installed demo root above.
+Drag in `setup.json`, `rxmer-baseline.bin` and optionally `pre-eq-a-current.bin`.
+Choose IUC 12 (256-QAM), IUC 13 (16-QAM), or both, then **Continue → Start**.
+
+The v0.8.0 installers omitted this folder. For that version, save the
+[setup](https://raw.githubusercontent.com/PyPNMApps/raven/v0.8.0/tests/fixtures/synthetic/upstream-iuc/setup.json),
+[CMTS RxMER](https://raw.githubusercontent.com/PyPNMApps/raven/v0.8.0/tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin)
+and [optional current Pre-EQ](https://raw.githubusercontent.com/PyPNMApps/raven/v0.8.0/tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin)
+to a folder in Downloads and open them there. See the
+[IUC walkthrough](measurements/upstream-iuc-performance/README.md).
+
 ## RxMER collections
 
 Select **RxMER → Min-Avg-Max** or **Playback** in the left navigation pane, then
@@ -142,5 +161,5 @@ The current B file is a separate current capture, not a last update.
 These are synthetic examples on the same 4K/25 kHz, 3800-carrier grid. The
 [dataset guide and manifest](../../tests/fixtures/synthetic/upstream-foundation/README.md)
 explain the encoded values, time/identity mapping and reproduction command.
-They are development fixtures, not an added installer payload.
+The IUC demo bundles the baseline RxMER and current A captures from this set.
 Engineering reference: [direction/upstream design](../development/features/direction-workspaces/design.md).

@@ -2387,6 +2387,43 @@
           "sha256": "73a51d8a8ba0a054c34cb80c527105a70ddb442d4f6f6cb626ff32340d897079"
         }
       ]
+    },
+    {
+      "source": "ofdma-iuc-performance",
+      "output": "ofdma-iuc-performance",
+      "archive": false,
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 615,
+          "sha256": "03c2cdc2239b3c109d6f39966b2d55978475318a7c73c189aa36611841ed7cae"
+        },
+        {
+          "path": "pre-eq-a-current.bin",
+          "size_bytes": 15234,
+          "sha256": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24"
+        },
+        {
+          "path": "provenance/upstream-foundation.json",
+          "size_bytes": 4092,
+          "sha256": "43a6ac68e94a5c786916d7c46538852804936628887ad14943ff410a9c9af528"
+        },
+        {
+          "path": "provenance/upstream-iuc.json",
+          "size_bytes": 1736,
+          "sha256": "5278d7bc1c0c6c5a7a5e148aa694de3a0072b060fd20a77365d041d4ce6123ab"
+        },
+        {
+          "path": "rxmer-baseline.bin",
+          "size_bytes": 4097,
+          "sha256": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be"
+        },
+        {
+          "path": "setup.json",
+          "size_bytes": 9680,
+          "sha256": "721825b926dcfc35f58c5090f96991fc0e0c279839b3e4439fd52d4b04d79afa"
+        }
+      ]
     }
   ]
 }
