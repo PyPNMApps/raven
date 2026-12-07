@@ -851,7 +851,7 @@ Contract: RAVEN MUST execute scientific, codec, installed Python, Qt, report, ca
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P5](checklist.md#arc-raven-p5)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Map roadmap phase 5 to the original ARC without a competing status baseline.
+Changes: 2026-12-06 — Map roadmap phase 5 to the original ARC without a competing status baseline. 2026-12-06 — Begin Phase 5 after verified local predecessor a943b3db1669fd5fcaec3ab0fecf42ac01ed35ed; preserve source-bound history, direction-specific ownership and external acceptance limits.
 
 
 <a id="arc-req-direction-06"></a>

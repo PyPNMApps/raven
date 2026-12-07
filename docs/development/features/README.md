@@ -11,3 +11,5 @@ architecture, requirements and checklist records remain the status authority.
 - [PNM lossless codec design and baseline](pnm-codec/design.md)
 
 - [Direction workspaces and upstream development](direction-workspaces/design.md).
+  [Cross-direction validation](direction-workspaces/validation-review.md) maps
+  scientific, API, native UI and private performance evidence to existing owners.

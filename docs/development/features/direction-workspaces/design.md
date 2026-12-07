@@ -182,3 +182,10 @@ requires a concrete old/new public path and QML resource/import map, compatibili
 exports where necessary, unchanged scientific/JSON evidence and native regression
 execution. Directory depth alone is never a reason to create a module. Original
 ARC owns all seven phase statuses; this design is not a parallel checklist.
+
+## Cross-direction verification
+
+The [validation review](validation-review.md) maps scientific, API, native UI,
+report, cancellation and performance checks to their existing owners. It records
+executed local evidence and baseline/platform limits without a second status
+registry. RAVEN-P5 in the original ARC remains the acceptance owner.

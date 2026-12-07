@@ -1,0 +1,30 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-06",
+  "scope": "Executed local acceptance; version 0.7.2 unchanged; no push/tag/release",
+  "tests": {
+    "passed": 863,
+    "failed": 0
+  },
+  "executed": [
+    "Full final central gate passed 863 cases: 307 root Rust, 8 Qt, 228 QML, 92 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 installed-Python; Rustfmt, Clippy, Ruff, strict mypy and fresh wheel passed",
+    "Existing full optimized benchmark executed sequential Rust then Python: eleven immutable golden fixtures per API, seven public operations per fixture, 64 bounded memory/error cycles; 22 late RSS series showed overlap; comparison remains unestablished without an accepted compatible baseline",
+    "Ten native Qt single-capture UI_SMOKE_OK runs: all nine bundled measurement binaries plus full-channel synthetic CMTS RxMER; actual reopen/routing, initial native picker folders, JSON export and rendered frames passed",
+    "Actual release CLI comparisons preserve every canonical field in ten native exports; only the existing channel_estimation_analysis and spectrum_analysis desktop extensions differ, as validated by their existing owners/tests",
+    "Native REPORTS_OK passed rich report rendering/replacement, invalid schema rejection and cleanup; previous Phase 4 native IUC, independent CMTS collection and four-profile downstream MCE smokes remain accepted against unchanged runtime code",
+    "Full gate covers downstream RxMER/channel estimation/profile/FEC, upstream current/last Pre-EQ/correction/CMTS collections/IUC, raw missing states, source/grid/time/identity, exact goldens/CLI/Python parity, cancellation/stale guards and report/AI contract regressions",
+    "Documentation indexes and local links/anchors checked after final notes; the full gate passed 12 Bash/ShellCheck examples; 31 ARC regressions and all 143 protected historical asset hashes verified. No runtime source changed in this phase"
+  ],
+  "limitations": [
+    "Ubuntu local execution only; native Windows/macOS, hosted CI, real exporter/instrument interoperability and installer payload acceptance remain separate",
+    "No compatible benchmark baseline is accepted; detailed distributions, machine identity and histories stay ignored/local, and no speed improvement or regression is established",
+    "RSS overlap is not proof of leak-free behavior; native allocation counts, simulation performance and long GUI soak testing remain unavailable or unexecuted",
+    "No new Python simulation/temporal aggregation or upstream live AI route; no provider, credentials, dependency revision, version or release action changed",
+    "Historical scientific evidence remains unchanged; original external review probes and other native-platform checks were not rerun"
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "180f7a07510a4fa5704fd5c49544ff9718d3d8e3fb639a2487dfd58fec18cbc3",
+    "docs/development/features/direction-workspaces/design.md": "34654d681b8f1972db85e0af627d23710adf043cef56aadba03fe75cecdf4e0f",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}
