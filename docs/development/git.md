@@ -18,6 +18,50 @@ git diff --cached
 Also inspect all untracked files before saving. `git-save.sh` stages all
 non-ignored changes, including untracked files.
 
+## Review project-local output
+
+When adding or changing a tool, identify what it writes and from which working
+directories it can run. Check cache, build, coverage, test, temporary, benchmark,
+diagnostic and development-environment output. Record the producing command,
+actual paths and purpose in the implementation review. Prefer the existing
+`local/` workspace for RAVEN-owned scratch files.
+
+Check whether a tracked `.gitignore` already covers the output. Add the
+narrowest directory rule that covers the observed locations.
+
+| Tracked rule | Reason for its scope |
+| --- | --- |
+| `/build/` | The root build output is generated. The nested `crates/core/build/` holds Rust source. |
+| `.ruff_cache/`, `.mypy_cache/` | Standalone lint or type checks can create these cache directories at the root or in a package. |
+| `**/local/mypy-cache/` | The configured type-checker cache is relative to its working directory. This also covers runs from `bindings/python/` while keeping other nested `local/` contents visible. |
+
+Run these checks from the checkout root to inspect the rule source, the index
+and representative inputs.
+
+```bash
+git check-ignore -v --no-index -- build/example.o .ruff_cache/CACHEDIR.TAG \
+    bindings/python/.ruff_cache/CACHEDIR.TAG bindings/python/local/mypy-cache/CACHEDIR.TAG
+git ls-files -- build/ ':(glob)**/.ruff_cache/**' ':(glob)**/.mypy_cache/**' \
+    ':(glob)**/local/mypy-cache/**'
+git check-ignore -v --no-index -- crates/core/build/qam_boundaries.rs \
+    tests/fixtures/codec/latency.bin bindings/python/pyproject.toml
+```
+
+For generated paths, verify that the reported positive rule comes from a
+version-controlled `.gitignore`. An exclusion supplied only by the tool, a
+global Git setting or `.git/info/exclude` leaves fresh checkouts unprotected.
+The index query above should be empty. For the three legitimate inputs the
+last command should print nothing and exit 1. A verbose match beginning with
+`!` identifies an explicit inclusion, as used for RAVEN's canonical ARC.
+When adopting this procedure elsewhere, select actual generated and legitimate
+paths from that checkout.
+
+If an output is already tracked, review its owner, consumers and purpose.
+Golden fixtures, source used during a build, and published evidence can be
+intentional inputs. Obtain authorization before removing a reviewed file from
+the index, and preserve the working copy when appropriate. An ignore rule
+affects future additions and leaves the current index intact.
+
 ## Save a local commit
 
 Replace the example message with one describing the full change scope.

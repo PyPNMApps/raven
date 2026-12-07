@@ -89,6 +89,10 @@ keep static, installed-wheel and parity evidence distinct. A missing tool or
 required failure blocks acceptance. Preserve source-bound receipts, existing
 Rust/Qt checks, docs-only routing and single-writer cancellation behavior.
 
+For changes to tools, setup, builds, tests, benchmarks or diagnostics that write
+inside the checkout, apply the [Git workflow skill](../raven-release/SKILL.md)
+and verify its generated-output criteria before accepting the change.
+
 ## External source and dependency updates
 
 Apply the [third-party integration procedure](references/third-party-integration.md)

@@ -1,6 +1,6 @@
 ---
 name: raven-release
-description: Prepare RAVEN three-component version bumps and release commands. Use for this repository's major, minor, patch, tag, and release workflow; not for other repositories.
+description: Review RAVEN Git saves, pushes, ignore rules for generated output, and tagged major, minor or patch releases.
 ---
 
 # RAVEN release workflow
@@ -24,6 +24,10 @@ patch. Use tags `vMAJOR.MINOR.PATCH`. Do not copy PyPNM's fourth component.
 
 Inspect tracked, staged, and untracked changes before drafting a save command;
 the save helper stages all non-ignored files. Follow AGENTS.md message format.
+When a tool or workflow writes to the checkout, apply the
+[generated-output review](../../docs/development/git.md#review-project-local-output).
+Include the producing command, scope, matching tracked rule, visible inputs and
+index findings in the implementation review, including for ordinary branch work.
 Supply copy/paste commands beginning with `cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&`
 unless explicitly asked to execute. A request to add tooling is not a request to
 release. Combined --tag-patch, --tag-minor and --tag-major modes explicitly

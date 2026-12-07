@@ -25,9 +25,13 @@ target/
 /local/
 /captures/
 
-# Python development-helper cache
+# Python bytecode and per-project or standalone QA caches
 __pycache__/
 *.pyc
+.ruff_cache/
+.mypy_cache/
+# The configured mypy cache_dir is relative to the invocation directory.
+**/local/mypy-cache/
 
 # Generated release packages
 dist/
