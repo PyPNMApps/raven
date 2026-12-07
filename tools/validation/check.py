@@ -76,8 +76,8 @@ def full(root: Path, environment: dict[str, str]) -> None:
     def rust() -> None:
         stage('Codec golden evidence', [sys.executable, '-m', 'tools.validation.codec_golden'])
         stage('Workspace formatting', [*cargo, 'fmt', '--all', '--', '--check'])
-        stage('Workspace Clippy', [*cargo, 'clippy', '--workspace', '--all-targets', '--features', 'viewer/merlin-fec', '--locked', '--', '-D', 'warnings'])
-        stage('Workspace Rust tests', [*cargo, 'test', '--workspace', '--features', 'viewer/merlin-fec', '--locked'])
+        stage('Workspace Clippy', [*cargo, 'clippy', '--workspace', '--all-targets', '--features', 'viewer/merlin-fec,viewer/merlin-iuc', '--locked', '--', '-D', 'warnings'])
+        stage('Workspace Rust tests', [*cargo, 'test', '--workspace', '--features', 'viewer/merlin-fec,viewer/merlin-iuc', '--locked'])
         stage('Release CLI build', [*cargo, 'build', '--release', '--locked', '-p', 'pnm-decode'])
         with tempfile.TemporaryDirectory(prefix='raven-cli-smoke-') as temporary:
             for label, arguments in (('CLI version', ['--version']), ('CLI help', ['--help']),

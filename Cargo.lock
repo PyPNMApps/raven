@@ -577,6 +577,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "docsis-ofdma"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
+dependencies = [
+ "delaunator",
+ "fec-codec",
+ "merlin-api",
+ "merlin-dsp",
+ "rand 0.9.5",
+ "rand_chacha 0.9.0",
+ "rand_distr",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1191,7 +1208,9 @@ version = "0.6.0"
 source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
 dependencies = [
  "docsis-ofdm-fec",
+ "docsis-ofdma",
  "merlin-api",
+ "pnm-input",
 ]
 
 [[package]]
@@ -1417,6 +1436,17 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "pnm"
+version = "0.3.6"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
+dependencies = [
+ "delaunator",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
+name = "pnm"
 version = "0.7.2"
 dependencies = [
  "delaunator",
@@ -1431,7 +1461,7 @@ dependencies = [
 name = "pnm-decode"
 version = "0.7.2"
 dependencies = [
- "pnm",
+ "pnm 0.7.2",
  "pnm-fixtures",
  "serde_json",
 ]
@@ -1439,6 +1469,23 @@ dependencies = [
 [[package]]
 name = "pnm-fixtures"
 version = "0.7.2"
+
+[[package]]
+name = "pnm-input"
+version = "0.6.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=d01235446557061d7587243eaab303aad099fa88#d01235446557061d7587243eaab303aad099fa88"
+dependencies = [
+ "base64",
+ "docsis-ofdm-fec",
+ "docsis-ofdma",
+ "merlin-api",
+ "pnm 0.3.6",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+]
 
 [[package]]
 name = "polling"
@@ -2239,7 +2286,7 @@ dependencies = [
  "flate2",
  "keyring",
  "merlin",
- "pnm",
+ "pnm 0.7.2",
  "pnm-fixtures",
  "pulldown-cmark",
  "ring",

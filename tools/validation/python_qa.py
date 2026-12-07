@@ -95,7 +95,7 @@ def run_native(root: Path, environment: dict[str, str], *, pattern: str = 'test_
     run_stage('Python native Clippy', [cargo, 'clippy', '--manifest-path',
               'bindings/python/Cargo.toml', '--all-targets', '--locked', '--', '-D', 'warnings'], root, native_environment)
     run_stage('Rust codec parity driver', [cargo, 'build', '--release', '--locked',
-              '-p', 'pnm', '--example', 'pnm_codec'], root, native_environment)
+              '--manifest-path', 'crates/core/Cargo.toml', '--example', 'pnm_codec'], root, native_environment)
     with tempfile.TemporaryDirectory(prefix='python-wheels-', dir=root / 'local') as directory:
         from tools.validation.python_package import build_wheel
         wheel = build_wheel(root, Path(python), Path(directory), native_environment)

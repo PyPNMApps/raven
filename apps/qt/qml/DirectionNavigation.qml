@@ -30,6 +30,14 @@ ColumnLayout {
         upstream.checked=true
         cmtsRxmer.checked=true
     }
+    /** Focus implemented upstream simulation tools without replacing any session. */
+    function showIucPerformance() {
+        downstream.checked=false
+        shared.checked=false
+        upstream.checked=true
+        cmtsRxmer.checked=false
+        preEq.checked=false
+    }
     ToolButton {
         id: downstream
         objectName: "toggleDownstream"
@@ -96,6 +104,7 @@ ColumnLayout {
     }
     ColumnLayout {
         visible:upstream.checked;Layout.fillWidth:true;Layout.leftMargin:12
+        ThemeButton {objectName:"showIucPerformance";theme:navigation.theme;text:"IUC Performance";enabled:!navigation.busy;Layout.fillWidth:true;onClicked:navigation.workspaceRequested("iuc",false)}
         ThemeButton {objectName:"showCmtsRxmerSingle";theme:navigation.theme;text:"CMTS RxMER · Single Capture";enabled:!navigation.busy;Layout.fillWidth:true;onClicked:navigation.singleRequested()}
         ToolButton {
             id: cmtsRxmer

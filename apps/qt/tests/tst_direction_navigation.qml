@@ -76,6 +76,16 @@ RenderTestCase {
         compare(workspace.signalArguments[1][0],"cmts-rxmer")
         compare(workspace.signalArguments[1][1],true)
     }
+    function test_iuc_action_retains_its_upstream_owner_and_busy_guard() {
+        navigation.showIucPerformance()
+        verify(findChild(navigation,"toggleUpstream").checked)
+        verify(!findChild(navigation,"toggleDownstream").checked)
+        click("showIucPerformance")
+        compare(workspace.signalArguments[0][0],"iuc")
+        compare(workspace.signalArguments[0][1],false)
+        navigation.busy=true
+        verify(!findChild(navigation,"showIucPerformance").enabled)
+    }
     function test_both_theme_controls_have_readable_foreground() {
         navigation.reveal("upstream")
         for (const preference of [1,2]) {

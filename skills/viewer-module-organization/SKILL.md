@@ -19,6 +19,9 @@ Current owners:
   such as `channel_estimation/` or `modulation_profile/`.
 - `updates/`: application update checks; `release.rs` owns GitHub release HTTP
   lookup and version interpretation, independently of capture state.
+- `simulation/fec/` and `simulation/iuc/`: direction-specific thin public MERLIN
+  adapters. Simulation settings/results do not belong in PNM analysis, and shared
+  presentation does not authorize duplicating PHY/FEC algorithms.
 
 Use snake_case Rust module names and meaningful implementation filenames. A
 feature's implementation may live in its `mod.rs`; split further when distinct

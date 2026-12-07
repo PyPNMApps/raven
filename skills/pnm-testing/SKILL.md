@@ -59,7 +59,10 @@ scripts/cargo-local.sh test --workspace --locked
 scripts/cargo-local.sh clippy --workspace --all-targets --locked -- -D warnings
 ```
 
-For a focused iteration, use `test -p pnm --test test_<parser_module> --locked`.
+For a focused iteration, use `test --manifest-path crates/core/Cargo.toml --test test_<parser_module> --locked`.
+Select the core manifest explicitly: optional MERLIN native-input integration
+also resolves a pinned Git package named `pnm`. An unqualified `-p pnm` becomes
+ambiguous; do not select or rewrite the foreign decoder to resolve that collision.
 Report actual checks and evidence limits. A passing decoder test does not prove
 DOCSIS compliance, DSP accuracy outside tested cases, or desktop functionality.
 Follow the coding-style skill for banners and descriptive identifiers.

@@ -6,6 +6,7 @@
 mod ai;
 mod backend;
 mod channel_estimation_collection;
+mod iuc_performance;
 mod profile_performance;
 mod reports;
 mod spectrum_collection;

@@ -35,7 +35,7 @@ The generator is Rust and writes a new directory under this checkout's `local/`
 only. Its parent must already exist; existing output directories are refused:
 
 ```bash
-./scripts/cargo-local.sh run -p pnm --example cmts_rxmer_fixtures --locked -- \
+./scripts/cargo-local.sh run --manifest-path crates/core/Cargo.toml --example cmts_rxmer_fixtures --locked -- \
   local/new-cmts-rxmer-examples
 ```
 

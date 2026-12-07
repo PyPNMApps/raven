@@ -84,7 +84,7 @@ def correctness(root: Path, environment: dict[str, str]) -> None:
     )
     run_stage(
         "Rust codec goldens",
-        [cargo, "test", "-p", "pnm", "--test", "test_pnm_codec", "--locked"],
+        [cargo, "test", "--manifest-path", "crates/core/Cargo.toml", "--test", "test_pnm_codec", "--locked"],
         root,
         environment,
     )

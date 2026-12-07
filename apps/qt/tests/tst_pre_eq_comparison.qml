@@ -105,6 +105,7 @@ RenderTestCase {
         fileError.showError(message)
         tryCompare(fileError,"visible",true)
         compare(findChild(fileError,"fileErrorMessage").text,message)
+        compare(findChild(fileError,"fileErrorMessage").textFormat,Text.PlainText)
         verify(fileError.modal)
         const dismiss=findChild(fileError,"dismissFileError")
         verify(waitForPolish(fileError.contentItem))

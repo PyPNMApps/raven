@@ -1,0 +1,53 @@
+{
+  "task": "MERLIN-DS-ADAPT",
+  "date": "2026-12-06",
+  "scope": "Current-source regression revalidation; preserve original immutable acceptance and its historical limits",
+  "tests": {
+    "passed": 863,
+    "failed": 0
+  },
+  "executed": [
+    "Full central gate passed: 307 root Rust, 8 native Qt, 228 QML, 92 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 fresh installed-Python cases (863 total); Rustfmt, Clippy, Ruff, strict mypy, wheel and optimized codec smoke passed",
+    "After the full gate, a Python annotation-only edit to synchronize and new guide screenshots were checked by all 3 version tests, 9 codec-gate tests, metadata check and documentation checks; no runtime algorithm changed",
+    "Five new native IUC adapter tests exercise actual two-IUC execution and independent bit/counter scopes, strict source/grid/time/CCAP/RPD/ifIndex/CM association errors, current-versus-last role, cancellation before/during run, resource/schema bounds, transactional replacement, ignored-bank hashes and no-clobber full-carrier export",
+    "Native IUC_SMOKE_OK with real Rust/MERLIN backend: input dialog, checkboxes, optional Pre-EQ, source zoom/reset, two completed cases, offline versioned report, full export, bad replacement, cancelled superseded prepare/run, and preserved downstream capture/CMTS collection; four dark/light images reviewed",
+    "Native downstream OFDM_SMOKE_OK: all four profiles completed with MCE, positive compared payload and zero observed bit errors; existing FEC/LDPC/AI evidence remains scoped, with actual nonzero correction iterations",
+    "Native CMTS_RXMER_SMOKE_OK: grouping, cancellation/stale guards, zoom/gaps/reset, chronological playback, full aggregate/frame export, read-only report and downstream state preservation",
+    "Generated synthetic setup reproduced byte exactly; actual IUC 12/13 comparisons were 156504/77496 bits with zero bit errors and 11/7 native LDPC words; original PNM bytes remain unchanged",
+    "31 ARC regressions, 36 canonical/discovery skill paths, documentation local links/anchors and 12 Bash/ShellCheck examples passed; all 143 protected historical assets retained unchanged",
+    "Immutable MERLIN v0.6.0 public upstream/native-input source reviewed at d01235446557061d7587243eaab303aad099fa88; existing downstream, lossless codec and installed standalone Python regressions passed without dependency upgrade"
+  ],
+  "limitations": [
+    "Local Ubuntu and synthetic model acceptance only; no hosted CI, Windows/macOS runtime, real-exporter equivalence or external interoperability claim",
+    "Explicit setup supplies IUC/schedule and source association absent from RxMER; synthetic raw-PreEq interpretation evidence must not be reused as real-exporter evidence",
+    "Native upstream LDPC early-valid decisions may report zero iterations; unavailable BCH/BER/outcomes are not fabricated",
+    "QML edits selection only, not every physical setup setting; new upstream demos are source-only, with no installer-payload claim",
+    "Full-carrier performance/configuration/provenance exports retain the existing 16 MiB no-clobber limit; heavy per-word LLR/waveform histories remain native",
+    "No new Python simulation API or live upstream AI route; legacy ownership migration remains RAVEN-P7 after Phase 6",
+    "Existing benchmark smoke ran without an accepted compatible baseline; detailed machine histories remain ignored and no performance improvement is claimed",
+    "Historical MERLIN migration/review receipts remain immutable; their original external review probes were not rerun, while current pin/contracts and downstream integration regressions were verified"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "f3e0508b8ec98396e347a4a03f7fd02ce09bff20b6390841c073c42649f9c133",
+    "LICENSES/merlin/NOTICE": "f6ce8bac6a558f8b222742d88825ef9986efa4292907355214b3e89ed1567557",
+    "LICENSES/merlin/SOURCE.txt": "f001d8d7aae76ebf9f88ee3d2b3733621b6210073bdd632b65d68782ba7b21c8",
+    "apps/qt/Cargo.lock": "636bd66c3398aa53688a3586cb25bc665707fb10aa8d96a09c4596f55d60adfb",
+    "apps/qt/Cargo.toml": "d4b0658ff9cdec86dd9ac002fe30d48832933eea76898346d4a7aa659c95e0b6",
+    "apps/viewer/Cargo.toml": "711b5a654d9c497e3ba4d518059304256cac9432e8c868b76a0b47abf139141c",
+    "apps/viewer/src/simulation/fec/mod.rs": "d1ed92fb7e9bbec17261103b491f21d0c1a1a48d3bf73b5a2d3d52bada757c38",
+    "apps/viewer/src/simulation/fec/results.rs": "858b8ce2f228163c0b46b70fc923f37648be2de5a573a4c1982b631c5f4cbab4",
+    "apps/viewer/src/simulation/fec/workspace.rs": "7dd31e05101f3031e10080fe3dc118eda250f177263655d438f5dd7eea04d0dc",
+    "apps/viewer/tests/fec_simulation.rs": "f38fad0b1aa760a1f9b87dd7b69a8aecc83645cc6a15d9e907324609da31039a",
+    "apps/viewer/tests/fec_workspace.rs": "f3de59e6268be0f71c5b64afd8f8b11c22854854fde0261bedb90addc318d62d",
+    "docs/development/merlin-fec.md": "77d257f214d2a89cb2583a772b2add23858e50f21abd8b91388480c23d8eef5a",
+    "docs/development/merlin-v0.6.0/README.md": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+    "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+    "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+    "docs/development/ofdm-profile-performance.md": "c252edd0c49c5201d86e47a22cd50544546cc30241df5d0ab2df0cc113f501d2",
+    "scripts/tests/test_update_merlin.py": "6ce146ebb299ed1aa1ddaf5778ab84e47d0c753f527952cb462b3ffa8340c538",
+    "tools/development/update-merlin.py": "955f5c288a22db5c4f00168a1e43d85a901b6ce7da4d6521dc27498a18f97e9d"
+  },
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase1-merlin-ds-adapt.json"
+  ]
+}

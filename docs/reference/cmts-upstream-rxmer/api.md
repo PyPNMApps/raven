@@ -28,7 +28,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 For an executable example with bounded regular-file loading:
 
 ```bash
-./scripts/cargo-local.sh run -p pnm --example cmts_rxmer --locked -- \
+./scripts/cargo-local.sh run --manifest-path crates/core/Cargo.toml --example cmts_rxmer --locked -- \
   tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin
 ```
 

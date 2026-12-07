@@ -77,7 +77,7 @@ def metadata(root):
     return texts, names
 
 
-def synchronize(root, version, write=False):
+def synchronize(root: Path, version: str, write: bool = False) -> list[str]:
     """Check or synchronize all local package versions to VERSION.
 
     root is the repository path; version is the validated target. With write
@@ -97,7 +97,8 @@ def synchronize(root, version, write=False):
             if count != 1:
                 raise ValueError(f'Missing package version: {name}')
         elif name in LOCKS:
-            blocks = text.split('[[package]]')
+            updated = qualified_local_dependencies(text, names, version)
+            blocks = updated.split('[[package]]')
             for index, block in enumerate(blocks[1:], 1):
                 if cargo_field(block, 'name') in names and '\nsource = ' not in block:
                     # Anchored version line inside one parsed local package block.
@@ -111,6 +112,30 @@ def synchronize(root, version, write=False):
             (root / name).write_text(text, encoding='utf-8')
         (root / 'VERSION').write_text(version + '\n', encoding='utf-8')
     return sorted(replacements)
+
+
+def qualified_local_dependencies(text: str, names: set[str], version: str) -> str:
+    """Update version-qualified local lock references, preserving foreign packages.
+
+    Args:
+        text: One Cargo lockfile, including both local and Git packages.
+        names: Project-owned package names from the local manifests.
+        version: Already validated destination version.
+    Returns:
+        Updated dependency selectors for source-less local blocks only.
+        A foreign package with the same name keeps its original version.
+    """
+    local_versions = {
+        cargo_field(block, 'name'): cargo_field(block, 'version')
+        for block in text.split('[[package]]')[1:]
+        if '\nsource = ' not in block and cargo_field(block, 'name') in names
+    }
+    for name, old_version in local_versions.items():
+        # Whole dependency-item line: ' "pnm 0.7.2",' selects only that local
+        # version. Groups retain indentation/quotes/comma; foreign 0.3.6 remains.
+        pattern = r'(?m)^(\s*")' + re.escape(f'{name} {old_version}') + r'(",?)$'
+        text = re.sub(pattern, lambda match: f'{match[1]}{name} {version}{match[2]}', text)
+    return text
 
 
 def main():

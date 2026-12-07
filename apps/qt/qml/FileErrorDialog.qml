@@ -37,6 +37,7 @@ Dialog {
     contentItem: Label {
         objectName: "fileErrorMessage"
         text: dialog.errorMessage
+        textFormat: Text.PlainText
         color: dialog.theme.text
         wrapMode: Text.Wrap
     }

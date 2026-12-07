@@ -4,3 +4,5 @@
  */
 //! Optional simulation adapters; scientific algorithms remain in their engines.
 pub mod fec;
+#[cfg(feature = "merlin-iuc")]
+pub mod iuc;

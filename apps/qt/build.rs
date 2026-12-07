@@ -97,6 +97,7 @@ fn main() {
                 "src/spectrum_collection.rs",
                 "src/channel_estimation_collection.rs",
                 "src/profile_performance.rs",
+                "src/iuc_performance.rs",
             ],
             qml_files: &[
                 "qml/Main.qml",
@@ -132,6 +133,8 @@ fn main() {
                 "qml/FileErrorDialog.qml",
                 "qml/RxMerCollectionView.qml",
                 "qml/upstream/rxmer/CmtsRxMerWorkspace.qml",
+                "qml/upstream/iuc-performance/IucPerformanceWorkspace.qml",
+                "qml/upstream/iuc-performance/IucPerformanceSmoke.qml",
                 "qml/upstream/rxmer/CmtsRxMerSmoke.qml",
                 "qml/RxMerPlaybackControls.qml",
                 "qml/RxMerCollectionTree.qml",

@@ -24,7 +24,7 @@ jobs:
       - name: Build standalone release wheel without Qt
         run: python -m tools.validation.python_package --output dist/python
       - name: Build the shared Rust parity driver
-        run: cargo build --release --locked -p pnm --example pnm_codec
+        run: cargo build --release --locked --manifest-path crates/core/Cargo.toml --example pnm_codec
       - name: Test a fresh installation with no desktop dependencies
         shell: python
         run: |

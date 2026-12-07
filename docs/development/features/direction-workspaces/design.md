@@ -38,6 +38,15 @@ CMTS collections → public MERLIN IUC integration → cross-direction validatio
 feature-completeness review. Commit each accepted phase locally before proceeding.
 No remote operation, release, v1 claim or version bump is authorized.
 
+The IUC [workspace guide](../../../ui/measurements/upstream-iuc-performance/README.md)
+and [immutable API review](upstream-api-review.md) document its explicit setup,
+native admission, independent results and source/iteration scopes. The concrete
+simulation owner is `apps/viewer/src/simulation/iuc/`; presentation is under
+`qml/upstream/iuc-performance/`. Private heavy decoder histories remain native;
+exports preserve full-carrier performance and source provenance through the
+existing bounded writer. A supplied but bypassed bank keeps a distinct source
+hash rather than being relabeled absent or used.
+
 ### Navigation and lifecycle
 
 Direction is Downstream, Upstream or Neutral; collection point is CM, CMTS or
@@ -71,6 +80,10 @@ CCAP MAC/IUC assignments. Reuse shared aggregation and source-range decimation.
 Report gaps, incompatible groups and provenance; preserve prior usable sessions.
 
 ### Simulation and acceptance boundaries
+
+The [immutable upstream API review](upstream-api-review.md) records the actual
+v0.6.0 public owners and required explicit association/setup boundary. Phase 4
+reuses the approved revision without an automatic upgrade.
 
 Phase 4 must review required upstream configuration, association, workloads,
 cancellation, per-IUC FEC/BER/LDPC/BCH, errors and provenance against an immutable

@@ -1,0 +1,108 @@
+/*
+ * Copyright 2026 PNM Viewer contributors
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+import QtQuick
+
+// Explicit offline check: setup, RxMER, current bank, DS control, new export, PNG prefix.
+Timer {
+    id:smoke
+    required property var service
+    required property var downstreamService
+    required property var collectionService
+    required property var workspace
+    required property var navigation
+    required property var applicationWindow
+    required property var reportDialog
+    required property var errorDialog
+    required property var theme
+    required property Item surface
+    readonly property int argumentIndex:Qt.application.arguments.indexOf("--iuc-smoke")
+    property int stage:0
+    property int ticks:0
+    property string savedDownstream:""
+    property string savedCollection:""
+    property string savedInputs:""
+    property string savedResults:""
+    interval:100;repeat:true;running:argumentIndex>=0
+    function fail(message){console.error("IUC_SMOKE_FAILED: "+message);stop();Qt.exit(1)}
+    function snapshot(suffix,next){
+        stop()
+        if(!surface.grabToImage(function(frame){
+            if(!frame.saveToFile(Qt.application.arguments[argumentIndex+6]+suffix)){smoke.fail("Could not save native frame");return}
+            stage=next;start()
+        }))fail("Could not request native frame")
+    }
+    onTriggered:{
+        ticks++
+        if(ticks>1200){fail("Timed out");return}
+        if(stage!==17 && service.error_message.length>0){fail(service.error_message);return}
+        const args=Qt.application.arguments
+        if(stage===0){
+            if(args.length<argumentIndex+7){fail("Missing arguments");return}
+            downstreamService.open_file(args[argumentIndex+4])
+            collectionService.import_cmts_rxmer_collection(args[argumentIndex+2])
+            stage=1
+        }else if(stage===1 && downstreamService.loaded && !downstreamService.busy && !collectionService.rxmer_collection_busy){
+            if(JSON.parse(collectionService.rxmer_collection_catalog).accepted_count!==1){fail("No collection control session");return}
+            collectionService.select_rxmer_group(0);stage=2
+        }else if(stage===2 && !collectionService.rxmer_collection_busy && JSON.parse(collectionService.rxmer_collection_view).group){
+            savedDownstream=downstreamService.metadata_json
+            savedCollection=collectionService.rxmer_collection_view
+            applicationWindow.selectWorkspace("iuc")
+            navigation.showIucPerformance()
+            service.choose_file("setup",args[argumentIndex+1]);stage=3
+        }else if(stage===3 && !service.busy && JSON.parse(service.inputs_json).setup){
+            service.choose_file("rxmer",args[argumentIndex+2]);stage=4
+        }else if(stage===4 && !service.busy && JSON.parse(service.inputs_json).rxmer){
+            service.choose_file("pre_eq",args[argumentIndex+3]);stage=5
+        }else if(stage===5 && !service.busy && JSON.parse(service.inputs_json).pre_eq){
+            theme.preference=1;workspace.openInputs();stage=6
+        }else if(stage===6){
+            if(!workspace.popupVisible){fail("Input chooser did not open");return}
+            snapshot("-inputs-dark.png",7)
+        }else if(stage===7){theme.preference=2;stage=8
+        }else if(stage===8){snapshot("-inputs-light.png",9)
+        }else if(stage===9){
+            workspace.closeInputs()
+            service.prepare("[12,13]",false)
+            stage=10
+        }else if(stage===10 && !service.busy && service.prepared){
+            const chart=JSON.parse(service.chart_json)
+            if(chart.total!==3800 || chart.points.length>1024){fail("Incorrect original probe projection");return}
+            service.show_range(50,101)
+            if(JSON.parse(service.chart_json).start!==50){fail("Source-index zoom failed");return}
+            service.show_range(0,0)
+            service.run();stage=11
+        }else if(stage===11 && !service.busy && JSON.parse(service.result_json).entries){
+            const entries=JSON.parse(service.result_json).entries
+            if(entries.length!==2 || !entries.every(function(row){return row.started && row.status==="Completed" && row.compared_source_bits>0 && row.bit_errors===0 && row.fec && row.fec.total_cw>0})){fail("Native IUC outcomes are incomplete");return}
+            theme.preference=1;stage=12
+        }else if(stage===12){snapshot("-results-dark.png",13)
+        }else if(stage===13){theme.preference=2;stage=14
+        }else if(stage===14){snapshot("-results-light.png",15)
+        }else if(stage===15){
+            applicationWindow.openEngineeringReport()
+            if(!reportDialog.visible){fail("Offline report did not open");return}
+            const report=JSON.parse(service.engineering_report())
+            if(report.prepared_question_id!=="upstream-iuc-performance" || report.prepared_question_version!=="1.0"){fail("Missing versioned upstream report");return}
+            reportDialog.close()
+            service.export_results(args[argumentIndex+5]);stage=16
+        }else if(stage===16 && !service.busy){
+            savedInputs=service.inputs_json;savedResults=service.result_json
+            service.choose_file("rxmer",args[argumentIndex+3]);stage=17
+        }else if(stage===17 && !service.busy && service.error_message.length>0){
+            if(service.inputs_json!==savedInputs || service.result_json!==savedResults || !service.prepared){fail("Bad source discarded prior state");return}
+            errorDialog.close();service.error_message=""
+            service.prepare("[12,13]",false);service.cancel();service.prepare("[12,13]",false)
+            stage=18
+        }else if(stage===18 && !service.busy && service.prepared){
+            service.run();service.cancel();stage=19
+        }else if(stage===19 && !service.busy && JSON.parse(service.result_json).entries){
+            const entries=JSON.parse(service.result_json).entries
+            if(entries.length!==2 || entries.some(function(row){return !row.started && (row.fec!==null || row.ber!==null)})){fail("Cancelled work fabricated outcomes");return}
+            if(downstreamService.metadata_json!==savedDownstream || collectionService.rxmer_collection_view!==savedCollection){fail("IUC work changed another workspace");return}
+            console.log("IUC_SMOKE_OK");stop();Qt.quit()
+        }
+    }
+}

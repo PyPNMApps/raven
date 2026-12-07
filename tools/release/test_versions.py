@@ -16,6 +16,31 @@ import versions
 class VersionPropagationTests(unittest.TestCase):
     """Verify all native manifest/lockfile consumers and unrelated dependency pins."""
 
+    def test_same_name_git_decoder_keeps_its_version_and_local_references_follow(self) -> None:
+        """MERLIN's private PNM decoder must not break a later local version bump."""
+        lock = '''[[package]]
+name = "pnm"
+version = "0.7.2"
+
+[[package]]
+name = "pnm"
+version = "0.3.6"
+source = "git+https://example.invalid/merlin#immutable"
+
+[[package]]
+name = "viewer"
+version = "0.7.2"
+dependencies = [
+ "pnm 0.7.2",
+ "pnm 0.3.6",
+]
+'''
+        updated = versions.qualified_local_dependencies(lock, {'pnm', 'viewer'}, '0.7.3')
+        self.assertIn(' "pnm 0.7.3",', updated)
+        self.assertIn(' "pnm 0.3.6",', updated)
+        self.assertNotIn(' "pnm 0.7.2",', updated)
+        self.assertIn('version = "0.3.6"', updated)
+
     def test_two_versions_and_dependency_preservation(self):
         """Propagate two releases and reject deliberate metadata drift."""
         with tempfile.TemporaryDirectory() as directory:

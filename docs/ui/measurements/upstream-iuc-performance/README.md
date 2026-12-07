@@ -1,0 +1,93 @@
+# Upstream IUC Performance
+
+[Measurements](../../measurements.md) · [Direction design](../../../development/features/direction-workspaces/design.md) ·
+[Reviewed MERLIN API](../../../development/features/direction-workspaces/upstream-api-review.md)
+
+Expand **Upstream → IUC Performance**, then choose **Select inputs**. Select a
+simulation setup JSON and a CMTS RxMER binary. Current Pre-EQ is optional; its
+**Ignore** toggle bypasses it for a run while retaining the file. Choose the
+advertised IUCs to test and press **Continue**. A failed precheck opens an error
+popup and keeps the previously usable session.
+
+RxMER does not contain a complete upstream configuration or IUC assignments.
+The setup must explicitly supply MERLIN's channel/profile/schedule settings and
+source association. RAVEN checks original input roles and delegates source,
+grid, CM/CCAP/RPD/interface, CMTS/channel and time admission to MERLIN. It does
+not equate a CMTS ifIndex with a CM channel number. Last-update Pre-EQ is not an
+initial current bank. A setup's association evidence must describe the actual
+exporter's interpretation; do not substitute the synthetic example's statement
+for evidence about a real capture.
+
+Press **Run selected IUCs** to run independent cases. **Cancel** requests a
+cooperative stop; the UI waits for the actual partial result. Cases that never
+started have unavailable counters. The probe graph shows the original measured
+input in dB versus MHz; it is not a simulated receiver-MER curve. Drag to zoom
+and double-click or choose **Reset zoom** to restore all source carriers.
+
+Each IUC has separate payload comparison, BER and LDPC counters. BER uses only
+independently compared meaningful source bits. Corrected/uncorrectable words and
+iteration statistics use completed native decoder decisions. Completion alone
+does not imply error-free recovery, and missing outcomes are not zero errors.
+Changing direction preserves the accepted upstream and downstream sessions.
+
+**Export JSON** writes every native IUC carrier, FEC statistics/iteration histogram,
+configuration, original measurement provenance and source hashes to a new file.
+The export keeps full resolution independent of probe zoom. Internal per-word
+LLR and waveform histories stay native and are outside this export. The existing
+16 MiB limit and no-overwrite policy apply; oversized selections fail explicitly.
+**Reports** opens the shared offline report with a versioned upstream question.
+This feature does not enable a live AI provider route.
+
+## Development example
+
+Use `tests/fixtures/synthetic/upstream-iuc/setup.json`, plus
+`tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin` and optionally
+`pre-eq-a-current.bin` from the same folder. These are synthetic source-checkout
+examples; installer inclusion is not claimed. The
+[fixture guide](../../../../tests/fixtures/synthetic/upstream-iuc/README.md)
+explains its explicit assignments, eight unused carriers and regeneration.
+
+## Setup contract
+
+The bounded UTF-8 document is at most 256 KiB, with unknown wrapper fields and
+unsupported versions rejected. Its shape is:
+
+```json
+{
+  "format": "raven.upstream.iuc-setup",
+  "schema_version": 1,
+  "configuration": "MERLIN canonical configuration object",
+  "association": "MERLIN CaptureAssociation object"
+}
+```
+
+The two quoted descriptions above are placeholders for the actual objects;
+use the complete synthetic `setup.json` as the executable example. The immutable
+MERLIN revision owns their nested schemas. Required external association covers
+CCAP octets, RPD/port, ifIndex, CMTS MAC, epoch interval and exporter/model
+interpretation evidence. The canonical setup supplies CM assignment and channel
+identity, IUC profiles, numerology, scheduling and receiver/work settings.
+This UI loads explicit setup documents; it does not yet edit every physical
+setting in a graphical form. Native processing remains Rust/MERLIN throughout.
+
+An IUC number identifies the configured usage; it does not itself specify the
+QAM order. The example explicitly configures IUC 12 as 256-QAM and IUC 13 as
+16-QAM. Its zero mean iterations are MERLIN's early-valid decoder outcomes,
+not a fabricated minimum of one iteration.
+
+## Native workspace examples
+
+Input selection and completed per-IUC results, captured from the synthetic
+example on Ubuntu with the real Qt/Rust backend:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/inputs-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/inputs-light.png">
+  <img src="images/inputs-dark.png" alt="Upstream setup, RxMER, optional current Pre-EQ and IUC selection" width="1000">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/results-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/results-light.png">
+  <img src="images/results-dark.png" alt="Original probe RxMER and separate native IUC payload and LDPC results" width="1000">
+</picture>

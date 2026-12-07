@@ -174,7 +174,7 @@ Run the actual parser against the preserved PyPNM fixture:
 
 ```bash
 mkdir -p local
-scripts/cargo-local.sh run --quiet --locked -p pnm \
+scripts/cargo-local.sh run --quiet --locked --manifest-path crates/core/Cargo.toml \
   --example rxmer_json > local/rxmer.json
 ```
 
@@ -200,7 +200,7 @@ byte counts, file type and sample count, not capture bytes or MAC addresses.
 
 ```bash
 RUST_LOG=pnm=debug scripts/cargo-local.sh run --quiet --locked \
-  -p pnm --example rxmer_json > local/rxmer.json
+  --manifest-path crates/core/Cargo.toml --example rxmer_json > local/rxmer.json
 ```
 
 Use `RUST_LOG=off` to silence logging or a standard filter such as
@@ -232,7 +232,7 @@ Export any supported local capture with the generic example:
 
 ```bash
 cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
-scripts/cargo-local.sh run --quiet --locked -p pnm --example pnm_json --   tests/fixtures/pypnm/tests/files/channel_estimation.bin > local/channel-estimate.json
+scripts/cargo-local.sh run --quiet --locked --manifest-path crates/core/Cargo.toml --example pnm_json --   tests/fixtures/pypnm/tests/files/channel_estimation.bin > local/channel-estimate.json
 ```
 
 The example caps input at 16 MiB and uses the existing bounded JSON writer.
@@ -317,7 +317,7 @@ See the [testing skill](../../skills/pnm-testing/SKILL.md) for maintenance rules
 Run a single parser's suite with:
 
 ```bash
-scripts/cargo-local.sh test -p pnm --test test_cm_ds_ofdm_rx_mer --locked
+scripts/cargo-local.sh test --manifest-path crates/core/Cargo.toml --test test_cm_ds_ofdm_rx_mer --locked
 ```
 
 ### Shared fixture catalog

@@ -5,6 +5,7 @@
 import QtQuick
 import "ai/report"
 import "upstream/rxmer"
+import "upstream/iuc-performance"
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
@@ -27,6 +28,7 @@ ApplicationWindow {
     Theme { id: appTheme }
     ViewerBackend { id: backend }
     ViewerBackend { id: cmtsCollectionBackend }
+    IucPerformanceBackend { id: iucBackend }
     ViewerBackend { id: comparisonBackend }
     SpectrumCollectionBackend { id: spectrumBackend }
     ChannelEstimationCollectionBackend { id: channelEstimationBackend }
@@ -39,7 +41,8 @@ ApplicationWindow {
         cmtsRxmerCollection.pausePlayback()
         spectrumCollection.pausePlayback()
         channelEstimationCollection.pausePlayback()
-        if(ofdmSelected) engineeringReports.present(ofdmBackend.engineering_report())
+        if(iucSelected) engineeringReports.present(iucBackend.engineering_report())
+        else if(ofdmSelected) engineeringReports.present(ofdmBackend.engineering_report())
         else if(channelEstimationSelected) engineeringReports.present(channelEstimationBackend.engineering_report())
         else if(spectrumCollectionSelected) engineeringReports.present(spectrumBackend.engineering_report())
         else if(comparisonSelected) engineeringReports.present(comparisonBackend.engineering_report("pre-eq"))
@@ -63,6 +66,7 @@ ApplicationWindow {
     Connections {target:spectrumBackend;function onView_jsonChanged(){engineeringReports.close()}}
     Connections {target:channelEstimationBackend;function onView_jsonChanged(){engineeringReports.close()}}
     Connections {target:ofdmBackend;function onResult_jsonChanged(){engineeringReports.close()}}
+    Connections {target:iucBackend;function onResult_jsonChanged(){engineeringReports.close()}function onError_messageChanged(){fileError.showError(iucBackend.error_message)}}
 
     readonly property url initialCaptureFolder: {
         const demos = backend.examples_folder()
@@ -79,7 +83,7 @@ ApplicationWindow {
         surface: captureSurface
         openCaptureDialog: openDialog
         captureSelectionDialogs: [openDialog, collectionFolderDialog, collectionArchiveDialog, collectionCaptureDialog,
-            channelEstimationFolderDialog, channelEstimationArchiveDialog, spectrumFolderDialog, spectrumArchiveDialog, preEqOriginalDialog, preEqOpenDialog, ofdmWorkspace.capturePicker]
+            channelEstimationFolderDialog, channelEstimationArchiveDialog, spectrumFolderDialog, spectrumArchiveDialog, preEqOriginalDialog, preEqOpenDialog, ofdmWorkspace.capturePicker, iucWorkspace.capturePicker]
         exportCaptureDialog: saveDialog
     }
     OfdmProfileSmoke {
@@ -89,6 +93,11 @@ ApplicationWindow {
         surface: captureSurface
         applicationWindow: window
         theme: appTheme
+    }
+    IucPerformanceSmoke {
+        service:iucBackend;downstreamService:backend;collectionService:cmtsCollectionBackend
+        workspace:iucWorkspace;navigation:directionNavigation;applicationWindow:window;reportDialog:engineeringReports
+        errorDialog:fileError;theme:appTheme;surface:window.contentItem.parent
     }
     CmtsRxMerSmoke {
         service:cmtsCollectionBackend;downstreamService:backend;workspace:cmtsRxmerCollection
@@ -112,7 +121,7 @@ ApplicationWindow {
         if(Qt.application.arguments.indexOf("--reports-demo")>=0) Qt.callLater(function(){engineeringReports.gallery()})
         backend.set_dark_icon(appTheme.dark)
         // Packaged smoke checks stay offline; normal launch checks once, asynchronously.
-        if (Qt.application.arguments.indexOf("--cmts-rxmer-smoke") < 0 && Qt.application.arguments.indexOf("--channel-estimation-smoke") < 0 && Qt.application.arguments.indexOf("--reports-demo") < 0 && Qt.application.arguments.indexOf("--report-smoke") < 0 && Qt.application.arguments.indexOf("--smoke-test") < 0 && Qt.application.arguments.indexOf("--ofdm-smoke") < 0 && Qt.application.arguments.indexOf("--ai-setup-smoke") < 0) {
+        if (Qt.application.arguments.indexOf("--iuc-smoke") < 0 && Qt.application.arguments.indexOf("--cmts-rxmer-smoke") < 0 && Qt.application.arguments.indexOf("--channel-estimation-smoke") < 0 && Qt.application.arguments.indexOf("--reports-demo") < 0 && Qt.application.arguments.indexOf("--report-smoke") < 0 && Qt.application.arguments.indexOf("--smoke-test") < 0 && Qt.application.arguments.indexOf("--ofdm-smoke") < 0 && Qt.application.arguments.indexOf("--ai-setup-smoke") < 0) {
             Qt.callLater(function() { updateBackend.check_updates() })
         }
     }
@@ -160,6 +169,7 @@ ApplicationWindow {
         cmtsRxmerCollection.pausePlayback()
         spectrumCollection.pausePlayback()
         channelEstimationCollection.pausePlayback()
+        iucSelected=name==="iuc"
         cmtsCollectionSelected=name==="cmts-rxmer"
         rxmerCollectionSelected=name==="rxmer"
         spectrumCollectionSelected=name==="spectrum"
@@ -172,6 +182,7 @@ ApplicationWindow {
     property bool spectrumPlaybackSelected:false
     property bool ofdmSelected: false
     property bool comparisonSelected: false
+    property bool iucSelected: false
     property bool cmtsCollectionSelected: false
     property bool cmtsPlaybackSelected: false
     property bool rxmerCollectionSelected: false
@@ -180,14 +191,14 @@ ApplicationWindow {
     readonly property var preEqAttachment: JSON.parse(comparisonBackend.pre_eq_attachment_json)
     readonly property var preEqResult: JSON.parse(comparisonBackend.pre_eq_json)
     property bool navigationVisible: true
-    readonly property bool blocked: cmtsCollectionBackend.rxmer_collection_busy || cmtsRxmerCollection.popupVisible || collectionCaptureDialog.visible || channelEstimationBackend.busy || channelEstimationCollection.popupVisible || channelEstimationFolderDialog.visible || channelEstimationArchiveDialog.visible || channelEstimationSaveDialog.visible || engineeringReports.visible || ofdmBackend.busy || ofdmWorkspace.popupVisible || spectrumBackend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumCollection.popupVisible || spectrumFolderDialog.visible || spectrumArchiveDialog.visible || spectrumSaveDialog.visible || preEqOriginalDialog.visible || backend.busy || backend.pre_eq_busy || backend.rxmer_collection_busy || rxmerCollection.popupVisible || collectionArchiveDialog.visible || collectionFolderDialog.visible || collectionSaveDialog.visible || fileError.visible || preEqOpenDialog.visible || preEqSaveDialog.visible || openDialog.visible || saveDialog.visible || systemDialog.visible || aiServices.visible || chartSettings.visible || aboutDialog.visible || profileBandwidth.popupVisible || bitLoadingDialog.visible || analysisSaveDialog.visible
+    readonly property bool blocked: iucBackend.busy || iucWorkspace.popupVisible || cmtsCollectionBackend.rxmer_collection_busy || cmtsRxmerCollection.popupVisible || collectionCaptureDialog.visible || channelEstimationBackend.busy || channelEstimationCollection.popupVisible || channelEstimationFolderDialog.visible || channelEstimationArchiveDialog.visible || channelEstimationSaveDialog.visible || engineeringReports.visible || ofdmBackend.busy || ofdmWorkspace.popupVisible || spectrumBackend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumCollection.popupVisible || spectrumFolderDialog.visible || spectrumArchiveDialog.visible || spectrumSaveDialog.visible || preEqOriginalDialog.visible || backend.busy || backend.pre_eq_busy || backend.rxmer_collection_busy || rxmerCollection.popupVisible || collectionArchiveDialog.visible || collectionFolderDialog.visible || collectionSaveDialog.visible || fileError.visible || preEqOpenDialog.visible || preEqSaveDialog.visible || openDialog.visible || saveDialog.visible || systemDialog.visible || aiServices.visible || chartSettings.visible || aboutDialog.visible || profileBandwidth.popupVisible || bitLoadingDialog.visible || analysisSaveDialog.visible
 
     CaptureDropArea {
         parent: Overlay.overlay
         anchors.fill: parent
         z: 1
         theme: appTheme
-        blocked: window.ofdmSelected || window.blocked || settingsMenu.visible || spectrumTools.popupVisible
+        blocked: window.iucSelected || window.ofdmSelected || window.blocked || settingsMenu.visible || spectrumTools.popupVisible
         attachmentTarget: comparisonBackend.pre_eq_current && window.comparisonSelected ? preEqWorkspace.updateTarget : null
         onAttachmentDropped: captureUrl => comparisonBackend.attach_pre_eq_update(captureUrl)
         onFileDropped: captureUrl => {
@@ -390,7 +401,7 @@ ApplicationWindow {
         theme: appTheme
         updates: updateBackend
         appVersion: backend.app_version
-        captureBusy: cmtsCollectionBackend.rxmer_collection_busy || channelEstimationBackend.busy || ofdmBackend.busy || backend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumBackend.busy || backend.rxmer_collection_busy
+        captureBusy: iucBackend.busy || cmtsCollectionBackend.rxmer_collection_busy || channelEstimationBackend.busy || ofdmBackend.busy || backend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumBackend.busy || backend.rxmer_collection_busy
         onRestartRequested: Qt.quit()
         onOpenReleaseRequested: address => Qt.openUrlExternally(address)
         onOpenIssueRequested: address => Qt.openUrlExternally(address)
@@ -483,14 +494,14 @@ ApplicationWindow {
                 }
 
                 Label { text: "WORKSPACE"; color: appTheme.muted; font.pixelSize: 10 }
-                Label { text: window.cmtsCollectionSelected ? "CMTS RxMER" : window.ofdmSelected ? "OFDM Profile Performance" : window.comparisonSelected ? "US Pre-EQ" : window.channelEstimationSelected ? "DS Channel Estimation" : window.spectrumCollectionSelected ? "Spectrum Analyzer" : window.rxmerCollectionSelected ? "RxMER" : backend.loaded ? (window.metadata.title || "Measurement") : "Home"; color: appTheme.accent; Layout.fillWidth: true; wrapMode: Text.Wrap }
+                Label { text: window.iucSelected ? "IUC Performance" : window.cmtsCollectionSelected ? "CMTS RxMER" : window.ofdmSelected ? "OFDM Profile Performance" : window.comparisonSelected ? "US Pre-EQ" : window.channelEstimationSelected ? "DS Channel Estimation" : window.spectrumCollectionSelected ? "Spectrum Analyzer" : window.rxmerCollectionSelected ? "RxMER" : backend.loaded ? (window.metadata.title || "Measurement") : "Home"; color: appTheme.accent; Layout.fillWidth: true; wrapMode: Text.Wrap }
                 DirectionNavigation {
                     id: directionNavigation
                     Layout.fillWidth: true
                     theme: appTheme
                     busy: window.blocked
                     activeDirection: window.ofdmSelected || window.rxmerCollectionSelected || window.channelEstimationSelected
-                        ? "downstream" : window.cmtsCollectionSelected || window.comparisonSelected ? "upstream"
+                        ? "downstream" : window.iucSelected || window.cmtsCollectionSelected || window.comparisonSelected ? "upstream"
                         : window.spectrumCollectionSelected ? "neutral" : window.captureDirection
                     onSingleRequested: {
                         window.selectWorkspace("single")
@@ -499,6 +510,7 @@ ApplicationWindow {
                     onWorkspaceRequested: (name, playback) => {
                         window.rxmerPlaybackSelected = playback
                         if (name === "cmts-rxmer") window.cmtsPlaybackSelected = playback
+                        if (name === "iuc" && !iucBackend.prepared) Qt.callLater(function(){iucWorkspace.openInputs()})
                         if (name === "spectrum") window.spectrumPlaybackSelected = playback
                         window.selectWorkspace(name)
                         if (name === "channel-estimation") channelEstimationCollection.playbackMode = playback
@@ -583,7 +595,7 @@ ApplicationWindow {
                 Accessible.role: Accessible.AlertMessage
             }
                 Rectangle {
-                    visible: !backend.loaded && !window.cmtsCollectionSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.comparisonSelected && !window.ofdmSelected
+                    visible: !backend.loaded && !window.iucSelected && !window.cmtsCollectionSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.comparisonSelected && !window.ofdmSelected
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     color: appTheme.panel
@@ -626,6 +638,10 @@ ApplicationWindow {
                     onBitLoadingRequested: (start,count) => { window.averageAnalysisSelected=true; bitLoadingDialog.openRange(start,count) }
                     onExportRequested: collectionSaveDialog.open()
                 }
+                IucPerformanceWorkspace {
+                    id:iucWorkspace;visible:window.iucSelected;Layout.fillWidth:true;Layout.fillHeight:true
+                    theme:appTheme;service:iucBackend;demoFolder:window.initialCaptureFolder
+                }
                 CmtsRxMerWorkspace {
                     id:cmtsRxmerCollection;visible:window.cmtsCollectionSelected;Layout.fillWidth:true;Layout.fillHeight:true
                     theme:appTheme;service:cmtsCollectionBackend;playbackMode:window.cmtsPlaybackSelected
@@ -654,7 +670,7 @@ ApplicationWindow {
                     onChooseOriginal:preEqOriginalDialog.open();onChooseUpdate:preEqOpenDialog.open();onExportRequested:preEqSaveDialog.open()
                 }
                 Rectangle {
-                    visible: backend.loaded && !window.comparisonSelected && !window.cmtsCollectionSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.ofdmSelected
+                    visible: backend.loaded && !window.iucSelected && !window.comparisonSelected && !window.cmtsCollectionSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.ofdmSelected
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.minimumHeight: 300

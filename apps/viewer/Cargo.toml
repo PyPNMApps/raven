@@ -9,6 +9,7 @@ license = "GPL-3.0-only"
 default = []
 credential-store = ["dep:keyring"]
 merlin-fec = ["dep:merlin", "dep:merlin-geometry"]
+merlin-iuc = ["merlin-fec", "merlin/native-input"]
 
 [dependencies]
 merlin = { package = "merlin", git = "https://github.com/mgarcia01752/merlin.git", rev = "d01235446557061d7587243eaab303aad099fa88", default-features = false, features = ["downstream"], optional = true }
@@ -53,3 +54,7 @@ pulldown-cmark = { version = "=0.13.6", default-features = false }
 [[example]]
 name = "fec_notch"
 required-features = ["merlin-fec"]
+
+[[example]]
+name = "iuc_performance"
+required-features = ["merlin-iuc"]

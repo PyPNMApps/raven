@@ -116,6 +116,7 @@ disposes the old controls, including expanded-section state.
 | DS Channel Estimation Multi Capture / Playback | Complex-average or individual-capture snapshot with provenance, mode and counts; prepared question 1.1. |
 | RxMER Min-Avg-Max and Playback | Existing RxMER collection view snapshot; current derived values. |
 | CMTS upstream RxMER Min-Avg-Max and Playback | Typed upstream group/result, full-grid bounded average curve, source/time/settings provenance and versioned local question; no live AI route. |
+| Upstream IUC Performance | Typed independent native case summaries with payload/LDPC scopes and a prepared question; no live AI route or pooled counters. |
 | Spectrum Min-Avg-Max and Playback | `SpectrumCollectionBackend::engineering_report`; current derived view snapshot. |
 | US Pre-EQ Compare | Existing Rust comparison snapshot; no repeated correction arithmetic. |
 | OFDM Profile Performance | `ProfilePerformanceBackend::engineering_report`; existing MERLIN result/chart snapshots. |

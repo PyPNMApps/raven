@@ -343,3 +343,119 @@ pub fn from_cmts_rxmer_collection(
     report["prepared_question"]=json!("Review the compatible CMTS upstream probe RxMER collection or selected playback frame. Preserve CM/CCAP/RPD/interface identity, quarter-dB source precision, dB units and UTC capture ordering. Temporal Min/Avg/Max use an equal-weight arithmetic dB mean of valid readings; unavailable readings are not zero. Explain source/settings differences without pooling groups. Raw PreEq codes do not establish an unverified measurement plane. Do not infer IUC assignments, PLC locations, payload BER, FEC outcomes or a physical fault cause from probe MER alone. Use the full native JSON export for per-carrier values and individual source hashes. Distinguish synthetic inputs when their external provenance declares them. No provider request is enabled by this local report.");
     Ok(report)
 }
+
+/// Presents actual independent upstream IUC outcomes through the existing finite renderer.
+/// # Arguments
+/// * `results` - Native per-IUC simulation results, never model-supplied measurements.
+/// * `generation` - Current owning native workspace generation.
+/// # Returns
+/// An offline table with original scopes, explicit unavailable values and a versioned question.
+/// # Errors
+/// Propagates the existing report schema/registry limits and validation diagnostics.
+#[cfg(feature = "merlin-iuc")]
+pub fn from_iuc_results(
+    results: &crate::simulation::iuc::IucResults,
+    generation: u64,
+) -> ReportResult<Value> {
+    let mut context = Context::new(
+        &format!("upstream-iuc-{generation}"),
+        generation,
+        Classification::Simulation,
+    );
+    let rows = results
+        .entries()
+        .map(|entry| {
+            let fec = entry.fec.as_ref();
+            vec![
+                Some(entry.iuc.to_string()),
+                Some(if let Some(status) = entry.status {
+                    format!("{status:?}")
+                } else if entry.error.is_some() {
+                    "Failed before execution".into()
+                } else {
+                    "Not started".into()
+                }),
+                entry.compared_source_bits.map(|value| value.to_string()),
+                entry.bit_errors.map(|value| value.to_string()),
+                entry.ber.map(|value| value.to_string()),
+                fec.map(|value| value.clean_cw.to_string()),
+                fec.map(|value| value.ccw.to_string()),
+                fec.map(|value| value.ufec.to_string()),
+                fec.and_then(|value| value.mean_iterations)
+                    .map(|value| value.to_string()),
+            ]
+        })
+        .collect();
+    context.tables.insert(
+        "iuc.outcomes".into(),
+        Table {
+            columns: [
+                "IUC",
+                "Run state",
+                "Compared bits",
+                "Bit errors",
+                "BER",
+                "Clean LDPC words",
+                "Corrected LDPC words",
+                "Uncorrectable LDPC words",
+                "Mean LDPC iterations",
+            ]
+            .into_iter()
+            .map(str::to_owned)
+            .collect(),
+            rows,
+            classification: Classification::Simulation,
+            generation,
+        },
+    );
+    let provenance = results.provenance();
+    context.tables.insert(
+        "iuc.provenance".into(),
+        Table {
+            columns: vec!["Source".into(), "Original SHA-256 / revision".into()],
+            rows: vec![
+                vec![
+                    Some("MERLIN revision".into()),
+                    Some(provenance.merlin_revision.into()),
+                ],
+                vec![Some("Setup".into()), Some(provenance.setup_sha256.into())],
+                vec![
+                    Some("CMTS RxMER".into()),
+                    Some(provenance.rxmer_sha256.into()),
+                ],
+                vec![
+                    Some("Used Pre-EQ".into()),
+                    provenance.pre_eq_sha256.map(str::to_owned),
+                ],
+                vec![
+                    Some("Ignored Pre-EQ".into()),
+                    provenance.ignored_pre_eq_sha256.map(str::to_owned),
+                ],
+            ],
+            classification: Classification::Simulation,
+            generation,
+        },
+    );
+    let scope = "## Upstream IUC Performance\nMERLIN owns these simulation results. Payload BER covers independently compared meaningful source bits. LDPC counters cover completed decoder decisions; unavailable outcomes remain absent. Each IUC is an independent case. Full JSON retains the original source association, native carrier performance and decoder iteration histogram.";
+    let blocks = vec![
+        markdown("scope", scope),
+        Block::Table {
+            id: "iuc-results".into(),
+            dataset_id: "iuc.outcomes".into(),
+            title: "Independent per-IUC results".into(),
+        },
+        Block::Table {
+            id: "iuc-inputs".into(),
+            dataset_id: "iuc.provenance".into(),
+            title: "Original input identity".into(),
+        },
+    ];
+    let mut report = validate(
+        &definition("Upstream IUC Performance", &context, blocks),
+        &context,
+    )?;
+    report["prepared_question_id"] = json!("upstream-iuc-performance");
+    report["prepared_question_version"] = json!("1.0");
+    report["prepared_question"]=json!("Review the supplied independent upstream IUC simulation outcomes. MERLIN owns all scientific calculations. Preserve each IUC's configuration, input RxMER/provenance, optional current Pre-EQ and explicit association assumptions. Distinguish configured probe MER from actual matched payload MER. Explain BER only over compared meaningful source bits and LDPC counters only over completed decoder decisions. Missing/unstarted outcomes are not zero errors. Do not pool cases or invent BCH counters, measured IUC assignments, PLC locations, universal thresholds or a physical fault cause. These are simulation outcomes, not modem counters. No live provider request is enabled by this local report.");
+    Ok(report)
+}

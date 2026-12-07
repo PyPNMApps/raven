@@ -89,3 +89,9 @@ pub const CMTS_RXMER_COLLECTION_DIRECTORY: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/synthetic/cmts-rxmer-collection"
 );
+
+/// Explicit synthetic IUC settings over the coherent upstream foundation.
+pub const UPSTREAM_IUC_SETUP: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/synthetic/upstream-iuc/setup.json"
+);

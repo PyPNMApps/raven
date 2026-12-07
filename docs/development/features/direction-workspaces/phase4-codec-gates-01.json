@@ -1,0 +1,55 @@
+{
+  "task": "CODEC-GATES-01",
+  "date": "2026-12-06",
+  "scope": "Current-source regression revalidation; preserve original immutable acceptance and its historical limits",
+  "tests": {
+    "passed": 863,
+    "failed": 0
+  },
+  "executed": [
+    "Full central gate passed: 307 root Rust, 8 native Qt, 228 QML, 92 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 fresh installed-Python cases (863 total); Rustfmt, Clippy, Ruff, strict mypy, wheel and optimized codec smoke passed",
+    "After the full gate, a Python annotation-only edit to synchronize and new guide screenshots were checked by all 3 version tests, 9 codec-gate tests, metadata check and documentation checks; no runtime algorithm changed",
+    "Five new native IUC adapter tests exercise actual two-IUC execution and independent bit/counter scopes, strict source/grid/time/CCAP/RPD/ifIndex/CM association errors, current-versus-last role, cancellation before/during run, resource/schema bounds, transactional replacement, ignored-bank hashes and no-clobber full-carrier export",
+    "Native IUC_SMOKE_OK with real Rust/MERLIN backend: input dialog, checkboxes, optional Pre-EQ, source zoom/reset, two completed cases, offline versioned report, full export, bad replacement, cancelled superseded prepare/run, and preserved downstream capture/CMTS collection; four dark/light images reviewed",
+    "Native downstream OFDM_SMOKE_OK: all four profiles completed with MCE, positive compared payload and zero observed bit errors; existing FEC/LDPC/AI evidence remains scoped, with actual nonzero correction iterations",
+    "Native CMTS_RXMER_SMOKE_OK: grouping, cancellation/stale guards, zoom/gaps/reset, chronological playback, full aggregate/frame export, read-only report and downstream state preservation",
+    "Generated synthetic setup reproduced byte exactly; actual IUC 12/13 comparisons were 156504/77496 bits with zero bit errors and 11/7 native LDPC words; original PNM bytes remain unchanged",
+    "31 ARC regressions, 36 canonical/discovery skill paths, documentation local links/anchors and 12 Bash/ShellCheck examples passed; all 143 protected historical assets retained unchanged",
+    "Immutable MERLIN v0.6.0 public upstream/native-input source reviewed at d01235446557061d7587243eaab303aad099fa88; existing downstream, lossless codec and installed standalone Python regressions passed without dependency upgrade"
+  ],
+  "limitations": [
+    "Local Ubuntu and synthetic model acceptance only; no hosted CI, Windows/macOS runtime, real-exporter equivalence or external interoperability claim",
+    "Explicit setup supplies IUC/schedule and source association absent from RxMER; synthetic raw-PreEq interpretation evidence must not be reused as real-exporter evidence",
+    "Native upstream LDPC early-valid decisions may report zero iterations; unavailable BCH/BER/outcomes are not fabricated",
+    "QML edits selection only, not every physical setup setting; new upstream demos are source-only, with no installer-payload claim",
+    "Full-carrier performance/configuration/provenance exports retain the existing 16 MiB no-clobber limit; heavy per-word LLR/waveform histories remain native",
+    "No new Python simulation API or live upstream AI route; legacy ownership migration remains RAVEN-P7 after Phase 6",
+    "Existing benchmark smoke ran without an accepted compatible baseline; detailed machine histories remain ignored and no performance improvement is claimed",
+    "Historical MERLIN migration/review receipts remain immutable; their original external review probes were not rerun, while current pin/contracts and downstream integration regressions were verified"
+  ],
+  "source_sha256": {
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
+    "bindings/python/tests/test_codec.py": "1d01c882245167ee1a4bc1ae0e120a3a237601c177e749afb031319bb27c03d1",
+    "crates/cli/tests/codec_cli.rs": "669d919a420e3797969646bc4bcb28b080e91ea9431c7b249bffaec78eff922d",
+    "crates/core/tests/test_pnm_codec.rs": "bf2f973749c32472fc6e373cb0bc261b654cd56ad489740f06077972370856d8",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "scripts/check-before-push.sh": "32c777a9cf96ae4a8ba8d7a6b4567eb42725e73905c7ec5594db79597cb062c4",
+    "skills/coding-style/SKILL.md": "87da0977aa20fa3b602330e3ae8de2e56b0952c8b991ee09c9800058a6715e98",
+    "skills/pnm-testing/SKILL.md": "f6086afa9fc4df72b5b0e66412d4b23a381b5d3f21c532964c037df87b9f9a02",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "e09f076b2d89e2dfeeb24d0be740c79b87ae67bc3b2cb86f811d0b8ff6f66ea9",
+    "tools/ci/test_python_qa.py": "9f76f4925396bd6dbb8d893f85dd21465c90df92eaf649209d9ace48acf411fb",
+    "tools/ci/test_validation.py": "e05ebdee52dd71c1dc8b482c50606da90e9d3bdf4f7a29e0c779e6801f01dfad",
+    "tools/git/git-push.sh": "88bcdf3d13f088011e003aa21d6ce706494e6e4c8945f3f00d6b828ea35edbb1",
+    "tools/git/git-save.sh": "d96a98f7de0f1ed727f4102a0a503d79db1fd72531adb73d04790c3422db1237",
+    "tools/validation/check.py": "be2fb7252056db7a340ba430fdc49c5a7520981376d0ccd59150aef1c6c37c52",
+    "tools/validation/codec.py": "ddfea37c16a894ddc6d095bfa1774f7a0b1f166066034d2613b38a12811d9257",
+    "tools/validation/python_package.py": "57a166948ca2c6add6a3bdca686a0c6c8cb05c697d82757d9fcc622b6b7f15fe",
+    "tools/validation/python_qa.py": "b3bd95f9bb1ecb144d6b8b0cb27e2fd8052411d17b98167db8037ffe3efc527c"
+  },
+  "historical_evidence": [
+    "docs/development/features/pnm-codec/gates-validation.json"
+  ]
+}

@@ -840,7 +840,7 @@ Contract: RAVEN MUST review and pin an immutable public MERLIN upstream API only
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P4](checklist.md#arc-raven-p4)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Map roadmap phase 4 to the original ARC without a competing status baseline.
+Changes: 2026-12-06 — Map roadmap phase 4 to the original ARC without a competing status baseline. 2026-12-06 — Require an explicit source-preserving setup document with advertised IUCs, synthetic scheduling settings and external CM/CMTS/interface/time association. Native CMTS RxMER and optional current Pre-EQ remain original bytes. Each selected IUC retains independent outcomes and provenance; missing observed metrics remain unavailable. 2026-12-06 — Preserve both path and foreign decoder identities with explicit core manifest selectors and source-aware local version propagation. Retain native full-carrier IUC outcomes separately from heavy decoder/waveform histories; preserve bypassed-bank hashes and bounded offline report scope.
 
 
 <a id="arc-req-direction-05"></a>

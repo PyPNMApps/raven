@@ -408,6 +408,13 @@ formatting and syntax checks suffice. Follow AGENTS.md for project commands.
 Verify SPDX scope and position without relabeling upstream material. Validate
 this skill and both discovery links after edits. Keep one canonical copy.
 
+## Qt bridge identity
+
+Give new CXX-Qt QObject backing types feature-specific Rust names, such as
+`IucPerformanceState`. Reusing a bare `State` in independent bridge modules can
+collide in generated CXX layout symbols even when Rust namespaces differ.
+Run a native test/build; a metadata-only check does not establish link success.
+
 ## Installed asset paths and development tools
 
 Resolve packaged resources from the running executable in Rust, using the
