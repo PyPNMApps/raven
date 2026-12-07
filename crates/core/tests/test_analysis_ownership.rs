@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 //! Public compatibility paths refer to the same scientific types, not copied models.

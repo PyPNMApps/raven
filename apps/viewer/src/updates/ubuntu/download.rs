@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Unprivileged TLS downloads and shared bounded hash verification.
@@ -27,7 +27,7 @@ pub fn download(
     progress: impl Fn(u32),
 ) -> Result<tempfile::TempDir, String> {
     plan.validate()?;
-    let directory = private_directory("pnm-viewer-update-")?;
+    let directory = private_directory("raven-update-")?;
     let agent = ureq::AgentBuilder::new()
         .redirects(0)
         .timeout_connect(Duration::from_secs(15))

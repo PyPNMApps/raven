@@ -1,4 +1,4 @@
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 # Scope is owned by tools/validation/python_qa.py, shared by local and CI.
 [tool.ruff]

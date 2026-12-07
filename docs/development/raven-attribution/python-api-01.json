@@ -1,0 +1,65 @@
+{
+  "task": "PYTHON-API-01",
+  "date": "2026-12-07",
+  "baseline_commit": "2eecc77321e442cb3a5978cf5b8071fa61d7fb3e",
+  "scope": "RAVEN first-party attribution and active naming. Prior evidence records the original task acceptance.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.1/python-api-01.json",
+    "sha256": "957f64cb58fa247886f7326ba07ee7b58c70a02136a4dc85deb1510c888e8b1d"
+  },
+  "tests": {
+    "passed": 903,
+    "failed": 0
+  },
+  "executed": [
+    "Full Ubuntu local gate: 330 Rust, 245 Qt Quick and 328 helper/Python tests. Included installed wheel parity, all codec goldens and the bounded codec performance smoke.",
+    "Compared all tracked first-party banners and SPDX identifiers with baseline and verified imported notices, binary captures and bootstrap reference bytes. Validated both discovery paths for all 12 skills."
+  ],
+  "limitations": [
+    "Hosted Windows/macOS and historical installer upgrades were not run on this Ubuntu host."
+  ],
+  "source_sha256": {
+    "bindings/python/Cargo.lock": "ba605008934eb25a742886b6e8ca858093530e552527b96f7ba44450cb966bee",
+    "bindings/python/Cargo.toml": "2cb1740119f1a3b512ae16872a24f1fcdbfac4bbcd013d23fd7c1dc3c17daeb9",
+    "bindings/python/README.md": "4a83d82267b56181b253028b957fb92da03d511e9cf445a1418ce25095e14b99",
+    "bindings/python/pyproject.toml": "a1eb9873b62fc8bee122e1aec5ba962fdff59f8f4edd3112c51aad89d3b6c0b4",
+    "bindings/python/python/raven_pnm/__init__.py": "c822ee0872290eb0a5aa859be1a37e7befc053caf5a25c342278b9e98db3a96f",
+    "bindings/python/python/raven_pnm/_json.py": "dd372603fad74c46f1347f207c24cfe8c1d66e78589092e889f9a3c23d04ab4a",
+    "bindings/python/python/raven_pnm/_native.pyi": "6d1ad8c7ec46293d366a7b247f1a45c0418b3efc0b3a968a8881ae8aaf3cd5cb",
+    "bindings/python/python/raven_pnm/common.py": "05451027865d3d67f12745ca8f1e668bda4c56960ee0273272f8b546cea10cc3",
+    "bindings/python/python/raven_pnm/complex.py": "3592674f46ece1d5a0a1786bb34593b0b277eff8b83d4a63e64f18abfd2fbbe0",
+    "bindings/python/python/raven_pnm/fec.py": "d71d9765374f93b8a3f1346d410a59a886271d5e568a0c9519a1e5872bef972a",
+    "bindings/python/python/raven_pnm/file.py": "b1e75c3cae862249cb8c274bf171bff80e72b12f20568a1781eb9a772f8ca545",
+    "bindings/python/python/raven_pnm/histogram.py": "eda7f64596cae6d7306cdfb65a38d31b2292780f1d07fcb2e1654ba6fa130f87",
+    "bindings/python/python/raven_pnm/latency.py": "25d65354d78daffbf4406c716926f2d8181474519731a9f35865285568a1df2d",
+    "bindings/python/python/raven_pnm/measurement.py": "abba02b1a40337786e683800f35864b39e41bc58997397216aef60e44d9f54b7",
+    "bindings/python/python/raven_pnm/modulation.py": "b460f66cc5366bf77e9507f67b56972fe8a8f0a67aae2cd6a9d794fd99714c89",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/python/raven_pnm/rxmer.py": "7b2dac9dbb4cddba2767611513244d98d7d1452e19359b7c82a303ccab7a4133",
+    "bindings/python/python/raven_pnm/spectrum.py": "dc412b8ad4b4ad810aab3ebab066a4284c2900eef16a9e4456b7897f8efd534d",
+    "bindings/python/src/generic.rs": "115b20aa4ab9cd3b983ba8637e45b5b0ccab5e956e499886a2a736c3066d3cd4",
+    "bindings/python/src/lib.rs": "7452cd6d055cc3a2fb28449db4b0561ee1e84bf5c142d2616a03d9e405ce4785",
+    "bindings/python/src/projection/complex.rs": "4be4ba5df0333e62cd09efaf2c6e5490a4723305c1433cea3cb0736732276aa1",
+    "bindings/python/src/projection/mod.rs": "ca2df73ca6680b50f4500007c2505bf1b8326ddb64339bbde8bdf91df0bf8e48",
+    "bindings/python/src/projection/nested.rs": "cc276f3533d7dd288e17a672a69ed1756e40101df7dcef759f797fee4c5f0f00",
+    "bindings/python/src/projection/scalar.rs": "79093993b300c2cc210d1a9a35527673c98da13f3bcf589de8cf4d8b0bbbab3f",
+    "bindings/python/src/projection/wire.rs": "76b262cdaf619d72e4017c39bdc66081e505450c141c4d081fb20c8499eb9c74",
+    "bindings/python/src/records.rs": "336a5121b535911345f5825e027f5f84d760b3cdcc19e01330eca546e38cd840",
+    "bindings/python/tests/adapter-compatibility.json": "ba3f787945a8e4e4c024a0cccf4e59d6a0c746ab7e3d0f1a53749ff8ae331a26",
+    "bindings/python/tests/test_catalog.py": "91beacf7db03982f1f946e8f5c0d3634b7056d0a9db60ef76bfda404f729d810",
+    "bindings/python/tests/test_rxmer.py": "c8ed2d7c607b8d4411b14e0aed8e8600d5c9f9afc28ddc04e3d1139a9465f93b",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/python-pnm-api/design.md": "54ef9854cea149f7a26c97df81ce31e96e2b9f69f04fb2493e6093a81da12d99",
+    "docs/development/features/python-pnm-api/parity.md": "81fffa776620111af20e154d9bfde10232caacd760d6362c55db68636e5076f0",
+    "docs/development/python-qa.md": "0d3f6cb2b2e9f36b34ba64b87d017e549cf47b9f84e5ebaa137b9009c556d10f",
+    "skills/coding-style/SKILL.md": "983f9bf018f25a57665bd3461e22203423ebb84c62a35401d2495fcdbc2a78be",
+    "skills/pnm-testing/SKILL.md": "6539dc38885574de3637682c34ae52e02f7c16a48a6e5591957e3330f0ece07f",
+    "skills/raven-development/SKILL.md": "e173100b89ad81dd73b8fef339f03bc027cd81ba780026b4afa892e97d2e07b7",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/ci/test_python_qa.py": "82d6b627fe88c3f0b4ae4ee6925e7577970f5aa41eff49cb42db161cdc074ec1",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/validation/python_qa.py": "52cbb4752920442da12a6ad65d59b1b924ab1a94abdd38c334f298cfc8e725d1"
+  }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 # Build and install the standalone decoder to an explicit user-selected prefix.

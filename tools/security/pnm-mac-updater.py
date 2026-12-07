@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
 # Copyright (c) 2025 Maurice Garcia
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Sanitize fixture MAC fields; adapted from PyPNM's pnm-mac-updater.py.

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Explicit synthetic IUC setup over reviewed upstream PNM observations.

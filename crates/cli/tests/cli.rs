@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 //! Command-level tests run the actual executable with isolated files.

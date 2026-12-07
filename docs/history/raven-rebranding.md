@@ -69,7 +69,7 @@ maintained download links, README badges and updater test URLs now use the exact
 lowercase `PyPNMApps/raven` identity. The existing local checkout keeps its Git
 history; its origin points to `https://github.com/PyPNMApps/raven.git`. Cloning
 an empty repository and copying files would unnecessarily lose that history.
-The local directory remains `PNM-Viewer-Toolkit`.
+The checkout initially kept its former directory name. The current checkout is `raven`.
 
 Source migration preserves the existing master history in the new repository.
 Hosted CI and release publication require separate verification. Local build
@@ -107,8 +107,9 @@ assets and 75,000,000-byte maximum per installer remain required.
 
 The full file-by-file assessment and local working plan live at
 `development/raven-rebrand/assessment.md`, which is ignored and absent from fresh
-clones. Historical reports, original bootstrap references and contributor
-copyright notices intentionally retain their original names. Home dark/light screenshots were refreshed from the actual RAVEN window. Older
+clones. The initial cutover retained the original contributor banners. On 2026-12-07,
+RAVEN adopted its current name for first-party attribution. Historical records
+and third-party notices retain their source wording. Home dark/light screenshots were refreshed from the actual RAVEN window. Older
 measurement gallery images may retain historic branding until recaptured;
 never edit screenshots to invent UI evidence.
 

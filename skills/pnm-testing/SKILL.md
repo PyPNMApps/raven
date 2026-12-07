@@ -1,6 +1,6 @@
 ---
 name: pnm-testing
-description: Add or reorganize PNM Viewer Rust parser and numeric tests, keeping one integration-test file per concrete parser and independent math and Q-format coverage. Use for parser or numeric changes and testing reviews, not unrelated documentation edits.
+description: Add or reorganize RAVEN Rust parser and numeric tests, keeping one integration-test file per concrete parser and independent math and Q-format coverage. Use for parser or numeric changes and testing reviews, not unrelated documentation edits.
 ---
 
 # PNM testing

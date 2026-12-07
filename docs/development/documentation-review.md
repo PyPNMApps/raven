@@ -168,7 +168,7 @@ absent from fresh clones.
 - CI and AI implementation guides contain long dated investigations alongside
   current procedures. Label/navigation work is safe now; deeper extraction needs
   a separate content/anchor and bound-evidence review.
-- Historical screenshots and old PNM Viewer names remain intentionally preserved;
+- Historical screenshots and earlier product names remain intentionally preserved;
   a documentation refactor must not fabricate current UI screenshots.
 - The existing whole-tree shell-example lint encounters SC1091/SC2164 in
   `project-environment.md`. Changed examples and all local links will be checked;

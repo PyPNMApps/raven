@@ -1,5 +1,5 @@
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Native latency flow metadata and interval counters with exact 64-bit packet counts."""

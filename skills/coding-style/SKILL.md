@@ -371,13 +371,12 @@ Rust, JavaScript and TypeScript:
 
 ```rust
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 ```
 
-The user confirmed this copyright holder and year for the current project-owned
-files. Preserve existing years/notices; use the actual creation year for new files.
+Use RAVEN contributors for first-party project banners. Preserve existing years/notices; use the actual creation year for new files.
 Use GPL-3.0-only for the desktop scope. Place the banner before module docs,
 attributes or imports. Use the file language's valid comment syntax (for example,
 CSS supports the same multiline block banner).
@@ -387,7 +386,7 @@ Shell/Python executable scripts retain the shebang on the first line:
 ```bash
 #!/usr/bin/env bash
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 ```

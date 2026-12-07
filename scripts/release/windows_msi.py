@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Author a standard x64 MSI using the pinned WiX 3.14.1 build tools."""

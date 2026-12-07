@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! In-memory archive traversal: never unpack member paths into the filesystem.

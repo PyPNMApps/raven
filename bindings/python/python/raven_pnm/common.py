@@ -1,5 +1,5 @@
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Shared Python header, policy and identity contracts for the native PNM facade."""

@@ -10,8 +10,8 @@ not Apple notarization or a verified Developer ID.
 ## Install and launch
 
 1. Open [GitHub Releases](https://github.com/PyPNMApps/raven/releases).
-   Choose `PNM-Viewer-Toolkit-<version>-macos-arm64.dmg` for Apple Silicon or
-   `PNM-Viewer-Toolkit-<version>-macos-x64.dmg` for Intel, plus `SHA256SUMS`.
+   Choose `RAVEN-<version>-macos-arm64.dmg` for Apple Silicon or
+   `RAVEN-<version>-macos-x64.dmg` for Intel, plus `SHA256SUMS`.
 2. Run `shasum -a 256 <dmg-filename>` and compare the matching checksum entry.
 3. Open the DMG, drag RAVEN onto Applications, and eject the image.
 4. Launch the app from Applications.

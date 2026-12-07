@@ -15,10 +15,10 @@ definition, MIB fragment, figure, formula, footnote, or page layout is
 ambiguous in the extraction. Do not claim that a value was verified against
 the PDF unless the PDF was available and inspected.
 
-## PNM Viewer implementation
+## RAVEN implementation
 
 For PNM parser implementation or field-evidence work, apply the
-[shared evidence workflow](../pnm-viewer-development/references/pnm-evidence-workflow.md).
+[shared evidence workflow](../raven-development/references/pnm-evidence-workflow.md).
 Clear versioned text extracts are authorized; request PDFs for ambiguous layouts.
 Keep this skill's revision-specific source and interpretation rules.
 

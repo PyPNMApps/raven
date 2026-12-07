@@ -1,0 +1,43 @@
+{
+  "task": "CODEC-GATES-01",
+  "date": "2026-12-07",
+  "baseline_commit": "2eecc77321e442cb3a5978cf5b8071fa61d7fb3e",
+  "scope": "RAVEN first-party attribution and active naming. Prior evidence records the original task acceptance.",
+  "prior_evidence": {
+    "path": "docs/development/ci-preflight-validation/codec-gates-01.json",
+    "sha256": "1dd1a5e1aa9008da105f1255358717c34534f58efb680a687919cd59524b5225"
+  },
+  "tests": {
+    "passed": 903,
+    "failed": 0
+  },
+  "executed": [
+    "Full Ubuntu local gate: 330 Rust, 245 Qt Quick and 328 helper/Python tests. Included installed wheel parity, all codec goldens and the bounded codec performance smoke.",
+    "Compared all tracked first-party banners and SPDX identifiers with baseline and verified imported notices, binary captures and bootstrap reference bytes. Validated both discovery paths for all 12 skills."
+  ],
+  "limitations": [
+    "Hosted Windows/macOS and historical installer upgrades were not run on this Ubuntu host."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "fcb988dbed4e52e91ba4516066f2d3485ba09395ba01c835c7761379d9d19aa1",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/cli/tests/codec_cli.rs": "148baf6003a7314d636715fd1b78372f163eff4a6e5c4c25249841b1b6d58743",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/coding-style/SKILL.md": "983f9bf018f25a57665bd3461e22203423ebb84c62a35401d2495fcdbc2a78be",
+    "skills/pnm-testing/SKILL.md": "6539dc38885574de3637682c34ae52e02f7c16a48a6e5591957e3330f0ece07f",
+    "skills/raven-development/SKILL.md": "e173100b89ad81dd73b8fef339f03bc027cd81ba780026b4afa892e97d2e07b7",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "cb7578b2c4a20dec84eb992f67d5576b4306508c792b04e87dcfd38bfc4aebd2",
+    "tools/ci/test_python_qa.py": "82d6b627fe88c3f0b4ae4ee6925e7577970f5aa41eff49cb42db161cdc074ec1",
+    "tools/ci/test_validation.py": "1a3c2d8186e8a8a9d9b4b9d761d4e349a2b68758f453df6a93f4154d4c19510d",
+    "tools/git/git-push.sh": "be3f4af694155625ecc946148891612903924f56c7f18974c05e346d1df562f4",
+    "tools/git/git-save.sh": "92cc99f52d5d22845ffa6b3460e335b7ff6b820a1b10b925634d8e7407552007",
+    "tools/validation/check.py": "6bf58a21488796beaa626712574c0462cffb3fb40d41eddd43b6afdfc29006fb",
+    "tools/validation/codec.py": "f6742bc9945d6e2e3594a0eea9d641f8a2f67823c9689e0f3069c31c368c4a34",
+    "tools/validation/python_package.py": "4637b8f8eeb08d3334ec7e52df0c187ffb2b4ff5cb7cda5e70ba19daddccb82c",
+    "tools/validation/python_qa.py": "52cbb4752920442da12a6ad65d59b1b924ab1a94abdd38c334f298cfc8e725d1"
+  }
+}

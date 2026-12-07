@@ -8,7 +8,7 @@ current task; a skill does not expand user authorization.
 
 | Task | Skill |
 | --- | --- |
-| Architecture and preserved development references | [pnm-viewer-development](pnm-viewer-development/SKILL.md) |
+| Architecture and preserved development references | [raven-development](raven-development/SKILL.md) |
 | Python/Rust standards and mandatory SW-QA | [coding-style](coding-style/SKILL.md) |
 | Explicit development cache cleanup | [disk-cleanup](disk-cleanup/SKILL.md) |
 | Rust parser, numerical and native Python tests | [pnm-testing](pnm-testing/SKILL.md) |

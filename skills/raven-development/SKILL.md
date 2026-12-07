@@ -1,5 +1,5 @@
 ---
-name: pnm-viewer-development
+name: raven-development
 description: Maintain RAVEN's original Architecture–Requirements–Checklist governance and traceability for additions, changes and removals; consult the preserved bootstrap/source references when relevant.
 ---
 

@@ -17,9 +17,9 @@ External signing and Apple notarization remain separate actions.
 | Native builder | Viewer | Standalone CLI |
 | --- | --- | --- |
 | Ubuntu 22.04 x64 | `raven_VERSION_amd64.deb` with bundled CLI/manual | DEB and `.tar.gz` |
-| Windows x64 | `PNM-Viewer-Toolkit-VERSION-windows-x64.msi` | `.zip` |
-| macOS Apple Silicon | `PNM-Viewer-Toolkit-VERSION-macos-arm64.dmg` | `.tar.gz` |
-| macOS Intel | `PNM-Viewer-Toolkit-VERSION-macos-x64.dmg` | `.tar.gz` |
+| Windows x64 | `RAVEN-VERSION-windows-x64.msi` | `.zip` |
+| macOS Apple Silicon | `RAVEN-VERSION-macos-arm64.dmg` | `.tar.gz` |
+| macOS Intel | `RAVEN-VERSION-macos-x64.dmg` | `.tar.gz` |
 
 The desktop is Qt Quick. UI packages contain the same-version `pnm-decode` and manual. The UI calls shared Rust
 libraries directly; it does not launch the CLI to decode files.

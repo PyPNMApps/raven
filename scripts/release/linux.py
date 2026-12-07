@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Build Ubuntu-baseline DEBs with private Qt libraries and separate CLI ownership."""
@@ -137,7 +137,7 @@ def build(stage, output, version):
     shutil.copy2(ROOT / 'docs/images/raven-icon-dark.png', icons / 'raven.png')
     control(gui_stage, 'raven', version,
             SYSTEM_DEPENDENCIES,
-            'Native Qt DOCSIS PNM viewer (development build)')
+            'RAVEN desktop for DOCSIS PNM analysis (development build)')
     inventory(payload, output / 'linux-installed-files.json')
     run(['dpkg-deb', '--root-owner-group', '-Zxz', '--build', gui_stage,
          output / f'raven_{version}_amd64.deb'])

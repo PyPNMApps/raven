@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Generate RAVEN shell icons and WiX artwork from the transparent icon master."""

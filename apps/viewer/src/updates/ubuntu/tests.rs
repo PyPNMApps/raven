@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Adversarial metadata, download and package-control regression cases.
@@ -212,7 +212,7 @@ fn source_build_cannot_install_or_authenticate() {
 #[cfg(unix)]
 fn download_and_staging_directories_are_private_and_cleaned_up() {
     use std::os::unix::fs::MetadataExt;
-    for prefix in ["pnm-viewer-update-", "pnm-install-"] {
+    for prefix in ["raven-update-", "pnm-install-"] {
         let directory = private_directory(prefix).unwrap();
         let path = directory.path().to_owned();
         let metadata = fs::symlink_metadata(&path).unwrap();

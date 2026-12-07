@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Original input ownership and bounded selection; association remains a native engine operation.

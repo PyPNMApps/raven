@@ -1,5 +1,5 @@
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Typed presentation of Rust-owned RxMER results; no decoding or DSP."""

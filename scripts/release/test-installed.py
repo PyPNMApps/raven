@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Test native package installation, rendered JSON export, and removal in CI."""
@@ -138,7 +138,7 @@ def linux_upgrade(cli, gui, installed_gui):
             run(['dpkg-deb', '--root-owner-group', '-Znone', '--build', stage, output])
             older.append(output)
         run(['sudo', 'apt-get', 'install', '-y', '--allow-downgrades', *older])
-        with tempfile.TemporaryDirectory(prefix='pnm-viewer-update-') as directory:
+        with tempfile.TemporaryDirectory(prefix='raven-update-') as directory:
             downloads = Path(directory)
             plan = {'version': version, 'packages': []}
             for package in (gui,):

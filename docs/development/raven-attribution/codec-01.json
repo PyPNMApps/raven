@@ -1,0 +1,57 @@
+{
+  "task": "CODEC-01",
+  "date": "2026-12-07",
+  "baseline_commit": "2eecc77321e442cb3a5978cf5b8071fa61d7fb3e",
+  "scope": "RAVEN first-party attribution and active naming. Prior evidence records the original task acceptance.",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/phase7-codec-01.json",
+    "sha256": "02d1062297fb5b58e20a5394e7a1428e49e0daa497fef4e3d5cb42a21103efbb"
+  },
+  "tests": {
+    "passed": 903,
+    "failed": 0
+  },
+  "executed": [
+    "Full Ubuntu local gate: 330 Rust, 245 Qt Quick and 328 helper/Python tests. Included installed wheel parity, all codec goldens and the bounded codec performance smoke.",
+    "Compared all tracked first-party banners and SPDX identifiers with baseline and verified imported notices, binary captures and bootstrap reference bytes. Validated both discovery paths for all 12 skills."
+  ],
+  "limitations": [
+    "Hosted Windows/macOS and historical installer upgrades were not run on this Ubuntu host."
+  ],
+  "source_sha256": {
+    "bindings/python/python/raven_pnm/codec.py": "3c75811088e972b8d7d543cd3377ea255b0365bbafe167c05cac33badd965343",
+    "bindings/python/python/raven_pnm/codec_cli.py": "4d0ab2c87cb256284cb9a63657283da09064049ec687ed57f49daad4a7d78482",
+    "bindings/python/python/raven_pnm/file.py": "b1e75c3cae862249cb8c274bf171bff80e72b12f20568a1781eb9a772f8ca545",
+    "bindings/python/python/raven_pnm/measurement.py": "abba02b1a40337786e683800f35864b39e41bc58997397216aef60e44d9f54b7",
+    "bindings/python/src/codec.rs": "85d6d46c9d840926cad2ae9ceae4af73f48528ba13a1ff19f32760c136a6340e",
+    "bindings/python/src/lib.rs": "7452cd6d055cc3a2fb28449db4b0561ee1e84bf5c142d2616a03d9e405ce4785",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/cli/man/pnm-decode.1": "d9fd9ea188c2cb9187b918e11f6e732410843a58797ed1083a8e47400dae3ec0",
+    "crates/cli/src/codec.rs": "3f2dbdd92398473cdf64aed77f06cd93192e924e13ac04def96f5258b259df57",
+    "crates/cli/src/main.rs": "806dd26c96a62069fa483955e607f2f92cf02ac317bd151098eb4918e08708b4",
+    "crates/cli/src/output.rs": "0fa23011ff34767f84c5f81e45b5e06cb22f3d9b3bcf450aa9996f88ee71aea0",
+    "crates/cli/tests/codec_cli.rs": "148baf6003a7314d636715fd1b78372f163eff4a6e5c4c25249841b1b6d58743",
+    "crates/core/src/pnm/codec/mod.rs": "0c1d4b0d62df8212ccf4f7a83136d36b17aeec3892f2054492dd5476cff2872f",
+    "crates/core/src/pnm/codec/model.rs": "3830bbca9f17554bcdf1651c25a8c23345fa95c0afb4b25c25385f7785e565a5",
+    "crates/core/src/pnm/codec/projection.rs": "1e0575acc5bd29a8c4ff9cbba6ac6b8e1a8ebbfb90b2f323c0336c1f50e48d70",
+    "crates/core/src/pnm/codec/writer.rs": "ff96025ac47813a700fdbca3df78ee156ca3478a7ba93349fa5892fec4af3189",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tests/fixtures/codec/latency.bin": "0bdd3995bca41d1215ea183cdf094c601281607a6bccec7cc694edb660766a2a",
+    "tests/fixtures/lib.rs": "cd506e67930ac6f6c3a4604b03ad11604176e2da7f7c31b70b2576464d40d898",
+    "tests/fixtures/pypnm/tests/files/channel_estimation.bin": "e06997c3fcc35456ebbec5d03933814f3aebb1e412afe68989850e8c506103e5",
+    "tests/fixtures/pypnm/tests/files/const_display.bin": "21b818b6a3f1c2604582672b93ab34356978983fafc84a998d344435f96c5d59",
+    "tests/fixtures/pypnm/tests/files/fec_summary.bin": "26f5d3311a9b8f76eadf6787ccdf4722ec344dafcbb67d0d654b06f111ad6ee9",
+    "tests/fixtures/pypnm/tests/files/histogram.bin": "6bc8fcf845655a8d1280214d000a52750c68132d582e3e95618affd3d97384de",
+    "tests/fixtures/pypnm/tests/files/modulation_profile.bin": "bfefd266de98685fe158630c5f98c4a7a57cb22feb55bcdd92012c06135c824a",
+    "tests/fixtures/pypnm/tests/files/rxmer.bin": "864ba70b0361bd8b4912b55f55e8db72dd7b319b478ce1988103979e0b19c98e",
+    "tests/fixtures/pypnm/tests/files/spectrum_analyzer.bin": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+    "tests/fixtures/pypnm/tests/files/us_pre_equalizer_coef.bin": "179c15e74bb9565833c5182c2f9dc91da877f2da5313dc393b272cb02082f6d5",
+    "tests/fixtures/pypnm/tests/files/us_pre_equalizer_coef_last.bin": "93861ed87b6b6a38354354704b87572fb0366f2b0f963eb11c266e9ff878bb28",
+    "tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin": "c800079a190cb318bdb2be7ad76dbe824720f7edcd23cb09c2442086358ee841",
+    "tests/fixtures/synthetic/cmts-upstream-rxmer/mer-36db-sd-0p75db.bin": "5c2b2891d8f9febcd5bab7c915ef0e795d90b2b39fc492387c17e7ee6b0f810b",
+    "tools/validation/codec_golden.py": "e531042fa8a1b3ed51f36f5b6a0d00298bbaf23546e17c2af423660184e40baa"
+  }
+}

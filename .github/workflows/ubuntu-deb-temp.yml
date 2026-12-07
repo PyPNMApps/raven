@@ -1,4 +1,4 @@
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 # Temporary Ubuntu-only development artifacts; never a full release gate.
 name: Ubuntu 22.04 DEB (temporary)

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 # Install the pinned Qt SDK in ignored local storage on the native supported host.

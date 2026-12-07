@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Validate RAVEN's original Markdown ARC, evidence and append-preserving history."""

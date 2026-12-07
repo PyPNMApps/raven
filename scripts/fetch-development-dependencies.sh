@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 # Fetch exact locked Rust sources, including the optional MERLIN engine.

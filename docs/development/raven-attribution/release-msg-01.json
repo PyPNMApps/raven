@@ -1,0 +1,32 @@
+{
+  "task": "RELEASE-MSG-01",
+  "date": "2026-12-07",
+  "baseline_commit": "2eecc77321e442cb3a5978cf5b8071fa61d7fb3e",
+  "scope": "RAVEN first-party attribution and active naming. Prior evidence records the original task acceptance.",
+  "prior_evidence": {
+    "path": "docs/development/release-message-validation.json",
+    "sha256": "3448747555e9d72afc8f08da9189005666c0e31aac54ed6fc1387fd31f06c6b9"
+  },
+  "tests": {
+    "passed": 903,
+    "failed": 0
+  },
+  "executed": [
+    "Full Ubuntu local gate: 330 Rust, 245 Qt Quick and 328 helper/Python tests. Included installed wheel parity, all codec goldens and the bounded codec performance smoke.",
+    "Compared all tracked first-party banners and SPDX identifiers with baseline and verified imported notices, binary captures and bootstrap reference bytes. Validated both discovery paths for all 12 skills."
+  ],
+  "limitations": [
+    "Hosted Windows/macOS and historical installer upgrades were not run on this Ubuntu host."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "fcb988dbed4e52e91ba4516066f2d3485ba09395ba01c835c7761379d9d19aa1",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/documentation-validation.json": "d2139161c93fc64a068c76bce2031ee055a2ef5b0b6f411257f1d259bbbd1206",
+    "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  }
+}

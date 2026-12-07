@@ -1,0 +1,38 @@
+{
+  "task": "RAVEN-P2",
+  "date": "2026-12-07",
+  "baseline_commit": "2eecc77321e442cb3a5978cf5b8071fa61d7fb3e",
+  "scope": "RAVEN first-party attribution and active naming. Prior evidence records the original task acceptance.",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/installed-iuc-demo-raven-p2-validation.json",
+    "sha256": "dbee906adebcec95969e7284fd3f49fe7a1045b435b8cdc3e9614ae5af57958c"
+  },
+  "tests": {
+    "passed": 903,
+    "failed": 0
+  },
+  "executed": [
+    "Full Ubuntu local gate: 330 Rust, 245 Qt Quick and 328 helper/Python tests. Included installed wheel parity, all codec goldens and the bounded codec performance smoke.",
+    "Compared all tracked first-party banners and SPDX identifiers with baseline and verified imported notices, binary captures and bootstrap reference bytes. Validated both discovery paths for all 12 skills."
+  ],
+  "limitations": [
+    "Hosted Windows/macOS and historical installer upgrades were not run on this Ubuntu host."
+  ],
+  "source_sha256": {
+    "apps/viewer/examples/upstream_fixtures.rs": "4a1295237b2f0c3ffbdedf2e2c6d1526cd21bb533f5eec6d4267900933bb0964",
+    "apps/viewer/tests/upstream_foundation.rs": "5f964e448a670e6f4a5ed5ae01dd8ac79191be064810b842a7ab014dddf1f465",
+    "bindings/python/tests/test_upstream_foundation.py": "8081e497d1c4c4c4c463dcb27283bbc3643993201f6b32c445c00259be122aaf",
+    "crates/core/examples/cmts_rxmer_fixtures.rs": "277ed2c47f378ee4f5ee7a9aa2cb903a7ceda0396b7749dc9d27dd71a08d6471",
+    "crates/core/tests/test_upstream_foundation.rs": "183b37b6c3cac094e2a90d5681e827612af47233ace76014a711be8540745f6c",
+    "docs/development/features/direction-workspaces/design.md": "1070237be4824af61bfabf665d4a92816865d4588fed2a854cdfcc581c7a9595",
+    "docs/ui/examples.md": "bb81c887972cc806f90e1751a60817068f7050ffa332ee6ee346909f058b0445",
+    "tests/fixtures/lib.rs": "cd506e67930ac6f6c3a4604b03ad11604176e2da7f7c31b70b2576464d40d898",
+    "tests/fixtures/synthetic/generation.rs": "f63dc2bc09002f501ab47b9e9fd21ae415c1417605f6cd2993998bc6111b1658",
+    "tests/fixtures/synthetic/upstream-foundation/README.md": "c5be60bef8f0f6c82d2c1ccb1d6534aac9c29b2226ea6224624e961a755ffe80",
+    "tests/fixtures/synthetic/upstream-foundation/manifest.json": "43a6ac68e94a5c786916d7c46538852804936628887ad14943ff410a9c9af528",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-current.bin": "1e319a9893c612c244abb15cbb81a3ad553e0e40e3d27544b1ce2d9564fe47e2",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-last-update.bin": "48ff12c9015f501be1e752592bcaa2c6d0817b7a9ecc266779a99f7aa12e2da7",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be"
+  }
+}

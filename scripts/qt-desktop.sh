@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 # Build/run/check the Qt prototype with a local or explicitly selected Qt SDK.

@@ -9,7 +9,7 @@ on Windows Server 2022, which does not prove interactive Windows 11 approval UI.
 ## Install and launch
 
 1. Open [GitHub Releases](https://github.com/PyPNMApps/raven/releases).
-   Download `PNM-Viewer-Toolkit-<version>-windows-x64.msi` and `SHA256SUMS`.
+   Download `RAVEN-<version>-windows-x64.msi` and `SHA256SUMS`.
 2. Run `Get-FileHash .\<msi-filename> -Algorithm SHA256` in PowerShell and compare
    the matching checksum entry. Use the project release assets, not source ZIPs.
 3. Double-click the MSI and follow Windows Installer's prompts, including UAC.
@@ -40,7 +40,7 @@ release before approving OS prompts. If double-click does nothing, try
 right-click → Install, or start Windows Installer with logging from PowerShell:
 
 ```powershell
-$msi = Get-ChildItem "$env:USERPROFILE\Downloads\PNM-Viewer-Toolkit-*-windows-x64.msi" |
+$msi = Get-ChildItem "$env:USERPROFILE\Downloads\RAVEN-*-windows-x64.msi" |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (!$msi) { throw 'Download the Windows x64 MSI first.' }
 $log = "$env:TEMP\raven-install.log"

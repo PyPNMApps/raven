@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: Apache-2.0
  */
 //! CCAP upstream RxMER: 3.1 I18 Table410 / 4.0 I02 Table411, major2 only.

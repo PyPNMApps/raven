@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 PNM Viewer contributors
+# Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 #
 """Keep documentation navigable without moving scientific evidence or ARC."""
@@ -71,7 +71,7 @@ class DocumentationTests(unittest.TestCase):
         """Check the whole docs tree and changed entry/skill pages, offline."""
         pages = list((ROOT / 'docs').rglob('*.md'))
         pages.extend(ROOT / name for name in
-                     ('README.md', 'AGENTS.md', 'skills/pnm-viewer-development/SKILL.md'))
+                     ('README.md', 'AGENTS.md', 'skills/raven-development/SKILL.md'))
         for page in pages:
             source = page.relative_to(ROOT).as_posix()
             with self.subTest(source=source):

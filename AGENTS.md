@@ -30,7 +30,7 @@ updater endpoints and release tooling aligned with product.json. Historical
 cutover context lives in docs/history/raven-rebranding.md.
 Desktop package: `raven-desktop`; executable: `raven`. Preserve the core/CLI names.
 Standalone CLI: `pnm-decode` (`pnm-decode.exe` on Windows); manual: `pnm-decode.1`.
-Existing Cargo library names and copyright notices retain their current identities.
+Use RAVEN for the product and RAVEN contributors for project-owned copyright banners. Preserve existing years, SPDX license identifiers, Cargo library names and upstream attributions. Retain historical identities needed for upgrades and provenance.
 
 ## Project status and guidance
 
@@ -43,7 +43,7 @@ in docs/ui/measurements.md. Native packaging is configured; hosted platform
 validation and release publication require their own evidence.
 The original tracked ARC is development/architecture.md,
 development/requirements.md and development/checklist.md. Apply
-skills/pnm-viewer-development/SKILL.md for every addition, modification or removal:
+skills/raven-development/SKILL.md for every addition, modification or removal:
 Architecture → Requirements → Checklist → Implementation → Tests → Validation Evidence.
 Update those originals, retain IDs/history, and maintain reciprocal ownership,
 code/test/evidence links and explicit deferred or retired dispositions. No parallel
@@ -51,7 +51,7 @@ feature ARC and no Complete status without successful source-bound evidence.
 The integration lead alone accepts checklist completion and edits canonical ARC;
 specialists report architecture/requirement/task IDs, changes, tests, evidence,
 supersessions and remaining work. Do not edit canonical documents concurrently.
-Original bootstrap references live in skills/pnm-viewer-development/references/;
+Original bootstrap references live in skills/raven-development/references/;
 they are historical guidance, not generated app source.
 
 Keep canonical skills under skills/ and relative links under both .agents/skills/

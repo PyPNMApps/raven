@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 PNM Viewer contributors
+ * Copyright 2026 RAVEN contributors
  * SPDX-License-Identifier: GPL-3.0-only
  */
 use pnm::pnm::parser::{cm_ds_hist::CmDsHist, parse_limits::ParseLimits};

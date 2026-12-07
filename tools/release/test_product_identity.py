@@ -32,6 +32,20 @@ class ProductIdentityTests(unittest.TestCase):
                     self.assertNotIn('Conflicts:', metadata)
                     self.assertNotIn('Replaces:', metadata)
 
+    def test_first_party_attribution_and_installer_names(self) -> None:
+        """Keep published licensing and download instructions aligned with the product."""
+        name = common.PRODUCT['display_name']
+        for path in ('LICENSE', 'NOTICE', 'bindings/python/python/raven_pnm/NOTICE',
+                     'skills/coding-style/SKILL.md'):
+            with self.subTest(path=path):
+                self.assertRegex((ROOT / path).read_text(), rf'Copyright [0-9]{{4}} {name} contributors')
+        for platform, architectures, extension in (
+                ('windows', ('x64',), 'msi'), ('macos', ('arm64', 'x64'), 'dmg')):
+            guide = (ROOT / f'docs/install/{platform}.md').read_text()
+            for architecture in architectures:
+                with self.subTest(platform=platform, architecture=architecture):
+                    self.assertIn(f'{name}-<version>-{platform}-{architecture}.{extension}', guide)
+
     def test_repository_cutover_is_explicit_and_public_core_names_are_preserved(self):
         self.assertEqual(common.PRODUCT['display_name'], 'RAVEN')
         self.assertEqual(common.PRODUCT['desktop_package'], 'raven-desktop')

@@ -1,0 +1,36 @@
+{
+  "task": "DEV-ENV-01",
+  "date": "2026-12-07",
+  "baseline_commit": "2eecc77321e442cb3a5978cf5b8071fa61d7fb3e",
+  "scope": "RAVEN first-party attribution and active naming. Prior evidence records the original task acceptance.",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/phase4-dev-env-01.json",
+    "sha256": "1cc92a53fe5a8729c83a323bc1642bfa4eb72be2425f93403a9c2193bc94a949"
+  },
+  "tests": {
+    "passed": 903,
+    "failed": 0
+  },
+  "executed": [
+    "Full Ubuntu local gate: 330 Rust, 245 Qt Quick and 328 helper/Python tests. Included installed wheel parity, all codec goldens and the bounded codec performance smoke.",
+    "Compared all tracked first-party banners and SPDX identifiers with baseline and verified imported notices, binary captures and bootstrap reference bytes. Validated both discovery paths for all 12 skills."
+  ],
+  "limitations": [
+    "Hosted Windows/macOS and historical installer upgrades were not run on this Ubuntu host."
+  ],
+  "source_sha256": {
+    "README.md": "955d64e56d47b55fcbbd7168e58fd86e1fa8dcddb500562b3cab19653052ab2e",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
+    "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
+    "install.sh": "df1140b4904e3a13a96adfc2cfb67a842f7798b7868aa0a7ec13c5105e5afc2a",
+    "scripts/install-development.sh": "4bf78c66a6b579a0132bbac8887ec0441d9fc42c493e8778894d2564c8499a3b",
+    "scripts/tests/test_project_environment.py": "eae818d9ee02c7a5df9d1d7dd447c99811940b4c88d269ab96e8df44a673c444",
+    "tools/development/project_environment.py": "031fc650d18b2705254fa607663196d1508a96ae8feed5526f39277eacfce8ae"
+  },
+  "preexisting_receipt_drift": [
+    "README.md"
+  ],
+  "preexisting_receipt_note": "These entries already differed from the prior receipt at the baseline commit. This local regression run binds their current versions."
+}

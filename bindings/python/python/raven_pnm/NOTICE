@@ -13,6 +13,7 @@ appropriate for third-party notices (for example, in documentation, README, or U
 
 Standalone raven-pnm Python API
 -------------------------------
+Copyright 2026 RAVEN contributors
 This Apache-2.0 package contains the Rust PNM core, not the GPL desktop, Qt or
 MERLIN adapter. The package license is in distribution metadata. Native Rust
 dependency licenses and provenance are adjacent in THIRD_PARTY_LICENSES.txt and
