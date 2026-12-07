@@ -10,6 +10,8 @@ mod bridge {
         type QString = cxx_qt_lib::QString;
         include!("cxx-qt-lib/qurl.h");
         type QUrl = cxx_qt_lib::QUrl;
+        include!("cxx-qt-lib/qlist.h");
+        type QList_QUrl = super::FileUrls;
     }
     extern "RustQt" {
         #[qobject]
@@ -25,6 +27,13 @@ mod bridge {
         /// Loads one fixed native input role without running simulation.
         #[qinvokable]
         fn choose_file(self: Pin<&mut IucPerformanceBackend>, role: &QString, url: &QUrl);
+        /// Classifies and imports the local files in one drop as a transaction.
+        #[qinvokable]
+        fn drop_files(
+            self: Pin<&mut IucPerformanceBackend>,
+            urls: &QList_QUrl,
+            ignore_retained_bank: bool,
+        );
         /// Preflights selected advertised IUCs and explicit association on a worker.
         #[qinvokable]
         fn prepare(self: Pin<&mut IucPerformanceBackend>, selected: &QString, ignore_pre_eq: bool);
@@ -55,11 +64,13 @@ use std::{
 use viewer::{
     simulation::iuc::{
         engine,
-        workspace::{InputRole, Inputs},
+        workspace::{InputRole, Inputs, MAX_IUC_INPUT_FILES},
         IucResults, IucSession,
     },
     Diagnostic,
 };
+
+type FileUrls = cxx_qt_lib::QList<QUrl>;
 
 const MAX_IUC_SELECTION_BYTES: usize = 128;
 /// Worker state is independent of downstream settings, reports and cancellation.
@@ -124,7 +135,7 @@ impl bridge::IucPerformanceBackend {
     /// * `url` - Native-selected local regular file, never an HTTP resource.
     /// # Returns
     /// Starts bounded file work; bad replacement preserves prior inputs/results.
-    pub fn choose_file(mut self: Pin<&mut Self>, role: &QString, url: &QUrl) {
+    pub fn choose_file(self: Pin<&mut Self>, role: &QString, url: &QUrl) {
         if self.rust().busy {
             return;
         }
@@ -135,7 +146,6 @@ impl bridge::IucPerformanceBackend {
                 return;
             }
         };
-        let mut inputs = self.rust().inputs.clone();
         let role = match InputRole::try_from(role.to_string().as_str()) {
             Ok(value) => value,
             Err(error) => {
@@ -143,12 +153,46 @@ impl bridge::IucPerformanceBackend {
                 return;
             }
         };
+        self.update_inputs(move |inputs| inputs.select(role, &path));
+    }
+
+    /// Accepts a copy of one local file per role from the native desktop.
+    /// # Arguments
+    /// * `urls` - Bounded native file URLs; role inference runs on the input worker.
+    /// * `ignore_retained_bank` - Honors Ignore for a previously attached optional bank.
+    /// # Errors
+    /// Malformed selections preserve the previously published inputs and results.
+    pub fn drop_files(mut self: Pin<&mut Self>, urls: &FileUrls, ignore_retained_bank: bool) {
+        if self.rust().busy {
+            return;
+        }
+        if !(1..=MAX_IUC_INPUT_FILES as isize).contains(&urls.len()) {
+            self.fail("Drop one to three IUC input files.");
+            return;
+        }
+        match urls
+            .iter()
+            .map(crate::backend::local_path)
+            .collect::<Result<Vec<_>, _>>()
+        {
+            Ok(paths) => {
+                self.update_inputs(move |inputs| inputs.select_files(&paths, ignore_retained_bank))
+            }
+            Err(error) => self.as_mut().fail(error.message),
+        }
+    }
+
+    fn update_inputs(
+        mut self: Pin<&mut Self>,
+        load: impl FnOnce(&mut Inputs) -> Result<serde_json::Value, Diagnostic> + Send + 'static,
+    ) {
+        let mut inputs = self.rust().inputs.clone();
         let generation = self.as_mut().begin();
         let thread = self.qt_thread();
         let spawn = std::thread::Builder::new()
             .name("iuc-input".into())
             .spawn(move || {
-                let result = inputs.select(role, &path);
+                let result = load(&mut inputs);
                 let _ = thread.queue(move |mut backend| {
                     if backend.rust().generation != generation {
                         return;

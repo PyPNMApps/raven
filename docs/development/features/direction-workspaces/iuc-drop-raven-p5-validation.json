@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-06",
+  "scope": "IUC input drop and pre-publication compatibility; shared desktop regression on Ubuntu 22.04",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/iuc-display-raven-p5-validation.json"
+  ],
+  "tests": {
+    "passed": 887,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate, including Rust, Qt, QML, CI/release tools, fixture hygiene, Python lint and installed-wheel parity.",
+    "IUC Rust and QML tests covered incremental and grouped drops, arbitrary filenames, bad roles, bounds, selection rollback, source identity and time, retained-bank bypass, local CopyAction and pending/compatible UI.",
+    "Independent native Qt window events (drag-enter, move, drop) reached the dialog header, input body and footer through Qt Quick hit testing. A separate offline native RAVEN smoke admitted the three demo files and displayed the compatibility state.",
+    "Both per-IUC FEC summaries and all 4096 carrier records per case matched the accepted native demo. Refreshed input dialog screenshots from the native build in dark and light themes."
+  ],
+  "limitations": [
+    "Tested locally on Ubuntu with synthetic source captures; native Windows and macOS file-manager gestures were not exercised."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/design.md": "74403ad4715d7aa3a512bc89d9718bb8554fafcc636e0294a471ea61abad0a35",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

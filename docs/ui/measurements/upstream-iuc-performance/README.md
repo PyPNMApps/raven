@@ -3,9 +3,16 @@
 [Measurements](../../measurements.md) · [Direction design](../../../development/features/direction-workspaces/design.md) ·
 [Reviewed MERLIN API](../../../development/features/direction-workspaces/upstream-api-review.md)
 
-Expand **Upstream → IUC Performance**, then choose **Select inputs**. Select a
-simulation setup JSON and a CMTS RxMER binary. Current Pre-EQ is optional; its
-**Ignore** toggle bypasses it for a run while retaining the file. Choose the
+Open **Upstream → IUC Performance → Select inputs**. Drop the setup JSON and
+CMTS RxMER binary anywhere in the dialog. You can include a current Pre-EQ
+capture or add it later. Drop files together in any order or use the browse
+buttons. RAVEN identifies each file by its contents. When the setup and probe
+are present, it checks compatibility with MERLIN before updating the selection.
+A partial drop shows which required input is missing. Duplicate roles, invalid
+files or a failed compatibility check leave the previous selection and results
+in place. A newly dropped Pre-EQ is checked with the complete set, even if
+**Ignore** is selected for the run.
+**Ignore** bypasses the selected Pre-EQ for a run while retaining the file. Choose the
 advertised IUCs to test and press **Continue**. A failed precheck opens an error
 popup and keeps the previously usable session.
 

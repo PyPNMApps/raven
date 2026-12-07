@@ -264,3 +264,136 @@ fn demo_receiver_displays_accepted_flat_policy_and_inactive_gap() {
     assert_eq!(chart["profiles"].as_array().unwrap().len(), 1);
     assert!(chart["profiles"][0]["points"][0]["bits_per_symbol"].is_null());
 }
+
+#[test]
+fn dropped_iuc_files_are_identified_by_content_and_can_arrive_incrementally() {
+    use viewer::simulation::iuc::workspace::Inputs;
+    let directory = tempfile::tempdir().unwrap();
+    let foundation = Path::new(pnm_fixtures::UPSTREAM_FOUNDATION_DIRECTORY);
+    let setup = directory.path().join("probe.bin");
+    let probe = directory.path().join("settings.json");
+    let bank = directory.path().join("bank with spaces");
+    fs::copy(pnm_fixtures::UPSTREAM_IUC_SETUP, &setup).unwrap();
+    fs::copy(foundation.join("rxmer-baseline.bin"), &probe).unwrap();
+    fs::copy(foundation.join("pre-eq-a-current.bin"), &bank).unwrap();
+
+    let mut inputs = Inputs::default();
+    let partial = inputs
+        .select_files(std::slice::from_ref(&probe), false)
+        .unwrap();
+    assert_eq!(partial["drop_check"], "awaiting_inputs");
+    assert!(partial["setup"].is_null());
+    assert!(partial["iucs"].as_array().unwrap().is_empty());
+    let combined = inputs
+        .select_files(&[bank.clone(), setup.clone()], false)
+        .unwrap();
+    assert_eq!(combined["drop_check"], "compatible");
+    assert_eq!(combined["iucs"], serde_json::json!([12, 13]));
+    assert_eq!(combined["setup"], "probe.bin");
+    assert_eq!(combined["rxmer"], "settings.json");
+    assert_eq!(combined["pre_eq"], "bank with spaces");
+    let mut together = Inputs::default();
+    assert_eq!(
+        together.select_files(&[bank, probe, setup], false).unwrap(),
+        combined
+    );
+    together.prepare(vec![13], false).unwrap();
+}
+
+#[test]
+fn rejected_iuc_drop_preserves_each_previously_selected_role() {
+    use viewer::simulation::iuc::workspace::Inputs;
+    let foundation = Path::new(pnm_fixtures::UPSTREAM_FOUNDATION_DIRECTORY);
+    let mut inputs = Inputs::default();
+    let baseline = inputs
+        .select_files(
+            &[
+                pnm_fixtures::UPSTREAM_IUC_SETUP.into(),
+                foundation.join("rxmer-baseline.bin"),
+                foundation.join("pre-eq-a-current.bin"),
+            ],
+            false,
+        )
+        .unwrap();
+    let bank = foundation.join("pre-eq-b-current.bin");
+    let last_update = foundation.join("pre-eq-b-last-update.bin");
+    let directory = tempfile::tempdir().unwrap();
+    let broken = directory.path().join("malformed.json");
+    fs::write(&broken, b"{invalid").unwrap();
+    let oversized = directory.path().join("oversized.json");
+    fs::write(&oversized, vec![b' '; MAX_SETUP_BYTES + 1]).unwrap();
+    for (paths, expected) in [
+        (vec![], "IucInputs"),
+        (vec![bank.clone(); 4], "IucInputs"),
+        (
+            vec![bank.clone(), foundation.join("pre-eq-a-current.bin")],
+            "IucDuplicateRole",
+        ),
+        (vec![bank.clone(), last_update], "IucSource"),
+        (vec![bank.clone(), broken], "IucSetup"),
+        (vec![bank.clone(), oversized], "IucSetupLimit"),
+        (vec![bank, directory.path().into()], "IucInputs"),
+    ] {
+        assert_eq!(
+            inputs.select_files(&paths, false).unwrap_err().code,
+            expected
+        );
+        assert_eq!(inputs.summary().unwrap(), baseline);
+    }
+    inputs.prepare(vec![12], false).unwrap();
+}
+
+#[test]
+fn mismatched_drop_does_not_publish_and_new_banks_are_checked_even_when_ignored() {
+    use pnm::pnm::codec::{CodecDocument, CodecLimits};
+    use viewer::simulation::iuc::workspace::Inputs;
+    let foundation = Path::new(pnm_fixtures::UPSTREAM_FOUNDATION_DIRECTORY);
+    let directory = tempfile::tempdir().unwrap();
+    let bank = directory.path().join("later-unity-bank.bin");
+    let limits = CodecLimits::default();
+    let mut unity = CodecDocument::from_bytes(
+        &fs::read(foundation.join("pre-eq-a-current.bin")).unwrap(),
+        limits,
+    )
+    .unwrap();
+    unity.header.capture_time = Some(unity.header.capture_time.unwrap() + 8);
+    fs::write(&bank, unity.to_bytes(limits).unwrap()).unwrap();
+    let mut inputs = Inputs::default();
+    let baseline = inputs
+        .select_files(
+            &[
+                pnm_fixtures::UPSTREAM_IUC_SETUP.into(),
+                foundation.join("rxmer-baseline.bin"),
+                bank.clone(),
+            ],
+            false,
+        )
+        .unwrap();
+
+    let replacement = directory.path().join("replacement.json");
+    let mut replacement_setup = IucSetup::from_json(&setup()).unwrap();
+    replacement_setup.association.if_index = Some(5);
+    fs::write(
+        &replacement,
+        serde_json::to_vec(&replacement_setup).unwrap(),
+    )
+    .unwrap();
+    assert!(inputs
+        .select_files(std::slice::from_ref(&replacement), false)
+        .is_err());
+    assert_eq!(inputs.summary().unwrap(), baseline);
+
+    // The probe is in the new window; the retained current bank is eight seconds later.
+    let mut narrow = IucSetup::from_json(&setup()).unwrap();
+    narrow.association.latest_epoch_seconds = narrow.association.earliest_epoch_seconds;
+    fs::write(&replacement, serde_json::to_vec(&narrow).unwrap()).unwrap();
+    assert!(inputs
+        .select_files(std::slice::from_ref(&replacement), false)
+        .is_err());
+    assert_eq!(inputs.summary().unwrap(), baseline);
+    let accepted = inputs.select_files(&[replacement], true).unwrap();
+    assert_eq!(accepted["drop_check"], "compatible_without_retained_bank");
+    assert_eq!(accepted["pre_eq"], baseline["pre_eq"]);
+    assert!(inputs.select_files(&[bank], true).is_err());
+    assert_eq!(inputs.summary().unwrap(), accepted);
+}

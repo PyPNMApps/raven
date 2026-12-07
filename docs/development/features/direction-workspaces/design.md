@@ -213,3 +213,13 @@ The controls switch quantities or mute traces without modifying the simulation.
 The read-only receiver view uses MERLIN's admitted estimator and decoder policy.
 For frame-flat LS it also shows the original setup's inactive pilot-gap setting.
 Per-IUC result chips fill the workspace width and wrap on narrow displays.
+
+The IUC input dialog accepts a local copy drop with up to one source per role.
+The shared Qt drop surface forwards native URLs. The IUC worker recognizes
+binary signatures with the core registry and validates original bytes with the
+same setup and capture loaders as Browse. It replaces only supplied roles
+after all dropped files pass. A complete candidate must pass the existing
+MERLIN admission path for the advertised IUCs before publication. A partial
+selection explicitly awaits source compatibility. A newly dropped bank takes
+part in the check. A retained bank can be excluded using Ignore. Continue
+prepares the final user-selected IUCs and bank policy.

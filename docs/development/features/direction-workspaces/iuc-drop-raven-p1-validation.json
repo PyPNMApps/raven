@@ -1,0 +1,49 @@
+{
+  "task": "RAVEN-P1",
+  "date": "2026-12-06",
+  "scope": "IUC input drop and pre-publication compatibility; shared desktop regression on Ubuntu 22.04",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/iuc-display-raven-p1-validation.json"
+  ],
+  "tests": {
+    "passed": 887,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate, including Rust, Qt, QML, CI/release tools, fixture hygiene, Python lint and installed-wheel parity.",
+    "IUC Rust and QML tests covered incremental and grouped drops, arbitrary filenames, bad roles, bounds, selection rollback, source identity and time, retained-bank bypass, local CopyAction and pending/compatible UI.",
+    "Independent native Qt window events (drag-enter, move, drop) reached the dialog header, input body and footer through Qt Quick hit testing. A separate offline native RAVEN smoke admitted the three demo files and displayed the compatibility state.",
+    "Both per-IUC FEC summaries and all 4096 carrier records per case matched the accepted native demo. Refreshed input dialog screenshots from the native build in dark and light themes."
+  ],
+  "limitations": [
+    "Tested locally on Ubuntu with synthetic source captures; native Windows and macOS file-manager gestures were not exercised."
+  ],
+  "source_sha256": {
+    "README.md": "955d64e56d47b55fcbbd7168e58fd86e1fa8dcddb500562b3cab19653052ab2e",
+    "apps/qt/build.rs": "d52538bbd4b7fd7e498ca8c967350119a4280c4d01d5836ccd69c984d59ca9ab",
+    "apps/qt/qml/DirectionNavigation.qml": "1d2990dcc85b87850a2fe61e4499af89fef88d915fb5c66369a65d439dd0af92",
+    "apps/qt/qml/Main.qml": "4e91f9658c7722280bf5606e7faa66d8454317a945922d29fa1712da575bfe87",
+    "apps/qt/qml/OfdmProfileWorkspace.qml": "6ba385d1b2107b56fb114ac4d41d9f50dd8b610f9d31d68f5c2ea98794d5aa64",
+    "apps/qt/qml/SmokeTest.qml": "d0fb71f05423f069c51f2a5d844d5f05c7b2c9fd13f336eb788115d502141ac5",
+    "apps/qt/src/backend.rs": "087cf88224b3f74a3ddb6e3c96b0e2ee439902193bc08c50486d5c05bffb96f8",
+    "apps/qt/tests/tst_direction_navigation.qml": "fdfb70dc38759057f1100e874811ddb358682170a21ea0cd79759f7d270bd431",
+    "apps/qt/tests/tst_ofdm_profile.qml": "2a9fb598a9fd5807437b12949317f0a796d4579e94a3c9516f6fd6690ba0821c",
+    "apps/viewer/src/capture/file.rs": "5dc4f9bc2b4c2e9abcf155e564d8f35872c1b6b729410357743e4b5b4e27ec12",
+    "apps/viewer/tests/measurement_identity.rs": "76a777cd78368aa1f6d66f017fec865b39c0b82ac1af4973da3abb8cae43fc4d",
+    "crates/core/src/pnm/parser/measurement_identity.rs": "faa087613595b84401643b7bca0c6dc6ba5e33ee7e43be53168d4aca3f69b6f5",
+    "crates/core/src/pnm/parser/mod.rs": "b5452bf47da5d4b93cf1bf13a24bbf5b5f822df86f500c31976d65e108412f2f",
+    "crates/core/tests/measurement_identity.rs": "40e5953322ed0f3d3d1187097f289e973d4becf4bb5bd739ffa27656923faaf1",
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/design.md": "74403ad4715d7aa3a512bc89d9718bb8554fafcc636e0294a471ea61abad0a35",
+    "docs/development/ofdm-profile-performance.md": "c252edd0c49c5201d86e47a22cd50544546cc30241df5d0ab2df0cc113f501d2",
+    "docs/ui/README.md": "d3b06da0d98edc1748d3c21cea0c8e67a317afd4561f5ffea2418875b500b864",
+    "docs/ui/direction-workspaces.md": "4809705a014c2be1f8e4aa2406f76ad879cdcfb63b92136f98767425f4c8f8d1",
+    "docs/ui/examples.md": "d18073598f3d97226895f261b14f773f4dbabfc923affdd6a3a4fe001bd764e8",
+    "docs/ui/images/home/direction-home-dark.png": "1a675f14d2362d4b0d0400844239bc76593741a402e6c283cdafb73c9ffb8e81",
+    "docs/ui/images/home/direction-home-light.png": "dce52d4c85a507d2e3d76089b7495e7e6f77257b6c6fc6f3743ff9aa01746da9",
+    "docs/ui/measurements.md": "dfd81ad9bbdae21f9c02cd8ed588d7b624e0ed8e32fde7b60107798c6437c521",
+    "docs/ui/measurements/ofdm-profile-performance/README.md": "aed85771d1c8b60a8fce0a6b188c4df93b26b59cc95806476b5d8ddd10c42d0e",
+    "docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png": "189e2d1c7caee003167ee76ba2ecc311cbbb55f943c248d3a52dde92bf733b26",
+    "docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-light.png": "667316bee4165ed56a7c9fa8c5700ebfb74a20055d2a000624c3b6206dd21ee3"
+  }
+}

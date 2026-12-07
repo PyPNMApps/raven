@@ -24,6 +24,7 @@ RenderTestCase {
         property bool running:false
         property int runCount:0
         property int cancellations:0
+        property var dropped: []
         property var selection:[]
         property bool ignored:false
         property var range:[]
@@ -31,6 +32,7 @@ RenderTestCase {
         function run(){runCount++}
         function cancel(){cancellations++}
         function choose_file(role,url){}
+        function drop_files(urls,ignore){dropped=Array.from(urls, url => url.toString());ignored=ignore}
         function show_range(start,count){range=[start,count]}
         function export_results(url){}
     }
@@ -40,11 +42,48 @@ RenderTestCase {
         workspace.closeReceiverSettings()
         service.inputs_json="{}";service.chart_json="{}";service.result_json="{}";service.error_message=""
         service.prepared=false;service.busy=false;service.running=false;service.runCount=0;service.cancellations=0;service.selection=[];service.range=[]
+        service.dropped=[]
         workspace.ignorePreEq=false;workspace.bitLoading=false;workspace.hiddenIucs=[]
     }
     function load(){
         service.inputs_json=JSON.stringify({setup:"explicit-setup.json",rxmer:"probe.bin",pre_eq:"current.bin",iucs:[12,13]})
         service.chart_json=JSON.stringify({start:0,count:3,total:3,receiver:{estimator:"Frame-flat LS",maximum_pilot_gap:64,pilot_gap_active:false,reference_variance:0.02,equalizer_power_floor:1e-12,ldpc_iterations:50},profiles:[{iuc:12,uniform_bits_per_symbol:8,uniform_shannon_mer_db:24.0654,points:[{frequency_hz:13700000,bits_per_symbol:8,shannon_mer_db:24.0654}]},{iuc:13,points:[{frequency_hz:13700000,bits_per_symbol:4,shannon_mer_db:11.7609}]}],points:[{sample_index:0,frequency_hz:13700000,value:36},{sample_index:1,frequency_hz:13725000,value:null},{sample_index:2,frequency_hz:13750000,value:36.25}]})
+    }
+    function test_dialog_accepts_only_local_file_copies_while_idle(){
+        workspace.openInputs()
+        const dialog=findChild(workspace,"iucInputDialog")
+        tryCompare(dialog,"opened",true)
+        const target=findChild(dialog.background,"iucFileDrop")
+        const urls=["file:///tmp/pre%20eq.bin","file:///tmp/setup.json","file:///tmp/probe.bin"]
+        function drop(files,actions) {
+            const event={urls: files, hasUrls: files.length>0, supportedActions: actions,
+                accepted:false, accept:function(action){this.accepted=true;compare(action,Qt.CopyAction)}}
+            target.handleDrop(event)
+            return event.accepted
+        }
+        verify(drop(urls,Qt.CopyAction | Qt.MoveAction))
+        compare(service.dropped,urls)
+        verify(drop([urls[0]],Qt.CopyAction));compare(service.dropped,[urls[0]])
+        for (const bad of [[],urls.concat(urls[0]),[urls[1],"https://example.invalid/probe"]])
+            verify(!drop(bad,Qt.CopyAction))
+        verify(!drop(urls,Qt.MoveAction))
+        service.busy=true;verify(!drop(urls,Qt.CopyAction))
+        service.busy=false;dialog.close();tryCompare(dialog,"opened",false)
+        verify(!drop(urls,Qt.CopyAction))
+        compare(service.dropped,[urls[0]])
+        compare(service.runCount,0)
+    }
+    function test_drop_compatibility_status_and_continue(){
+        workspace.openInputs()
+        const dialog=findChild(workspace,"iucInputDialog")
+        tryCompare(dialog,"opened",true)
+        const status=findChild(dialog.contentItem,"iucDropStatus")
+        const next=findChild(dialog.footer,"iucContinue")
+        service.inputs_json=JSON.stringify({rxmer:"probe.bin",iucs:[],drop_check:"awaiting_inputs"})
+        verify(status.visible);verify(status.text.includes("Add the setup"));verify(!next.enabled)
+        service.inputs_json=JSON.stringify({setup:"setup.json",rxmer:"probe.bin",iucs:[12,13],drop_check:"compatible"})
+        verify(status.text.includes("Files compatible"));verify(next.enabled)
+        compare(workspace.selectedIucs,[12,13]);compare(service.runCount,0)
     }
     function test_native_selection_and_explicit_iuc_apply_data(){return[{tag:"dark",theme:1},{tag:"light",theme:2}]}
     function test_native_selection_and_explicit_iuc_apply(data){

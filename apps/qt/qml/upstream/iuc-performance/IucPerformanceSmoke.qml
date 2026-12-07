@@ -51,12 +51,10 @@ Timer {
             savedCollection=collectionService.rxmer_collection_view
             applicationWindow.selectWorkspace("iuc")
             navigation.showIucPerformance()
-            service.choose_file("setup",args[argumentIndex+1]);stage=3
-        }else if(stage===3 && !service.busy && JSON.parse(service.inputs_json).setup){
-            service.choose_file("rxmer",args[argumentIndex+2]);stage=4
-        }else if(stage===4 && !service.busy && JSON.parse(service.inputs_json).rxmer){
-            service.choose_file("pre_eq",args[argumentIndex+3]);stage=5
+            service.drop_files([args[argumentIndex+3],args[argumentIndex+1],args[argumentIndex+2]],false)
+            stage=5
         }else if(stage===5 && !service.busy && JSON.parse(service.inputs_json).pre_eq){
+            if(JSON.parse(service.inputs_json).drop_check!=="compatible"){fail("Drop compatibility did not pass");return}
             theme.preference=1;workspace.openInputs();stage=6
         }else if(stage===6){
             if(!workspace.popupVisible){fail("Input chooser did not open");return}

@@ -202,11 +202,26 @@ ColumnLayout {
         title:"IUC Performance inputs"
         property bool awaitingPreparation:false
         property ThemePalette themePalette:ThemePalette {targetControl:inputDialog;theme:workspace.theme}
-        background:Rectangle {color:workspace.theme.panel;border.color:workspace.theme.line;radius:10}
+        background: Rectangle {
+            color: workspace.theme.panel
+            border.color: dropTarget.containsDrag ? workspace.theme.accent : workspace.theme.line
+            border.width: dropTarget.containsDrag ? 2 : 1
+            radius: 10
+            CaptureDropArea {
+                id: dropTarget
+                objectName: "iucFileDrop"
+                anchors.fill: parent
+                theme: workspace.theme
+                blocked: !inputDialog.opened || workspace.service.busy || captureDialog.visible
+                maximumFiles: 3
+                dropHint: "Drop IUC input files"
+                onFilesDropped: urls => workspace.service.drop_files(urls, workspace.ignorePreEq)
+            }
+        }
         header:Label {text:inputDialog.title;color:workspace.theme.text;padding:16;font.bold:true}
         contentItem:ColumnLayout {
             spacing:12
-            Label {text:"Select an explicit simulation setup, then CMTS RxMER. Add current Pre-EQ when available. Choose the advertised IUCs to test and press Continue.";textFormat:Text.PlainText;color:workspace.theme.text;wrapMode:Text.Wrap;Layout.fillWidth:true}
+            Label {text:"Drop the setup JSON, CMTS RxMER and optional current Pre-EQ here, together or one at a time. You can also browse below.";textFormat:Text.PlainText;color:workspace.theme.text;wrapMode:Text.Wrap;Layout.fillWidth:true}
             RowLayout {
                 ThemeButton {objectName:"iucChooseSetup";theme:workspace.theme;text:"Simulation setup…";enabled:!workspace.service.busy;onClicked:workspace.chooseRole("setup")}
                 Label {text:workspace.inputs.setup || "Not selected";textFormat:Text.PlainText;color:workspace.theme.muted;wrapMode:Text.Wrap;Layout.fillWidth:true}
@@ -219,6 +234,24 @@ ColumnLayout {
                 ThemeButton {objectName:"iucChoosePreEq";theme:workspace.theme;text:"Current Pre-EQ…";enabled:!workspace.service.busy;onClicked:workspace.chooseRole("pre_eq")}
                 Label {text:workspace.inputs.pre_eq || "Optional";textFormat:Text.PlainText;color:workspace.theme.muted;wrapMode:Text.Wrap;Layout.fillWidth:true}
                 Basic.CheckBox {objectName:"iucIgnorePreEq";text:"Ignore";enabled:!!workspace.inputs.pre_eq && !workspace.service.busy;checked:workspace.ignorePreEq;onToggled:workspace.ignorePreEq=checked}
+            }
+            Label {
+                objectName: "iucDropStatus"
+                Layout.fillWidth: true
+                visible: text.length > 0
+                color: workspace.theme.muted
+                wrapMode: Text.Wrap
+                textFormat: Text.PlainText
+                text: {
+                    switch (workspace.inputs.drop_check) {
+                    case "compatible": return "Files compatible. Choose the IUCs to test."
+                    case "compatible_without_retained_bank": return "Setup and RxMER compatible. Retained Pre-EQ excluded from this check."
+                    case "awaiting_inputs":
+                        if (!workspace.inputs.setup && !workspace.inputs.rxmer) return "Add the setup and CMTS RxMER to check compatibility."
+                        return workspace.inputs.setup ? "Add CMTS RxMER to check compatibility." : "Add the setup to check compatibility."
+                    default: return ""
+                    }
+                }
             }
             Flow {
                 Layout.fillWidth:true;spacing:8
