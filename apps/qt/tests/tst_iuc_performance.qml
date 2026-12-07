@@ -42,13 +42,14 @@ RenderTestCase {
     function init(){
         findChild(workspace,"iucInputDialog").close()
         workspace.closeReceiverSettings()
+        findChild(workspace,"iucFecDialog").close()
         service.inputs_json="{}";service.chart_json="{}";service.result_json="{}";service.error_message=""
         service.prepared=false;service.busy=false;service.running=false;service.stopping=false;service.runCount=0;service.cancellations=0;service.selection=[];service.range=[]
         service.dropped=[]
         workspace.ignorePreEq=false;workspace.bitLoading=false;workspace.hiddenIucs=[]
     }
     function load(){
-        service.inputs_json=JSON.stringify({setup:"explicit-setup.json",rxmer:"probe.bin",pre_eq:"current.bin",iucs:[12,13]})
+        service.inputs_json=JSON.stringify({setup:"explicit-setup.json",rxmer:"probe.bin",pre_eq:"current.bin",iucs:[12,13],modulations:{"12":"256QAM","13":"MixModulation"}})
         service.chart_json=JSON.stringify({start:0,count:3,total:3,receiver:{estimator:"Frame-flat LS",maximum_pilot_gap:64,pilot_gap_active:false,reference_variance:0.02,equalizer_power_floor:1e-12,ldpc_iterations:50},profiles:[{iuc:12,uniform_bits_per_symbol:8,uniform_shannon_mer_db:24.0654,points:[{frequency_hz:13700000,bits_per_symbol:8,shannon_mer_db:24.0654}]},{iuc:13,points:[{frequency_hz:13700000,bits_per_symbol:4,shannon_mer_db:11.7609}]}],points:[{sample_index:0,frequency_hz:13700000,value:36},{sample_index:1,frequency_hz:13725000,value:null},{sample_index:2,frequency_hz:13750000,value:36.25}]})
     }
     function test_dialog_accepts_only_local_file_copies_while_idle(){
@@ -212,21 +213,74 @@ RenderTestCase {
         verify(dialog.contentItem.height>60)
         dialog.close()
     }
+    function test_modulation_hover_before_running_and_after_zoom(){
+        load();workspace.openInputs()
+        const dialog=findChild(workspace,"iucInputDialog")
+        tryCompare(dialog,"opened",true)
+        const choice=findChild(dialog.contentItem,"iucSelected_12")
+        mouseMove(choice,choice.width/2,choice.height/2)
+        tryCompare(choice.ToolTip,"visible",true)
+        compare(choice.ToolTip.text,"256QAM")
+        workspace.closeInputs()
+        tryCompare(dialog,"opened",false)
+        // A zoom with just one loading must retain the setup-wide classification.
+        service.chart_json=JSON.stringify({profiles:[{iuc:13,uniform_bits_per_symbol:4,uniform_shannon_mer_db:11.76,points:[]}]})
+        const trace=findChild(workspace,"iucTrace13")
+        verify(waitForFrame(trace))
+        mouseMove(trace,trace.width/2,trace.height/2)
+        tryCompare(trace.ToolTip,"visible",true)
+        compare(trace.ToolTip.text,"MixModulation")
+    }
+    function openResults() {
+        const button=findChild(workspace,"iucFecResults")
+        verify(button.enabled && waitForFrame(button));mouseClick(button)
+        const dialog=findChild(workspace,"iucFecDialog")
+        tryCompare(dialog,"opened",true);verify(workspace.popupVisible)
+        return dialog
+    }
+    function test_more_than_two_results_without_chart_scroll(){
+        const button=findChild(workspace,"iucFecResults")
+        verify(!button.enabled)
+        const chart=findChild(workspace,"iucProbeChart")
+        verify(waitForFrame(chart))
+        const height=chart.height
+        service.result_json=JSON.stringify({entries:[
+            {iuc:5,status:"Completed",bit_errors:0},
+            {iuc:9,error:{message:"Source rejected"}},
+            {iuc:12,status:"Cancelled",compared_source_bits:2048,bit_errors:1},
+            {iuc:13,started:false}
+        ]})
+        const dialog=openResults()
+        const select=findChild(dialog.contentItem,"iucFecSelector")
+        const prev=findChild(dialog.contentItem,"iucFecPrevious")
+        const next=findChild(dialog.contentItem,"iucFecNext")
+        const status=findChild(dialog.contentItem,"iucFecOutcome")
+        function value(index){return findChild(dialog.contentItem,"iucMetricChip"+index).value}
+        compare(select.count,4);compare(select.currentText,"IUC 5");verify(!prev.enabled);compare(value(1),"0")
+        mouseClick(next);compare(select.currentText,"IUC 9");compare(status.text,"Failed before execution")
+        compare(findChild(dialog.contentItem,"iucFecError").text,"Source rejected")
+        mouseClick(next);compare(status.text,"Cancelled");compare(value(0),"2048");compare(value(1),"1")
+        mouseClick(next);compare(select.currentText,"IUC 13");verify(!next.enabled);compare(status.text,"Not started");compare(value(1),"—")
+        mouseClick(prev);compare(select.currentText,"IUC 12")
+        select.currentIndex=0;compare(value(1),"0")
+        mouseClick(findChild(dialog.footer,"iucFecClose"));tryCompare(dialog,"opened",false)
+        compare(chart.height,height)
+    }
     function test_metric_chips_fill_wide_and_wrapped_rows(){
         service.result_json=JSON.stringify({entries:[{iuc:12,status:"Completed",compared_source_bits:156504,bit_errors:0,ber:0,fec:{total_cw:11,ccw:0,ufec:0,mean_iterations:0}}]})
-        const grid=findChild(workspace,"iucMetrics12")
+        const dialog=openResults()
+        const grid=findChild(dialog.contentItem,"iucFecMetrics")
         const first=findChild(grid,"iucMetricChip0")
         const last=findChild(grid,"iucMetricChip6")
         tryCompare(grid,"columns",7)
         verify(waitForFrame(grid))
         compare(first.y,last.y);verify(Math.abs(last.x+last.width-grid.width)<2)
-        const originalWidth=testCase.width
         try {
-            testCase.width=600
+            dialog.width=590
             tryCompare(grid,"columns",4)
             verify(waitForFrame(grid))
             verify(last.y>first.y);verify(Math.abs(last.x+last.width-grid.width)<2)
-        } finally { testCase.width=originalWidth }
+        } finally { dialog.width=Qt.binding(() => Math.min(1020,dialog.parent.width-32)) }
     }
     function test_unstarted_result_is_available_for_export_without_fabricated_counters(){
         service.result_json=JSON.stringify({entries:[{iuc:12,status:null,started:false,compared_source_bits:null,bit_errors:null,ber:null,fec:null,error:null}]})

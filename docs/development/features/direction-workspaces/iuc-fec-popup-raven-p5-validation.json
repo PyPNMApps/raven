@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-06",
+  "scope": "IUC modulation labels from validated setup JSON and non-scrolling FEC result selection; native Ubuntu regression",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/iuc-controls-raven-p5-validation.json"
+  ],
+  "tests": {
+    "passed": 898,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate including Rust, Qt, QML, tooling, fixture hygiene and installed Python wheel parity.",
+    "Rust setup import tests verified uniform, mixed and zero-only profiles, repeated modulation and zero-loaded groups. Three advertised IUCs returned independent actual MERLIN FEC results.",
+    "Rendered Qt tests hovered over input and chart IUC controls and exercised four results with Previous, Next and direct selection. Counter zero and unavailable values stayed distinct. The workspace chart retained its height.",
+    "The native Ubuntu smoke rendered IUC 13 counters for the 32 KiB demo after clicking Next and saved dark and light popup screenshots. Its separate cancellation case preserved partial results."
+  ],
+  "limitations": [
+    "Native runtime and screenshots verified on Ubuntu 22.04 using synthetic upstream inputs. Windows and macOS runtime and packaging were not exercised."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/design.md": "c13f7fa3f13a5e940ae794ab2855bf0d56a56b65d40778587e66ea8a1d843ac3",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

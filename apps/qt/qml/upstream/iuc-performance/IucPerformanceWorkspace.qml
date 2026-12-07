@@ -18,7 +18,7 @@ ColumnLayout {
     readonly property var inputs: JSON.parse(service.inputs_json)
     readonly property var results: JSON.parse(service.result_json)
     readonly property var viewport: JSON.parse(service.chart_json)
-    readonly property bool popupVisible: receiverDialog.visible || inputDialog.visible || captureDialog.visible || exportDialog.visible
+    readonly property bool popupVisible: fecDialog.visible || receiverDialog.visible || inputDialog.visible || captureDialog.visible || exportDialog.visible
     property alias capturePicker: captureDialog
     property var selectedIucs: []
     property string iucCatalogKey: ""
@@ -26,6 +26,9 @@ ColumnLayout {
     property bool bitLoading: false
     property var hiddenIucs: []
     readonly property var profiles: viewport.profiles || []
+    function modulationFor(iuc) {
+        return (inputs.modulations || {})[iuc] || ""
+    }
     function toggleTrace(iuc) {
         hiddenIucs = hiddenIucs.includes(iuc) ? hiddenIucs.filter(value => value !== iuc) : hiddenIucs.concat(iuc)
     }
@@ -102,6 +105,13 @@ ColumnLayout {
         Layout.fillWidth:true;spacing:8
         ThemeButton {objectName:"iucSelectInputs";theme:workspace.theme;text:"Select inputs…";enabled:!workspace.service.busy;onClicked:workspace.openInputs()}
         ThemeButton {objectName:"iucReceiverSettings";theme:workspace.theme;text:"CMTS receiver settings…";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.openReceiverSettings()}
+        ThemeButton {
+            objectName: "iucFecResults"
+            theme: workspace.theme
+            text: "IUC FEC results…"
+            enabled: !workspace.service.busy && fecDialog.entries.length > 0
+            onClicked: fecDialog.open()
+        }
         ThemeButton {objectName:"iucExport";theme:workspace.theme;text:"Export JSON";enabled:!workspace.service.busy && (workspace.results.entries || []).length>0;onClicked:exportDialog.open()}
         ThemeButton {objectName:"iucResetZoom";theme:workspace.theme;text:"Reset zoom";enabled:workspace.service.prepared && !workspace.service.busy;onClicked:workspace.service.show_range(0,0)}
         Basic.BusyIndicator {running:workspace.service.busy && !workspace.service.running;visible:running;implicitWidth:28;implicitHeight:28}
@@ -153,6 +163,10 @@ ColumnLayout {
                 required property var modelData
                 required property int index
                 objectName: "iucTrace" + modelData.iuc
+                hoverEnabled: true
+                Accessible.description: workspace.modulationFor(modelData.iuc)
+                ToolTip.text: Accessible.description
+                ToolTip.visible: hovered && ToolTip.text.length > 0
                 theme: workspace.theme
                 traceColor: theme.profileColor(index + 1)
                 readonly property var uniformLevel: workspace.bitLoading ? modelData.uniform_bits_per_symbol : modelData.uniform_shannon_mer_db
@@ -193,58 +207,13 @@ ColumnLayout {
         }
         onRangeRequested:(start,count)=>workspace.service.show_range(start,count)
     }
-    Basic.ScrollView {
-        id: resultsScroll
-        Layout.fillWidth:true
-        Layout.preferredHeight:Math.min(300,outcomes.implicitHeight+12)
-        clip:true;contentWidth:availableWidth
-        ColumnLayout {
-            id:outcomes;width:resultsScroll.availableWidth;spacing:12
-            Repeater {
-                model:workspace.results.entries || []
-                delegate:ColumnLayout {
-                    required property var modelData
-                    Layout.fillWidth:true
-                    Label {
-                        text:"IUC "+modelData.iuc+" · "+(modelData.status || (modelData.error ? "Failed before execution" : "Not started"))
-                        textFormat:Text.PlainText;color:workspace.theme.text;font.bold:true
-                    }
-                    GridLayout {
-                        id: metricsGrid
-                        objectName: "iucMetrics" + modelData.iuc
-                        Layout.fillWidth: true
-                        columnSpacing: 8
-                        rowSpacing: 8
-                        uniformCellWidths: true
-                        readonly property int minimumChipWidth: 116
-                        columns: Math.max(1, Math.min(7, Math.floor((resultsScroll.availableWidth + columnSpacing) / (minimumChipWidth + columnSpacing))))
-                        readonly property var metrics: [
-                            {title: "Compared bits", value: modelData.compared_source_bits},
-                            {title: "Bit errors", value: modelData.bit_errors},
-                            {title: "Payload BER", value: modelData.ber},
-                            {title: "LDPC words", value: modelData.fec && modelData.fec.total_cw},
-                            {title: "Corrected", value: modelData.fec && modelData.fec.ccw},
-                            {title: "Uncorrectable", value: modelData.fec && modelData.fec.ufec},
-                            {title: "Mean iterations", value: modelData.fec && modelData.fec.mean_iterations}
-                        ]
-                        Repeater {
-                            model: metricsGrid.metrics
-                            delegate: SpectrumPowerChip {
-                                required property var modelData
-                                required property int index
-                                objectName: "iucMetricChip" + index
-                                Layout.fillWidth: true
-                                Layout.columnSpan: index === metricsGrid.metrics.length - 1 ? metricsGrid.columns - index % metricsGrid.columns : 1
-                                theme: workspace.theme
-                                title: modelData.title
-                                value: modelData.value == null ? "—" : String(modelData.value)
-                            }
-                        }
-                    }
-                    Label {visible:!!modelData.error;text:modelData.error ? modelData.error.message : "";textFormat:Text.PlainText;color:workspace.theme.text;wrapMode:Text.Wrap;Layout.fillWidth:true}
-                }
-            }
-        }
+    IucFecResultsDialog {
+        id: fecDialog
+        objectName: "iucFecDialog"
+        parent: Overlay.overlay
+        theme: workspace.theme
+        entries: workspace.results.entries || []
+        modulations: workspace.inputs.modulations || ({})
     }
     Basic.Dialog {
         id:inputDialog;objectName:"iucInputDialog"
@@ -343,6 +312,10 @@ ColumnLayout {
                     delegate:Basic.CheckBox {
                         required property int modelData
                         objectName:"iucSelected_"+modelData
+                        hoverEnabled: true
+                        Accessible.description: workspace.modulationFor(modelData)
+                        ToolTip.text: Accessible.description
+                        ToolTip.visible: hovered && ToolTip.text.length > 0
                         text:"IUC "+modelData
                         enabled:!workspace.service.busy
                         checked:workspace.selectedIucs.indexOf(modelData)>=0

@@ -43,14 +43,20 @@ A cancelled or timed-out run can compare fewer bits than requested.
 After **Continue**, the default **RxMER + Shannon MER** chart overlays the probe
 with one ideal reference per selected IUC. Choose **IUC bit loading** for bits
 per data symbol at each physical carrier. Each IUC button shows or hides its
-trace. Switching charts retains the zoom. Unassigned carriers appear as gaps.
+trace. Hover over an IUC in **Select inputs** or on either chart to see its
+configured modulation. RAVEN reads the selected preset’s `data_profile` groups
+from the setup JSON. One nonzero `modulation_index` value gives the QAM order
+(for example, 8 gives **256QAM**). Two or more distinct nonzero values show
+**MixModulation**. Zero-loaded groups carry no data. If every group is zero,
+the label is **No data loading**. The label describes the full IUC even when
+you zoom in. Switching charts retains the zoom. Unassigned carriers appear as gaps.
 An explicitly zero-loaded minislot shows zero bits and has no finite MER reference.
 
 For a loading of $b$ bits per data symbol, the ideal AWGN reference is
 $10\log_{10}(2^b-1)$ dB. In the demo, IUC 12 uses 8 bits (256-QAM, **24.07 dB**)
 and IUC 13 uses 4 bits (16-QAM, **11.76 dB**). The reference describes ideal
-capacity. The probe trace shows the CMTS observation. The decoder counters below
-the chart describe what happened in the simulation.
+capacity. The probe trace shows the CMTS observation. The decoder counters in **IUC FEC results…**
+describe what happened in the simulation.
 
 Open **CMTS receiver settings…** to inspect the MERLIN receiver configuration
 shared by the selected IUCs. It shows the received-pilot estimator, maximum
@@ -68,7 +74,10 @@ started have unavailable counters. The probe graph shows the original measured
 input in dB versus MHz; it is not a simulated receiver-MER curve. Drag to zoom
 and double-click or choose **Reset zoom** to restore all source carriers.
 
-Each IUC has separate payload comparison, BER and LDPC counters. BER uses only
+Open **IUC FEC results…** after the run. Choose an IUC from the dropdown or
+use **Previous** and **Next** to page through all selected IUCs. The popup shows
+one IUC’s outcome and counters at a time, so adding more IUCs leaves the chart
+at the same height. A dash (—) means that counter is unavailable. BER uses only
 independently compared meaningful source bits. Corrected/uncorrectable words and
 iteration statistics use completed native decoder decisions. Completion alone
 does not imply error-free recovery, and missing outcomes are not zero errors.
@@ -139,9 +148,15 @@ example on Ubuntu with the real Qt/Rust backend:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/results-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/results-light.png">
-  <img src="images/results-dark.png" alt="Probe RxMER, ideal Shannon references and per-IUC LDPC results" width="1000">
+  <img src="images/results-dark.png" alt="Probe RxMER and ideal Shannon references with the IUC FEC results button" width="1000">
 </picture>
 
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/fec-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/fec-light.png">
+  <img src="images/fec-dark.png" alt="FEC results popup displaying the counters for IUC 13" width="1000">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/loading-dark.png">

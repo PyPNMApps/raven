@@ -146,6 +146,7 @@ fn main() {
                 "qml/common/charts/RxMerCollectionView.qml",
                 "qml/upstream/rxmer/CmtsRxMerWorkspace.qml",
                 "qml/upstream/iuc-performance/CmtsReceiverSettingsDialog.qml",
+                "qml/upstream/iuc-performance/IucFecResultsDialog.qml",
                 "qml/upstream/iuc-performance/IucPerformanceWorkspace.qml",
                 "qml/upstream/iuc-performance/IucPerformanceSmoke.qml",
                 "qml/upstream/rxmer/CmtsRxMerSmoke.qml",

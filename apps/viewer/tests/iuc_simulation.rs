@@ -259,6 +259,73 @@ fn input_replacement_and_ignored_bank_provenance_remain_explicit() {
 }
 
 #[test]
+fn setup_json_identifies_modulation_before_a_probe_or_run() {
+    use viewer::simulation::iuc::workspace::{InputRole, Inputs};
+    let mut setup = IucSetup::from_json(&setup()).unwrap();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("setup.json");
+    let mut inputs = Inputs::default();
+    for (bits, pilot, expected) in [(8, 8, "256QAM"), (4, 8, "MixModulation"), (0, 0, "256QAM")] {
+        let mut config = setup.clone();
+        let groups = config.configuration.presets[0].channel.bursts[0]
+            .data_profile
+            .as_mut()
+            .unwrap();
+        let mut second = groups[0].clone();
+        second.additional_minislots = 0;
+        second.modulation_index = bits;
+        second.pilot_pattern = pilot;
+        groups[0].additional_minislots -= 1;
+        groups.push(second);
+        fs::write(&path, serde_json::to_vec(&config).unwrap()).unwrap();
+        let summary = inputs.select(InputRole::Setup, &path).unwrap();
+        assert_eq!(
+            summary["modulations"],
+            serde_json::json!({"12":expected,"13":"16QAM"})
+        );
+        assert_eq!(summary["iucs"], serde_json::json!([12, 13]));
+    }
+    let empty = setup.configuration.presets[0].channel.bursts[1]
+        .data_profile
+        .as_mut()
+        .unwrap();
+    empty[0].modulation_index = 0;
+    empty[0].pilot_pattern = 0;
+    fs::write(&path, serde_json::to_vec(&setup).unwrap()).unwrap();
+    assert_eq!(
+        inputs.select(InputRole::Setup, &path).unwrap()["modulations"]["13"],
+        "No data loading"
+    );
+}
+
+#[test]
+fn three_advertised_iucs_produce_separate_native_results() {
+    let mut setup = IucSetup::from_json(&setup()).unwrap();
+    let bursts = &mut setup.configuration.presets[0].channel.bursts;
+    let mut extra = bursts[0].clone();
+    extra.iuc = 9;
+    extra.data_profile.as_mut().unwrap()[0].modulation_index = 6;
+    bursts.push(extra);
+    let bytes = serde_json::to_vec(&setup).unwrap();
+    assert_eq!(
+        IucSetup::from_json(&bytes).unwrap().iucs().unwrap(),
+        vec![9, 12, 13]
+    );
+    let mut session =
+        IucSession::prepare(&bytes, capture("rxmer-baseline.bin"), None, vec![13, 9, 12]).unwrap();
+    let results = session.run(&engine::RunControl::new());
+    let entries: Vec<_> = results.entries().collect();
+    assert_eq!(
+        entries.iter().map(|entry| entry.iuc).collect::<Vec<_>>(),
+        vec![9, 12, 13]
+    );
+    for entry in entries {
+        assert!(matches!(entry.status, Some(engine::RunStatus::Completed)));
+        assert!(entry.fec.as_ref().unwrap().total_cw > 0);
+    }
+}
+
+#[test]
 fn configured_loading_and_receiver_share_physical_grid_before_running() {
     let mut setup = IucSetup::from_json(&setup()).unwrap();
     let groups = setup.configuration.presets[0].channel.bursts[0]

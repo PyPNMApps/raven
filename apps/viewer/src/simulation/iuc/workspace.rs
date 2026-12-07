@@ -9,6 +9,7 @@ use pnm::pnm::parser::pnm_file_type::{identify, PnmFileKind};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::{
+    collections::BTreeMap,
     fs::File,
     io::{BufRead, BufReader, Read},
     path::{Path, PathBuf},
@@ -29,7 +30,7 @@ pub enum InputRole {
 struct SetupSource {
     name: String,
     bytes: Vec<u8>,
-    iucs: Vec<IucId>,
+    modulations: BTreeMap<IucId, String>,
 }
 /// Source check completed by the last accepted drop, independent of FEC execution.
 #[derive(Clone, Copy, Serialize)]
@@ -52,7 +53,9 @@ struct InputSummary<'inputs> {
     setup: Option<&'inputs str>,
     rxmer: Option<String>,
     pre_eq: Option<String>,
-    iucs: &'inputs [IucId],
+    iucs: Vec<IucId>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    modulations: Option<&'inputs BTreeMap<IucId, String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     drop_check: Option<DropCheck>,
 }
@@ -135,7 +138,7 @@ impl Inputs {
                 let skip_bank = ignore_retained_bank
                     && candidate.pre_eq.is_some()
                     && !roles.contains(&InputRole::PreEqualization);
-                candidate.prepare(setup.iucs.clone(), skip_bank)?;
+                candidate.prepare(setup.modulations.keys().copied().collect(), skip_bank)?;
                 if skip_bank {
                     DropCheck::CompatibleWithoutRetainedBank
                 } else {
@@ -204,7 +207,7 @@ impl Inputs {
                 let setup = IucSetup::from_json(&bytes)?;
                 self.setup = Some(Arc::new(SetupSource {
                     name,
-                    iucs: setup.iucs()?,
+                    modulations: setup.modulations()?,
                     bytes,
                 }));
             }
@@ -234,8 +237,9 @@ impl Inputs {
             iucs: self
                 .setup
                 .as_ref()
-                .map(|setup| setup.iucs.as_slice())
-                .unwrap_or(&[]),
+                .map(|setup| setup.modulations.keys().copied().collect())
+                .unwrap_or_default(),
+            modulations: self.setup.as_ref().map(|setup| &setup.modulations),
         })
         .map_err(|error| Diagnostic::new("IucJson", error))
     }

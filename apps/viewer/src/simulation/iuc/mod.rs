@@ -16,7 +16,10 @@ use pnm::pnm::parser::{
 pub use results::{IucCaseSummary, IucInputProvenance, IucResults};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeSet, sync::Arc};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::Arc,
+};
 
 /// Independent upstream configuration, admission and science; never the downstream engine.
 pub use merlin::upstream as engine;
@@ -104,6 +107,12 @@ impl IucSetup {
     /// # Errors
     /// Rejects absent selection or unsupported configuration through the native owner.
     pub fn iucs(&self) -> Result<Vec<IucId>, Diagnostic> {
+        Ok(self.modulations()?.into_keys().collect())
+    }
+
+    // Summarize data groups from the validated, selected preset, before any
+    // receiver input or viewport exists. A zero-loaded group transmits no QAM.
+    fn modulations(&self) -> Result<BTreeMap<IucId, String>, Diagnostic> {
         self.configuration.validate().map_err(admission)?;
         let preset = self
             .configuration
@@ -115,10 +124,21 @@ impl IucSetup {
             .channel
             .bursts
             .iter()
-            .filter(|burst| burst.data_profile.is_some())
-            .map(|burst| burst.iuc)
-            .collect::<BTreeSet<_>>()
-            .into_iter()
+            .filter_map(|burst| {
+                let groups = burst.data_profile.as_ref()?;
+                let mut orders = groups
+                    .iter()
+                    .map(|group| group.modulation_index)
+                    .filter(|bits| *bits > 0);
+                let label = match orders.next() {
+                    None => "No data loading".to_owned(),
+                    Some(bits) if orders.all(|other| other == bits) => {
+                        format!("{}QAM", 1u16 << bits)
+                    }
+                    Some(_) => "MixModulation".to_owned(),
+                };
+                Some((burst.iuc, label))
+            })
             .collect())
     }
 }

@@ -95,7 +95,16 @@ Timer {
             theme.preference=1;stage=12
         }else if(stage===12){snapshot("-results-dark.png",13)
         }else if(stage===13){theme.preference=2;stage=14
-        }else if(stage===14){snapshot("-results-light.png",20)
+        }else if(stage===14){snapshot("-results-light.png",36)
+        }else if(stage===36){findControl(workspace,"iucFecResults").click();stage=37
+        }else if(stage===37){
+            const next=findControl(workspace.Overlay.overlay,"iucFecNext")
+            if(!next || !next.enabled){fail("FEC result selector did not open");return}
+            next.click();stage=38
+        }else if(stage===38){snapshot("-fec-light.png",39)
+        }else if(stage===39){theme.preference=1;stage=40
+        }else if(stage===40){snapshot("-fec-dark.png",41)
+        }else if(stage===41){findControl(workspace.Overlay.overlay,"iucFecClose").click();stage=20
         }else if(stage===20){workspace.bitLoading=true;theme.preference=1;stage=21
         }else if(stage===21){snapshot("-loading-dark.png",22)
         }else if(stage===22){theme.preference=2;stage=23
