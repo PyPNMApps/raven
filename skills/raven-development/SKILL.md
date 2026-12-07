@@ -1,6 +1,6 @@
 ---
 name: raven-development
-description: Maintain RAVEN's original Architecture–Requirements–Checklist governance and traceability for additions, changes and removals; consult the preserved bootstrap/source references when relevant.
+description: Maintain RAVEN's original Architecture–Requirements–Checklist governance and traceability for additions, changes and removals; review copied components, dependency updates and their provenance.
 ---
 
 # RAVEN development references
@@ -85,6 +85,13 @@ not optional acceptance advice. Reuse the central runner and [documented scope](
 keep static, installed-wheel and parity evidence distinct. A missing tool or
 required failure blocks acceptance. Preserve source-bound receipts, existing
 Rust/Qt checks, docs-only routing and single-writer cancellation behavior.
+
+## External source and dependency updates
+
+Apply the [third-party integration procedure](references/third-party-integration.md)
+when copying an upstream file, changing an adapted tool, updating a dependency,
+or packaging its resources or notices. It identifies the RAVEN owner, update
+steps and tests for each kind of change. This includes same-organization imports.
 
 ## Preserved technical references
 

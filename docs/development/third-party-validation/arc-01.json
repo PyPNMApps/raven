@@ -1,0 +1,38 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-07",
+  "baseline_commit": "d4b81a3b3fa5c3fd22ede83ae6d39bce8df8acc1",
+  "scope": "RAVEN external-component skill adoption and PyPNM resource integrity. Prior evidence retains the original task history.",
+  "prior_evidence": {
+    "path": "docs/development/raven-attribution/arc-01.json",
+    "sha256": "f8c960580e3b44eff89660d1bb6ba5f6e66c8d998d2a147f27c20ca3decd902a"
+  },
+  "tests": {
+    "passed": 905,
+    "failed": 0
+  },
+  "executed": [
+    "Full local Ubuntu gate: 330 Rust, 245 Qt Quick, 330 Python/helper tests, including the two QAM import checks.",
+    "Compared 14 resources and both attribution files to the pinned upstream Git objects. Checked the byte-preserving checkout filters and rejected reordered reference points, a missing notice and an undeclared file in temporary copies.",
+    "Validated the canonical development skill and both discovery paths."
+  ],
+  "limitations": [
+    "No native Windows/macOS run or upstream dependency refresh was performed."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "e85bc4de49a8515e14dc4585e52f3ed6fbd11eff798d385b44397e3e83c8ad16",
+    ".gitignore": "ca8799dc1e9d41e131207b48ae5a5a670f3207d950a55f6c01590cf10955070b",
+    "AGENTS.md": "fcb988dbed4e52e91ba4516066f2d3485ba09395ba01c835c7761379d9d19aa1",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/releasing.md": "fb7d921291da92bc8494d8f5aebf3936177406355f703374fe63c32a895e0e55",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/raven-development/SKILL.md": "c4c80ae7e7b40e94f87b0e47206e0db29a79677e98cc6898e042b78350ed543a",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "skills/raven-release/SKILL.md": "17e579c057a081bdbc8c869e75a4fc8f7014d080b446fbcdf99cce257b1b49f5",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  }
+}

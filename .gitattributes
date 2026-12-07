@@ -1,2 +1,7 @@
 # Keep fixture hashes and generated demo ZIPs byte-identical on every OS.
 /tests/fixtures/** -text
+
+# Preserve byte-exact PyPNM resources and attribution across native checkouts.
+/crates/core/resources/qam-table/*.txt -text
+/crates/core/resources/qam-table/LICENSE -text
+/crates/core/resources/qam-table/NOTICE -text

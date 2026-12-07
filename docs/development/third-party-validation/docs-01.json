@@ -1,0 +1,51 @@
+{
+  "task": "DOCS-01",
+  "date": "2026-12-07",
+  "baseline_commit": "d4b81a3b3fa5c3fd22ede83ae6d39bce8df8acc1",
+  "scope": "RAVEN external-component skill adoption and PyPNM resource integrity. Prior evidence retains the original task history.",
+  "prior_evidence": {
+    "path": "docs/development/raven-attribution/docs-01.json",
+    "sha256": "315ad289048437b3ef527ff695f5245e6bad28f181a0cbb0b38dd022df66bfa7"
+  },
+  "tests": {
+    "passed": 905,
+    "failed": 0
+  },
+  "executed": [
+    "Full local Ubuntu gate: 330 Rust, 245 Qt Quick, 330 Python/helper tests, including the two QAM import checks.",
+    "Compared 14 resources and both attribution files to the pinned upstream Git objects. Checked the byte-preserving checkout filters and rejected reordered reference points, a missing notice and an undeclared file in temporary copies.",
+    "Validated the canonical development skill and both discovery paths."
+  ],
+  "limitations": [
+    "No native Windows/macOS run or upstream dependency refresh was performed."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "fcb988dbed4e52e91ba4516066f2d3485ba09395ba01c835c7761379d9d19aa1",
+    "README.md": "955d64e56d47b55fcbbd7168e58fd86e1fa8dcddb500562b3cab19653052ab2e",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/channel-estimation-collections.md": "6d95960dcc6b3d1c912e524ae79598cb75d95f0869cb6417e04b5696c56e99e1",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/documentation-review.md": "2cb2a500d00b091fc86890df344c4c489396b54e8598d9977ac1cc2148b82ca5",
+    "docs/development/documentation.md": "51309482223c3c57e9ecbdddd866b6a0b03f4c16bd8b87b3a807c57cc30d25c3",
+    "docs/development/qt-measurements.md": "5728f26e883cc2c2972cd4694154bc775ace986ceac5a468cf20c402952f3be8",
+    "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
+    "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
+    "docs/history/raven-rebranding.md": "51b2b09b541363d71baf5c663d2fd94c41d1e35970defdf1416ca126acea461e",
+    "docs/install/README.md": "9a4cbc0a7d2abf33bd56ba037c0481d554af6eb3ef4a82d691a14f568783092d",
+    "docs/reference/README.md": "04d7a1cf75d95d3165d20318d1627d93854849c65526aa462b36a79f2dc39d12",
+    "docs/reference/formats.md": "0f2856e901d27b5c288486864ae8e7897667c4d001425cd02d598b03058f9709",
+    "docs/reference/spectrum-collections.md": "fea8b0fd5ad784776fc4d6d24a880214a66014ab4ea2d3934d87e7e2a3b5347d",
+    "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+    "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
+    "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
+    "skills/raven-development/SKILL.md": "c4c80ae7e7b40e94f87b0e47206e0db29a79677e98cc6898e042b78350ed543a",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "tools/ci/test_documentation.py": "b4023bc9a0d10a66b552d737dd3ac2c1ee75bdcd439f258d5cb657a8c136d249"
+  }
+}
