@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 import QtQuick
+import QtQuick.Controls
 
 // Explicit offline check: setup, RxMER, current bank, DS control, new export, PNG prefix.
 Timer {
@@ -26,6 +27,14 @@ Timer {
     property string savedResults:""
     interval:100;repeat:true;running:argumentIndex>=0
     function fail(message){console.error("IUC_SMOKE_FAILED: "+message);stop();Qt.exit(1)}
+    function findControl(item, name) {
+        if (item.objectName === name) return item
+        for (const child of item.children || []) {
+            const match = findControl(child, name)
+            if (match) return match
+        }
+        return null
+    }
     function snapshot(suffix,next){
         stop()
         if(!surface.grabToImage(function(frame){
@@ -36,7 +45,7 @@ Timer {
     onTriggered:{
         ticks++
         if(ticks>1200){fail("Timed out");return}
-        if(stage!==17 && service.error_message.length>0){fail(service.error_message);return}
+        if(stage!==17 && stage!==31 && service.error_message.length>0){fail(service.error_message);return}
         const args=Qt.application.arguments
         if(stage===0){
             if(args.length<argumentIndex+7){fail("Missing arguments");return}
@@ -58,15 +67,20 @@ Timer {
             theme.preference=1;workspace.openInputs();stage=6
         }else if(stage===6){
             if(!workspace.popupVisible){fail("Input chooser did not open");return}
-            snapshot("-inputs-dark.png",7)
+            const mode=findControl(workspace.Overlay.overlay,"iucTrafficMode")
+            const amount=findControl(workspace.Overlay.overlay,"iucTrafficAmount")
+            if(!mode || !amount){fail("Traffic controls are missing");return}
+            mode.currentIndex=1;amount.text="32"
+            stage=29
+        }else if(stage===29){snapshot("-inputs-dark.png",7)
         }else if(stage===7){theme.preference=2;stage=8
         }else if(stage===8){snapshot("-inputs-light.png",9)
         }else if(stage===9){
-            workspace.closeInputs()
-            service.prepare("[12,13]",false)
+            workspace.prepareTraffic()
             stage=10
         }else if(stage===10 && !service.busy && service.prepared){
             const chart=JSON.parse(service.chart_json)
+            if(chart.requested_bits_per_iuc!=="262144"){fail("Wrong payload target");return}
             if(chart.total!==3800 || chart.points.length>1024){fail("Incorrect original probe projection");return}
             service.show_range(50,101)
             if(JSON.parse(service.chart_json).start!==50){fail("Source-index zoom failed");return}
@@ -74,7 +88,7 @@ Timer {
             service.run();stage=11
         }else if(stage===11 && !service.busy && JSON.parse(service.result_json).entries){
             const entries=JSON.parse(service.result_json).entries
-            if(entries.length!==2 || !entries.every(function(row){return row.started && row.status==="Completed" && row.compared_source_bits>0 && row.bit_errors===0 && row.fec && row.fec.total_cw>0})){fail("Native IUC outcomes are incomplete");return}
+            if(entries.length!==2 || !entries.every(function(row){return row.started && row.status==="Completed" && row.compared_source_bits===262144 && row.bit_errors===0 && row.fec && row.fec.total_cw>0})){fail("Native IUC outcomes are incomplete");return}
             theme.preference=1;stage=12
         }else if(stage===12){snapshot("-results-dark.png",13)
         }else if(stage===13){theme.preference=2;stage=14
@@ -101,7 +115,11 @@ Timer {
         }else if(stage===17 && !service.busy && service.error_message.length>0){
             if(service.inputs_json!==savedInputs || service.result_json!==savedResults || !service.prepared){fail("Bad source discarded prior state");return}
             errorDialog.close();service.error_message=""
-            service.prepare("[12,13]",false);service.cancel();service.prepare("[12,13]",false)
+            service.prepare("[12,13]",false,"18446744073709551615","MiB");stage=31
+        }else if(stage===31 && !service.busy){
+            if(!service.error_message || service.result_json!==savedResults || JSON.parse(service.chart_json).requested_bits_per_iuc!=="262144"){fail("Rejected traffic replaced a valid run");return}
+            errorDialog.close();service.error_message=""
+            service.prepare("[12,13]",false,"","allocation");service.cancel();service.prepare("[12,13]",false,"","allocation")
             stage=18
         }else if(stage===18 && !service.busy && service.prepared){
             service.run();service.cancel();stage=19

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Independent actual per-IUC results; native reports remain in Rust for complete export.
-use super::{admission, engine, IucId, MERLIN_REVISION};
+use super::{admission, engine, IucId, PayloadAmount, MERLIN_REVISION};
 use crate::capture::{collection::write_json_new, Diagnostic};
 use serde::Serialize;
 use std::path::Path;
@@ -43,6 +43,7 @@ pub struct IucResults {
     rxmer_sha256: String,
     pre_eq_sha256: Option<String>,
     ignored_pre_eq_sha256: Option<String>,
+    payload_per_iuc: Option<PayloadAmount>,
     entries: Vec<Case>,
 }
 /// Original input identity shared by local reports and bounded IPC summaries.
@@ -60,6 +61,7 @@ struct Summary<'result> {
     schema_version: u32,
     #[serde(flatten)]
     provenance: IucInputProvenance<'result>,
+    payload_per_iuc: Option<PayloadAmount>,
     entries: Vec<&'result IucCaseSummary>,
 }
 impl Case {
@@ -160,6 +162,7 @@ impl IucResults {
         rxmer_sha256: String,
         pre_eq_sha256: Option<String>,
         ignored_pre_eq_sha256: Option<String>,
+        payload_per_iuc: Option<PayloadAmount>,
         entries: Vec<Case>,
     ) -> Self {
         Self {
@@ -170,6 +173,7 @@ impl IucResults {
             rxmer_sha256,
             pre_eq_sha256,
             ignored_pre_eq_sha256,
+            payload_per_iuc,
             entries,
         }
     }
@@ -201,6 +205,7 @@ impl IucResults {
             format: self.format,
             schema_version: self.schema_version,
             provenance: self.provenance(),
+            payload_per_iuc: self.payload_per_iuc,
             entries: self.entries().collect(),
         })
         .map_err(|error| Diagnostic::new("IucJson", error))

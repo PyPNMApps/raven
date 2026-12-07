@@ -20,6 +20,7 @@ pub struct IucChart {
     #[serde(flatten)]
     probe: ChartViewport,
     profiles: Vec<ProfileTrace>,
+    requested_bits_per_iuc: Option<String>,
     receiver: ReceiverSettings,
 }
 
@@ -127,6 +128,10 @@ impl IucSession {
         Ok(IucChart {
             probe,
             profiles,
+            requested_bits_per_iuc: self
+                .payload_per_iuc
+                .and_then(super::PayloadAmount::checked_bits)
+                .map(|bits| bits.to_string()),
             receiver,
         })
     }

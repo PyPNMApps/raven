@@ -36,7 +36,13 @@ mod bridge {
         );
         /// Preflights selected advertised IUCs and explicit association on a worker.
         #[qinvokable]
-        fn prepare(self: Pin<&mut IucPerformanceBackend>, selected: &QString, ignore_pre_eq: bool);
+        fn prepare(
+            self: Pin<&mut IucPerformanceBackend>,
+            selected: &QString,
+            ignore_pre_eq: bool,
+            amount: &QString,
+            unit: &QString,
+        );
         /// Runs the accepted upstream cases on a worker.
         #[qinvokable]
         fn run(self: Pin<&mut IucPerformanceBackend>);
@@ -65,7 +71,7 @@ use viewer::{
     simulation::iuc::{
         engine,
         workspace::{InputRole, Inputs, MAX_IUC_INPUT_FILES},
-        IucResults, IucSession,
+        IucResults, IucSession, PayloadAmount, PayloadUnit,
     },
     Diagnostic,
 };
@@ -73,6 +79,29 @@ use viewer::{
 type FileUrls = cxx_qt_lib::QList<QUrl>;
 
 const MAX_IUC_SELECTION_BYTES: usize = 128;
+// Keep the exact decimal text through the QML boundary, including non-byte lengths.
+fn payload_request(amount: &str, unit: &str) -> Result<Option<PayloadAmount>, &'static str> {
+    if unit == "allocation" && amount.is_empty() {
+        return Ok(None);
+    }
+    let unit = match unit {
+        "bits" => PayloadUnit::Bits,
+        "bytes" => PayloadUnit::Bytes,
+        "KiB" => PayloadUnit::KiB,
+        "MiB" => PayloadUnit::MiB,
+        _ => return Err("Choose configured grants or a supported payload unit."),
+    };
+    if amount.len() > 20 || !amount.bytes().all(|digit| digit.is_ascii_digit()) {
+        return Err("Enter a positive whole payload amount.");
+    }
+    let value = amount
+        .parse::<u64>()
+        .ok()
+        .filter(|&value| value > 0)
+        .ok_or("Enter a positive whole payload amount within the 64-bit range.")?;
+    Ok(Some(PayloadAmount { value, unit }))
+}
+
 /// Worker state is independent of downstream settings, reports and cancellation.
 pub struct IucPerformanceState {
     inputs_json: QString,
@@ -223,13 +252,27 @@ impl bridge::IucPerformanceBackend {
     /// # Arguments
     /// * `selected` - Bounded JSON array of explicitly selected advertised IDs.
     /// * `ignore_pre_eq` - Per-run bypass; the original optional bank remains attached.
+    /// * `amount`, `unit` - Exact per-IUC payload text and unit, or empty text with allocation.
     /// # Returns
     /// Publishes only a successfully associated session and bounded probe chart.
     /// Invalid/superseded candidates cannot replace prior usable state.
-    pub fn prepare(mut self: Pin<&mut Self>, selected: &QString, ignore_pre_eq: bool) {
+    pub fn prepare(
+        mut self: Pin<&mut Self>,
+        selected: &QString,
+        ignore_pre_eq: bool,
+        amount: &QString,
+        unit: &QString,
+    ) {
         if self.rust().busy {
             return;
         }
+        let payload = match payload_request(&amount.to_string(), &unit.to_string()) {
+            Ok(value) => value,
+            Err(error) => {
+                self.fail(error);
+                return;
+            }
+        };
         let text = selected.to_string();
         if text.len() > MAX_IUC_SELECTION_BYTES {
             self.fail("Too many IUC selections.");
@@ -250,6 +293,10 @@ impl bridge::IucPerformanceBackend {
             .spawn(move || {
                 let result = inputs
                     .prepare(selection, ignore_pre_eq)
+                    .and_then(|session| match payload {
+                        Some(amount) => session.with_payload(amount),
+                        None => Ok(session),
+                    })
                     .and_then(|session| {
                         session
                             .performance_chart(0, 0)
@@ -434,6 +481,29 @@ impl bridge::IucPerformanceBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn traffic_parser_preserves_whole_values_and_rejects_unknown_units() {
+        assert_eq!(payload_request("", "allocation").unwrap(), None);
+        assert_eq!(
+            payload_request("9007199254740993", "bits")
+                .unwrap()
+                .unwrap()
+                .value,
+            9_007_199_254_740_993
+        );
+        for (text, unit) in [
+            ("", "bytes"),
+            ("-1", "bits"),
+            ("1.5", "KiB"),
+            ("0", "MiB"),
+            ("1", "allocation"),
+            ("1", "MB"),
+            ("18446744073709551616", "bits"),
+        ] {
+            assert!(payload_request(text, unit).is_err());
+        }
+    }
+
     #[test]
     fn destroying_upstream_state_cancels_its_own_worker_handle() {
         let state = IucPerformanceState::default();

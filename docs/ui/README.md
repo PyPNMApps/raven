@@ -127,7 +127,8 @@ System follows the desktop appearance. This preference lasts for the current
 session. Screenshots follow your documentation viewer's theme.
 
 The panel button at the top right shows or hides the left navigation pane.
-**About** shows the installed version, project/report links and one
+**About** shows the installed RAVEN version, the bundled MERLIN release and
+short Git revision, project/report links and one
 software-update status line. A background check runs once per normal launch;
 it does not delay opening captures. Offline or failed checks leave the viewer
 usable. **Check for updates** retries manually and reports the outcome. On Windows,
@@ -153,9 +154,9 @@ contain only platforms that passed validation and are excluded from the stable
 update check; their associated workflow can still show failure for another OS.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/about/about-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/about/about-light.png">
-  <img alt="About with one installed version and a compact Software section, shown on Linux" src="images/about/about-dark.png" width="1000">
+  <source media="(prefers-color-scheme: dark)" srcset="images/about/about-merlin-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/about/about-merlin-light.png">
+  <img alt="About with RAVEN and MERLIN versions and the Software section, shown on Linux" src="images/about/about-merlin-dark.png" width="1000">
 </picture>
 
 Installed Ubuntu x64 builds offer **Install update and restart** when the

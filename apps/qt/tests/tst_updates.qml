@@ -57,6 +57,7 @@ RenderTestCase {
         theme: appearance
         updates: service
         appVersion: "0.1.5"
+        merlinVersion: "v1.2.3 (abcd123)"
         iconSource: ""
     }
     SignalSpy { id: restartRequested; target: about; signalName: "restartRequested" }
@@ -117,6 +118,7 @@ RenderTestCase {
         tryCompare(about, "opened", true)
         compare(findChild(about, "latestReleaseLabel"), null)
         compare(findChild(about, "installedVersionLabel").text, "Version 0.1.5")
+        compare(findChild(about, "merlinVersionLabel").text, "MERLIN v1.2.3 (abcd123)")
     }
     function test_manual_check_is_disabled_until_finished_and_can_retry() {
         about.open()

@@ -36,6 +36,12 @@ ColumnLayout {
         syncCatalog()
         inputDialog.open()
     }
+    function prepareTraffic() {
+        inputDialog.awaitingPreparation = true
+        workspace.service.prepare(JSON.stringify(selectedIucs), ignorePreEq,
+            trafficMode.currentIndex === 0 ? "" : trafficAmount.text,
+            trafficMode.currentIndex === 0 ? "allocation" : trafficUnit.currentText)
+    }
     function openReceiverSettings() { receiverDialog.open() }
     function closeReceiverSettings() { receiverDialog.close() }
     function closeInputs() { inputDialog.close() }
@@ -67,6 +73,15 @@ ColumnLayout {
         visible:!workspace.service.prepared
         text:"Choose a simulation setup and CMTS RxMER capture. Current Pre-EQ is optional."
         color:workspace.theme.muted;wrapMode:Text.Wrap;Layout.fillWidth:true
+    }
+    Label {
+        objectName: "iucAcceptedTraffic"
+        visible: workspace.service.prepared
+        Layout.fillWidth: true
+        color: workspace.theme.muted
+        text: workspace.viewport.requested_bits_per_iuc
+            ? "Traffic per IUC · " + workspace.viewport.requested_bits_per_iuc + " payload bits"
+            : "Traffic per IUC · Configured grants"
     }
     Flow {
         Layout.fillWidth: true
@@ -253,6 +268,37 @@ ColumnLayout {
                     }
                 }
             }
+            RowLayout {
+                enabled: !workspace.service.busy
+                Label { text: "Traffic per IUC"; color: workspace.theme.text }
+                ThemeComboBox {
+                    id: trafficMode
+                    objectName: "iucTrafficMode"
+                    theme: workspace.theme
+                    Accessible.name: "Traffic per IUC"
+                    model: ["Configured grants", "Fixed payload"]
+                }
+                ThemeTextField {
+                    id: trafficAmount
+                    objectName: "iucTrafficAmount"
+                    theme: workspace.theme
+                    visible: trafficMode.currentIndex === 1
+                    Layout.preferredWidth: 110
+                    Accessible.name: "Payload amount per IUC"
+                    text: "1"
+                    maximumLength: 20
+                    validator: RegularExpressionValidator { regularExpression: /[1-9][0-9]{0,19}/ }
+                }
+                ThemeComboBox {
+                    id: trafficUnit
+                    objectName: "iucTrafficUnit"
+                    theme: workspace.theme
+                    visible: trafficAmount.visible
+                    Accessible.name: "Payload unit"
+                    model: ["bits", "bytes", "KiB", "MiB"]
+                    currentIndex: 2
+                }
+            }
             Flow {
                 Layout.fillWidth:true;spacing:8
                 Repeater {
@@ -277,7 +323,8 @@ ColumnLayout {
             ThemeButton {
                 objectName:"iucContinue";theme:workspace.theme;text:"Continue"
                 enabled:!workspace.service.busy && !!workspace.inputs.setup && !!workspace.inputs.rxmer && workspace.selectedIucs.length>0
-                onClicked: {inputDialog.awaitingPreparation=true;workspace.service.prepare(JSON.stringify(workspace.selectedIucs),workspace.ignorePreEq)}
+                    && (trafficMode.currentIndex === 0 || trafficAmount.acceptableInput)
+                onClicked: workspace.prepareTraffic()
             }
             ThemeButton {theme:workspace.theme;text:"Close";onClicked:{if(workspace.service.busy) workspace.service.cancel();inputDialog.close()}}
         }

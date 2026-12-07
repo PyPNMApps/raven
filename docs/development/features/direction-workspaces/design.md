@@ -223,3 +223,23 @@ MERLIN admission path for the advertised IUCs before publication. A partial
 selection explicitly awaits source compatibility. A newly dropped bank takes
 part in the check. A retained bank can be excluded using Ignore. Continue
 prepares the final user-selected IUCs and bank policy.
+
+### Upstream traffic per IUC
+
+The input dialog defaults to the allocation in the setup. For a fixed payload,
+it sends the decimal entry as text to preserve exact integer precision across
+Qt. RAVEN passes the requested value and unit to MERLIN's public
+`PayloadAmount::checked_bits`, then applies `ExecutionPolicy::Payload` through
+`Simulation::set_execution_policy` on each candidate measured session.
+Publication requires all selected IUCs to accept the request. MERLIN owns
+grant planning, padding, PRBS generation, execution and bit comparison.
+
+Each IUC receives the full target. The source setup and its hash remain
+unchanged. The accepted target is shown before execution. Summary and full
+results include `payload_per_iuc`, either null for configured allocation or
+the entered value and unit. Observed compared bits keep their original scope
+on completion, cancellation and timeout.
+
+About shows the release tag recorded by the MERLIN dependency updater and the
+short Git revision used by the simulation adapter. The native identity test
+checks that revision against the desktop Cargo lock and bundled source notice.

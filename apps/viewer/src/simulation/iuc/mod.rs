@@ -8,6 +8,8 @@ pub use chart::IucChart;
 mod results;
 pub mod workspace;
 use crate::{capture::Diagnostic, Capture};
+use merlin::common::ExecutionPolicy;
+pub use merlin::common::{PayloadAmount, PayloadUnit};
 use pnm::pnm::parser::{
     pnm_file::DecodedPnm, pnm_file_type::PnmFileKind, pnm_header::HasPnmHeader,
 };
@@ -47,6 +49,7 @@ pub struct IucSession {
     rxmer_sha256: String,
     pre_eq_sha256: Option<String>,
     ignored_pre_eq_sha256: Option<String>,
+    payload_per_iuc: Option<PayloadAmount>,
     configured_pilot_gap: usize,
     cases: Vec<(IucId, engine::Simulation)>,
     probe: Arc<Capture>,
@@ -227,11 +230,34 @@ impl IucSession {
             pre_eq_sha256: pre_eq
                 .map(|capture| format!("{:x}", Sha256::digest(capture.original_source().1))),
             ignored_pre_eq_sha256: None,
+            payload_per_iuc: None,
             configured_pilot_gap: setup.configuration.simulation.maximum_pilot_gap,
             cases,
             probe: rxmer,
         })
     }
+    /// Admits an exact payload independently on each prepared MERLIN simulation.
+    /// Consumes the idle candidate so a failed IUC cannot partially change a live session.
+    /// # Arguments
+    /// * `amount` - Positive meaningful source data per IUC in the selected binary unit.
+    /// # Errors
+    /// Returns an error for zero, overflow or an unsupported native schedule.
+    pub fn with_payload(mut self, amount: PayloadAmount) -> Result<Self, Diagnostic> {
+        let requested_bits = amount.checked_bits().ok_or_else(|| {
+            Diagnostic::new(
+                "IucPayload",
+                "Enter a positive payload that fits in 64 bits after unit conversion.",
+            )
+        })?;
+        for (_, simulation) in &mut self.cases {
+            simulation
+                .set_execution_policy(ExecutionPolicy::Payload { requested_bits })
+                .map_err(admission)?;
+        }
+        self.payload_per_iuc = Some(amount);
+        Ok(self)
+    }
+
     /// Reads the original probe through RAVEN's existing bounded measurement projection.
     /// # Arguments
     /// * `start`, `count` - Original source-carrier range; zero count selects the full grid.
@@ -282,6 +308,7 @@ impl IucSession {
             self.rxmer_sha256.clone(),
             self.pre_eq_sha256.clone(),
             self.ignored_pre_eq_sha256.clone(),
+            self.payload_per_iuc,
             entries,
         )
     }

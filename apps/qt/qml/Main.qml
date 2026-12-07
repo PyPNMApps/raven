@@ -414,6 +414,7 @@ ApplicationWindow {
         theme: appTheme
         updates: updateBackend
         appVersion: backend.app_version
+        merlinVersion: backend.merlin_version
         captureBusy: iucBackend.busy || cmtsCollectionBackend.rxmer_collection_busy || channelEstimationBackend.busy || ofdmBackend.busy || backend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumBackend.busy || backend.rxmer_collection_busy
         onRestartRequested: Qt.quit()
         onOpenReleaseRequested: address => Qt.openUrlExternally(address)

@@ -12,6 +12,7 @@ Dialog {
     id: dialog
     required property var theme
     required property var updates
+    required property string merlinVersion
     required property string appVersion
     property url iconSource: theme.dark ? "qrc:/branding/icon-dark.png" : "qrc:/branding/icon-light.png"
     signal openReleaseRequested(url address)
@@ -57,6 +58,7 @@ Dialog {
         }
         Label { text: "RAVEN"; color: dialog.theme.text; font.pixelSize: 20; font.bold: true }
         Label { objectName: "installedVersionLabel"; text: "Version " + dialog.appVersion; color: dialog.theme.muted }
+        Label { objectName: "merlinVersionLabel"; text: "MERLIN " + dialog.merlinVersion; color: dialog.theme.muted }
         RowLayout {
             ThemeButton {
                 theme: dialog.theme

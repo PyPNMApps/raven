@@ -4,6 +4,17 @@
  */
 use cxx_qt_build::{CxxQtBuilder, QmlModule};
 
+/// Embeds the release label maintained by the MERLIN pin updater.
+fn merlin_release() {
+    const SOURCE: &str = include_str!("../../LICENSES/merlin/SOURCE.txt");
+    println!("cargo:rerun-if-changed=../../LICENSES/merlin/SOURCE.txt");
+    let tag = SOURCE
+        .lines()
+        .find_map(|line| line.strip_prefix("Tag: "))
+        .expect("MERLIN provenance must specify its release tag");
+    println!("cargo:rustc-env=RAVEN_MERLIN_TAG={tag}");
+}
+
 /// Compiles the branded Windows shell icon into the GUI executable.
 ///
 /// Uses the active Windows SDK resource compiler without changing PATH or
@@ -70,6 +81,7 @@ fn branding_resources() -> std::path::PathBuf {
 ///
 /// Links the system Qt Quick renderer; no WebView assets are included.
 fn main() {
+    merlin_release();
     windows_icon();
     let branding = branding_resources();
     CxxQtBuilder::new()

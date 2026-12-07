@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-06",
+  "scope": "Per-IUC traffic and bundled MERLIN identification; shared native Ubuntu desktop regression",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/iuc-drop-raven-p5-validation.json"
+  ],
+  "tests": {
+    "passed": 892,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate including Rust, Qt, QML, tooling, fixture hygiene and installed Python wheel parity.",
+    "IUC integration tests exercised the original allocation and exact payloads, including a non-byte-aligned source and overflow or schedule rejection. The UI tests exercised all four units and exact decimal entry.",
+    "Native Qt demo selected a 32 KiB payload per IUC. MERLIN compared 262144 bits and reported zero errors for each, completing two grants for IUC 12 and four for IUC 13. A rejected replacement retained the previous native session and results.",
+    "Visually verified the bundled MERLIN release and short revision in the native About dialog in both themes. Desktop lock, source provenance and QML identity tests passed."
+  ],
+  "limitations": [
+    "Native runtime and screenshots verified on Ubuntu 22.04 using synthetic upstream inputs. Windows and macOS runtime and packaging were not exercised."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/design.md": "f9c175c92b8d50305046f387c0c66676a216d05d6c36c3ef72f08d9f484fc122",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

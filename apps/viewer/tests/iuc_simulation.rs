@@ -6,7 +6,7 @@
 #![cfg(feature = "merlin-iuc")]
 use std::{fs, path::Path, sync::Arc};
 use viewer::{
-    simulation::iuc::{engine, IucSession, IucSetup, MAX_SETUP_BYTES},
+    simulation::iuc::{engine, IucSession, IucSetup, PayloadAmount, PayloadUnit, MAX_SETUP_BYTES},
     Capture,
 };
 fn capture(name: &str) -> Arc<Capture> {
@@ -27,6 +27,7 @@ fn actual_per_iuc_fec_ber_and_full_carrier_export_preserve_source_truth() {
     assert_eq!((zoom.start, zoom.count), (50, 101));
     let results = session.run(&engine::RunControl::new());
     let summary = results.summary().unwrap();
+    assert_eq!(summary["payload_per_iuc"], serde_json::Value::Null);
     let report = viewer::reports::adapter::from_iuc_results(&results, 5).unwrap();
     assert_eq!(report["prepared_question_id"], "upstream-iuc-performance");
     assert_eq!(report["prepared_question_version"], "1.0");
@@ -67,6 +68,65 @@ fn actual_per_iuc_fec_ber_and_full_carrier_export_preserve_source_truth() {
         assert!(entry.get("report").is_none());
     }
 }
+#[test]
+fn exact_payload_applies_to_each_iuc_and_preserves_input_identity() {
+    let amount = PayloadAmount {
+        value: 32,
+        unit: PayloadUnit::KiB,
+    };
+    let source = capture("rxmer-baseline.bin");
+    let setup_bytes = setup();
+    let mut session = IucSession::prepare(&setup_bytes, source, None, vec![12, 13])
+        .unwrap()
+        .with_payload(amount)
+        .unwrap();
+    let results = session.run(&engine::RunControl::new());
+    let requested = amount.checked_bits().unwrap() as usize;
+    for entry in results.entries() {
+        assert_eq!(entry.generated_source_bits, Some(requested));
+        assert_eq!(entry.compared_source_bits, Some(requested));
+        assert_eq!(entry.bit_errors, Some(0));
+        assert!(matches!(entry.status, Some(engine::RunStatus::Completed)));
+    }
+    let summary = results.summary().unwrap();
+    let full = serde_json::to_value(&results).unwrap();
+    assert_eq!(
+        full["payload_per_iuc"],
+        serde_json::json!({"value":32,"unit":"kib"})
+    );
+    assert_eq!(summary["payload_per_iuc"], full["payload_per_iuc"]);
+    assert_eq!(
+        full["setup_sha256"],
+        format!("{:x}", <sha2::Sha256 as sha2::Digest>::digest(&setup_bytes))
+    );
+}
+
+#[test]
+fn nonbyte_target_and_unsupported_amounts_use_native_admission() {
+    let prepare =
+        || IucSession::prepare(&setup(), capture("rxmer-baseline.bin"), None, vec![12]).unwrap();
+    for (value, unit) in [
+        (0, PayloadUnit::Bits),
+        (u64::MAX, PayloadUnit::MiB),
+        (u64::MAX, PayloadUnit::Bits),
+    ] {
+        assert!(prepare()
+            .with_payload(PayloadAmount { value, unit })
+            .is_err());
+    }
+    let mut run = prepare()
+        .with_payload(PayloadAmount {
+            value: 13,
+            unit: PayloadUnit::Bits,
+        })
+        .unwrap();
+    let result = run.run(&engine::RunControl::new());
+    assert_eq!(
+        result.entries().next().unwrap().compared_source_bits,
+        Some(13)
+    );
+}
+
 #[test]
 fn cancelled_cases_are_not_started_and_never_fabricate_zero_error_fec() {
     let mut session =

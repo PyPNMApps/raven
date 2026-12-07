@@ -28,7 +28,8 @@ RenderTestCase {
         property var selection:[]
         property bool ignored:false
         property var range:[]
-        function prepare(selected,ignore){selection=JSON.parse(selected);ignored=ignore}
+        property var traffic: []
+        function prepare(selected,ignore,amount,unit){selection=JSON.parse(selected);ignored=ignore;traffic=[amount,unit]}
         function run(){runCount++}
         function cancel(){cancellations++}
         function choose_file(role,url){}
@@ -102,6 +103,33 @@ RenderTestCase {
         verify(waitForFrame(next));mouseClick(next)
         compare(service.selection,[12]);verify(service.ignored)
         compare(workspace.capturePicker.currentFolder.toString(),"file:///tmp/raven-examples")
+    }
+    function test_traffic_is_per_iuc_and_preserves_exact_input() {
+        load(); workspace.openInputs()
+        const dialog=findChild(workspace, "iucInputDialog")
+        tryCompare(dialog, "opened", true)
+        const mode=findChild(dialog.contentItem, "iucTrafficMode")
+        const amount=findChild(dialog.contentItem, "iucTrafficAmount")
+        const unit=findChild(dialog.contentItem, "iucTrafficUnit")
+        const next=findChild(dialog.footer, "iucContinue")
+        try {
+            compare(mode.currentIndex, 0); verify(!amount.visible)
+            mouseClick(next); compare(service.traffic, ["","allocation"])
+            mode.currentIndex=1; verify(amount.visible)
+            for (const invalid of ["", "0", "-1", "1.5"]) {
+                amount.text=invalid; verify(!next.enabled)
+            }
+            amount.text="9007199254740993"
+            for (let index=0; index<4; index++) {
+                unit.currentIndex=index; verify(next.enabled); mouseClick(next)
+                compare(service.traffic, [amount.text, unit.currentText])
+                compare(service.selection,[12,13])
+            }
+            service.chart_json=JSON.stringify({requested_bits_per_iuc:"9007199254740993"})
+            service.prepared=true
+            verify(findChild(workspace,"iucAcceptedTraffic").text.includes("9007199254740993"))
+            compare(service.runCount,0)
+        } finally {mode.currentIndex=0;amount.text="1";unit.currentIndex=2}
     }
     function test_busy_state_and_missing_sources_cannot_start_run(){
         const run=findChild(workspace,"iucRun")

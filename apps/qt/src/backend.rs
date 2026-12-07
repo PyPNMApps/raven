@@ -28,6 +28,7 @@ mod bridge {
         #[qproperty(QString, rxmer_collection_error)]
         #[qproperty(bool, rxmer_collection_busy)]
         #[qproperty(QString, app_version)]
+        #[qproperty(QString, merlin_version)]
         #[qproperty(bool, busy)]
         #[qproperty(bool, loaded)]
         #[qproperty(QString, metadata_json)]
@@ -250,6 +251,7 @@ use viewer::capture::{chart::MeasurementView, Capture, Diagnostic};
 /// Rust-owned state; only small strings and UI status cross the Qt boundary.
 pub struct ViewerBackendRust {
     app_version: QString,
+    merlin_version: QString,
     busy: bool,
     loaded: bool,
     metadata_json: QString,
@@ -293,6 +295,11 @@ impl Default for ViewerBackendRust {
     fn default() -> Self {
         Self {
             app_version: QString::from(env!("CARGO_PKG_VERSION")),
+            merlin_version: QString::from(format!(
+                "{} ({})",
+                env!("RAVEN_MERLIN_TAG"),
+                &viewer::simulation::fec::MERLIN_REVISION[..7]
+            )),
             busy: false,
             loaded: false,
             metadata_json: QString::from("{}"),
@@ -938,5 +945,24 @@ mod tests {
         assert_eq!(metadata["mac_address"], "00:ca:00:00:00:01");
         assert_eq!(metadata["sample_count"], 7480);
         assert_eq!(capture.viewport(0).unwrap().points.len(), 1024);
+    }
+
+    #[test]
+    fn bundled_merlin_tag_and_revision_match_the_desktop_lock() {
+        let lock = include_str!("../Cargo.lock")
+            .split("[[package]]")
+            .find(|package| package.lines().any(|line| line == "name = \"merlin\""))
+            .expect("desktop must link the MERLIN facade");
+        let revision = viewer::simulation::fec::MERLIN_REVISION;
+        assert!(
+            lock.lines()
+                .any(|line| line.starts_with("source = ")
+                    && line.ends_with(&format!("#{revision}\"")))
+        );
+        let provenance = include_str!("../../../LICENSES/merlin/SOURCE.txt");
+        assert!(provenance
+            .lines()
+            .any(|line| line == format!("Commit: {revision}")));
+        assert!(env!("RAVEN_MERLIN_TAG").starts_with('v'));
     }
 }

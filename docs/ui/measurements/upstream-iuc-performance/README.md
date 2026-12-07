@@ -25,6 +25,21 @@ initial current bank. A setup's association evidence must describe the actual
 exporter's interpretation; do not substitute the synthetic example's statement
 for evidence about a real capture.
 
+## Set the traffic per IUC
+
+In **Select inputs → Traffic per IUC**, leave **Configured grants** selected
+to run the allocation from the setup. To compare IUCs with the same amount
+of data, choose **Fixed payload**, enter a positive whole number, and choose
+**bits**, **bytes**, **KiB**, or **MiB**. Press **Continue**, then
+**Run selected IUCs**.
+
+For example, **32 KiB** requests **262,144 payload bits for each IUC**.
+The workspace shows the accepted target above the chart. After the run,
+**Compared bits** shows how much MERLIN actually checked for that IUC.
+A cancelled or timed-out run can compare fewer bits than requested.
+
+## Read the results
+
 After **Continue**, the default **RxMER + Shannon MER** chart overlays the probe
 with one ideal reference per selected IUC. Choose **IUC bit loading** for bits
 per data symbol at each physical carrier. Each IUC button shows or hides its
@@ -109,7 +124,7 @@ example on Ubuntu with the real Qt/Rust backend:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/inputs-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/inputs-light.png">
-  <img src="images/inputs-dark.png" alt="Upstream setup, RxMER, optional current Pre-EQ and IUC selection" width="1000">
+  <img src="images/inputs-dark.png" alt="IUC input dialog with a 32 KiB fixed payload per IUC" width="1000">
 </picture>
 
 <picture>
