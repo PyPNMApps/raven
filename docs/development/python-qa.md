@@ -41,6 +41,10 @@ set to both static tools: `bindings/python/python/`, `bindings/python/tests/`,
 Adding files in these directories automatically adds them to coverage. Do not
 pass a smaller path list or ignore findings for an applicable task.
 
+The directional ownership/resource regression owner
+`tools/ci/test_directional_ownership.py` is explicitly enrolled in both static
+tools as well as the existing CI unit-test discovery.
+
 ## Setup and commands
 
 Development installation prepares tools in `local/python-qa/`; `--check` verifies

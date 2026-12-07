@@ -1,0 +1,52 @@
+{
+  "task": "CODEC-GATES-01",
+  "date": "2026-12-06",
+  "scope": "Current-source revalidation; historical attestations and limits remain unchanged",
+  "tests": {
+    "passed": 876,
+    "failed": 0
+  },
+  "executed": [
+    "Full central gate passed 876 cases: 310 root Rust, 8 Qt, 234 QML, 96 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 installed-Python; Rustfmt/Clippy, pinned Ruff/strict mypy on 34 enrolled files, fresh wheel and optimized codec smoke passed",
+    "Pre-migration map inventories ten Rust and 49 QML implementations with original/proposed paths, source hashes, inbound references and compatibility/evidence constraints. Legacy imports remain deliberate forwarding/re-export facades; actual Qt types register once",
+    "Source comparison verifies 48 moved QML bodies unchanged except imports; only SmokeTest adds explicit offline compatibility validation. Rust algorithms are identical apart from module wiring and moving the same shared source name/epoch struct to common",
+    "Three new core tests verify old/new nominal types, nested imports and shared provenance; four CI ownership/resource/registration guards and both-theme mixed canonical/legacy QML theme/control tests pass",
+    "Native QML_COMPATIBILITY_OK 49 verifies all 98 old/canonical resource URLs; IUC_SMOKE_OK, CMTS_RXMER_SMOKE_OK and four-profile MCE OFDM_SMOKE_OK pass with actual Rust workers, cancellation, source/range/export/report and independent-state protections",
+    "Pre/post migration full CMTS export, native IUC summaries/all carrier rows and all four downstream FEC/BER/LDPC profile outcomes compare equal. All four native IUC guide PNGs remain byte-identical and were visually reviewed in both themes",
+    "Ten native single-capture smokes and native REPORTS_OK pass; every complete single-capture JSON export including desktop-only analysis sections equals its pre-move value, and all canonical CLI fields match",
+    "Existing full optimized benchmark executes eleven goldens through Rust then installed Python, seven operations per row and bounded memory/error cycles. Comparison remains unestablished; detailed machine/history output stays ignored/local",
+    "31 ARC regressions, documentation links/indexes/anchors, 36 canonical/discovery skill paths and all 143 protected historical asset hashes pass; current implementation guides and skills point at canonical owners without rewriting historical review/evidence files"
+  ],
+  "limitations": [
+    "Local Ubuntu execution only; native Windows/macOS, hosted CI, package budgets/lifecycle and real-device/interoperability acceptance remain separate",
+    "Legacy Rust and QML files intentionally remain as compatibility facades, not duplicate implementations or empty directional placeholders",
+    "No scientific algorithms, public Python imports, canonical/lossless schemas, MERLIN revision, version, credential/provider or release behavior changed in this migration",
+    "No accepted compatible benchmark baseline, native allocation count, sustained GUI/simulation soak or new simulation-throughput result is claimed",
+    "Original incomplete/deferred ARC tasks and the dated Phase 6 assessment retain their historical meaning and pending acceptance; no v1 readiness or publication is authorized"
+  ],
+  "source_sha256": {
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
+    "bindings/python/tests/test_codec.py": "1d01c882245167ee1a4bc1ae0e120a3a237601c177e749afb031319bb27c03d1",
+    "crates/cli/tests/codec_cli.rs": "669d919a420e3797969646bc4bcb28b080e91ea9431c7b249bffaec78eff922d",
+    "crates/core/tests/test_pnm_codec.rs": "bf2f973749c32472fc6e373cb0bc261b654cd56ad489740f06077972370856d8",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "scripts/check-before-push.sh": "32c777a9cf96ae4a8ba8d7a6b4567eb42725e73905c7ec5594db79597cb062c4",
+    "skills/coding-style/SKILL.md": "02d3735a67160e8678c79d0c0dd2aeab5635b45969fb5c93a07bcdf991e6e302",
+    "skills/pnm-testing/SKILL.md": "f6086afa9fc4df72b5b0e66412d4b23a381b5d3f21c532964c037df87b9f9a02",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "e09f076b2d89e2dfeeb24d0be740c79b87ae67bc3b2cb86f811d0b8ff6f66ea9",
+    "tools/ci/test_python_qa.py": "9f76f4925396bd6dbb8d893f85dd21465c90df92eaf649209d9ace48acf411fb",
+    "tools/ci/test_validation.py": "e05ebdee52dd71c1dc8b482c50606da90e9d3bdf4f7a29e0c779e6801f01dfad",
+    "tools/git/git-push.sh": "88bcdf3d13f088011e003aa21d6ce706494e6e4c8945f3f00d6b828ea35edbb1",
+    "tools/git/git-save.sh": "d96a98f7de0f1ed727f4102a0a503d79db1fd72531adb73d04790c3422db1237",
+    "tools/validation/check.py": "be2fb7252056db7a340ba430fdc49c5a7520981376d0ccd59150aef1c6c37c52",
+    "tools/validation/codec.py": "ddfea37c16a894ddc6d095bfa1774f7a0b1f166066034d2613b38a12811d9257",
+    "tools/validation/python_package.py": "57a166948ca2c6add6a3bdca686a0c6c8cb05c697d82757d9fcc622b6b7f15fe",
+    "tools/validation/python_qa.py": "e6c838e472e63f090962491c95b1fa50a84a90874d123463f64436b63fe62ae2"
+  },
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase4-codec-gates-01.json"
+  ]
+}

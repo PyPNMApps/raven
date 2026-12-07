@@ -77,7 +77,7 @@ core reference metadata. Native UI checks cover toggles, zoom, reset and themes.
 
 ## Decision-directed MER overlay
 
-`pnm/analysis/constellation/mer.rs` pairs every original decoded sample with its
+`pnm/analysis/downstream/constellation/mer.rs` pairs every original decoded sample with its
 nearest normalized table symbol and accumulates f64 signal/error powers. It
 indexes actual QAM rows and binary-searches I candidates, pruning rows whose Q
 error already exceeds the best squared distance. Missing cross-QAM corners are

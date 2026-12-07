@@ -17,3 +17,5 @@ pub mod cmts_upstream_rxmer;
 // Directional owners are introduced with actual implementations; legacy paths remain supported.
 pub mod common;
 pub mod upstream;
+
+pub mod downstream;

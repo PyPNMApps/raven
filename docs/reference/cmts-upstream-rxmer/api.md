@@ -9,7 +9,7 @@ the repository root to resolve the example fixture path below.
 use pnm::pnm::{
     parser::{cmts_us_ofdma_rxmer::CmtsUsOfdmaRxMer,
              pnm_header::HasPnmHeader, parse_limits::ParseLimits},
-    analysis::cmts_upstream_rxmer::statistics,
+    analysis::upstream::rxmer::statistics,
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let bytes = std::fs::read("tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin")?;
@@ -101,7 +101,7 @@ probe averages and raw PreEq. A different key is rejected rather than aligned.
 The existing downstream `rxmer::aggregate::AggregatePoint` and `rxmer::RxMerAnalysisError`
 remain re-exports of the same shared nominal types under `analysis::common::rxmer`.
 Existing downstream structures and JSON remain unchanged. The existing
-`analysis::cmts_upstream_rxmer::statistics` import remains supported; the new
+`analysis::upstream::rxmer::statistics` import remains supported; the new
 `analysis::upstream::rxmer` facade reuses it. Shared quarter-dB decoding and
 min/mean/max arithmetic each have one implementation.
 

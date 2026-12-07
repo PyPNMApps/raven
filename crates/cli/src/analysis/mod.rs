@@ -7,7 +7,7 @@ use super::{Failure, DECODE_ERROR, UNSUPPORTED_ERROR, USAGE_ERROR};
 use pnm::{
     common::{json::DEFAULT_MAX_JSON_BYTES, signal_processing::bit_loading::BitLoadingModel},
     pnm::{
-        analysis::rxmer::{RxMerAnalysisRequest, RxMerBitLoadingAnalysis},
+        analysis::downstream::rxmer::{RxMerAnalysisRequest, RxMerBitLoadingAnalysis},
         parser::pnm_file::DecodedPnm,
     },
 };

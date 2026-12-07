@@ -1,0 +1,35 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-06",
+  "scope": "Current-source revalidation; historical attestations and limits remain unchanged",
+  "tests": {
+    "passed": 876,
+    "failed": 0
+  },
+  "executed": [
+    "Full central gate passed 876 cases: 310 root Rust, 8 Qt, 234 QML, 96 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 installed-Python; Rustfmt/Clippy, pinned Ruff/strict mypy on 34 enrolled files, fresh wheel and optimized codec smoke passed",
+    "Pre-migration map inventories ten Rust and 49 QML implementations with original/proposed paths, source hashes, inbound references and compatibility/evidence constraints. Legacy imports remain deliberate forwarding/re-export facades; actual Qt types register once",
+    "Source comparison verifies 48 moved QML bodies unchanged except imports; only SmokeTest adds explicit offline compatibility validation. Rust algorithms are identical apart from module wiring and moving the same shared source name/epoch struct to common",
+    "Three new core tests verify old/new nominal types, nested imports and shared provenance; four CI ownership/resource/registration guards and both-theme mixed canonical/legacy QML theme/control tests pass",
+    "Native QML_COMPATIBILITY_OK 49 verifies all 98 old/canonical resource URLs; IUC_SMOKE_OK, CMTS_RXMER_SMOKE_OK and four-profile MCE OFDM_SMOKE_OK pass with actual Rust workers, cancellation, source/range/export/report and independent-state protections",
+    "Pre/post migration full CMTS export, native IUC summaries/all carrier rows and all four downstream FEC/BER/LDPC profile outcomes compare equal. All four native IUC guide PNGs remain byte-identical and were visually reviewed in both themes",
+    "Ten native single-capture smokes and native REPORTS_OK pass; every complete single-capture JSON export including desktop-only analysis sections equals its pre-move value, and all canonical CLI fields match",
+    "Existing full optimized benchmark executes eleven goldens through Rust then installed Python, seven operations per row and bounded memory/error cycles. Comparison remains unestablished; detailed machine/history output stays ignored/local",
+    "31 ARC regressions, documentation links/indexes/anchors, 36 canonical/discovery skill paths and all 143 protected historical asset hashes pass; current implementation guides and skills point at canonical owners without rewriting historical review/evidence files"
+  ],
+  "limitations": [
+    "Local Ubuntu execution only; native Windows/macOS, hosted CI, package budgets/lifecycle and real-device/interoperability acceptance remain separate",
+    "Legacy Rust and QML files intentionally remain as compatibility facades, not duplicate implementations or empty directional placeholders",
+    "No scientific algorithms, public Python imports, canonical/lossless schemas, MERLIN revision, version, credential/provider or release behavior changed in this migration",
+    "No accepted compatible benchmark baseline, native allocation count, sustained GUI/simulation soak or new simulation-throughput result is claimed",
+    "Original incomplete/deferred ARC tasks and the dated Phase 6 assessment retain their historical meaning and pending acceptance; no v1 readiness or publication is authorized"
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/design.md": "bb5023e5f980f3a0a6e47eca4fba94a9f1bcf262de5608503345c4aa9c3950eb",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  },
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase6-raven-p5.json"
+  ]
+}

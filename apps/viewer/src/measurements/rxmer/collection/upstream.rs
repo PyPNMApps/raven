@@ -7,7 +7,7 @@ use super::{presentation, Catalog, ImportLimits};
 use crate::capture::{collection, Diagnostic};
 use pnm::pnm::{
     analysis::{
-        rxmer::aggregate::Source,
+        common::rxmer::Source,
         upstream::rxmer::aggregate::{CmtsRxMerAggregate, GroupKey, Series},
     },
     parser::{

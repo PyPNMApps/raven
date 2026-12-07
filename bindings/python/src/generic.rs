@@ -7,7 +7,7 @@ use crate::{failure, projection::Projection};
 use pnm::{
     diagnostic::{ErrorCode, ParseError},
     pnm::{
-        analysis::cmts_upstream_rxmer::statistics,
+        analysis::upstream::rxmer::statistics,
         parser::{
             parse_limits::ParseLimits,
             pnm_file::{DecodedPnm, PnmFile},

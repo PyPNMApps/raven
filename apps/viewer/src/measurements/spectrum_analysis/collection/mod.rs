@@ -7,7 +7,7 @@ mod session;
 use crate::capture::{collection as importer, Diagnostic};
 pub use importer::ImportLimits;
 use pnm::pnm::{
-    analysis::spectrum::{GroupKey, Series, Source, SpectrumAggregate},
+    analysis::common::spectrum::{GroupKey, Series, Source, SpectrumAggregate},
     parser::{
         cm_spectrum_analysis::CmSpectrumAnalysis, parse_limits::ParseLimits,
         pnm_file_type::PnmDecoderKind, pnm_header::PnmHeader,

@@ -29,6 +29,11 @@ responsibilities justify it. Reserve `lib.rs` for wiring and deliberate public
 exports. Existing root capture-type convenience exports may remain for callers,
 but use the owning module path in new or modified code.
 
+Consume canonical core analysis owners under `analysis::downstream`,
+`analysis::upstream` or `analysis::common`. Keep genuinely shared provenance and
+math there; downstream and upstream adapters must not copy each other's science.
+Legacy core paths remain compatibility re-exports, not new implementation owners.
+
 When moving a file, update `mod` declarations and every affected Rust import or
 qualified path, including Qt adapters and integration tests. Update current
 source references in docs and the local architecture; keep historical records

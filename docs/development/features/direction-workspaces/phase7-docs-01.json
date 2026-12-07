@@ -1,0 +1,58 @@
+{
+  "task": "DOCS-01",
+  "date": "2026-12-06",
+  "scope": "Current-source revalidation; historical attestations and limits remain unchanged",
+  "tests": {
+    "passed": 876,
+    "failed": 0
+  },
+  "executed": [
+    "Full central gate passed 876 cases: 310 root Rust, 8 Qt, 234 QML, 96 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 installed-Python; Rustfmt/Clippy, pinned Ruff/strict mypy on 34 enrolled files, fresh wheel and optimized codec smoke passed",
+    "Pre-migration map inventories ten Rust and 49 QML implementations with original/proposed paths, source hashes, inbound references and compatibility/evidence constraints. Legacy imports remain deliberate forwarding/re-export facades; actual Qt types register once",
+    "Source comparison verifies 48 moved QML bodies unchanged except imports; only SmokeTest adds explicit offline compatibility validation. Rust algorithms are identical apart from module wiring and moving the same shared source name/epoch struct to common",
+    "Three new core tests verify old/new nominal types, nested imports and shared provenance; four CI ownership/resource/registration guards and both-theme mixed canonical/legacy QML theme/control tests pass",
+    "Native QML_COMPATIBILITY_OK 49 verifies all 98 old/canonical resource URLs; IUC_SMOKE_OK, CMTS_RXMER_SMOKE_OK and four-profile MCE OFDM_SMOKE_OK pass with actual Rust workers, cancellation, source/range/export/report and independent-state protections",
+    "Pre/post migration full CMTS export, native IUC summaries/all carrier rows and all four downstream FEC/BER/LDPC profile outcomes compare equal. All four native IUC guide PNGs remain byte-identical and were visually reviewed in both themes",
+    "Ten native single-capture smokes and native REPORTS_OK pass; every complete single-capture JSON export including desktop-only analysis sections equals its pre-move value, and all canonical CLI fields match",
+    "Existing full optimized benchmark executes eleven goldens through Rust then installed Python, seven operations per row and bounded memory/error cycles. Comparison remains unestablished; detailed machine/history output stays ignored/local",
+    "31 ARC regressions, documentation links/indexes/anchors, 36 canonical/discovery skill paths and all 143 protected historical asset hashes pass; current implementation guides and skills point at canonical owners without rewriting historical review/evidence files"
+  ],
+  "limitations": [
+    "Local Ubuntu execution only; native Windows/macOS, hosted CI, package budgets/lifecycle and real-device/interoperability acceptance remain separate",
+    "Legacy Rust and QML files intentionally remain as compatibility facades, not duplicate implementations or empty directional placeholders",
+    "No scientific algorithms, public Python imports, canonical/lossless schemas, MERLIN revision, version, credential/provider or release behavior changed in this migration",
+    "No accepted compatible benchmark baseline, native allocation count, sustained GUI/simulation soak or new simulation-throughput result is claimed",
+    "Original incomplete/deferred ARC tasks and the dated Phase 6 assessment retain their historical meaning and pending acceptance; no v1 readiness or publication is authorized"
+  ],
+  "source_sha256": {
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
+    "README.md": "fd4b93962cda079192c737daa0d0c9f175a8a45c3ab93c4f449e140161817550",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/channel-estimation-collections.md": "6d95960dcc6b3d1c912e524ae79598cb75d95f0869cb6417e04b5696c56e99e1",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
+    "docs/development/documentation.md": "51309482223c3c57e9ecbdddd866b6a0b03f4c16bd8b87b3a807c57cc30d25c3",
+    "docs/development/qt-measurements.md": "5728f26e883cc2c2972cd4694154bc775ace986ceac5a468cf20c402952f3be8",
+    "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
+    "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
+    "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
+    "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
+    "docs/reference/README.md": "04d7a1cf75d95d3165d20318d1627d93854849c65526aa462b36a79f2dc39d12",
+    "docs/reference/formats.md": "0f2856e901d27b5c288486864ae8e7897667c4d001425cd02d598b03058f9709",
+    "docs/reference/spectrum-collections.md": "fea8b0fd5ad784776fc4d6d24a880214a66014ab4ea2d3934d87e7e2a3b5347d",
+    "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+    "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
+    "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
+    "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
+  },
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase4-docs-01.json"
+  ]
+}

@@ -8,7 +8,7 @@ use crate::capture::{
     Diagnostic,
 };
 use pnm::pnm::{
-    analysis::upstream_pre_equalization::PreEqualizationAnalysis,
+    analysis::upstream::pre_equalization::PreEqualizationAnalysis,
     data_type::{units::MICROSECONDS_PER_SECOND, MacAddress},
     parser::{
         cm_us_ofdma_pre_eq::CmUsOfdmaPreEq, pnm_file_type::PnmFileKind, pnm_header::HasPnmHeader,

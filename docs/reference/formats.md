@@ -306,7 +306,7 @@ replace these descriptors in CLI/desktop capture JSON. Unknown modulation keeps
 
 PNN6 and PNN7 JSON include `pre_equalization_analysis` through the shared Rust
 parser
-serializer and `pnm::analysis::upstream_pre_equalization` helper. CLI and desktop
+serializer and `pnm::pnm::analysis::upstream::pre_equalization` helper. CLI and desktop
 exports are identical. Last-update exports now add this analysis object; their
 original fields and s1.14 I/Q values remain unchanged.
 The existing borrowed parser and original fields/IQ remain available; requesting

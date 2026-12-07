@@ -11,8 +11,8 @@ pub mod upstream;
 use crate::capture::Diagnostic;
 pub use import::ImportLimits;
 pub use playback::playback_viewport;
-pub use pnm::pnm::analysis::rxmer::aggregate::RxMerAggregate as AggregateResult;
-use pnm::pnm::analysis::rxmer::aggregate::{GroupKey, RxMerAggregate, Series, Source};
+pub use pnm::pnm::analysis::downstream::rxmer::aggregate::RxMerAggregate as AggregateResult;
+use pnm::pnm::analysis::downstream::rxmer::aggregate::{GroupKey, RxMerAggregate, Series, Source};
 use serde::Serialize;
 use std::{collections::BTreeMap, path::Path, sync::atomic::AtomicBool};
 

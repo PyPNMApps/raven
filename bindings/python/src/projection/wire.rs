@@ -4,7 +4,7 @@
  */
 //! Stable adapter identities and explicit foreign conversions, separate from wire codes.
 use pnm::pnm::{
-    analysis::constellation::mer::MerStatus, data_type::MacAddress,
+    analysis::downstream::constellation::mer::MerStatus, data_type::MacAddress,
     lib::fixed_point_decoder::QFormat,
 };
 use pyo3::{

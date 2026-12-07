@@ -9,9 +9,9 @@ use pnm::{
     common::signal_processing::qam::{QamOrder, QamScaleFactor},
     pnm::{
         analysis::{
-            channel_estimation::{ChannelEstimateAggregate, Series},
-            constellation::mer::MerResult,
-            upstream_pre_equalization::PreEqualizationAnalysis,
+            downstream::channel_estimation::{ChannelEstimateAggregate, Series},
+            downstream::constellation::mer::MerResult,
+            upstream::pre_equalization::PreEqualizationAnalysis,
         },
         data_type::{
             units::HZ_PER_KHZ, BitsPerSymbol, ChannelId, ConstellationModulationOrder,

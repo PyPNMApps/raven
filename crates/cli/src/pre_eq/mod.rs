@@ -7,7 +7,7 @@ use super::{Failure, DECODE_ERROR, UNSUPPORTED_ERROR, USAGE_ERROR};
 use pnm::{
     common::json::DEFAULT_MAX_JSON_BYTES,
     pnm::{
-        analysis::upstream_pre_equalization::comparison::{
+        analysis::upstream::pre_equalization::comparison::{
             precheck, CorrectionMode, PreEqComparison,
         },
         parser::{

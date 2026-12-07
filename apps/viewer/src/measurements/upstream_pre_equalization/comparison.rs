@@ -5,7 +5,7 @@
 //! Bounded paired traces retain joint extrema/gaps; summaries/exports use full data.
 use super::super::channel_estimation::IqDensity;
 use crate::{Capture, Diagnostic, MAX_VIEW_SAMPLES};
-pub use pnm::pnm::analysis::upstream_pre_equalization::comparison::{
+pub use pnm::pnm::analysis::upstream::pre_equalization::comparison::{
     ComparisonPoint, CorrectionMode, PairMetadata, PreEqComparison,
 };
 use pnm::pnm::parser::{
@@ -37,7 +37,7 @@ impl Capture {
                 "Both captures must be OFDMA Pre-EQ files.",
             ));
         };
-        pnm::pnm::analysis::upstream_pre_equalization::comparison::precheck(&original, &correction)
+        pnm::pnm::analysis::upstream::pre_equalization::comparison::precheck(&original, &correction)
             .map_err(|error| Diagnostic::new("PreEqPrecheck", error))
     }
     /// Predicts a complete compatible pair using an explicit interpretation.
@@ -75,7 +75,7 @@ pub struct ComparisonPlot<'result> {
     pub pair: &'result PairMetadata,
     pub mode: CorrectionMode,
     pub summary:
-        &'result pnm::pnm::analysis::upstream_pre_equalization::comparison::ComparisonSummary,
+        &'result pnm::pnm::analysis::upstream::pre_equalization::comparison::ComparisonSummary,
     pub assumptions: &'result [&'static str; 4],
     pub points: Vec<&'result ComparisonPoint>,
     pub magnitude_gaps: Vec<usize>,

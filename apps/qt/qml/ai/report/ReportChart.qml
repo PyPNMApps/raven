@@ -5,7 +5,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import "../.."
+import "../../common/charts"
+import "../../common/controls"
 ColumnLayout {
     id: root
     required property Theme theme

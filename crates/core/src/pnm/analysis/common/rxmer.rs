@@ -3,27 +3,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 //! One per-carrier arithmetic implementation for compatible DS and CMTS observations.
-use crate::pnm::data_type::RxMerDb;
-use crate::pnm::data_type::{FrequencyHz, SubcarrierIdx};
+use crate::pnm::data_type::{CaptureTime, FrequencyHz, RxMerDb, SubcarrierIdx};
 use serde::Serialize;
 use std::fmt;
 
 /// Analysis failure independent of binary-decoder offsets.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RxMerAnalysisError(pub &'static str);
-impl fmt::Display for RxMerAnalysisError {
-    /// Describes invalid analysis input without leaking capture contents.
-    /// # Arguments
-    /// * `formatter` - Destination for the static diagnostic.
-    /// # Returns
-    /// Formatting result.
-    /// # Errors
-    /// Propagates formatter write failures.
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str(self.0)
-    }
+/// Source order used for reproducible statistics and export provenance.
+#[derive(Debug, Clone, Serialize)]
+pub struct Source {
+    pub name: String,
+    pub capture_time: CaptureTime,
 }
-impl std::error::Error for RxMerAnalysisError {}
+
 /// Statistics across valid readings at exactly one carrier center.
 #[derive(Debug, Clone, Serialize)]
 pub struct AggregatePoint {
@@ -44,6 +37,19 @@ pub(crate) enum Readings<'capture> {
     DecodedDb(&'capture [Option<f64>]),
     QuarterDb(&'capture [u8]),
 }
+impl fmt::Display for RxMerAnalysisError {
+    /// Describes invalid analysis input without leaking capture contents.
+    /// # Arguments
+    /// * `formatter` - Destination for the static diagnostic.
+    /// # Returns
+    /// Formatting result.
+    /// # Errors
+    /// Propagates formatter write failures.
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(self.0)
+    }
+}
+impl std::error::Error for RxMerAnalysisError {}
 impl Readings<'_> {
     fn len(&self) -> usize {
         match self {

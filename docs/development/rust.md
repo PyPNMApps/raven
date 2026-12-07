@@ -338,7 +338,7 @@ values and the full u8 domain have independent numeric tests.
 
 
 Modulation capacity analysis lives in
-`crates/core/src/pnm/analysis/modulation_profile.rs`; reusable useful-symbol
+`crates/core/src/pnm/analysis/downstream/modulation_profile.rs`; reusable useful-symbol
 rate and bandwidth arithmetic lives in `common/signal_processing/ofdm.rs`.
 Exports include per-profile `analysis` through the core capture serializer, so
 `pnm-decode INPUT --stdout` and desktop JSON agree without UI post-processing.
@@ -346,7 +346,7 @@ See [the capacity contract](../reference/formats.md#per-profile-ideal-capacity-a
 
 ## Pre-EQ pair precheck and prediction
 
-Use `pnm::pnm::analysis::upstream_pre_equalization::comparison::precheck` with
+Use `pnm::pnm::analysis::upstream::pre_equalization::comparison::precheck` with
 current and last-update parsed captures to get `PairMetadata` or a field-specific
 `ComparisonError`. It checks both CM and CMTS MAC addresses and strictly newer
 encoded capture time, in addition to exact grid/version/count matching.
@@ -366,7 +366,7 @@ and [CLI options](../cli/usage.md#pre-eq-precheck-and-correction-comparison).
 
 ## RxMER temporal collections
 
-`crates/core/src/pnm/analysis/rxmer/aggregate.rs` owns compatible per-carrier
+`crates/core/src/pnm/analysis/downstream/rxmer/aggregate.rs` owns compatible per-carrier
 statistics and average-line model analysis.
 `apps/viewer/src/measurements/rxmer/collection/` owns bounded container I/O,
 SHA-256 deduplication, catalogs, viewport selection and no-clobber export.
@@ -405,3 +405,11 @@ required. See the [Playback user guide](../ui/measurements/rxmer/playback.md).
 Playback viewport `average_mer_db` is the full displayed capture's arithmetic
 dB mean over valid carriers, not the decimated or zoomed plot. All unavailable
 returns null. QML displays Avg MER to one decimal and retains Capture UTC.
+
+## Directional analysis owners
+
+New consumers use `pnm::pnm::analysis::downstream`, `upstream` or `common`.
+Legacy family and nested imports remain same-type re-exports. The
+[ownership migration](features/direction-workspaces/migration-review.md) records
+all physical paths and compatibility boundaries; standalone Python imports and
+canonical JSON/lossless contracts do not change.

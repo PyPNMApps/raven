@@ -13,7 +13,7 @@ use pnm::{
 use serde::Serialize;
 
 // CM-OSSI Table 57: ENBW is encoded in hundredths of bin spacing.
-use pnm::pnm::analysis::spectrum::ENBW_UNITS_PER_FACTOR;
+use pnm::pnm::analysis::common::spectrum::ENBW_UNITS_PER_FACTOR;
 
 /// Derived spectrum values, distinct from the unchanged decoded fields.
 #[derive(Debug, Serialize)]

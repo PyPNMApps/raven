@@ -5,9 +5,9 @@
 //! Bounded channel-estimation collections, exact grouping and source-based zoom.
 use crate::capture::{collection as importer, Diagnostic};
 pub use importer::ImportLimits;
-pub use pnm::pnm::analysis::channel_estimation::ChannelEstimateAggregate;
+pub use pnm::pnm::analysis::downstream::channel_estimation::ChannelEstimateAggregate;
 use pnm::pnm::{
-    analysis::channel_estimation::{GroupKey, Series, Source},
+    analysis::downstream::channel_estimation::{GroupKey, Series, Source},
     parser::{
         cm_ds_ofdm_chan_estimate_coef::CmDsOfdmChanEstimateCoef, parse_limits::ParseLimits,
         pnm_file_type::PnmDecoderKind, pnm_header::PnmHeader,

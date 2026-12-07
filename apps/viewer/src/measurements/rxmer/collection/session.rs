@@ -6,7 +6,7 @@
 use super::{presentation, upstream, Collection, ImportLimits};
 use crate::capture::Diagnostic;
 use pnm::pnm::analysis::{
-    rxmer::{
+    downstream::rxmer::{
         aggregate::RxMerAggregate, RxMerAnalysisError, RxMerAnalysisRequest,
         RxMerBitLoadingAnalysis,
     },

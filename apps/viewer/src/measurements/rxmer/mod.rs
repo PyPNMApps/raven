@@ -7,7 +7,7 @@ use crate::capture::{Capture, Diagnostic, MAX_VIEW_SAMPLES};
 use pnm::{common::json::DEFAULT_MAX_JSON_BYTES, pnm::parser::pnm_file::DecodedPnm};
 pub use pnm::{
     common::signal_processing::bit_loading::BitLoadingModel,
-    pnm::analysis::rxmer::{RxMerAnalysisRequest, RxMerBitLoadingAnalysis},
+    pnm::analysis::downstream::rxmer::{RxMerAnalysisRequest, RxMerBitLoadingAnalysis},
 };
 use serde::Serialize;
 use std::path::Path;

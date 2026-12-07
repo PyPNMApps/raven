@@ -7,7 +7,8 @@ import QtQuick.Controls
 import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
 import QtQuick.Dialogs
-import "../.."
+import "../../common/charts"
+import "../../common/controls"
 
 ColumnLayout {
     id: workspace

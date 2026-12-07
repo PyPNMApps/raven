@@ -6,7 +6,7 @@
 use crate::capture::{collection, Diagnostic};
 pub use collection::ImportLimits;
 use pnm::pnm::{
-    analysis::rxmer::aggregate::Series,
+    analysis::downstream::rxmer::aggregate::Series,
     parser::{
         cm_ds_ofdm_rx_mer::CmDsOfdmRxMer, parse_limits::ParseLimits, pnm_file_type::PnmDecoderKind,
         pnm_header::PnmHeader,

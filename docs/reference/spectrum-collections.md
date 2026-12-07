@@ -25,7 +25,7 @@ The shared 75-ohm reference cancels; there is no added impedance or dBm conversi
 Invalid readings remain gaps, counts are explicit, and zero valid readings produce
 null values. RxMER's separate arithmetic-dB temporal average is unchanged.
 
-`SpectrumAggregate` in `crates/core/src/pnm/analysis/spectrum/` owns the unrounded
+`SpectrumAggregate` in `crates/core/src/pnm/analysis/common/spectrum/` owns the unrounded
 result. JSON contains `analysis_type: spectrum_min_avg_max`, `average_method:
 linear_power`, `value_units: dBmV`, `capture_count`, `first_epoch`,
 `last_epoch`, the exact `group`, ordered `sources`, and

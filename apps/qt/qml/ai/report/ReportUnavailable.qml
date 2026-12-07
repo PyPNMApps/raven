@@ -4,7 +4,7 @@
  */
 import QtQuick
 import QtQuick.Controls
-import "../.."
+import "../../common/controls"
 Label {
     required property Theme theme
     required property var block

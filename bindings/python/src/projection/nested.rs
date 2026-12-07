@@ -6,7 +6,7 @@
 use super::{wire::*, Metadata, Projection};
 use crate::records::*;
 use pnm::pnm::{
-    analysis::modulation_profile::ModulationProfileAnalysis,
+    analysis::downstream::modulation_profile::ModulationProfileAnalysis,
     data_type::{
         units::HZ_PER_KHZ, CaptureTime, ChannelId, FecSummaryType, FrequencyHz, LatencyBinEdge,
         ProfileCount, ProfileId, RecordCount, SampleCount, ServiceFlowId, ServiceFlowLabel,

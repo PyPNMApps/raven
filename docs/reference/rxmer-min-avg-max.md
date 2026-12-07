@@ -1,7 +1,7 @@
 # RxMER temporal statistics
 
 The public Rust analysis lives in
-`pnm::pnm::analysis::rxmer::aggregate`; desktop collection import lives in
+`pnm::pnm::analysis::downstream::rxmer::aggregate`; desktop collection import lives in
 `viewer::measurements::rxmer::collection`. Binary parser JSON remains unchanged.
 
 ## Grouping and order

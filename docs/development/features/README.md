@@ -16,3 +16,6 @@ architecture, requirements and checklist records remain the status authority.
 
 - [Direction roadmap completeness assessment](direction-workspaces/completeness-review.md)
   separates local implementation from remaining scientific/platform acceptance.
+
+- [Directional ownership migration](direction-workspaces/migration-review.md)
+  includes the pre-move inventory and compatibility/resource map.

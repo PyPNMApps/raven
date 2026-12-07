@@ -8,7 +8,7 @@ use crate::records::*;
 use pnm::{
     diagnostic::ParseError,
     pnm::{
-        analysis::spectrum::GroupKey as SpectrumGrid,
+        analysis::common::spectrum::GroupKey as SpectrumGrid,
         data_type::{
             units::HZ_PER_KHZ, ChannelId, FrequencyHz, HistogramSymmetry, MacAddress,
             NoiseBandwidth, SampleCount, SegmentBinCount, SubcarrierIdx, SubcarrierSpacingKhz,

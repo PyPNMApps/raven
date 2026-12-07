@@ -9,7 +9,7 @@ use crate::capture::{
 };
 pub use pnm::pnm::data_type::modulation::CarrierType;
 use pnm::pnm::{
-    analysis::modulation_profile::ModulationProfileAnalysis,
+    analysis::downstream::modulation_profile::ModulationProfileAnalysis,
     data_type::{
         modulation::ModulationAssignment,
         units::{BITS_PER_MEGABIT, HZ_PER_KHZ},

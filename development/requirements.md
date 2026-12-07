@@ -873,4 +873,4 @@ Contract: New Phase 3 CMTS collection analysis MUST live under crates/core/src/p
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P3](checklist.md#arc-raven-p3), [RAVEN-P4](checklist.md#arc-raven-p4), [RAVEN-P7](checklist.md#arc-raven-p7)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Add the user's mandatory ownership/timing refinement to the original ARC; retain all accepted milestones and existing compatibility contracts.
+Changes: 2026-12-06 — Add the user's mandatory ownership/timing refinement to the original ARC; retain all accepted milestones and existing compatibility contracts. 2026-12-06 — Begin Phase 7 after verified local predecessor 455317689d7150e857095062973d7a2f38bca7a6; preserve source-bound history, direction-specific ownership and external acceptance limits.

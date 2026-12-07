@@ -275,7 +275,7 @@ impl Capture {
         validate_view(&decoded, &view)?;
         match decoded {
             DecodedPnm::UpstreamPreEqualization(capture) => {
-                let analysis = pnm::pnm::analysis::upstream_pre_equalization::PreEqualizationAnalysis::from_capture(&capture)?;
+                let analysis = pnm::pnm::analysis::upstream::pre_equalization::PreEqualizationAnalysis::from_capture(&capture)?;
                 let values = if view == MeasurementView::GroupDelay {
                     analysis
                         .group_delay
@@ -322,9 +322,10 @@ impl Capture {
                 })
                 .collect()),
             DecodedPnm::SpectrumAnalysis(capture) => {
-                let frequencies = pnm::pnm::analysis::spectrum::GroupKey::from_capture(&capture)
-                    .frequencies_hz()
-                    .map_err(|error| Diagnostic::new("InvalidFrequencyGrid", error))?;
+                let frequencies =
+                    pnm::pnm::analysis::common::spectrum::GroupKey::from_capture(&capture)
+                        .frequencies_hz()
+                        .map_err(|error| Diagnostic::new("InvalidFrequencyGrid", error))?;
                 Ok(frequencies
                     .into_iter()
                     .zip(capture.amplitudes_db())

@@ -310,6 +310,15 @@ native-package/validation scope. Preserve cancellation and a single Cargo writer
 
 ## UI component ownership
 
+PNM analysis uses downstream, upstream and common measurement owners under
+`crates/core/src/pnm/analysis/`. Qt implementations use shell, common controls/
+charts/dialogs, directional measurement folders, neutral spectrum and AI owners.
+Use the canonical owner in new imports; preserve supported legacy imports with
+re-exports or small compatibility components, without copying implementations.
+Register each actual QML type once and retain required legacy resource URLs.
+Do not create empty modules or force shared measurements into an RF direction.
+See the [ownership map](../../docs/development/features/direction-workspaces/migration-review.md).
+
 Give each substantial pane/dialog a cohesive QML component or feature module.
 Keep the app shell focused on layout, navigation and coordination. Shared small
 controls stay with their owner unless actual reuse justifies extraction.

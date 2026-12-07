@@ -213,7 +213,7 @@ in their interval, preserving gaps and never substituting a fake data value.
 QML draws these in categorical lanes and formats hover details. Data, profile
 and metric selections stay independent and persist across each other's changes.
 
-Core `pnm::analysis::modulation_profile` computes ideal capacity from compressed
+Core `pnm::pnm::analysis::downstream::modulation_profile` computes ideal capacity from compressed
 schemes and shared `common::signal_processing::ofdm` arithmetic. CLI and viewer
 exports use the same capture serializer. See the
 [JSON capacity contract](../reference/formats.md#per-profile-ideal-capacity-analysis)
@@ -276,7 +276,7 @@ boundary treatment, range validation and shared-capture tab lifecycle.
 ## RxMER range analysis
 
 `common::signal_processing::bit_loading` owns versioned target policies and
-uses the shared modulation registry. `pnm::analysis::rxmer` analyzes original
+uses the shared modulation registry. `pnm::pnm::analysis::downstream::rxmer` analyzes original
 samples and serializes full-resolution results for the CLI and desktop exports.
 `ofdm::useful_symbol_rate` remains the single gross-rate calculation owner.
 

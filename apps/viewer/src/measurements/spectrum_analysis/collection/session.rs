@@ -14,7 +14,7 @@ use pnm::{
         spectrum::window_average_dbmv,
         spectrum_power::{integrated_level_dbmv, SpectrumRange},
     },
-    pnm::analysis::spectrum::SpectrumAggregate,
+    pnm::analysis::common::spectrum::SpectrumAggregate,
 };
 use serde_json::{json, Value};
 use std::sync::Arc;

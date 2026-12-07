@@ -3,14 +3,27 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 import QtQuick
-import "ai/report"
-import "upstream/rxmer"
-import "upstream/iuc-performance"
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import QtCore
 import Pnm.Viewer
+import "ai"
+import "ai/report"
+import "common/charts"
+import "common/controls"
+import "common/dialogs"
+import "downstream/channel-estimation"
+import "downstream/constellation"
+import "downstream/fec-performance"
+import "downstream/histogram"
+import "downstream/modulation-profile"
+import "downstream/rxmer"
+import "shell"
+import "spectrum"
+import "upstream/iuc-performance"
+import "upstream/pre-eq"
+import "upstream/rxmer"
 
 ApplicationWindow {
     id: window
@@ -121,7 +134,7 @@ ApplicationWindow {
         if(Qt.application.arguments.indexOf("--reports-demo")>=0) Qt.callLater(function(){engineeringReports.gallery()})
         backend.set_dark_icon(appTheme.dark)
         // Packaged smoke checks stay offline; normal launch checks once, asynchronously.
-        if (Qt.application.arguments.indexOf("--iuc-smoke") < 0 && Qt.application.arguments.indexOf("--cmts-rxmer-smoke") < 0 && Qt.application.arguments.indexOf("--channel-estimation-smoke") < 0 && Qt.application.arguments.indexOf("--reports-demo") < 0 && Qt.application.arguments.indexOf("--report-smoke") < 0 && Qt.application.arguments.indexOf("--smoke-test") < 0 && Qt.application.arguments.indexOf("--ofdm-smoke") < 0 && Qt.application.arguments.indexOf("--ai-setup-smoke") < 0) {
+        if (Qt.application.arguments.indexOf("--qml-compatibility-smoke") < 0 && Qt.application.arguments.indexOf("--iuc-smoke") < 0 && Qt.application.arguments.indexOf("--cmts-rxmer-smoke") < 0 && Qt.application.arguments.indexOf("--channel-estimation-smoke") < 0 && Qt.application.arguments.indexOf("--reports-demo") < 0 && Qt.application.arguments.indexOf("--report-smoke") < 0 && Qt.application.arguments.indexOf("--smoke-test") < 0 && Qt.application.arguments.indexOf("--ofdm-smoke") < 0 && Qt.application.arguments.indexOf("--ai-setup-smoke") < 0) {
             Qt.callLater(function() { updateBackend.check_updates() })
         }
     }

@@ -195,3 +195,9 @@ registry. RAVEN-P5 in the original ARC remains the acceptance owner.
 The [completeness review](completeness-review.md) records verified implementation,
 unsupported formats, scientific/API/platform gaps and existing deferred work. It
 does not close those original tasks or authorize v1.0. P7 follows this review.
+
+## Phase 7 migration map
+
+The [ownership migration review](migration-review.md) records the original/new
+paths and inbound references before implementation, deliberate compatibility
+facades, Qt resource registration and regression obligations.

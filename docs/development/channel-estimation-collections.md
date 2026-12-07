@@ -11,7 +11,7 @@ carrier, spacing and count. Exact matches form one group; names never imply
 compatibility. Source epochs are sorted ascending and byte-identical captures are
 deduplicated. Input files are never changed by analysis.
 
-`pnm::pnm::analysis::channel_estimation` owns full-resolution numerical results.
+`pnm::pnm::analysis::downstream::channel_estimation` owns full-resolution numerical results.
 `viewer::measurements::channel_estimation::collection` owns local imports,
 grouping and bounded viewports. The independent Qt collection backend owns worker
 lifetimes, generation rejection and native export. QML presents shared-chart

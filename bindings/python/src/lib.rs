@@ -10,7 +10,7 @@ mod records;
 use pnm::{
     diagnostic::{ErrorCode, ParseError},
     pnm::{
-        analysis::cmts_upstream_rxmer::statistics,
+        analysis::upstream::rxmer::statistics,
         parser::{
             cmts_us_ofdma_rxmer::{CmtsUsOfdmaRxMer, HEADER_BYTES},
             parse_limits::ParseLimits,

@@ -90,7 +90,7 @@ impl IqBounds {
 #[derive(Serialize)]
 pub struct ConstellationViewport {
     /// Full-capture estimate, independent of display sampling and zoom.
-    pub mer: pnm::pnm::analysis::constellation::mer::MerResult,
+    pub mer: pnm::pnm::analysis::downstream::constellation::mer::MerResult,
     pub bounds: IqBounds,
     pub soft_decisions: Vec<IqPair>,
     pub hard_decisions: Vec<IqPair>,
