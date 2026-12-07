@@ -13,3 +13,6 @@ architecture, requirements and checklist records remain the status authority.
 - [Direction workspaces and upstream development](direction-workspaces/design.md).
   [Cross-direction validation](direction-workspaces/validation-review.md) maps
   scientific, API, native UI and private performance evidence to existing owners.
+
+- [Direction roadmap completeness assessment](direction-workspaces/completeness-review.md)
+  separates local implementation from remaining scientific/platform acceptance.

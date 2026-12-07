@@ -1,0 +1,28 @@
+{
+  "task": "RAVEN-P6",
+  "date": "2026-12-06",
+  "scope": "Executed local acceptance; version 0.7.2 unchanged; no push/tag/release",
+  "tests": {
+    "passed": 863,
+    "failed": 0
+  },
+  "executed": [
+    "Full central gate passed 863 cases, including 307 root Rust, 8 Qt, 228 QML, 92 CI, 63 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 fresh installed-Python cases; Rustfmt, Clippy, Ruff and strict mypy passed",
+    "Reviewed original ARC and implementation/support inventories; verified ARC-02, RELEASE-01, VALIDATION-PERF-01, MERLIN-DS-UPSTREAM and CODEC-PACKAGE-02 retain their existing incomplete/deferred status",
+    "Documented implemented versus locally validated versus insufficiently validated/deferred capabilities, unsupported formats, real-source evidence, API stability, performance/memory and platform/package/release gaps",
+    "Verified product VERSION remains 0.7.2 and no runtime, dependency, credential, provider, package or release behavior changed",
+    "Five documentation navigation/history regressions, 31 ARC regressions, current links/anchors and protected historical assets verified; original evidence/history retained"
+  ],
+  "limitations": [
+    "This assessment is a local documentation/review milestone, not release readiness or blanket feature completion",
+    "Native Windows/macOS, hosted CI, external truth/real exporter association, package budgets and longer soak acceptance remain unexecuted here",
+    "Existing optional upstream MERLIN refinements, retrospective ARC enrollment and native wheel tasks remain explicitly deferred; release/performance follow-ups remain in progress",
+    "Phase 7 must still perform the separately accepted physical-owner migration and prove compatibility before acceptance",
+    "No accepted compatible performance baseline exists; detailed machine histories remain ignored and no speed or leak-free claim is made"
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "bba41c344632b27e0ff7eef268a7a1cde4f8bee54b7c81608ac697c38e7257a4",
+    "docs/development/features/direction-workspaces/completeness-review.md": "741652c1c6af0321f87f7b26b945382d526685132e2d9b7b7e22a665f13939c4",
+    "docs/development/features/direction-workspaces/design.md": "04f0f29a3082bd17f17541d4a2021f8ac3a345df9f2f4f9c5b4a89701b887a61"
+  }
+}

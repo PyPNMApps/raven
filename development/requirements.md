@@ -862,7 +862,7 @@ Contract: RAVEN MUST assess verified, insufficiently validated, in-progress, def
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P6](checklist.md#arc-raven-p6)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Map roadmap phase 6 to the original ARC without a competing status baseline.
+Changes: 2026-12-06 — Map roadmap phase 6 to the original ARC without a competing status baseline. 2026-12-06 — Begin Phase 6 after verified local predecessor ee3a64818dd7db68f15f544695d712083002afa5; preserve source-bound history, direction-specific ownership and external acceptance limits.
 
 
 <a id="arc-req-direction-07"></a>
