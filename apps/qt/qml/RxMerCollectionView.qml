@@ -10,12 +10,15 @@ ColumnLayout {
     required property Theme theme
     property var catalog: ({})
     property var viewport: ({})
+    property bool upstream: false
     property bool working: false
     property bool playbackMode: false
     property bool playbackBlocked: false
     property int selectedGroup: -1
     signal frameRequested(int groupId, int frameIndex, int start, int count)
     function pausePlayback() { playback.playing=false }
+    /** Dismiss transient selectors without discarding the retained collection. */
+    function closeDialogs() { deviceDialog.close(); channelDialog.close(); detailsDialog.close() }
     function showFrame(frameIndex) {
         if (selectedGroup<0 || working) {
             return
@@ -48,6 +51,7 @@ ColumnLayout {
     property var devices: []
     readonly property var groups: (catalog.groups || []).filter(group => group.mac_address === selectedMac)
     readonly property bool hasResult: !!viewport.group
+    signal chooseFile()
     signal chooseDirectory()
     signal chooseArchive()
     signal cancelImport()
@@ -63,9 +67,11 @@ ColumnLayout {
         selectedMac = ""
         if (devices.length > 0) {
             deviceChoice.currentIndex = 0
-            deviceDialog.open()
+            if (workspace.visible) deviceDialog.open()
         }
     }
+    onVisibleChanged: { if (visible && selectedGroup<0 && devices.length>0) deviceDialog.open() }
+
     // Select a tree channel through the same path as the MAC/channel dialogs.
     // Unknown IDs and busy requests retain the currently displayed result.
     function selectGroup(macAddress, groupId) {
@@ -77,16 +83,17 @@ ColumnLayout {
         requestGroup(groupId)
     }
     spacing: 10
-    Label { text: workspace.playbackMode ? "RxMER · Playback" : "RxMER · Min-Avg-Max"; color: workspace.theme.text; font.pixelSize: 20; font.bold: true }
+    Label { text: (workspace.upstream ? "CMTS RxMER" : "RxMER") + (workspace.playbackMode ? " · Playback" : " · Min-Avg-Max"); color: workspace.theme.text; font.pixelSize: 20; font.bold: true }
     Flow {
         Layout.fillWidth: true
         spacing: 8
+        ThemeButton { objectName:"chooseRxmerFile"; theme:workspace.theme; text:"Open file…"; enabled:!workspace.working; onClicked:workspace.chooseFile() }
         ThemeButton { objectName: "chooseRxmerDirectory"; theme: workspace.theme; text: "Choose folder…"; enabled: !workspace.working; onClicked: workspace.chooseDirectory() }
         ThemeButton { objectName: "chooseRxmerArchive"; theme: workspace.theme; text: "Open archive…"; enabled: !workspace.working; onClicked: workspace.chooseArchive() }
         ThemeButton { objectName: "chooseRxmerDevice"; theme: workspace.theme; text: "Choose MAC…"; enabled: !workspace.working && workspace.devices.length>0; onClicked: deviceDialog.open() }
-        ThemeButton { theme: workspace.theme; text: "Change channel…"; enabled: !workspace.working && workspace.groups.length>1; onClicked: channelDialog.open() }
+        ThemeButton { theme: workspace.theme; text: workspace.upstream ? "Change interface…" : "Change channel…"; enabled: !workspace.working && workspace.groups.length>1; onClicked: channelDialog.open() }
         ThemeButton { theme: workspace.theme; text: "Import details…"; visible: !!workspace.catalog.groups; onClicked: detailsDialog.open() }
-        ThemeButton { theme: workspace.theme; text: "Export JSON"; visible: !workspace.playbackMode; enabled: workspace.hasResult && !workspace.working; onClicked: workspace.exportRequested() }
+        ThemeButton { objectName:"exportRxmerCollection"; theme: workspace.theme; text: "Export JSON"; visible: workspace.upstream || !workspace.playbackMode; enabled: workspace.hasResult && !workspace.working; onClicked: workspace.exportRequested() }
         ThemeButton { theme: workspace.theme; text: "Cancel"; visible: workspace.working; onClicked: workspace.cancelImport() }
         BusyIndicator { running: workspace.working; visible: running; implicitWidth: 28; implicitHeight: 28 }
     }
@@ -95,7 +102,8 @@ ColumnLayout {
         spacing: 8
         visible: workspace.hasResult
         MetadataChip { theme: workspace.theme; title: "MAC"; value: workspace.hasResult ? workspace.viewport.group.mac_address || "—" : "—" }
-        MetadataChip { theme: workspace.theme; title: "Channel"; value: workspace.hasResult ? workspace.viewport.group.channel_id : "—" }
+        MetadataChip { objectName:"rxmerCollectionInterface"; theme: workspace.theme; title: workspace.upstream ? "Interface" : "Channel"; value: workspace.hasResult ? String(workspace.upstream ? workspace.viewport.group.if_index : workspace.viewport.group.channel_id) : "—" }
+        MetadataChip { objectName:"rxmerCollectionCcap"; theme:workspace.theme; visible:workspace.upstream; title:"CCAP"; value:workspace.hasResult ? workspace.viewport.group.ccap_id || "—" : "—" }
         MetadataChip { theme: workspace.theme; title: "Zero frequency"; value: workspace.hasResult ? (workspace.viewport.group.zero_frequency_hz || 0) + " Hz" : "—" }
         MetadataChip { theme: workspace.theme; title: "First carrier"; value: workspace.hasResult ? workspace.viewport.group.first_active_subcarrier_index || 0 : "—" }
         MetadataChip { theme: workspace.theme; title: "Spacing"; value: workspace.hasResult ? (workspace.viewport.group.spacing_hz || 0) + " Hz" : "—" }
@@ -132,6 +140,14 @@ ColumnLayout {
         ThemeButton { id: average; theme: workspace.theme; outlineColor: workspace.theme.rxmerAverage; text: "Avg"; checkable: true; checked: true; borderHighlighted: checked; onClicked: plot.showRxmerAverage=checked }
         ThemeButton { id: maximum; theme: workspace.theme; outlineColor: workspace.theme.rxmerMaximum; text: "Max"; checkable: true; checked: true; borderHighlighted: checked; onClicked: plot.showRxmerMaximum=checked }
     }
+    ThemeButton {
+        objectName:"resetRxmerZoom"; theme:workspace.theme; text:"Reset zoom"
+        visible:workspace.hasResult; enabled:!workspace.working
+        onClicked: {
+            if (workspace.playbackMode) workspace.frameRequested(workspace.selectedGroup,workspace.viewport.frame_index || 0,0,workspace.viewport.total)
+            else workspace.rangeRequested(0,workspace.viewport.total)
+        }
+    }
     MeasurementChart {
         id: plot
         objectName: "rxmerCollectionChart"
@@ -141,6 +157,7 @@ ColumnLayout {
         theme: workspace.theme
         viewport: workspace.hasResult ? workspace.viewport : ({points:[],total:0,start:0,count:0})
         rxmerEnabled: true
+        modulationAnalysisEnabled: !workspace.upstream
         onRangeRequested: (start,count)=> {
             if (workspace.playbackMode) {
                 workspace.frameRequested(workspace.selectedGroup,workspace.viewport.frame_index || 0,start,count)
@@ -182,14 +199,14 @@ ColumnLayout {
         anchors.centerIn: parent
         width: Math.min(760,parent.width-32)
         modal: true
-        title: "Select channel and frequency grid"
+        title: workspace.upstream ? "Select upstream interface and frequency grid" : "Select channel and frequency grid"
         background: Rectangle { color: workspace.theme.panel; border.color: workspace.theme.line; radius: 10 }
         header: Label { text: channelDialog.title; padding: 16; color: workspace.theme.text; font.bold: true }
         contentItem: ThemeComboBox {
             theme: workspace.theme
             id: channelChoice
             objectName: "rxmerCollectionChannel"
-            Accessible.name: "RxMER channel and frequency grid"
+            Accessible.name: workspace.upstream ? "CMTS interface and frequency grid" : "RxMER channel and frequency grid"
             enabled: !workspace.working
             model: workspace.groups
             textRole: "label"

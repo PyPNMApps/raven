@@ -4,6 +4,7 @@
  */
 import QtQuick
 import "ai/report"
+import "upstream/rxmer"
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
@@ -25,6 +26,7 @@ ApplicationWindow {
 
     Theme { id: appTheme }
     ViewerBackend { id: backend }
+    ViewerBackend { id: cmtsCollectionBackend }
     ViewerBackend { id: comparisonBackend }
     SpectrumCollectionBackend { id: spectrumBackend }
     ChannelEstimationCollectionBackend { id: channelEstimationBackend }
@@ -34,12 +36,14 @@ ApplicationWindow {
     ReportBackend { id: reportBackend }
     function openEngineeringReport() {
         rxmerCollection.pausePlayback()
+        cmtsRxmerCollection.pausePlayback()
         spectrumCollection.pausePlayback()
         channelEstimationCollection.pausePlayback()
         if(ofdmSelected) engineeringReports.present(ofdmBackend.engineering_report())
         else if(channelEstimationSelected) engineeringReports.present(channelEstimationBackend.engineering_report())
         else if(spectrumCollectionSelected) engineeringReports.present(spectrumBackend.engineering_report())
         else if(comparisonSelected) engineeringReports.present(comparisonBackend.engineering_report("pre-eq"))
+        else if(cmtsCollectionSelected) engineeringReports.present(cmtsCollectionBackend.engineering_report("cmts-rxmer-collection"))
         else if(rxmerCollectionSelected) engineeringReports.present(backend.engineering_report(rxmerPlaybackSelected ? "rxmer-playback" : "rxmer-collection"))
         else if(backend.loaded) engineeringReports.present(backend.engineering_report("single"))
         else engineeringReports.gallery()
@@ -54,6 +58,7 @@ ApplicationWindow {
         function onViewport_jsonChanged(){engineeringReports.close()}
         function onRxmer_collection_viewChanged(){engineeringReports.close()}
     }
+    Connections {target:cmtsCollectionBackend;function onRxmer_collection_viewChanged(){engineeringReports.close()}function onRxmer_collection_errorChanged(){fileError.showError(cmtsCollectionBackend.rxmer_collection_error)}}
     Connections {target:comparisonBackend;function onPre_eq_jsonChanged(){engineeringReports.close()}}
     Connections {target:spectrumBackend;function onView_jsonChanged(){engineeringReports.close()}}
     Connections {target:channelEstimationBackend;function onView_jsonChanged(){engineeringReports.close()}}
@@ -73,7 +78,7 @@ ApplicationWindow {
         applicationWindow: window
         surface: captureSurface
         openCaptureDialog: openDialog
-        captureSelectionDialogs: [openDialog, collectionFolderDialog, collectionArchiveDialog,
+        captureSelectionDialogs: [openDialog, collectionFolderDialog, collectionArchiveDialog, collectionCaptureDialog,
             channelEstimationFolderDialog, channelEstimationArchiveDialog, spectrumFolderDialog, spectrumArchiveDialog, preEqOriginalDialog, preEqOpenDialog, ofdmWorkspace.capturePicker]
         exportCaptureDialog: saveDialog
     }
@@ -84,6 +89,11 @@ ApplicationWindow {
         surface: captureSurface
         applicationWindow: window
         theme: appTheme
+    }
+    CmtsRxMerSmoke {
+        service:cmtsCollectionBackend;downstreamService:backend;workspace:cmtsRxmerCollection
+        applicationWindow:window;navigation:directionNavigation;reportDialog:engineeringReports
+        errorDialog:fileError;theme:appTheme;surface:captureSurface
     }
     ChannelEstimationCollectionSmoke {
         service:channelEstimationBackend; workspace:channelEstimationCollection; applicationWindow:window; theme:appTheme; surface:window.contentItem.parent
@@ -102,7 +112,7 @@ ApplicationWindow {
         if(Qt.application.arguments.indexOf("--reports-demo")>=0) Qt.callLater(function(){engineeringReports.gallery()})
         backend.set_dark_icon(appTheme.dark)
         // Packaged smoke checks stay offline; normal launch checks once, asynchronously.
-        if (Qt.application.arguments.indexOf("--channel-estimation-smoke") < 0 && Qt.application.arguments.indexOf("--reports-demo") < 0 && Qt.application.arguments.indexOf("--report-smoke") < 0 && Qt.application.arguments.indexOf("--smoke-test") < 0 && Qt.application.arguments.indexOf("--ofdm-smoke") < 0 && Qt.application.arguments.indexOf("--ai-setup-smoke") < 0) {
+        if (Qt.application.arguments.indexOf("--cmts-rxmer-smoke") < 0 && Qt.application.arguments.indexOf("--channel-estimation-smoke") < 0 && Qt.application.arguments.indexOf("--reports-demo") < 0 && Qt.application.arguments.indexOf("--report-smoke") < 0 && Qt.application.arguments.indexOf("--smoke-test") < 0 && Qt.application.arguments.indexOf("--ofdm-smoke") < 0 && Qt.application.arguments.indexOf("--ai-setup-smoke") < 0) {
             Qt.callLater(function() { updateBackend.check_updates() })
         }
     }
@@ -147,8 +157,10 @@ ApplicationWindow {
     function selectWorkspace(name) {
         engineeringReports.close()
         rxmerCollection.pausePlayback()
+        cmtsRxmerCollection.pausePlayback()
         spectrumCollection.pausePlayback()
         channelEstimationCollection.pausePlayback()
+        cmtsCollectionSelected=name==="cmts-rxmer"
         rxmerCollectionSelected=name==="rxmer"
         spectrumCollectionSelected=name==="spectrum"
         channelEstimationSelected=name==="channel-estimation"
@@ -160,13 +172,15 @@ ApplicationWindow {
     property bool spectrumPlaybackSelected:false
     property bool ofdmSelected: false
     property bool comparisonSelected: false
+    property bool cmtsCollectionSelected: false
+    property bool cmtsPlaybackSelected: false
     property bool rxmerCollectionSelected: false
     property bool rxmerPlaybackSelected: false
     property bool averageAnalysisSelected: false
     readonly property var preEqAttachment: JSON.parse(comparisonBackend.pre_eq_attachment_json)
     readonly property var preEqResult: JSON.parse(comparisonBackend.pre_eq_json)
     property bool navigationVisible: true
-    readonly property bool blocked: channelEstimationBackend.busy || channelEstimationCollection.popupVisible || channelEstimationFolderDialog.visible || channelEstimationArchiveDialog.visible || channelEstimationSaveDialog.visible || engineeringReports.visible || ofdmBackend.busy || ofdmWorkspace.popupVisible || spectrumBackend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumCollection.popupVisible || spectrumFolderDialog.visible || spectrumArchiveDialog.visible || spectrumSaveDialog.visible || preEqOriginalDialog.visible || backend.busy || backend.pre_eq_busy || backend.rxmer_collection_busy || rxmerCollection.popupVisible || collectionArchiveDialog.visible || collectionFolderDialog.visible || collectionSaveDialog.visible || fileError.visible || preEqOpenDialog.visible || preEqSaveDialog.visible || openDialog.visible || saveDialog.visible || systemDialog.visible || aiServices.visible || chartSettings.visible || aboutDialog.visible || profileBandwidth.popupVisible || bitLoadingDialog.visible || analysisSaveDialog.visible
+    readonly property bool blocked: cmtsCollectionBackend.rxmer_collection_busy || cmtsRxmerCollection.popupVisible || collectionCaptureDialog.visible || channelEstimationBackend.busy || channelEstimationCollection.popupVisible || channelEstimationFolderDialog.visible || channelEstimationArchiveDialog.visible || channelEstimationSaveDialog.visible || engineeringReports.visible || ofdmBackend.busy || ofdmWorkspace.popupVisible || spectrumBackend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumCollection.popupVisible || spectrumFolderDialog.visible || spectrumArchiveDialog.visible || spectrumSaveDialog.visible || preEqOriginalDialog.visible || backend.busy || backend.pre_eq_busy || backend.rxmer_collection_busy || rxmerCollection.popupVisible || collectionArchiveDialog.visible || collectionFolderDialog.visible || collectionSaveDialog.visible || fileError.visible || preEqOpenDialog.visible || preEqSaveDialog.visible || openDialog.visible || saveDialog.visible || systemDialog.visible || aiServices.visible || chartSettings.visible || aboutDialog.visible || profileBandwidth.popupVisible || bitLoadingDialog.visible || analysisSaveDialog.visible
 
     CaptureDropArea {
         parent: Overlay.overlay
@@ -179,6 +193,7 @@ ApplicationWindow {
         onFileDropped: captureUrl => {
             if (window.channelEstimationSelected) channelEstimationBackend.import_collection(captureUrl)
             else if (window.spectrumCollectionSelected) spectrumBackend.import_collection(captureUrl)
+            else if (window.cmtsCollectionSelected) cmtsCollectionBackend.import_cmts_rxmer_collection(captureUrl)
             else if (window.rxmerCollectionSelected) backend.import_rxmer_collection(captureUrl)
             else if (window.comparisonSelected) comparisonBackend.open_pre_eq_original(captureUrl)
             else backend.open_file(captureUrl)
@@ -210,18 +225,29 @@ ApplicationWindow {
         onCancelRequested: backend.cancel_rxmer_analysis()
         onExportRequested: analysisSaveDialog.open()
     }
+    function importSelectedRxmerCollection(url) {
+        if (window.cmtsCollectionSelected) cmtsCollectionBackend.import_cmts_rxmer_collection(url)
+        else backend.import_rxmer_collection(url)
+    }
+    FileDialog {
+        id: collectionCaptureDialog
+        title: window.cmtsCollectionSelected ? "Open CMTS upstream RxMER capture" : "Open downstream RxMER capture"
+        currentFolder: window.initialCaptureFolder
+        nameFilters: ["PNM captures (*)"]
+        onAccepted: window.importSelectedRxmerCollection(selectedFile)
+    }
     FolderDialog {
         id: collectionFolderDialog
         title: "Choose RxMER capture folder"
         currentFolder: window.initialCaptureFolder
-        onAccepted: backend.import_rxmer_collection(selectedFolder)
+        onAccepted: window.importSelectedRxmerCollection(selectedFolder)
     }
     FileDialog {
         id: collectionArchiveDialog
         title: "Open RxMER capture archive"
         currentFolder: window.initialCaptureFolder
         nameFilters: ["Capture archives (*.tar *.zip *.tar.gz *.tgz)", "All files (*)"]
-        onAccepted: backend.import_rxmer_collection(selectedFile)
+        onAccepted: window.importSelectedRxmerCollection(selectedFile)
     }
     FileDialog {
         id: collectionSaveDialog
@@ -229,7 +255,7 @@ ApplicationWindow {
         fileMode: FileDialog.SaveFile
         nameFilters: ["JSON files (*.json)"]
         defaultSuffix: "json"
-        onAccepted: backend.export_rxmer_collection(selectedFile)
+        onAccepted: (window.cmtsCollectionSelected ? cmtsCollectionBackend : backend).export_rxmer_collection(selectedFile)
     }
     FileDialog {
         id: preEqOpenDialog
@@ -364,7 +390,7 @@ ApplicationWindow {
         theme: appTheme
         updates: updateBackend
         appVersion: backend.app_version
-        captureBusy: channelEstimationBackend.busy || ofdmBackend.busy || backend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumBackend.busy || backend.rxmer_collection_busy
+        captureBusy: cmtsCollectionBackend.rxmer_collection_busy || channelEstimationBackend.busy || ofdmBackend.busy || backend.busy || comparisonBackend.busy || comparisonBackend.pre_eq_busy || spectrumBackend.busy || backend.rxmer_collection_busy
         onRestartRequested: Qt.quit()
         onOpenReleaseRequested: address => Qt.openUrlExternally(address)
         onOpenIssueRequested: address => Qt.openUrlExternally(address)
@@ -379,7 +405,7 @@ ApplicationWindow {
         spacing: 0
         Rectangle {
             visible: window.navigationVisible
-            Layout.preferredWidth: (window.rxmerCollectionSelected || window.spectrumCollectionSelected || window.channelEstimationSelected) ? 340 : 300
+            Layout.preferredWidth: (window.cmtsCollectionSelected || window.rxmerCollectionSelected || window.spectrumCollectionSelected || window.channelEstimationSelected) ? 340 : 300
             Layout.fillHeight: true
             color: appTheme.sidebar
             ScrollView {
@@ -457,14 +483,14 @@ ApplicationWindow {
                 }
 
                 Label { text: "WORKSPACE"; color: appTheme.muted; font.pixelSize: 10 }
-                Label { text: window.ofdmSelected ? "OFDM Profile Performance" : window.comparisonSelected ? "US Pre-EQ" : window.channelEstimationSelected ? "DS Channel Estimation" : window.spectrumCollectionSelected ? "Spectrum Analyzer" : window.rxmerCollectionSelected ? "RxMER" : backend.loaded ? (window.metadata.title || "Measurement") : "Home"; color: appTheme.accent; Layout.fillWidth: true; wrapMode: Text.Wrap }
+                Label { text: window.cmtsCollectionSelected ? "CMTS RxMER" : window.ofdmSelected ? "OFDM Profile Performance" : window.comparisonSelected ? "US Pre-EQ" : window.channelEstimationSelected ? "DS Channel Estimation" : window.spectrumCollectionSelected ? "Spectrum Analyzer" : window.rxmerCollectionSelected ? "RxMER" : backend.loaded ? (window.metadata.title || "Measurement") : "Home"; color: appTheme.accent; Layout.fillWidth: true; wrapMode: Text.Wrap }
                 DirectionNavigation {
                     id: directionNavigation
                     Layout.fillWidth: true
                     theme: appTheme
                     busy: window.blocked
                     activeDirection: window.ofdmSelected || window.rxmerCollectionSelected || window.channelEstimationSelected
-                        ? "downstream" : window.comparisonSelected ? "upstream"
+                        ? "downstream" : window.cmtsCollectionSelected || window.comparisonSelected ? "upstream"
                         : window.spectrumCollectionSelected ? "neutral" : window.captureDirection
                     onSingleRequested: {
                         window.selectWorkspace("single")
@@ -472,6 +498,7 @@ ApplicationWindow {
                     }
                     onWorkspaceRequested: (name, playback) => {
                         window.rxmerPlaybackSelected = playback
+                        if (name === "cmts-rxmer") window.cmtsPlaybackSelected = playback
                         if (name === "spectrum") window.spectrumPlaybackSelected = playback
                         window.selectWorkspace(name)
                         if (name === "channel-estimation") channelEstimationCollection.playbackMode = playback
@@ -482,6 +509,19 @@ ApplicationWindow {
                         ofdmWorkspace.openFecPerformance()
                     }
                 }
+                    RxMerCollectionTree {
+                        namePrefix:"cmtsRxmer"; visible:window.cmtsCollectionSelected && (catalog.groups || []).length>0
+                        Layout.fillWidth:true;Layout.preferredHeight:Math.max(140,window.height-680);theme:appTheme
+                        catalog:JSON.parse(cmtsCollectionBackend.rxmer_collection_catalog);selectedMac:cmtsRxmerCollection.selectedMac
+                        working:cmtsCollectionBackend.rxmer_collection_busy;selectedGroup:cmtsRxmerCollection.selectedGroup
+                        playbackEnabled:window.cmtsPlaybackSelected;selectedFrame:cmtsRxmerCollection.viewport.frame_index===undefined ? -1 : cmtsRxmerCollection.viewport.frame_index
+                        onGroupRequested:(mac,group)=>cmtsRxmerCollection.selectGroup(mac,group)
+                        onFrameRequested:(mac,group,frame)=>{
+                            cmtsRxmerCollection.pausePlayback()
+                            if (cmtsRxmerCollection.selectedGroup!==group) cmtsRxmerCollection.selectGroup(mac,group)
+                            cmtsRxmerCollection.showFrame(frame)
+                        }
+                    }
                     RxMerCollectionTree {
                         visible: window.rxmerCollectionSelected && (catalog.groups || []).length>0
                         Layout.fillWidth: true
@@ -495,6 +535,7 @@ ApplicationWindow {
                         selectedFrame: rxmerCollection.viewport.frame_index===undefined ? -1 : rxmerCollection.viewport.frame_index
                         onFrameRequested: (macAddress,groupId,frameIndex) => {
                             rxmerCollection.pausePlayback()
+                            cmtsRxmerCollection.pausePlayback()
                             if (rxmerCollection.selectedGroup!==groupId) {
                                 rxmerCollection.selectGroup(macAddress,groupId)
                             }
@@ -542,7 +583,7 @@ ApplicationWindow {
                 Accessible.role: Accessible.AlertMessage
             }
                 Rectangle {
-                    visible: !backend.loaded && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.comparisonSelected && !window.ofdmSelected
+                    visible: !backend.loaded && !window.cmtsCollectionSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.comparisonSelected && !window.ofdmSelected
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     color: appTheme.panel
@@ -576,6 +617,7 @@ ApplicationWindow {
                     playbackMode: window.rxmerPlaybackSelected
                     playbackBlocked: window.blocked || !window.active
                     onFrameRequested: (groupId,frameIndex,start,count) => backend.show_rxmer_frame(groupId,frameIndex,start,count)
+                    onChooseFile: collectionCaptureDialog.open()
                     onChooseDirectory: collectionFolderDialog.open()
                     onChooseArchive: collectionArchiveDialog.open()
                     onCancelImport: backend.cancel_rxmer_collection()
@@ -583,6 +625,13 @@ ApplicationWindow {
                     onRangeRequested: (start,count) => backend.show_rxmer_collection_range(start,count)
                     onBitLoadingRequested: (start,count) => { window.averageAnalysisSelected=true; bitLoadingDialog.openRange(start,count) }
                     onExportRequested: collectionSaveDialog.open()
+                }
+                CmtsRxMerWorkspace {
+                    id:cmtsRxmerCollection;visible:window.cmtsCollectionSelected;Layout.fillWidth:true;Layout.fillHeight:true
+                    theme:appTheme;service:cmtsCollectionBackend;playbackMode:window.cmtsPlaybackSelected
+                    playbackBlocked:window.blocked || !window.active
+                    onChooseFile:collectionCaptureDialog.open();onChooseDirectory:collectionFolderDialog.open();onChooseArchive:collectionArchiveDialog.open()
+                    onExportRequested:collectionSaveDialog.open()
                 }
                 ChannelEstimationCollectionView {
                     id:channelEstimationCollection; visible:window.channelEstimationSelected; Layout.fillWidth:true; Layout.fillHeight:true
@@ -605,7 +654,7 @@ ApplicationWindow {
                     onChooseOriginal:preEqOriginalDialog.open();onChooseUpdate:preEqOpenDialog.open();onExportRequested:preEqSaveDialog.open()
                 }
                 Rectangle {
-                    visible: backend.loaded && !window.comparisonSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.ofdmSelected
+                    visible: backend.loaded && !window.comparisonSelected && !window.cmtsCollectionSelected && !window.rxmerCollectionSelected && !window.spectrumCollectionSelected && !window.channelEstimationSelected && !window.ofdmSelected
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.minimumHeight: 300

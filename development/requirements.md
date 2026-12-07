@@ -829,7 +829,7 @@ Contract: RAVEN MUST reuse bounded import, aggregation, decimation and playback;
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P3](checklist.md#arc-raven-p3)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Map roadmap phase 3 to the original ARC without a competing status baseline.
+Changes: 2026-12-06 — Map roadmap phase 3 to the original ARC without a competing status baseline. 2026-12-06 — Keep raw quarter-dB source values/hashes and isolate CM/CCAP/RPD/interface/grid/version/averaging/PreEq metadata before epoch ordering; expose upstream collections through shared native controls and offline reports.
 
 
 <a id="arc-req-direction-04"></a>
@@ -863,3 +863,14 @@ Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P6](checklist.md#arc-raven-p6)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
 Changes: 2026-12-06 — Map roadmap phase 6 to the original ARC without a competing status baseline.
+
+
+<a id="arc-req-direction-07"></a>
+## REQ-DIRECTION-07 — Directional source ownership and legacy migration
+
+Status: Active
+Contract: New Phase 3 CMTS collection analysis MUST live under crates/core/src/pnm/analysis/upstream/rxmer/ and new upstream presentation under apps/qt/qml/upstream/rxmer/. Phase 4 IUC presentation MUST live under qml/upstream/iuc-performance/ while MERLIN integration remains in its RAVEN simulation adapter. Shared algorithms MUST retain one common owner; preserve public Rust/Python paths and scientific/wire behavior through deliberate compatibility exports. After Phase 6, RAVEN-P7 MUST review and migrate remaining legacy analysis, shell, shared controls and directional presentation owners, updating registrations, resources, imports, tests and documentation. Do not create empty placeholders or mechanically symmetric duplicates, and do not bulk-migrate legacy files during Phase 3.
+Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
+Tasks: [RAVEN-P3](checklist.md#arc-raven-p3), [RAVEN-P4](checklist.md#arc-raven-p4), [RAVEN-P7](checklist.md#arc-raven-p7)
+Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
+Changes: 2026-12-06 — Add the user's mandatory ownership/timing refinement to the original ARC; retain all accepted milestones and existing compatibility contracts.

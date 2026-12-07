@@ -3,8 +3,8 @@
 Index: [Feature index](../README.md)
 User documentation: [Direction workspaces](../../../ui/direction-workspaces.md)
 Architecture: [ARCH-DIRECTION](../../../../development/architecture.md#arc-arch-direction)
-Requirements: [REQ-DIRECTION-01](../../../../development/requirements.md#arc-req-direction-01), [REQ-DIRECTION-02](../../../../development/requirements.md#arc-req-direction-02), [REQ-DIRECTION-03](../../../../development/requirements.md#arc-req-direction-03), [REQ-DIRECTION-04](../../../../development/requirements.md#arc-req-direction-04), [REQ-DIRECTION-05](../../../../development/requirements.md#arc-req-direction-05), [REQ-DIRECTION-06](../../../../development/requirements.md#arc-req-direction-06)
-Tasks: [RAVEN-P1](../../../../development/checklist.md#arc-raven-p1), [RAVEN-P2](../../../../development/checklist.md#arc-raven-p2), [RAVEN-P3](../../../../development/checklist.md#arc-raven-p3), [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4), [RAVEN-P5](../../../../development/checklist.md#arc-raven-p5), [RAVEN-P6](../../../../development/checklist.md#arc-raven-p6)
+Requirements: [REQ-DIRECTION-07](../../../../development/requirements.md#arc-req-direction-07), [REQ-DIRECTION-01](../../../../development/requirements.md#arc-req-direction-01), [REQ-DIRECTION-02](../../../../development/requirements.md#arc-req-direction-02), [REQ-DIRECTION-03](../../../../development/requirements.md#arc-req-direction-03), [REQ-DIRECTION-04](../../../../development/requirements.md#arc-req-direction-04), [REQ-DIRECTION-05](../../../../development/requirements.md#arc-req-direction-05), [REQ-DIRECTION-06](../../../../development/requirements.md#arc-req-direction-06)
+Tasks: [RAVEN-P7](../../../../development/checklist.md#arc-raven-p7), [RAVEN-P1](../../../../development/checklist.md#arc-raven-p1), [RAVEN-P2](../../../../development/checklist.md#arc-raven-p2), [RAVEN-P3](../../../../development/checklist.md#arc-raven-p3), [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4), [RAVEN-P5](../../../../development/checklist.md#arc-raven-p5), [RAVEN-P6](../../../../development/checklist.md#arc-raven-p6)
 
 Original ARC owns all status and acceptance; this design is subordinate.
 
@@ -124,3 +124,48 @@ ignored local/; reviewed source captures cannot be overwritten by the generator.
 Synthetic ifIndex/channel and CCAP/CMTS-MAC associations are explicit manifest
 metadata, never inferred protocol equivalence. PNN7 is an extra Set demonstration;
 its mode/application success are not present in the binary format.
+
+## CMTS collection extension design
+
+Keep downstream GroupKey/Series/RxMerAggregate and serialized downstream fields
+compatible. Extract their existing per-carrier arithmetic dB mean/min/max into
+one core RxMER math owner accepting validated decoded-dB or raw-quarter-dB
+readings. A separate CMTS key preserves CM, exact CCAP ID, RPD/port, full u32
+ifIndex, version, grid, probe averages and raw PreEq metadata. No key substitutes
+a CM channel ID. Preserve raw source samples and SHA-256 provenance, including
+CCAP padding through source hashes; grouping uses the decoded CCAP identifier.
+
+Extend the existing RxMER collection module with a thin upstream adapter using
+the same bounded archive scanner, joint-index decimation, viewport/playback
+projection, no-clobber writer and Qt generation/cancellation worker. Separate Qt
+backend/view instances retain DS and US sessions; shared QML controls present
+correct interface labels. Upstream does not offer the downstream Modulation &
+Capacity heuristic. New Reports/prepared-question coverage remains offline and
+read-only; existing OFDM live AI scope is unchanged.
+
+Synthetic collections derive from the Phase 2 raw baseline with controlled epoch
+progression/quarter-dB changes and missing samples, plus separately isolated
+valid grids/CCAPs, an incompatible PNN4, malformed PNN105 and duplicate content.
+Test grouping/math independently, then folders/archives/limits, playback/zoom,
+full raw/provenance export, both-theme controls and native worker/report states.
+
+## Mandatory directory ownership and migration timing
+
+The user-approved tree establishes direction → measurement family → analysis or
+presentation responsibility. In Phase 3 new analysis lives under
+`crates/core/src/pnm/analysis/upstream/rxmer/`, with one arithmetic owner and
+shared point/error models under `analysis/common/rxmer.rs`. Existing DS imports
+retain explicit re-exports of those same nominal types. Existing single-capture
+CMTS statistics remain owned at their established path until Phase 7; the new
+upstream facade reuses them. No duplicate implementation or empty downstream
+module is introduced just for symmetry.
+
+New upstream collection components live under `apps/qt/qml/upstream/rxmer/` and
+reuse existing shared controls in place. Phase 4 IUC components belong under
+`qml/upstream/iuc-performance/`; MERLIN calls remain in the simulation adapter.
+After Phase 6, Phase 7 reviews remaining legacy files for downstream/upstream,
+common/spectrum, shell and shared chart/control/dialog ownership. That migration
+requires a concrete old/new public path and QML resource/import map, compatibility
+exports where necessary, unchanged scientific/JSON evidence and native regression
+execution. Directory depth alone is never a reason to create a module. Original
+ARC owns all seven phase statuses; this design is not a parallel checklist.

@@ -17,6 +17,7 @@ ColumnLayout {
     onShadedBandsChanged: plot.requestPaint()
     property bool spectrumEnabled: false
     property bool rxmerEnabled: false
+    property bool modulationAnalysisEnabled: true
     property bool showRxmerMinimum: true
     property bool showRxmerAverage: true
     property bool showRxmerMaximum: true
@@ -150,7 +151,7 @@ ColumnLayout {
             id: bitLoadingItem
             objectName: "analyzeRxmerBitLoading"
             text: "Modulation & Capacity…"
-            visible: chart.rxmerEnabled
+            visible: chart.rxmerEnabled && chart.modulationAnalysisEnabled
             height: visible ? implicitHeight : 0
             contentItem: Label { text: bitLoadingItem.text; color: chart.theme.text }
             background: Rectangle { color: parent.highlighted ? chart.theme.accentSoft : "transparent" }
@@ -336,7 +337,7 @@ ColumnLayout {
         MouseArea {
             id: selection
             anchors.fill: parent
-            acceptedButtons: chart.spectrumEnabled || chart.rxmerEnabled ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+            acceptedButtons: chart.spectrumEnabled || (chart.rxmerEnabled && chart.modulationAnalysisEnabled) ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
             property bool dragging: false
             property real startFraction: 0
             property real endFraction: 0

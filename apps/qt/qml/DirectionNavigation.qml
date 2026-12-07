@@ -23,6 +23,13 @@ ColumnLayout {
         else if (direction === "upstream") upstream.checked = true
         else shared.checked = true
     }
+    /** Reveal the upstream collection tools for explicit workspace/test navigation. */
+    function showCmtsCollections() {
+        downstream.checked=false
+        shared.checked=false
+        upstream.checked=true
+        cmtsRxmer.checked=true
+    }
     ToolButton {
         id: downstream
         objectName: "toggleDownstream"
@@ -90,6 +97,18 @@ ColumnLayout {
     ColumnLayout {
         visible:upstream.checked;Layout.fillWidth:true;Layout.leftMargin:12
         ThemeButton {objectName:"showCmtsRxmerSingle";theme:navigation.theme;text:"CMTS RxMER · Single Capture";enabled:!navigation.busy;Layout.fillWidth:true;onClicked:navigation.singleRequested()}
+        ToolButton {
+            id: cmtsRxmer
+            objectName:"toggleCmtsRxmerTools"
+            text:(checked ? "▾  " : "▸  ")+"CMTS RxMER collections"
+            checkable:true;checked:false;Layout.fillWidth:true
+            contentItem:Label {text:cmtsRxmer.text;color:navigation.theme.text;font.bold:true}
+        }
+        ColumnLayout {
+            visible:cmtsRxmer.checked;Layout.fillWidth:true;Layout.leftMargin:8
+            ThemeButton {objectName:"showCmtsRxmerMinAvgMax";theme:navigation.theme;text:"Min-Avg-Max";enabled:!navigation.busy;Layout.fillWidth:true;onClicked:navigation.workspaceRequested("cmts-rxmer",false)}
+            ThemeButton {objectName:"showCmtsRxmerPlayback";theme:navigation.theme;text:"Playback";enabled:!navigation.busy;Layout.fillWidth:true;onClicked:navigation.workspaceRequested("cmts-rxmer",true)}
+        }
         ToolButton {
             id: preEq
             objectName:"togglePreEqTools"

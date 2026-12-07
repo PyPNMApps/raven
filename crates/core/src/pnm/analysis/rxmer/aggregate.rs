@@ -4,6 +4,8 @@
  */
 //! Temporal per-carrier statistics for header-compatible RxMER captures.
 use super::{RxMerAnalysisError, RxMerAnalysisRequest, RxMerBitLoadingAnalysis};
+use crate::pnm::analysis::common::rxmer as math;
+pub use crate::pnm::analysis::common::rxmer::AggregatePoint;
 use crate::pnm::{
     data_type::{
         units::HZ_PER_KHZ, CaptureTime, ChannelId, FileVersionComponent, FrequencyHz, MacAddress,
@@ -83,16 +85,6 @@ pub struct Source {
     pub name: String,
     pub capture_time: CaptureTime,
 }
-/// Statistics across valid readings at exactly one carrier center.
-#[derive(Debug, Clone, Serialize)]
-pub struct AggregatePoint {
-    pub sample_index: usize,
-    pub frequency_hz: FrequencyHz,
-    pub minimum_db: Option<RxMerDb>,
-    pub average_db: Option<RxMerDb>,
-    pub maximum_db: Option<RxMerDb>,
-    pub valid_count: usize,
-}
 /// Provenance attached when modulation is calculated from a temporal average.
 #[derive(Debug, Clone, Serialize)]
 pub struct AverageInfo {
@@ -140,45 +132,23 @@ impl RxMerAggregate {
                 "RxMER captures must have matching device, channel, format and frequency grid.",
             ));
         }
-        let first_hz = u32::from(key.first_active_subcarrier_index)
-            .checked_mul(key.spacing_hz)
-            .and_then(|offset| key.zero_frequency_hz.checked_add(offset))
-            .ok_or(RxMerAnalysisError("RxMER grid overflows."))?;
         let mut ordered = captures.to_vec();
         ordered.sort_by(|first, last| {
             (first.capture_time, &first.source).cmp(&(last.capture_time, &last.source))
         });
-        let mut points = Vec::with_capacity(key.sample_count);
-        for index in 0..key.sample_count {
-            let frequency_hz = u32::try_from(index)
-                .ok()
-                .and_then(|index| index.checked_mul(key.spacing_hz))
-                .and_then(|offset| first_hz.checked_add(offset))
-                .ok_or(RxMerAnalysisError("RxMER grid overflows."))?;
-            let mut minimum: Option<f64> = None;
-            let mut maximum: Option<f64> = None;
-            let mut sum = 0.0;
-            let mut count = 0;
-            for capture in &ordered {
-                if let Some(value) = capture.values_db[index] {
-                    minimum = Some(minimum.map_or(value, |old| old.min(value)));
-                    maximum = Some(maximum.map_or(value, |old| old.max(value)));
-                    sum += value;
-                    count += 1;
-                }
-            }
-            if !sum.is_finite() {
-                return Err(RxMerAnalysisError("RxMER mean overflows."));
-            }
-            points.push(AggregatePoint {
-                sample_index: index,
-                frequency_hz,
-                minimum_db: minimum,
-                maximum_db: maximum,
-                average_db: (count > 0).then(|| sum / count as f64),
-                valid_count: count,
-            });
-        }
+        let observations: Vec<_> = ordered
+            .iter()
+            .map(|capture| math::Readings::DecodedDb(&capture.values_db))
+            .collect();
+        let points = math::calculate(
+            math::AggregationGrid {
+                zero_frequency_hz: key.zero_frequency_hz,
+                first_index: key.first_active_subcarrier_index,
+                spacing_hz: key.spacing_hz,
+                sample_count: key.sample_count,
+            },
+            &observations,
+        )?;
         Ok(Self {
             analysis_type: "rxmer_min_avg_max",
             average_method: "arithmetic_db_valid_readings",

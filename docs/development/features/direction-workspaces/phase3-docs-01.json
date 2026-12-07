@@ -1,0 +1,56 @@
+{
+  "task": "DOCS-01",
+  "date": "2026-12-06",
+  "scope": "Current source revalidation; retain original accepted behavior and immutable historical receipts",
+  "tests": {
+    "passed": 848,
+    "failed": 0
+  },
+  "executed": [
+    "Full scripts/check-before-push.sh passed against final source: 302 workspace Rust, 7 Qt adapter, 220 QML, 92 CI, 62 release, 32 Git, 93 installer/SDK, 10 hygiene and 30 installed-Python cases; Rustfmt, Clippy, Ruff, strict mypy and fresh native wheel passed",
+    "Native offscreen CMTS_RXMER_SMOKE_OK: real shared importer, cancel/supersede guard, exact group counts, source-index zoom/gap/reset, chronological playback, offline report, full aggregate/frame export, bad-replacement preservation and independent downstream single/collection states",
+    "Native Min-Avg-Max and Playback dark/light screenshots visually reviewed; four-source and one-source JSON preserve 3800 raw observations per source and all original positions",
+    "Core boundary tests cover CM, CCAP, RPD/port, ifIndex, versions, grid, probe averages and raw PreEq; independent expected temporal means/extrema/missing counts; old and shared public point/error types have nominal identity",
+    "Existing DS collection tests plus new upstream folders/single/TAR/GZIP/ZIP, cancellation, resource, no-clobber, full-provenance and offline report tests passed; installed Python tests all nine mixed fixtures via native codec",
+    "Foundation generator reproduced all five existing outputs exactly; collection generator reproduced ten reviewed outputs exactly; all 143 protected historical assets retained unchanged",
+    "Explicit nine-input synthetic collection MAC check and global hygiene passed; 31 ARC regressions and 36 canonical/discovery skill paths passed; documentation links/anchors and Bash/ShellCheck examples passed",
+    "Existing optimized Rust/Python codec smoke completed eleven golden fixtures; no accepted compatible performance baseline exists, so comparison remains unestablished and detailed history stays ignored"
+  ],
+  "limitations": [
+    "Ubuntu local and synthetic-source acceptance only; no native Windows/macOS or new installed-demo-payload claim",
+    "Raw probe PreEq coding/measurement plane remains uninterpreted; CMTS ifIndex is not equated with CM channel ID",
+    "No new Python temporal aggregation API, live AI route, IUC/FEC inference or MERLIN revision upgrade in this milestone",
+    "New directional ownership is established now; legacy-family/QML migration remains the separate RAVEN-P7 task after Phase 6"
+  ],
+  "source_sha256": {
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
+    "README.md": "08291ba6d9e80411e4273c309255dd591d220f856ec8a341a46080cf6101578e",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/channel-estimation-collections.md": "cde0ad6940632bd8f6f9c8a0cd7c2ccb2c0488d8e93cb6ad817540589407a7e7",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/documentation-review.md": "52c66f28e0f17f4de23e48e3a5d1dad32b32efcb8509eb1eb5e8830e5b6a27a7",
+    "docs/development/documentation.md": "51309482223c3c57e9ecbdddd866b6a0b03f4c16bd8b87b3a807c57cc30d25c3",
+    "docs/development/qt-measurements.md": "1326d9310fe36e89393680d9a58ca6fa05e8f18a35bf3c8763eae6b29394b88c",
+    "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
+    "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
+    "docs/history/raven-rebranding.md": "d9153c9b0727fd4e35c700f36be09e301c5f635176595c27dde26f235f80d7cb",
+    "docs/install/README.md": "fb3281ccc62f1abbdb6f997fd49eab12d125a1592365f1959a45440e4d4dd710",
+    "docs/reference/README.md": "04d7a1cf75d95d3165d20318d1627d93854849c65526aa462b36a79f2dc39d12",
+    "docs/reference/formats.md": "e38d34f9408108a2219b9d3716e17b91710ce2e31df66776a1d10398fd82c1d1",
+    "docs/reference/spectrum-collections.md": "6c4ad3a198deb8155e8ddfc7828cd136ccd37956d4bd0f1c7c2b8b4a6af295a9",
+    "docs/reference/spectrum-power.md": "b069a43c7f1e43d9af98b84cebab3aa57b4d31781031c42179aa03807a45a49a",
+    "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
+    "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
+    "tools/ci/test_documentation.py": "d6108f1485ac4f5db781525e4375066d2d74b22978a8d554addab2afb2ec92c7"
+  },
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/phase1-docs-01.json"
+  ]
+}

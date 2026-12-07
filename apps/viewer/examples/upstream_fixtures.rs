@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 //! Coherent synthetic upstream captures, encoded only by the authoritative core codec.
+mod upstream_collection;
 use pnm::pnm::{
     codec::{model::*, CodecDocument, CodecLimits},
     parser::pnm_header::PnmFormatVersion,
@@ -87,11 +88,20 @@ struct DatasetManifest {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut arguments = std::env::args_os().skip(1);
     let requested = PathBuf::from(
-        std::env::args_os()
-            .nth(1)
+        arguments
+            .next()
             .ok_or("Supply a NEW directory under local/")?,
     );
+    let collection = match arguments.next() {
+        None => false,
+        Some(option) if option == "--collection" => true,
+        _ => return Err("Use an output directory, optionally followed by --collection".into()),
+    };
+    if arguments.next().is_some() {
+        return Err("Too many fixture generator arguments".into());
+    }
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()?;
@@ -104,6 +114,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let output = parent.join(requested.file_name().ok_or("Supply a directory name")?);
     fs::create_dir(&output)?;
+    if collection {
+        return upstream_collection::generate(&output);
+    }
     let counts = [498, 479, 404, 307, 216, 122, 68, 33, 11, 7, 4];
     let mut raw_mer = Vec::with_capacity(CARRIERS);
     for (offset, count) in counts.into_iter().enumerate() {

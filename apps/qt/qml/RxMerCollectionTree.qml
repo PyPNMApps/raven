@@ -93,7 +93,14 @@ Item {
                     Layout.fillWidth: true
                     enabled: !tree.working
                     text: modelData.label
-                    contentItem: Label { text: parent.text; color: tree.theme.text; elide: Text.ElideRight; font.pixelSize: 11; verticalAlignment: Text.AlignVCenter }
+                    contentItem: Label {
+                        textFormat: Text.PlainText
+                        text: parent.text
+                        color: tree.theme.text
+                        elide: Text.ElideRight
+                        font.pixelSize: 11
+                        verticalAlignment: Text.AlignVCenter
+                    }
                     onClicked: tree.groupRequested(modelData.mac,modelData.key)
                     ToolTip.visible: hovered
                     ToolTip.text: modelData.detail || ""
@@ -105,6 +112,7 @@ Item {
                     enabled: !tree.working
                     text: modelData.label
                     contentItem: Label {
+                    textFormat: Text.PlainText
                         text: parent.text
                         color: tree.selectedGroup===modelData.key && tree.selectedFrame===modelData.frame ? tree.theme.accent : tree.theme.muted
                         font.family: "monospace"
@@ -114,6 +122,7 @@ Item {
                     onClicked: tree.frameRequested(modelData.mac,modelData.key,modelData.frame)
                 }
                 Label {
+                    textFormat: Text.PlainText
                     visible: modelData.kind==="mac" || (modelData.kind==="epoch" && !tree.playbackEnabled)
                     Layout.fillWidth: true
                     text: modelData.label

@@ -36,6 +36,20 @@ impl bridge::ViewerBackend {
                 &value(&state.rxmer_collection_view),
                 viewer::reports::context::Classification::Derived,
             ),
+            "cmts-rxmer-collection" => match state.rxmer_collection.result.as_deref() {
+                Some(
+                    viewer::measurements::rxmer::collection::session::SessionResult::Upstream(
+                        result,
+                    ),
+                ) => viewer::reports::adapter::from_cmts_rxmer_collection(
+                    result,
+                    state.rxmer_collection.generation,
+                ),
+                _ => Err(Diagnostic::new(
+                    "ReportCapture",
+                    "Select an upstream capture group before opening its report.",
+                )),
+            },
             "pre-eq" => viewer::reports::adapter::from_snapshot(
                 "US Pre-EQ comparison",
                 "pre-eq",

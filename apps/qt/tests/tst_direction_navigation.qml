@@ -19,7 +19,7 @@ RenderTestCase {
     SignalSpy {id: fec; target: navigation; signalName: "fecRequested"}
     function init() {
         navigation.busy = false
-        for (const name of ["toggleDownstream", "toggleUpstream", "toggleSharedMeasurements", "toggleRxmerTools", "togglePreEqTools"])
+        for (const name of ["toggleDownstream", "toggleUpstream", "toggleSharedMeasurements", "toggleRxmerTools", "togglePreEqTools", "toggleCmtsRxmerTools"])
             findChild(navigation,name).checked = false
         single.clear(); workspace.clear(); fec.clear()
     }
@@ -66,6 +66,15 @@ RenderTestCase {
         verify(!findChild(navigation,"showDownstreamFecPerformance").enabled)
         click("showCmtsRxmerSingle")
         compare(single.count,1)
+    }
+    function test_upstream_collection_actions_have_separate_routes() {
+        navigation.showCmtsCollections()
+        click("showCmtsRxmerMinAvgMax")
+        compare(workspace.signalArguments[0][0],"cmts-rxmer")
+        compare(workspace.signalArguments[0][1],false)
+        click("showCmtsRxmerPlayback")
+        compare(workspace.signalArguments[1][0],"cmts-rxmer")
+        compare(workspace.signalArguments[1][1],true)
     }
     function test_both_theme_controls_have_readable_foreground() {
         navigation.reveal("upstream")

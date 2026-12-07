@@ -5,18 +5,15 @@
 //! Generation-guarded batch import and temporal RxMER analysis.
 use super::*;
 use std::sync::atomic::{AtomicBool, Ordering};
-use viewer::measurements::rxmer::collection::AggregateResult;
-use viewer::measurements::rxmer::{
-    collection::{self, Collection, ImportLimits},
-    RxMerAnalysisRequest,
-};
+use viewer::measurements::rxmer::collection::session::{CollectionKind, Session, SessionResult};
+use viewer::measurements::rxmer::{collection::ImportLimits, RxMerAnalysisRequest};
 
 #[derive(Default)]
 pub(super) struct State {
-    generation: u64,
+    pub(super) generation: u64,
     cancel: Arc<AtomicBool>,
-    collection: Option<Arc<Collection>>,
-    result: Option<Arc<AggregateResult>>,
+    collection: Option<Arc<Session>>,
+    pub(super) result: Option<Arc<SessionResult>>,
 }
 impl bridge::ViewerBackend {
     /// Invalidates pending import/group work while retaining the last usable result.
@@ -35,7 +32,18 @@ impl bridge::ViewerBackend {
     /// # Returns
     /// Starts a worker; success publishes only a small device/group catalog.
     /// Invalid input preserves the previous collection and reports a file error.
-    pub fn import_rxmer_collection(mut self: Pin<&mut Self>, url: &QUrl) {
+    pub fn import_rxmer_collection(self: Pin<&mut Self>, url: &QUrl) {
+        self.import_collection(url, CollectionKind::Downstream);
+    }
+    /// Imports CMTS upstream probes through the existing worker/cancellation lifecycle.
+    /// # Arguments
+    /// * `url` - Native selected capture, directory or supported archive.
+    /// # Returns
+    /// Starts bounded work; only PNN105 observations enter upstream groups.
+    pub fn import_cmts_rxmer_collection(self: Pin<&mut Self>, url: &QUrl) {
+        self.import_collection(url, CollectionKind::CmtsUpstream);
+    }
+    fn import_collection(mut self: Pin<&mut Self>, url: &QUrl, kind: CollectionKind) {
         let path = match local_path(url) {
             Ok(path) => path,
             Err(error) => {
@@ -53,10 +61,9 @@ impl bridge::ViewerBackend {
         let spawn = std::thread::Builder::new()
             .name("rxmer-import".into())
             .spawn(move || {
-                let result = Collection::scan(&path, ImportLimits::default(), &cancel).and_then(
+                let result = Session::scan(kind, &path, ImportLimits::default(), &cancel).and_then(
                     |collection| {
-                        let json = serde_json::to_string(&collection.catalog)
-                            .map_err(|error| Diagnostic::new("Json", error))?;
+                        let json = collection.catalog_json()?;
                         Ok((Arc::new(collection), json))
                     },
                 );
@@ -107,7 +114,7 @@ impl bridge::ViewerBackend {
             .name("rxmer-aggregate".into())
             .spawn(move || {
                 let result = collection.aggregate(id as usize).and_then(|result| {
-                    let viewport = collection::viewport(&result, 0, result.points.len())?;
+                    let viewport = result.viewport(0, result.sample_count())?;
                     Ok((Arc::new(result), viewport.to_string()))
                 });
                 let _ = thread.queue(move |mut backend| {
@@ -157,11 +164,13 @@ impl bridge::ViewerBackend {
         let result = collection
             .frame(group as usize, frame as usize)
             .and_then(|result| {
-                let view = collection::playback_viewport(
-                    &result,
+                let frames = collection
+                    .frame_count(group as usize)
+                    .ok_or_else(|| Diagnostic::new("RxMerFrame", "Select an available group."))?;
+                let view = result.playback_viewport(
                     group as usize,
                     frame as usize,
-                    collection.catalog.groups[group as usize].capture_count,
+                    frames,
                     start as usize,
                     count as usize,
                 )?;
@@ -186,7 +195,7 @@ impl bridge::ViewerBackend {
         let Some(result) = self.rust().rxmer_collection.result.clone() else {
             return;
         };
-        match collection::viewport(&result, start as usize, count as usize) {
+        match result.viewport(start as usize, count as usize) {
             Ok(view) => self.set_rxmer_collection_view(QString::from(view.to_string())),
             Err(error) => self.set_rxmer_collection_error(QString::from(error.message)),
         }
@@ -293,7 +302,7 @@ impl bridge::ViewerBackend {
         let spawn = std::thread::Builder::new()
             .name("rxmer-statistics-export".into())
             .spawn(move || {
-                let outcome = collection::write_json_new(result.as_ref(), &path);
+                let outcome = result.write_json_new(&path);
                 let _ = thread.queue(move |mut backend| {
                     if backend.rust().rxmer_collection.generation != generation {
                         return;

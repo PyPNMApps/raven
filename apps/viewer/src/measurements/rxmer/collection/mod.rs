@@ -5,6 +5,9 @@
 //! Bounded batch import and immutable temporal RxMER collections.
 mod import;
 mod playback;
+mod presentation;
+pub mod session;
+pub mod upstream;
 use crate::capture::Diagnostic;
 pub use import::ImportLimits;
 pub use playback::playback_viewport;
@@ -28,8 +31,8 @@ pub struct Group {
 }
 /// Import accounting and device/channel choices without payload arrays.
 #[derive(Serialize)]
-pub struct Catalog {
-    pub groups: Vec<Group>,
+pub struct Catalog<GroupInfo = Group> {
+    pub groups: Vec<GroupInfo>,
     pub accepted_count: usize,
     pub duplicate_count: usize,
     pub skipped_count: usize,
@@ -137,31 +140,17 @@ pub fn viewport(
     start: usize,
     count: usize,
 ) -> Result<serde_json::Value, Diagnostic> {
-    let end = start
-        .checked_add(count)
-        .filter(|end| *end <= result.points.len() && count > 0)
-        .ok_or_else(|| {
-            Diagnostic::new("InvalidRange", "Select a range inside the RxMER aggregate.")
-        })?;
-    let source = &result.points[start..end];
-    let indices = crate::capture::collection::joint_indices(source, |point, field| match field {
-        0 => point.minimum_db,
-        1 => point.average_db,
-        _ => point.maximum_db,
-    });
-    let points: Vec<_> = indices.iter().map(|index| &source[*index]).collect();
-    let curve = |field: usize| {
-        points.iter().enumerate().map(|(index, point)| {
-        let value = if index>0 && source[indices[index-1]..=indices[index]].iter().any(|point| point.valid_count==0) {None}
-            else {match field {0=>point.minimum_db,1=>point.average_db,_=>point.maximum_db}};
-        serde_json::json!({"sample_index":point.sample_index,"frequency_hz":point.frequency_hz,"value":value})
-    }).collect::<Vec<_>>()
-    };
-    Ok(
-        serde_json::json!({"start":start,"count":count,"total":result.points.len(),"points":curve(1),
-        "rxmer_statistics":{"minimum":curve(0),"maximum":curve(2)},"group":result.group,
-        "capture_count":result.sources.len(),"first_epoch":result.sources.first().map(|source|source.capture_time),
-        "last_epoch":result.sources.last().map(|source|source.capture_time)}),
+    presentation::viewport(
+        presentation::TemporalView {
+            group: &result.group,
+            points: &result.points,
+            capture_count: result.sources.len(),
+            first_epoch: result.sources.first().map(|source| source.capture_time),
+            last_epoch: result.sources.last().map(|source| source.capture_time),
+        },
+        start,
+        count,
     )
 }
+
 pub use crate::capture::collection::write_json_new;

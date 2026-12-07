@@ -145,7 +145,11 @@ fn build_snapshot(
                 id: "rxmer-plot".into(),
                 chart_type: ChartType::RxmerFrequency,
                 dataset_id: "rxmer.active".into(),
-                title: "Measured RxMER".into(),
+                title: match classification {
+                    Classification::Derived => "Derived RxMER",
+                    _ => "Measured RxMER",
+                }
+                .into(),
             },
         );
     }
@@ -268,4 +272,74 @@ pub fn from_ai_result(result: &Value) -> ReportResult<Value> {
         "ai_interpretation"
     });
     Ok(model)
+}
+
+#[derive(serde::Serialize)]
+struct CmtsCollectionReport<'result> {
+    measurement_source: &'static str,
+    rf_direction: &'static str,
+    average_method: &'static str,
+    reported_scope: &'static str,
+    group: &'result pnm::pnm::analysis::upstream::rxmer::aggregate::GroupKey,
+    capture_count: usize,
+    first_epoch: Option<u32>,
+    last_epoch: Option<u32>,
+    source_set_sha256: String,
+}
+
+/// Builds an offline upstream report from typed native results, never mutable UI JSON.
+/// # Arguments
+/// * `result` - Full compatible CMTS aggregate or one-source playback frame.
+/// * `generation` - Current Rust collection generation; not a filename timestamp.
+/// # Returns
+/// Bounded identity/time/provenance evidence and a versioned prepared question.
+/// No raw payload, new numerical calculation or live-provider route is introduced.
+/// # Errors
+/// Rejects absent sources/points and existing report-schema validation failures.
+pub fn from_cmts_rxmer_collection(
+    result: &pnm::pnm::analysis::upstream::rxmer::aggregate::CmtsRxMerAggregate,
+    generation: u64,
+) -> ReportResult<Value> {
+    if result.sources.is_empty() || result.points.is_empty() {
+        return Err(failure(
+            "ReportCapture",
+            "Select an upstream capture group before opening its report.",
+        ));
+    }
+    let source_hashes: String = result
+        .sources
+        .iter()
+        .map(|source| source.source_sha256.as_str())
+        .collect();
+    let summary = CmtsCollectionReport {
+        measurement_source: "CMTS upstream probe",
+        rf_direction: "upstream",
+        average_method: result.average_method,
+        reported_scope: "Full native source grid; chart zoom does not truncate this report",
+        group: &result.group,
+        capture_count: result.sources.len(),
+        first_epoch: result.sources.first().map(|source| source.capture_time),
+        last_epoch: result.sources.last().map(|source| source.capture_time),
+        source_set_sha256: crate::ai::protocol::digest(source_hashes.as_bytes()),
+    };
+    let snapshot = serde_json::to_value(summary)
+        .map_err(|_| failure("ReportSnapshot", "Could not format upstream provenance."))?;
+    let viewport = crate::measurements::rxmer::collection::upstream::average_chart(result)?;
+    let chart = Chart {
+        classification: Classification::Derived,
+        viewport,
+        generation,
+    };
+    let mut report = build_snapshot(
+        "CMTS upstream RxMER collection / playback",
+        "cmts-upstream-rxmer-collection",
+        generation,
+        &snapshot,
+        Classification::Derived,
+        Some(chart),
+    )?;
+    report["prepared_question_id"] = json!("cmts-upstream-rxmer-collection");
+    report["prepared_question_version"] = json!("1.0");
+    report["prepared_question"]=json!("Review the compatible CMTS upstream probe RxMER collection or selected playback frame. Preserve CM/CCAP/RPD/interface identity, quarter-dB source precision, dB units and UTC capture ordering. Temporal Min/Avg/Max use an equal-weight arithmetic dB mean of valid readings; unavailable readings are not zero. Explain source/settings differences without pooling groups. Raw PreEq codes do not establish an unverified measurement plane. Do not infer IUC assignments, PLC locations, payload BER, FEC outcomes or a physical fault cause from probe MER alone. Use the full native JSON export for per-carrier values and individual source hashes. Distinguish synthetic inputs when their external provenance declares them. No provider request is enabled by this local report.");
+    Ok(report)
 }

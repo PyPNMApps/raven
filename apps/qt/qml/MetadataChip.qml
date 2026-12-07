@@ -20,7 +20,7 @@ Rectangle {
         id: content
         anchors.centerIn: parent
         spacing: 8
-        Label { text: chip.title; color: chip.theme.accent; font.pixelSize: 12; font.bold: true }
-        Label { text: chip.value; color: chip.theme.text; font.pixelSize: 12 }
+        Label { text: chip.title; textFormat: Text.PlainText; color: chip.theme.accent; font.pixelSize: 12; font.bold: true }
+        Label { objectName:"metadataChipValue"; text: chip.value; textFormat: Text.PlainText; color: chip.theme.text; font.pixelSize: 12 }
     }
 }

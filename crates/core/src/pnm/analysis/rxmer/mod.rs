@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 //! Original-sample RxMER range analysis shared by CLI and native desktop.
+pub use crate::pnm::analysis::common::rxmer::RxMerAnalysisError;
 use crate::{
     common::{
         json,
@@ -17,7 +18,6 @@ use crate::{
     },
 };
 use serde::Serialize;
-use std::fmt;
 
 /// Requested uniform-modulation analysis, defaulting to the full capture.
 #[derive(Debug, Clone, Copy)]
@@ -42,22 +42,6 @@ impl Default for RxMerAnalysisRequest {
         }
     }
 }
-/// Analysis failure independent of binary-decoder offsets.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RxMerAnalysisError(pub &'static str);
-impl fmt::Display for RxMerAnalysisError {
-    /// Describes invalid analysis input without leaking capture contents.
-    /// # Arguments
-    /// * `formatter` - Destination for the static diagnostic.
-    /// # Returns
-    /// Formatting result.
-    /// # Errors
-    /// Propagates formatter write failures.
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.write_str(self.0)
-    }
-}
-impl std::error::Error for RxMerAnalysisError {}
 /// Exact original carrier position, with unavailable/unsupported values explicit.
 #[derive(Debug, Clone, Serialize)]
 pub struct RxMerBitLoadingPoint {

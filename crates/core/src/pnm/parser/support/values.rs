@@ -4,10 +4,12 @@
  */
 //! Borrowed wire arrays and Serde views; exclusions are PNM interpretation.
 use crate::pnm::{
-    data_type::{CounterValue, IqPair},
+    data_type::{units::QUARTER_DB_PER_DB, CounterValue, IqPair, RxMerDb},
     lib::fixed_point_decoder::{decode_iq, QFormat},
 };
 use serde::{Serialize, Serializer};
+
+const RXMER_UNAVAILABLE: u8 = 0xff;
 
 pub(crate) const IQ_PAIR_BYTES: usize = 4;
 pub(crate) const COUNTER_BYTES: usize = 4;
@@ -84,5 +86,19 @@ impl Serialize for CounterValues<'_> {
         serializer: Output,
     ) -> Result<Output::Ok, Output::Error> {
         serializer.collect_seq(self.values())
+    }
+}
+
+/// Converts one encoded RxMER sample for both typed iteration and JSON output.
+///
+/// # Arguments
+/// * `raw_value` - Original quarter-dB byte, including the unavailable sentinel.
+/// # Returns
+/// A dB reading or None for unavailable data, without clamping the input.
+pub(crate) fn decode_rxmer_value(raw_value: u8) -> Option<RxMerDb> {
+    if raw_value == RXMER_UNAVAILABLE {
+        None
+    } else {
+        Some(f64::from(raw_value) / QUARTER_DB_PER_DB)
     }
 }

@@ -49,25 +49,15 @@ pub fn playback_viewport(
     start: usize,
     count: usize,
 ) -> Result<serde_json::Value, Diagnostic> {
-    let mut view = super::viewport(result, start, count)?;
-    let (sum_db, valid_count) = result
-        .points
-        .iter()
-        .filter_map(|point| point.average_db)
-        .fold((0.0, 0usize), |(sum_db, valid_count), value_db| {
-            (sum_db + value_db, valid_count + 1)
-        });
-    let average_mer_db = if valid_count > 0 {
-        Some(sum_db / valid_count as f64)
-    } else {
-        None
-    };
-    view.as_object_mut().unwrap().remove("rxmer_statistics");
-    view["frame_index"] = serde_json::json!(frame_index);
-    view["group_id"] = serde_json::json!(group_id);
-    view["frame_count"] = serde_json::json!(frame_count);
-    view["capture_epoch"] =
-        serde_json::json!(result.sources.first().map(|source| source.capture_time));
-    view["average_mer_db"] = serde_json::json!(average_mer_db);
-    Ok(view)
+    let view = super::viewport(result, start, count)?;
+    Ok(super::presentation::playback(
+        view,
+        &result.points,
+        super::presentation::PlaybackFrame {
+            group_id,
+            frame_index,
+            frame_count,
+            capture_epoch: result.sources.first().map(|source| source.capture_time),
+        },
+    ))
 }

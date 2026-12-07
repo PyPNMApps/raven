@@ -83,3 +83,9 @@ pub const CODEC_CMTS: &[u8] = include_bytes!(concat!(
 /// Coherent synthetic 4K/25 kHz upstream foundation and its reviewed manifest.
 pub const UPSTREAM_FOUNDATION_DIRECTORY: &str =
     concat!(env!("CARGO_MANIFEST_DIR"), "/synthetic/upstream-foundation");
+
+/// Synthetic upstream temporal collection with deliberate incompatible/missing inputs.
+pub const CMTS_RXMER_COLLECTION_DIRECTORY: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/synthetic/cmts-rxmer-collection"
+);

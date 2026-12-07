@@ -131,6 +131,8 @@ fn main() {
                 "qml/PreEqComparisonSidebar.qml",
                 "qml/FileErrorDialog.qml",
                 "qml/RxMerCollectionView.qml",
+                "qml/upstream/rxmer/CmtsRxMerWorkspace.qml",
+                "qml/upstream/rxmer/CmtsRxMerSmoke.qml",
                 "qml/RxMerPlaybackControls.qml",
                 "qml/RxMerCollectionTree.qml",
                 "qml/MetadataChip.qml",

@@ -87,3 +87,27 @@ DOCSIS generation, synthetic status or physical exclusion reason is fabricated.
 The compiled [Rust example](../../../crates/core/examples/cmts_rxmer.rs) exercises
 these public methods. Initial acceptance uses synthetic files; see the wire
 contract for supported revisions and the outstanding real-capture check.
+
+## Temporal aggregation
+
+New directional analysis is owned by
+`pnm::pnm::analysis::upstream::rxmer::aggregate`. Its `Series::from_capture`
+retains native samples, raw CCAP padding and the caller's original-binary SHA-256.
+`CmtsRxMerAggregate::calculate` accepts compatible borrowed series, sorts native
+epochs, and returns full-resolution points plus each source's original raw octets.
+`GroupKey` includes CM/CCAP/RPD/port, full u32 ifIndex, version, frequency geometry,
+probe averages and raw PreEq. A different key is rejected rather than aligned.
+
+The existing downstream `rxmer::aggregate::AggregatePoint` and `rxmer::RxMerAnalysisError`
+remain re-exports of the same shared nominal types under `analysis::common::rxmer`.
+Existing downstream structures and JSON remain unchanged. The existing
+`analysis::cmts_upstream_rxmer::statistics` import remains supported; the new
+`analysis::upstream::rxmer` facade reuses it. Shared quarter-dB decoding and
+min/mean/max arithmetic each have one implementation.
+
+The desktop's `viewer::measurements::rxmer::collection::upstream::Collection`
+provides bounded file/folder/archive scanning and grouping using the existing
+capture scanner. It is GPL desktop code, not a new reusable core I/O dependency.
+Python tests cover every collection fixture through the existing native file and
+lossless codec API; a Python temporal-collection API is not introduced here.
+See the [collection guide](../../ui/measurements/cmts-upstream-rxmer/collections.md).

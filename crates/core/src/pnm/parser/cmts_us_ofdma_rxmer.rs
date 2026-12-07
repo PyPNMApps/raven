@@ -261,13 +261,9 @@ impl<'input> CmtsUsOfdmaRxMer<'input> {
     /// # Returns
     /// A lazy iterator; 0xff becomes None, every other byte is divided by4.
     pub fn values_db(&self) -> impl Iterator<Item = Option<RxMerDb>> + '_ {
-        self.raw_values.iter().map(|raw| {
-            if *raw == 255 {
-                None
-            } else {
-                Some(f64::from(*raw) / 4.0)
-            }
-        })
+        self.raw_values
+            .iter()
+            .map(|raw| super::decode_rxmer_value(*raw))
     }
     /// Iterates the original contiguous physical frequency grid.
     /// # Returns

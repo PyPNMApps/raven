@@ -23,3 +23,6 @@ pub mod cm_us_ofdma_pre_eq;
 pub mod cmts_us_ofdma_rxmer;
 pub mod parse_limits;
 mod support;
+
+// Crate-internal wire conversion; format recognition remains with native decoders.
+pub(crate) use support::values::decode_rxmer_value;

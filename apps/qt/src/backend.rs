@@ -50,6 +50,9 @@ mod bridge {
         /// Imports a local batch archive or directory asynchronously.
         #[qinvokable]
         fn import_rxmer_collection(self: Pin<&mut ViewerBackend>, url: &QUrl);
+        /// Imports CMTS upstream RxMER through the shared bounded collection lifecycle.
+        #[qinvokable]
+        fn import_cmts_rxmer_collection(self: Pin<&mut ViewerBackend>, url: &QUrl);
         /// Cancels pending import/group work and retains the previous result.
         #[qinvokable]
         fn cancel_rxmer_collection(self: Pin<&mut ViewerBackend>);

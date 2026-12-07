@@ -13,9 +13,9 @@ frequency positions. Export JSON for every original sample, raw octet, carrier
 index, frequency and validity status. Reports uses the existing offline native
 report view and a prepared upstream question; no provider is contacted.
 
-The first release supports single captures in PNN major 2 format. Downstream
-Modulation & Capacity and collection playback/Min-Avg-Max do not accept these
-upstream measurements. Unknown header versions and legacy PNM layouts report
+PNN major 2 captures also support [upstream Min-Avg-Max and playback](collections.md)
+through **Upstream → CMTS RxMER**. Downstream Modulation & Capacity does not
+accept these upstream measurements. Unknown header versions and legacy PNM layouts report
 structured errors. Header format version is not a DOCSIS generation indicator.
 
 ## Synthetic examples

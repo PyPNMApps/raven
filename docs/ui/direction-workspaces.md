@@ -13,7 +13,8 @@ simulation. Profile selection, CE/MCE, results, reports and AI Analysis remain i
 the same OFDM workspace.
 
 Upstream contains CMTS RxMER, current and last-update CM Pre-EQ, and Pre-EQ
-Comparison. Single-capture choices open a native picker; the file's actual type
+Comparison, plus [CMTS Min-Avg-Max and Playback](measurements/cmts-upstream-rxmer/collections.md).
+Single-capture choices open a native picker; the file's actual type
 controls routing. Invalid files display an error and retain the previous capture.
 Collections and comparison keep independent state.
 

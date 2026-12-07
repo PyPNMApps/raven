@@ -115,6 +115,7 @@ disposes the old controls, including expanded-section state.
 | All nine single capture types (RxMER, spectrum, channel estimate, constellation, histogram, FEC, modulation, both pre-EQ types) | `ViewerBackend::engineering_report("single")`; capture metadata/table/evidence, plus real RxMER plot. |
 | DS Channel Estimation Multi Capture / Playback | Complex-average or individual-capture snapshot with provenance, mode and counts; prepared question 1.1. |
 | RxMER Min-Avg-Max and Playback | Existing RxMER collection view snapshot; current derived values. |
+| CMTS upstream RxMER Min-Avg-Max and Playback | Typed upstream group/result, full-grid bounded average curve, source/time/settings provenance and versioned local question; no live AI route. |
 | Spectrum Min-Avg-Max and Playback | `SpectrumCollectionBackend::engineering_report`; current derived view snapshot. |
 | US Pre-EQ Compare | Existing Rust comparison snapshot; no repeated correction arithmetic. |
 | OFDM Profile Performance | `ProfilePerformanceBackend::engineering_report`; existing MERLIN result/chart snapshots. |
@@ -209,3 +210,13 @@ native report renderer. The local report includes a version1 prepared question
 with ID `cmts-upstream-rxmer`, preserving upstream probe scope and unavailable
 positions. There is no new live AI route, downstream capacity model or provider
 request. See the [guide](../ui/measurements/cmts-upstream-rxmer/README.md).
+
+Collections use `engineering_report("cmts-rxmer-collection")` with the typed
+upstream result retained in the existing Rust worker state. The prepared-question
+ID is `cmts-upstream-rxmer-collection`, version `1.0`. One bounded average curve
+is derived from the authoritative aggregation over its full grid, independently
+of chart zoom. Metadata preserves group settings, capture epochs/count and the
+SHA-256 of the chronological concatenation of source-file SHA-256 strings
+(`source_set_sha256`); full JSON exports retain individual hashes/raw samples.
+The finite shared report renderer remains unchanged. This adds no live provider
+route or scientific inference from probe MER to IUC, PLC, BER or FEC.
