@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P6",
+  "date": "2026-12-06",
+  "scope": "Single-table IUC FEC popup with per-IUC modulation hover; native Ubuntu regression",
+  "historical_evidence": [
+    "docs/development/features/direction-workspaces/iuc-fec-popup-raven-p6-validation.json"
+  ],
+  "tests": {
+    "passed": 899,
+    "failed": 0
+  },
+  "executed": [
+    "Full local pre-push gate including Rust, Qt, QML, tooling, fixture hygiene and installed Python wheel parity.",
+    "Rust setup import tests verified uniform, mixed and zero-only profiles, repeated modulation and zero-loaded groups. Three advertised IUCs returned independent actual MERLIN FEC results.",
+    "Rendered Qt tests hovered each IUC chip, distinguished four simultaneous outcomes and checked all seven supported data IUCs fit in aligned columns at narrow and wide desktop widths.",
+    "The native Ubuntu smoke opened the 32 KiB demo comparison, checked both result chips and their real modulation labels together, and saved dark and light popup screenshots. Its separate cancellation case preserved partial results."
+  ],
+  "limitations": [
+    "Native runtime and screenshots verified on Ubuntu 22.04 using synthetic upstream inputs. Windows and macOS runtime and packaging were not exercised."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "fb9d83cc533e6f0a1459d8b3afbb0cfa397f19a2b51d52b7dd328328f48606d9",
+    "docs/development/features/direction-workspaces/completeness-review.md": "741652c1c6af0321f87f7b26b945382d526685132e2d9b7b7e22a665f13939c4",
+    "docs/development/features/direction-workspaces/design.md": "1070237be4824af61bfabf665d4a92816865d4588fed2a854cdfcc581c7a9595"
+  }
+}

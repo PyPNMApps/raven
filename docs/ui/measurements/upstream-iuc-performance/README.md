@@ -74,10 +74,10 @@ started have unavailable counters. The probe graph shows the original measured
 input in dB versus MHz; it is not a simulated receiver-MER curve. Drag to zoom
 and double-click or choose **Reset zoom** to restore all source carriers.
 
-Open **IUC FEC results…** after the run. Choose an IUC from the dropdown or
-use **Previous** and **Next** to page through all selected IUCs. The popup shows
-one IUC’s outcome and counters at a time, so adding more IUCs leaves the chart
-at the same height. A dash (—) means that counter is unavailable. BER uses only
+Open **IUC FEC results…** after the run to see all selected IUCs together.
+Each row starts with an **IUC chip** and its outcome. Hover over the chip for
+the configured modulation, such as **256QAM** or **MixModulation**. Read down
+a counter column to compare IUCs. A dash (—) means that counter is unavailable. BER uses only
 independently compared meaningful source bits. Corrected/uncorrectable words and
 iteration statistics use completed native decoder decisions. Completion alone
 does not imply error-free recovery, and missing outcomes are not zero errors.
@@ -155,7 +155,7 @@ example on Ubuntu with the real Qt/Rust backend:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/fec-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/fec-light.png">
-  <img src="images/fec-dark.png" alt="FEC results popup displaying the counters for IUC 13" width="1000">
+  <img src="images/fec-dark.png" alt="FEC popup comparing IUC 12 and IUC 13 in aligned rows" width="1000">
 </picture>
 
 <picture>

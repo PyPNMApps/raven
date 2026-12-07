@@ -98,9 +98,13 @@ Timer {
         }else if(stage===14){snapshot("-results-light.png",36)
         }else if(stage===36){findControl(workspace,"iucFecResults").click();stage=37
         }else if(stage===37){
-            const next=findControl(workspace.Overlay.overlay,"iucFecNext")
-            if(!next || !next.enabled){fail("FEC result selector did not open");return}
-            next.click();stage=38
+            const chip12=findControl(workspace.Overlay.overlay,"iucFecChip12")
+            const chip13=findControl(workspace.Overlay.overlay,"iucFecChip13")
+            if(!chip12 || !chip13 || !chip12.visible || !chip13.visible
+                    || chip12.Accessible.description!=="256QAM" || chip13.Accessible.description!=="16QAM"){
+                fail("Missing native IUC comparison or configured modulation");return
+            }
+            stage=38
         }else if(stage===38){snapshot("-fec-light.png",39)
         }else if(stage===39){theme.preference=1;stage=40
         }else if(stage===40){snapshot("-fec-dark.png",41)

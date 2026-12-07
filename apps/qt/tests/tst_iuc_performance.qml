@@ -218,6 +218,7 @@ RenderTestCase {
         const dialog=findChild(workspace,"iucInputDialog")
         tryCompare(dialog,"opened",true)
         const choice=findChild(dialog.contentItem,"iucSelected_12")
+        verify(waitForFrame(choice))
         mouseMove(choice,choice.width/2,choice.height/2)
         tryCompare(choice.ToolTip,"visible",true)
         compare(choice.ToolTip.text,"256QAM")
@@ -238,12 +239,13 @@ RenderTestCase {
         tryCompare(dialog,"opened",true);verify(workspace.popupVisible)
         return dialog
     }
-    function test_more_than_two_results_without_chart_scroll(){
+    function test_fec_popup_compares_every_iuc_and_hover_shows_its_modulation(){
         const button=findChild(workspace,"iucFecResults")
         verify(!button.enabled)
         const chart=findChild(workspace,"iucProbeChart")
         verify(waitForFrame(chart))
-        const height=chart.height
+        const chartHeight=chart.height
+        service.inputs_json=JSON.stringify({modulations:{"5":"256QAM","9":"16QAM","12":"MixModulation","13":"No data loading"}})
         service.result_json=JSON.stringify({entries:[
             {iuc:5,status:"Completed",bit_errors:0},
             {iuc:9,error:{message:"Source rejected"}},
@@ -251,36 +253,51 @@ RenderTestCase {
             {iuc:13,started:false}
         ]})
         const dialog=openResults()
-        const select=findChild(dialog.contentItem,"iucFecSelector")
-        const prev=findChild(dialog.contentItem,"iucFecPrevious")
-        const next=findChild(dialog.contentItem,"iucFecNext")
-        const status=findChild(dialog.contentItem,"iucFecOutcome")
-        function value(index){return findChild(dialog.contentItem,"iucMetricChip"+index).value}
-        compare(select.count,4);compare(select.currentText,"IUC 5");verify(!prev.enabled);compare(value(1),"0")
-        mouseClick(next);compare(select.currentText,"IUC 9");compare(status.text,"Failed before execution")
-        compare(findChild(dialog.contentItem,"iucFecError").text,"Source rejected")
-        mouseClick(next);compare(status.text,"Cancelled");compare(value(0),"2048");compare(value(1),"1")
-        mouseClick(next);compare(select.currentText,"IUC 13");verify(!next.enabled);compare(status.text,"Not started");compare(value(1),"—")
-        mouseClick(prev);compare(select.currentText,"IUC 12")
-        select.currentIndex=0;compare(value(1),"0")
+        function control(name){return findChild(dialog.contentItem,name)}
+        for(const [iuc,modulation] of [[5,"256QAM"],[9,"16QAM"],[12,"MixModulation"],[13,"No data loading"]]){
+            const chip=control("iucFecChip"+iuc)
+            verify(chip.visible && waitForFrame(chip))
+            mouseMove(chip,chip.width/2,chip.height/2)
+            tryCompare(chip.ToolTip,"visible",true);compare(chip.ToolTip.text,modulation)
+        }
+        compare(control("iucFecOutcome5").text,"Completed");compare(control("iucFecValue5_1").text,"0")
+        compare(control("iucFecOutcome9").text,"Failed before execution")
+        compare(control("iucFecError9").text,"Source rejected")
+        compare(control("iucFecOutcome12").text,"Cancelled")
+        compare(control("iucFecValue12_0").text,"2048");compare(control("iucFecValue12_1").text,"1")
+        compare(control("iucFecOutcome13").text,"Not started");compare(control("iucFecValue13_1").text,"—")
+        verify(!control("iucFecSelector") && !control("iucFecNext"))
         mouseClick(findChild(dialog.footer,"iucFecClose"));tryCompare(dialog,"opened",false)
-        compare(chart.height,height)
+        compare(chart.height,chartHeight)
     }
-    function test_metric_chips_fill_wide_and_wrapped_rows(){
-        service.result_json=JSON.stringify({entries:[{iuc:12,status:"Completed",compared_source_bits:156504,bit_errors:0,ber:0,fec:{total_cw:11,ccw:0,ufec:0,mean_iterations:0}}]})
+    function test_all_data_iucs_share_columns_without_scrolling_data(){
+        return [{tag:"minimum-width-dark",width:828,theme:1},{tag:"wide-light",width:1100,theme:2}]
+    }
+    function test_all_data_iucs_share_columns_without_scrolling(data){
+        appearance.preference=data.theme
+        const ids=[5,6,9,10,11,12,13]
+        service.result_json=JSON.stringify({entries:ids.map(iuc=>({
+            iuc:iuc,status:"Completed",compared_source_bits:262144,bit_errors:1,ber:1/262144,
+            fec:{total_cw:28,ccw:1,ufec:0,mean_iterations:2}
+        }))})
         const dialog=openResults()
-        const grid=findChild(dialog.contentItem,"iucFecMetrics")
-        const first=findChild(grid,"iucMetricChip0")
-        const last=findChild(grid,"iucMetricChip6")
-        tryCompare(grid,"columns",7)
-        verify(waitForFrame(grid))
-        compare(first.y,last.y);verify(Math.abs(last.x+last.width-grid.width)<2)
         try {
-            dialog.width=590
-            tryCompare(grid,"columns",4)
-            verify(waitForFrame(grid))
-            verify(last.y>first.y);verify(Math.abs(last.x+last.width-grid.width)<2)
-        } finally { dialog.width=Qt.binding(() => Math.min(1020,dialog.parent.width-32)) }
+            dialog.width=data.width
+            const scroll=dialog.contentItem
+            verify(waitForFrame(scroll))
+            tryVerify(()=>scroll.contentHeight<=scroll.availableHeight+1)
+            verify(dialog.height<=648)
+            const first=findChild(scroll,"iucFecValue5_0")
+            const last=findChild(scroll,"iucFecValue13_6")
+            verify(waitForFrame(last))
+            verify(last.mapToItem(scroll,0,last.height).y<=scroll.availableHeight+1)
+            verify(last.mapToItem(scroll,last.width,0).x<=scroll.availableWidth+1)
+            for(const id of ids){
+                const value=findChild(scroll,"iucFecValue"+id+"_0")
+                compare(value.mapToItem(scroll,0,0).x,first.mapToItem(scroll,0,0).x)
+                compare(value.width,first.width)
+            }
+        } finally {dialog.width=Qt.binding(()=>Math.min(1120,dialog.parent.width-32))}
     }
     function test_unstarted_result_is_available_for_export_without_fabricated_counters(){
         service.result_json=JSON.stringify({entries:[{iuc:12,status:null,started:false,compared_source_bits:null,bit_errors:null,ber:null,fec:null,error:null}]})

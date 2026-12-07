@@ -212,7 +212,7 @@ cells within each minislot, independent of pilot locations and probe availabilit
 The controls switch quantities or mute traces without modifying the simulation.
 The read-only receiver view uses MERLIN's admitted estimator and decoder policy.
 For frame-flat LS it also shows the original setup's inactive pilot-gap setting.
-Per-IUC result chips fill the FEC dialog width and wrap on narrow displays.
+The FEC dialog aligns per-IUC counters under shared column headings.
 
 The IUC input dialog accepts a local copy drop with up to one source per role.
 The shared Qt drop surface forwards native URLs. The IUC worker recognizes
@@ -254,7 +254,7 @@ pending stop until the worker delivers its payload counters or an error.
 The activity indicator stays visible through this interval. File import,
 preparation and export use the separate busy state.
 
-### Configured IUC modulation and FEC result selection
+### Configured IUC modulation and FEC comparison
 
 At setup import, the Rust adapter reads every advertised data IUC in MERLIN’s
 validated selected preset. It projects one label per IUC from the distinct
@@ -262,8 +262,9 @@ nonzero modulation indices in its data-profile groups. Zero-only profiles show
 *No data loading*. The input selector and chart read the same catalog, so zoom,
 trace visibility and simulation outcomes cannot change the classification.
 
-The workspace opens the FEC dialog on demand. Its selector and paging buttons
-address the existing result entries by position and display the corresponding
-IUC ID, status, seven counters and any diagnostic. A single responsive grid
-keeps the chart height independent of the IUC count. Each value comes from the
-existing native summary, including null counters for work that never started.
+The workspace opens one FEC comparison table on demand. In native result order,
+each row shows an IUC chip, outcome, seven counters and any diagnostic. The chip
+gets its modulation tooltip from the setup catalog using that row’s IUC ID.
+Shared column headings keep the counters aligned. The table grows to fit its
+rows and scrolls inside the dialog only if content exceeds the available height.
+The workspace chart retains its size. Missing native counters display a dash.
