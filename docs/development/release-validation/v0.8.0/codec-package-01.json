@@ -1,0 +1,42 @@
+{
+  "task": "CODEC-PACKAGE-01",
+  "date": "2026-12-06",
+  "release_candidate": "v0.8.0",
+  "baseline_commit": "88c503f3a5ae8a038c3849dafa47e3ba2294f77a",
+  "scope": "Local candidate revalidation for version-only Cargo metadata changes. Prior scientific and platform evidence remains in its original record.",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/phase4-codec-package-01.json",
+    "sha256": "5b7f21bd2fc9c5992ff3eac8ee71dc26b498a66a2c36f5ff5286d8cc391c6cb9"
+  },
+  "changed_version_files": [
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml"
+  ],
+  "tests": {
+    "passed": 899,
+    "failed": 0
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed for the v0.8.0 candidate, including Rust, Qt/QML, Python installed-wheel parity, tooling and codec performance smoke."
+  ],
+  "source_sha256": {
+    ".github/workflows/python-package.yml": "958d512494180afc6108405f3a10c773b496edcd48f40ea8eacce23f0990cda1",
+    "bindings/python/Cargo.lock": "632b204e090789dbc2fafda8f7dff3e7cf695c46db5d8defafc2c5661e088a62",
+    "bindings/python/Cargo.toml": "1f290fbac66d447ed84e9733539df5684e7bf263cf43ee6c075f06156ace1d6a",
+    "bindings/python/LICENSE": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "bindings/python/README.md": "4a83d82267b56181b253028b957fb92da03d511e9cf445a1418ce25095e14b99",
+    "bindings/python/pyproject.toml": "a1eb9873b62fc8bee122e1aec5ba962fdff59f8f4edd3112c51aad89d3b6c0b4",
+    "bindings/python/python/raven_pnm/NOTICE": "562d89bede02098c3ffdbfde2eca854699737e293f89a2a9f9e482d139ebd9b0",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e",
+    "bindings/python/python/raven_pnm/__init__.py": "3b2c054bbbed2df11381e1f13feb959af99c5da68ccb5c51c9a6f531f6646c10",
+    "bindings/python/python/raven_pnm/_native.pyi": "9b0cac7db606d681f64a26814039ff1c989b70187a2c7f603535993301ab2dfa",
+    "bindings/python/python/raven_pnm/license-provenance.json": "960f2dcb8b1effdf3753f04f26ce6c81b29128cf320c1838dffe20bb8f8a68c5",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/tests/test_codec.py": "1d01c882245167ee1a4bc1ae0e120a3a237601c177e749afb031319bb27c03d1",
+    "docs/development/features/pnm-codec/design.md": "a73ff76e7b862abbd474e6f7101fed383e2fd8b82e51d084382a475723563b14",
+    "docs/reference/pnm-codec.md": "e8df65d90189afb8870aaa71c1112e9fc7ca8c723b366ce9c7ec0348c170903c",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_python_package.py": "66544955f1ed85e9a640d72137139e766f7769780279a22825149da211662aa6",
+    "tools/validation/python_package.py": "57a166948ca2c6add6a3bdca686a0c6c8cb05c697d82757d9fcc622b6b7f15fe"
+  }
+}
