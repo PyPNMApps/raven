@@ -86,9 +86,16 @@ jobs:
         run: |
           mkdir -p local/python-validation
           python3 -B tools/validation/python_qa.py --static
-      - name: Load pinned Rust toolchain
+      - name: Install pinned Rust toolchain
         if: steps.validation-route.outputs.route != 'docs'
-        run: rustup show
+        run: |
+          # rust-toolchain.toml selects the channel and components.
+          RUSTUP_HOME=$(mktemp -d "${RUNNER_TEMP}/raven-rustup.XXXXXX")
+          export RUSTUP_HOME
+          rustup toolchain install --no-self-update
+          rustup which cargo-clippy
+          rustup which rustfmt
+          echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"
       - name: Check workspace and desktop formatting
         if: steps.validation-route.outputs.route != 'docs'
         run: |
@@ -126,7 +133,7 @@ jobs:
     # Catch native QML/tooling failures before a tag, without compiling Rust.
     # Full native runs already execute these checks and need no duplicate job.
     if: inputs.run_native_checks != true && needs.quality.outputs.route != 'docs'
-    needs: [codeql, quality]
+    needs: [quality]
     uses: ./.github/workflows/desktop-preflight.yml
   native-baseline:
     # Let DEB lifecycle checks follow the baseline, without waiting for Mac/Win.

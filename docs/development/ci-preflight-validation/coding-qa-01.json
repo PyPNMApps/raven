@@ -1,0 +1,57 @@
+{
+  "task": "CODING-QA-01",
+  "date": "2026-12-06",
+  "scope": "Local regression validation of the code-check toolchain and branch desktop preflight dependency. The prior receipt retains earlier acceptance.",
+  "baseline_commit": "2ffe4a2cb86f96891af987d184b69a9887515599",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/phase7-coding-qa-01.json",
+    "sha256": "1552a2ea4f8effcd53efea9ecaa4436184cbba6347c556cfa08504dc331e80ff"
+  },
+  "tests": {
+    "passed": 902,
+    "failed": 0
+  },
+  "executed": [
+    "python3 -m unittest tools.ci.test_validation.WorkflowRouteTests: 3 passed, including CodeQL/preflight failure routing and toolchain setup failures.",
+    "Executed the workflow Rust installation step with an isolated temporary runner on Ubuntu; checked rustc 1.85.1, Clippy and rustfmt from the pinned toolchain.",
+    "Full local release gate passed with the revised workflow, including Rust, Qt/QML, Python binding, tooling and fixture hygiene checks."
+  ],
+  "limitations": [
+    "New workflow scheduling and duration need a later hosted run."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "ecbc7400326e15a2a225a4f2bb4eddf7ba902b57f0c15f776c041f2ebfad028d",
+    ".github/workflows/native-checks.yml": "64881e375359ae7c8e842b45931a28b148393f7ec9dd6dba1862d569bdaa75e6",
+    "AGENTS.md": "875a1331e5b968a389e714d77e882b3c9827217ce8dd76182b50d1eb652b4d28",
+    "bindings/python/README.md": "4a83d82267b56181b253028b957fb92da03d511e9cf445a1418ce25095e14b99",
+    "bindings/python/python/raven_pnm/__init__.py": "3b2c054bbbed2df11381e1f13feb959af99c5da68ccb5c51c9a6f531f6646c10",
+    "bindings/python/python/raven_pnm/_native.pyi": "9b0cac7db606d681f64a26814039ff1c989b70187a2c7f603535993301ab2dfa",
+    "bindings/python/python/raven_pnm/rxmer.py": "49f3f038a238dbd53e9cf9390889563e66b0c46e0dd5be956533c4fe73ea6905",
+    "bindings/python/tests/test_rxmer.py": "be1200ca6296f305fea4e1805dbc7c7ec2231f58676f279922564a073f1b209b",
+    "docs/development/README.md": "dfef07add9e58edb60555d0e62833dd538cd9aa3267f99f97b8f77448d21de85",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/ci.md": "f023d56ec09f60cb8f24ff7fb7c454fa7ebb9c891e38d7d4cffde207292f08f8",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/documentation-validation.json": "d2139161c93fc64a068c76bce2031ee055a2ef5b0b6f411257f1d259bbbd1206",
+    "docs/development/project-environment-validation.json": "44e1ac7ca3e49830f2809161b9f3b601ebd293bf6323f3fc1995f553cf091925",
+    "docs/development/python-qa.md": "0d3f6cb2b2e9f36b34ba64b87d017e549cf47b9f84e5ebaa137b9009c556d10f",
+    "docs/development/release-message-validation.json": "3448747555e9d72afc8f08da9189005666c0e31aac54ed6fc1387fd31f06c6b9",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/install/development.md": "c1b09ce9ceac99a36fb2c71f19560278aae64109cd225ba33a988868913706aa",
+    "pyproject.toml": "22be791c697bf26ae2d3ddd80f0b040f917863028e1a26285b715c2941980998",
+    "scripts/install-development.sh": "394a970521180a7b1ed80c67bf75a47292e7662ec049ee4c7c12fb7407e235c9",
+    "scripts/tests/test_install.py": "c50d6fe26724b3543baf3b13e10c5bfe63beab45a6cda1af5e2dfa06cc8cabd9",
+    "skills/README.md": "8a900d4cc87a7a0e66590c96810c29c1e5e310070fcdac7f34ac601876e0b8e0",
+    "skills/coding-style/SKILL.md": "02d3735a67160e8678c79d0c0dd2aeab5635b45969fb5c93a07bcdf991e6e302",
+    "skills/pnm-testing/SKILL.md": "f6086afa9fc4df72b5b0e66412d4b23a381b5d3f21c532964c037df87b9f9a02",
+    "skills/pnm-viewer-development/SKILL.md": "0574bc86e2a32540c36dbe434eadf505e67ad0c9fcc36ce8b48fbdd3c800fe82",
+    "skills/sw-qa-hygiene/SKILL.md": "0f713b5286cc2c020d03e5fedf4cc9957e0401d459650faf2a4c419419d641b7",
+    "tools/ci/test_python_qa.py": "9f76f4925396bd6dbb8d893f85dd21465c90df92eaf649209d9ace48acf411fb",
+    "tools/validation/changes.py": "f6b5775ba5a1da2af2a099810a81e3b9a9538f3bff34b7e444fe773a777159c0",
+    "tools/validation/check.py": "be2fb7252056db7a340ba430fdc49c5a7520981376d0ccd59150aef1c6c37c52",
+    "tools/validation/documentation.py": "e4211bd519fe693dcbdfb974a044ca367c98c9e91266185129feb126c3ab0cd7",
+    "tools/validation/execution.py": "df9006de46a37c981b801acd253e7d9d88928b5107bc10fdbf3853924659c6c2",
+    "tools/validation/python-requirements.txt": "8a209a065c77458586c7f70a8e6abcb49ddbddf0497dd413f660ee5dd94a2df3",
+    "tools/validation/python_qa.py": "e6c838e472e63f090962491c95b1fa50a84a90874d123463f64436b63fe62ae2"
+  }
+}

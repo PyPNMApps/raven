@@ -26,7 +26,8 @@ Earlier Windows axis-width and Mac offscreen interaction failures prompted dynam
 font-based axis margins, test synchronization and the Cocoa selection; native
 hosted success remains to be established for this revised configuration.
 
-For source/unknown changes, Master/PR CI runs CodeQL/static checks followed by lightweight desktop preflight:
+For source and unknown changes, branch and PR CI starts CodeQL and code checks
+together. Passing code checks start lightweight desktop preflight:
 packaging/tooling tests on Windows and both Macs, plus Cocoa QML tests on both
 Macs. These jobs perform no Rust compilation or installer build. Manual CI can
 request the full native test matrix without packages; tags always require it
@@ -79,21 +80,40 @@ requests, manual dispatch, and reusable calls. Master/PR runs use the preflight 
 use the native matrix below.
 
 ```text
-Code checks ──pass──┬── Master/PR: desktop preflight (also waits for CodeQL)
+Code checks ──pass──┬── Master/PR: desktop preflight
                    └── Full native/tag: six native jobs
                          Rust/tooling tests, CLI build/smoke
                          Qt Rust/QML tests, Clippy, native build
                          Packages and installed lifecycle tests
-CodeQL ────────────────────────────────┐
-Code checks + selected native scope ───┴── Required checks → publication
+CodeQL ──────────────────────────────────────┐
+Code checks + selected desktop/native jobs ──┴── Required checks
 ```
 
-CodeQL scans Rust, Python tooling and GitHub Actions. Code checks run
+CodeQL scans Rust, Python tooling and GitHub Actions. Required checks waits for
+CodeQL and the selected desktop or native jobs. On the full Ubuntu code-check
+route, rustup installs the channel and components from `rust-toolchain.toml`
+in a fresh directory under the runner temp folder. Subsequent steps use that
+toolchain after Clippy and rustfmt are verified. The documentation-only route
+skips this installation. Code checks run
 Rustfmt for both Cargo workspaces, core Clippy with warnings denied,
 version consistency, Bash syntax and ShellCheck. Completing
 CodeQL analysis uploads findings to code scanning; it does not by itself mean
 there are no alerts. Configure repository code-scanning rules to block findings
 at the desired severity.
+
+To diagnose a slow run, inspect the individual job and step times. Use the
+attempt number to distinguish a failed runner from its retry.
+
+```bash
+gh api "repos/PyPNMApps/raven/actions/runs/${RAVEN_RUN_ID:?Set the run ID}/attempts/${RAVEN_ATTEMPT:-1}/jobs?per_page=100" \
+  --jq '.jobs[] | [.name, .started_at, .completed_at, .conclusion] | @tsv'
+```
+
+On the [v0.8.1 branch preflight](https://github.com/PyPNMApps/raven/actions/runs/47755755888),
+the original Ubuntu runner reported a partially installed Rust toolchain and a
+conflicting `bin/cargo-clippy`. CodeQL exceeded its 25-minute limit on that
+attempt. On the retry, the same commit passed both checks. Compare the Rust
+setup step with the CodeQL job's own timing when investigating similar delays.
 
 When full native mode is explicitly enabled, its matrix requires:
 

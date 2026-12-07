@@ -258,6 +258,44 @@ class ChangeSelectionTests(unittest.TestCase):
 class WorkflowRouteTests(unittest.TestCase):
     """Execute the actual required-job shell policy with controlled job results."""
 
+    def test_branch_preflight_can_overlap_codeql(self) -> None:
+        """Check the workflow edges that permit overlap and enforce the final join."""
+        workflow = (ROOT / '.github/workflows/ci.yml').read_text()
+        preflight = workflow.split('  desktop-preflight:\n', 1)[1].split('  native-baseline:\n', 1)[0]
+        self.assertIn('    needs: [quality]\n', preflight)
+        self.assertIn("if: inputs.run_native_checks != true && needs.quality.outputs.route != 'docs'", preflight)
+        required = workflow.split('  required:\n', 1)[1]
+        self.assertIn('needs: [codeql, quality, desktop-preflight, native-baseline, native]', required)
+
+    def test_isolated_rust_setup_publishes_only_verified_toolchains(self) -> None:
+        """Run the hosted shell step with a disposable runner and failing rustup.
+
+        A retry must use fresh storage, and a missing component must stop the
+        job before downstream steps can inherit an incomplete toolchain.
+        """
+        workflow = (ROOT / '.github/workflows/ci.yml').read_text()
+        step = workflow.split('      - name: Install pinned Rust toolchain\n', 1)[1].split('      - name:', 1)[0]
+        self.assertIn("if: steps.validation-route.outputs.route != 'docs'", step)
+        script = textwrap.dedent(step.split('        run: |\n', 1)[1])
+        with tempfile.TemporaryDirectory() as directory:
+            runner = Path(directory)
+            github_env = runner / 'github-env'
+            github_env.touch()
+            environment = dict(os.environ, RUNNER_TEMP=directory, GITHUB_ENV=str(github_env))
+            rustup = 'rustup() { [ -d "$RUSTUP_HOME" ] && [ "$*" != "$FAIL_COMMAND" ]; }\n'
+            for failure in ('toolchain install --no-self-update', 'which cargo-clippy', 'which rustfmt', '', ''):
+                with self.subTest(failure=failure):
+                    before = github_env.read_text()
+                    result = subprocess.run(['bash', '-ec', rustup + script], capture_output=True,
+                                            env=dict(environment, FAIL_COMMAND=failure))
+                    self.assertEqual(result.returncode == 0, not failure)
+                    if failure:
+                        self.assertEqual(github_env.read_text(), before)
+            homes = [Path(line.removeprefix('RUSTUP_HOME=')) for line in github_env.read_text().splitlines()]
+            self.assertEqual(len(homes), 2)
+            self.assertNotEqual(homes[0], homes[1])
+            self.assertTrue(all(home.parent == runner and home.is_dir() for home in homes))
+
     def test_required_job_enforces_selected_scope_and_release_matrix(self):
         """Docs omit preflight only intentionally; full/native failures block."""
         workflow = (ROOT / '.github/workflows/ci.yml').read_text()
@@ -268,7 +306,8 @@ class WorkflowRouteTests(unittest.TestCase):
         cases = [({}, True), ({'VALIDATION_ROUTE':'docs','PREFLIGHT_RESULT':'skipped'}, True),
                  ({'VALIDATION_ROUTE':'unknown'}, False), ({'PREFLIGHT_RESULT':'skipped'}, False),
                  ({'VALIDATION_ROUTE':'docs'}, False), ({'CODEQL_RESULT':'failure'}, False),
-                 ({'QUALITY_RESULT':'failure'}, False),
+                 ({'QUALITY_RESULT':'failure'}, False), ({'PREFLIGHT_RESULT':'failure'}, False),
+                 ({'CODEQL_RESULT':'cancelled'}, False),
                  ({'RUN_NATIVE':'true','NATIVE_RESULT':'success','PREFLIGHT_RESULT':'skipped'}, True),
                  ({'RUN_NATIVE':'true','NATIVE_RESULT':'failure','PREFLIGHT_RESULT':'skipped'}, False),
                  ({'RUN_NATIVE':'true','NATIVE_RESULT':'success','PREFLIGHT_RESULT':'skipped',
