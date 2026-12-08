@@ -29,6 +29,8 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
       CARGO_INCREMENTAL: '0'
+      # Preserve compiler and linker diagnostics in redirected runner output.
+      PYTHONUTF8: '1'
     defaults:
       run:
         shell: bash

@@ -8,6 +8,7 @@ import json
 import os
 import signal
 import subprocess
+import sys
 import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -70,6 +71,16 @@ def _cargo_json(command: Sequence[str]) -> list[str]:
     return command
 
 
+def _print_diagnostic(text: str) -> None:
+    """Keep a console's encoding from masking a child process's diagnostics or exit status."""
+    try:
+        print(text, end='', flush=True)
+    except UnicodeEncodeError:
+        encoding = sys.stdout.encoding or 'ascii'
+        printable = text.encode(encoding, errors='backslashreplace').decode(encoding)
+        print(printable, end='', flush=True)
+
+
 def run_stage(
     label: str, command: Sequence[str], root: Path,
     environment: Mapping[str, str] | None = None,
@@ -127,7 +138,7 @@ def run_stage(
             elif isinstance(event, dict) and event.get('reason') == 'compiler-message':
                 message = event.get('message')
                 rendered = message.get('rendered', line) if isinstance(message, dict) else line
-                print(rendered, end='', flush=True)
+                _print_diagnostic(rendered if isinstance(rendered, str) else line)
             elif isinstance(event, dict) and event.get('reason') == 'build-script-executed':
                 # Cargo also emits cached build-script metadata; keep it in the
                 # raw log without claiming it proves a C++ rebuild or cache hit.
@@ -135,7 +146,7 @@ def run_stage(
             elif isinstance(event, dict) and event.get('reason') == 'build-finished':
                 compiled_at = time.monotonic()
             else:
-                print(line, end='', flush=True)
+                _print_diagnostic(line)
         status = process.wait()
         if status:
             raise subprocess.CalledProcessError(status, command)

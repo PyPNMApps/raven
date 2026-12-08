@@ -176,6 +176,12 @@ extends the same selection logic to them; it does not remove any tests. Local
 synthetic-tool tests cover the export, but hosted Windows validation is still
 required. Re-running the old tag uses its original workflow, without this fix.
 
+Native CI runs Python in UTF-8 mode so compiler and linker diagnostics are
+readable in redirected output. Validation stage logs also use UTF-8. If a Windows console
+cannot display a compiler character, RAVEN prints its Unicode escape and retains
+the original diagnostic in the stage log. The compiler or test process determines
+the stage exit code.
+
 ## QML failure diagnostics
 
 ### Recurring failure audit

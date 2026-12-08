@@ -349,6 +349,24 @@ class ExecutionTests(unittest.TestCase):
         self.assertNotIn('fixture internal metadata', output.getvalue())
         self.assertIn('execution_seconds', result)
 
+    def test_cargo_diagnostics_survive_a_legacy_windows_console(self):
+        """Render Unicode on a narrow console and retain the original Cargo exit code."""
+        diagnostic = "source contains ␍"
+        event = json.dumps({"reason": "compiler-message", "message": {"rendered": diagnostic + "\n"}})
+        command = [sys.executable, "-c", "import sys;print(sys.argv[1]);sys.exit(19)", event]
+        real_popen = subprocess.Popen
+        with tempfile.TemporaryDirectory() as directory, io.BytesIO() as raw:
+            with io.TextIOWrapper(raw, encoding="cp1252", write_through=True) as console:
+                environment = dict(os.environ, RAVEN_VALIDATION_LOG_DIR=directory)
+                with patch("tools.validation.execution.subprocess.Popen",
+                           side_effect=lambda _, **options: real_popen(command, **options)), \
+                        redirect_stdout(console), self.assertRaises(subprocess.CalledProcessError) as failure:
+                    run_stage("Compiler diagnostic", ["cargo", "test"], ROOT, environment)
+                self.assertIn(r"source contains \u240d", raw.getvalue().decode("cp1252"))
+            self.assertEqual(failure.exception.returncode, 19)
+            report = (Path(directory) / "compiler-diagnostic.log").read_text(encoding="utf-8")
+            self.assertEqual(json.loads(report)["message"]["rendered"], diagnostic + "\n")
+
     def test_parallel_success_and_failure_are_propagated(self):
         """Both lanes finish successfully or a nonzero exit fails validation."""
         output = io.StringIO()
