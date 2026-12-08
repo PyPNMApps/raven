@@ -252,7 +252,10 @@ dialogs. Stop is active while MERLIN is executing. A stop request signals the
 existing cooperative cancellation handle. The native adapter exposes the
 pending stop until the worker delivers its payload counters or an error.
 The activity indicator stays visible through this interval. File import,
-preparation and export use the separate busy state.
+preparation and export use the separate busy state. The header measures the
+heading, activity status and action buttons using the current font. When they
+exceed the available width, the three actions move together to a second,
+right-aligned row.
 
 ### Configured IUC modulation and FEC comparison
 

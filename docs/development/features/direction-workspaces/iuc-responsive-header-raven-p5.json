@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-07",
+  "baseline_commit": "f7822725abaf3ad13fc5770f5a3b90e9b5c64f59",
+  "scope": "Responsive IUC header and documentation. Prior feature acceptance is preserved in the linked receipt.",
+  "prior_evidence": {
+    "path": "docs/development/features/platform-support/revalidation/raven-p5.json",
+    "sha256": "42b5643bfb49dab9a52cb9039a9078227401745ee7654844861454f920a1ff76"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "tests": {
+    "passed": 246,
+    "failed": 0
+  },
+  "executed": [
+    "Reproduced button overflow before the fix with the enlarged-label case: Stop reached 605 pixels in the 520-pixel workspace.",
+    "python3 scripts/qt-sdk.py qml-test: 246 passed, including the wide, narrow and large-text IUC cases."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "d7b368773ff5555c05d40c947b6deb4bace03ef97a732f0dd726a105c8fb4c2a",
+    "docs/development/features/direction-workspaces/design.md": "d19879464ded7ba5876bc670dd717224c355c592a1e63b929b8d60e703312b5b",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

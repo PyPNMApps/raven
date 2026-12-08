@@ -1,0 +1,38 @@
+{
+  "task": "RAVEN-P2",
+  "date": "2026-12-07",
+  "baseline_commit": "f7822725abaf3ad13fc5770f5a3b90e9b5c64f59",
+  "scope": "Responsive IUC header and documentation. Prior feature acceptance is preserved in the linked receipt.",
+  "prior_evidence": {
+    "path": "docs/development/raven-attribution/raven-p2.json",
+    "sha256": "20a5e51963c44e82ec4115b9642f338ead8505cfd37a6442dde3a0b56f00cbf5"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "tests": {
+    "passed": 246,
+    "failed": 0
+  },
+  "executed": [
+    "Reproduced button overflow before the fix with the enlarged-label case: Stop reached 605 pixels in the 520-pixel workspace.",
+    "python3 scripts/qt-sdk.py qml-test: 246 passed, including the wide, narrow and large-text IUC cases."
+  ],
+  "source_sha256": {
+    "apps/viewer/examples/upstream_fixtures.rs": "4a1295237b2f0c3ffbdedf2e2c6d1526cd21bb533f5eec6d4267900933bb0964",
+    "apps/viewer/tests/upstream_foundation.rs": "5f964e448a670e6f4a5ed5ae01dd8ac79191be064810b842a7ab014dddf1f465",
+    "bindings/python/tests/test_upstream_foundation.py": "8081e497d1c4c4c4c463dcb27283bbc3643993201f6b32c445c00259be122aaf",
+    "crates/core/examples/cmts_rxmer_fixtures.rs": "277ed2c47f378ee4f5ee7a9aa2cb903a7ceda0396b7749dc9d27dd71a08d6471",
+    "crates/core/tests/test_upstream_foundation.rs": "183b37b6c3cac094e2a90d5681e827612af47233ace76014a711be8540745f6c",
+    "docs/development/features/direction-workspaces/design.md": "d19879464ded7ba5876bc670dd717224c355c592a1e63b929b8d60e703312b5b",
+    "docs/ui/examples.md": "bb81c887972cc806f90e1751a60817068f7050ffa332ee6ee346909f058b0445",
+    "tests/fixtures/lib.rs": "cd506e67930ac6f6c3a4604b03ad11604176e2da7f7c31b70b2576464d40d898",
+    "tests/fixtures/synthetic/generation.rs": "f63dc2bc09002f501ab47b9e9fd21ae415c1417605f6cd2993998bc6111b1658",
+    "tests/fixtures/synthetic/upstream-foundation/README.md": "c5be60bef8f0f6c82d2c1ccb1d6534aac9c29b2226ea6224624e961a755ffe80",
+    "tests/fixtures/synthetic/upstream-foundation/manifest.json": "43a6ac68e94a5c786916d7c46538852804936628887ad14943ff410a9c9af528",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-current.bin": "1e319a9893c612c244abb15cbb81a3ad553e0e40e3d27544b1ce2d9564fe47e2",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-last-update.bin": "48ff12c9015f501be1e752592bcaa2c6d0817b7a9ecc266779a99f7aa12e2da7",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be"
+  }
+}

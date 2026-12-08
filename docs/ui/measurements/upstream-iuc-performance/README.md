@@ -31,7 +31,8 @@ In **Select inputs → Traffic per IUC**, leave **Configured grants** selected
 to run the allocation from the setup. To compare IUCs with the same amount
 of data, choose **Fixed payload**, enter a positive whole number, and choose
 **bits**, **bytes**, **KiB**, or **MiB**. Press **Continue**, then
-**Start** at the upper right.
+**Start** at the upper right. In a narrow window, **IUC Performance Results**,
+**Start**, and **Stop** sit together below the heading.
 
 For example, **32 KiB** requests **262,144 payload bits for each IUC**.
 The workspace shows the accepted target above the chart. After the run,

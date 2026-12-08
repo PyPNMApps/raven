@@ -61,51 +61,67 @@ ColumnLayout {
     }
     onInputsChanged: syncCatalog()
     spacing: 10
-    RowLayout {
+    GridLayout {
         Layout.fillWidth: true
-        spacing: 8
-        Label {
+        Layout.minimumWidth: 0
+        columns: workspace.width >= heading.implicitWidth + actions.implicitWidth + columnSpacing ? 2 : 1
+        columnSpacing: 8
+        rowSpacing: 4
+
+        RowLayout {
+            id: heading
             Layout.fillWidth: true
-            text: "Upstream IUC Performance"
-            color: workspace.theme.text
-            font.bold: true
-            font.pixelSize: 22
-            wrapMode: Text.Wrap
+            Layout.minimumWidth: 0
+            spacing: 8
+            Label {
+                Layout.fillWidth: true
+                text: "Upstream IUC Performance"
+                color: workspace.theme.text
+                font.bold: true
+                font.pixelSize: 22
+                Layout.minimumWidth: 0
+                elide: Text.ElideRight
+            }
+            Basic.BusyIndicator {
+                objectName: "iucRunActivity"
+                running: workspace.service.running
+                visible: running
+                implicitWidth: 28
+                implicitHeight: 28
+                palette.dark: workspace.theme.accent
+            }
+            Label {
+                objectName: "iucRunStatus"
+                visible: workspace.service.running
+                text: workspace.service.stopping ? "Stopping…" : "Running…"
+                color: workspace.theme.text
+            }
         }
-        Basic.BusyIndicator {
-            objectName: "iucRunActivity"
-            running: workspace.service.running
-            visible: running
-            implicitWidth: 28
-            implicitHeight: 28
-            palette.dark: workspace.theme.accent
-        }
-        Label {
-            objectName: "iucRunStatus"
-            visible: workspace.service.running
-            text: workspace.service.stopping ? "Stopping…" : "Running…"
-            color: workspace.theme.text
-        }
-        ThemeButton {
-            objectName: "iucFecResults"
-            theme: workspace.theme
-            text: "IUC Performance Results"
-            enabled: !workspace.service.busy && fecDialog.entries.length > 0
-            onClicked: fecDialog.open()
-        }
-        ThemeButton {
-            objectName: "iucStart"
-            theme: workspace.theme
-            text: "Start"
-            enabled: workspace.service.prepared && !workspace.service.busy && !workspace.popupVisible
-            onClicked: workspace.service.run()
-        }
-        ThemeButton {
-            objectName: "iucStop"
-            theme: workspace.theme
-            text: "Stop"
-            enabled: workspace.service.running && !workspace.service.stopping
-            onClicked: workspace.service.cancel()
+        RowLayout {
+            id: actions
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            spacing: 8
+            ThemeButton {
+                objectName: "iucFecResults"
+                theme: workspace.theme
+                text: "IUC Performance Results"
+                enabled: !workspace.service.busy && fecDialog.entries.length > 0
+                onClicked: fecDialog.open()
+            }
+            ThemeButton {
+                objectName: "iucStart"
+                theme: workspace.theme
+                text: "Start"
+                enabled: workspace.service.prepared && !workspace.service.busy && !workspace.popupVisible
+                onClicked: workspace.service.run()
+            }
+            ThemeButton {
+                objectName: "iucStop"
+                theme: workspace.theme
+                text: "Stop"
+                enabled: workspace.service.running && !workspace.service.stopping
+                onClicked: workspace.service.cancel()
+            }
         }
     }
     Flow {

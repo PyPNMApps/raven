@@ -175,21 +175,47 @@ RenderTestCase {
         verify(!start.enabled && !stop.enabled)
     }
     function test_run_buttons_stay_at_the_right_edge_data() {
-        return [{tag:"wide",width:1180},{tag:"narrow",width:520}]
+        return [
+            {tag: "wide", width: 1180, largeText: false, stacked: false},
+            {tag: "narrow", width: 520, largeText: false, stacked: true},
+            {tag: "narrow-large-text", width: 520, largeText: true, stacked: true}
+        ]
     }
     function test_run_buttons_stay_at_the_right_edge(data) {
-        const originalWidth=testCase.width
+        const results = findChild(workspace, "iucFecResults")
+        const start = findChild(workspace, "iucStart")
+        const stop = findChild(workspace, "iucStop")
+        const status = findChild(workspace, "iucRunStatus")
+        const originalWidth = testCase.width
+        const originalFont = results.font
         try {
-            testCase.width=data.width
-            service.prepared=true;service.busy=true;service.running=true
-            const start=findChild(workspace,"iucStart")
-            const stop=findChild(workspace,"iucStop")
-            tryVerify(() => Math.abs(stop.mapToItem(workspace,stop.width,0).x-workspace.width)<2)
+            testCase.width = data.width
+            if (data.largeText)
+                results.font.pixelSize = 22
+            service.prepared = true
+            service.busy = true
+            service.running = true
             verify(waitForFrame(stop))
-            const status=findChild(workspace,"iucRunStatus")
-            verify(status.visible && status.x+status.width<=start.x)
-            verify(start.x+start.width<=stop.x);compare(start.y,stop.y)
-        } finally {testCase.width=originalWidth}
+            const left = results.mapToItem(workspace, 0, 0)
+            const right = stop.mapToItem(workspace, stop.width, 0)
+            const statusEnd = status.mapToItem(workspace, status.width, status.height)
+            verify(Math.abs(right.x - workspace.width) < 2,
+                   "Stop right edge " + right.x + ", workspace width " + workspace.width)
+            verify(left.x >= 0 && status.visible)
+            if (data.stacked) {
+                verify(statusEnd.y <= left.y, "Run status must fit above the action row")
+            } else {
+                verify(statusEnd.x <= left.x && statusEnd.y > left.y)
+            }
+            compare(results.parent, start.parent)
+            compare(start.parent, stop.parent)
+            verify(results.x + results.width <= start.x)
+            verify(start.x + start.width <= stop.x)
+            compare(start.y, stop.y)
+        } finally {
+            testCase.width = originalWidth
+            results.font = originalFont
+        }
     }
     function test_probe_reuses_zoom_units_and_excludes_downstream_capacity(){
         load();service.prepared=true
