@@ -177,6 +177,46 @@ class CodecGateTests(unittest.TestCase):
         self.git("add", "--all")
         self.assertNotIn("benchmarks", self.git("ls-files"))
 
+    def test_validation_uses_checkout_python_from_an_unactivated_shell(self) -> None:
+        """Exercise both bootstrap routes without allowing a broken local venv to fall back."""
+        for name in ("scripts/validation-python.sh", "scripts/platform_support.py", "platform-support.json"):
+            dest = self.root / name
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copy2(ROOT / name, dest)
+        launcher = self.root / "scripts/validation-python.sh"
+        binary = self.root / "shell bin"
+        binary.mkdir()
+        host = binary / "python3"
+        host.write_text("#!/bin/bash\nexec " + shlex_quote(sys.executable) + ' "$@"\n')
+        host.chmod(0o755)
+        env = dict(os.environ, PATH=str(binary) + os.pathsep + os.environ["PATH"])
+        command = ["bash", str(launcher), "-c", "import sys,tomllib; print(sys.prefix)"]
+        host_result = subprocess.run(command, env=env, check=True, capture_output=True, text=True)
+        self.assertEqual(Path(host_result.stdout.strip()), Path(sys.prefix))
+        host.write_text("#!/bin/bash\necho wrong-interpreter >&2\nexit 50\n")
+        qa_env = self.root / "local/python-qa"
+        subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(qa_env)], check=True)
+        child = ["bash", str(launcher), "-c",
+                 "import subprocess; subprocess.run(['python', '-c', "
+                 "'import sys,tomllib; print(sys.prefix)'], check=True)"]
+        for invocation in (command, child):
+            local_result = subprocess.run(invocation, env=env, check=True, capture_output=True, text=True)
+            self.assertEqual(Path(local_result.stdout.strip()).resolve(), qa_env.resolve())
+        policy_file = self.root / "platform-support.json"
+        policy = json.loads(policy_file.read_text())
+        policy["cpython"].update(minimum="9.0", supported=["9.0"], retired_through="8.9")
+        policy_file.write_text(json.dumps(policy))
+        retired = subprocess.run(command, env=env, capture_output=True, text=True)
+        self.assertNotEqual(retired.returncode, 0)
+        self.assertIn("RETIRED", retired.stderr)
+        self.assertEqual(retired.stdout, "")
+        executable = qa_env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        executable.unlink()
+        broken = subprocess.run(command, env=env, capture_output=True, text=True)
+        self.assertNotEqual(broken.returncode, 0)
+        self.assertIn("QA interpreter missing", broken.stderr)
+        self.assertNotIn("wrong-interpreter", broken.stderr)
+
     def test_actual_save_helper_cannot_commit_after_gate_failure(self) -> None:
         """A real copied helper invokes the new gate before commit; test shim replaces expensive work only."""
         for name in ("tools/git", "tools/security", "tools/validation", "scripts"):
@@ -184,7 +224,7 @@ class CodecGateTests(unittest.TestCase):
         shutil.copy2(
             ROOT / "tools/git/git-save.sh", self.root / "tools/git/git-save.sh"
         )
-        for dependency in ("scripts/platform_support.py", "platform-support.json"):
+        for dependency in ("scripts/validation-python.sh", "scripts/platform_support.py", "platform-support.json"):
             shutil.copy2(ROOT / dependency, self.root / dependency)
         for file in (ROOT / "tools/validation").glob("*.py"):
             shutil.copy2(file, self.root / "tools/validation" / file.name)

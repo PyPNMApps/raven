@@ -23,6 +23,7 @@ from tools.validation.changes import classify, documentation_path, snapshot
 from tools.validation.documentation import check
 from tools.validation.execution import parallel, run_stage
 from tools.validation import check as gate
+from tools.validation import codeql
 
 
 class ChangeSelectionTests(unittest.TestCase):
@@ -257,6 +258,45 @@ class ChangeSelectionTests(unittest.TestCase):
 
 class WorkflowRouteTests(unittest.TestCase):
     """Execute the actual required-job shell policy with controlled job results."""
+
+    def test_separate_codeql_uploads_preserve_release_gate(self) -> None:
+        """Every language has its own report and feeds the existing publication check."""
+        workflow = (ROOT / '.github/workflows/ci.yml').read_text()
+        scan = workflow.split('  scan:\n', 1)[1].split('  codeql:\n', 1)[0]
+        for setting in ('fail-fast: false', 'language: [rust, python, actions]',
+                        'languages: ${{ matrix.language }}', 'category: /language:${{ matrix.language }}',
+                        "if: github.event_name != 'pull_request'", 'SARIF_ID: ${{ steps.analysis.outputs.sarif-id }}',
+                        'run: python3 tools/validation/codeql.py'):
+            self.assertIn(setting, scan)
+        join = workflow.split('  codeql:\n', 1)[1].split('  quality:\n', 1)[0]
+        for setting in ('name: CodeQL', 'needs: scan', 'if: always()', '${{ needs.scan.result }}',
+                        'run: test "$SCAN_RESULT" = success'):
+            self.assertIn(setting, join)
+
+    def test_processed_codeql_upload_requires_matching_rule_coverage(self) -> None:
+        """Only this tag's exact upload counts, and zero findings is valid."""
+        record = dict(sarif_id='upload', ref='refs/tags/v1', commit_sha='abc', category='/language:rust',
+                      rules_count=8, results_count=0, error='', warning='')
+        args = ('owner/repo', 'upload', record['ref'], 'abc', '/language:rust')
+        with patch.object(codeql.subprocess, 'check_output') as lookup, patch.object(codeql.time, 'sleep'):
+            for delta in ({'error': 'Unknown Error'}, {'warning': 'Partial coverage'}, {'rules_count': 0},
+                          {'rules_count': None}, {'ref': 'refs/heads/master'}, {'commit_sha': 'def'},
+                          {'sarif_id': 'previous'}, {'category': '/language:python'}):
+                with self.subTest(delta=delta), self.assertRaises(ValueError):
+                    lookup.return_value = json.dumps([record | delta]).encode()
+                    codeql.verify_upload(*args)
+            for records in ([], [record, record]):
+                lookup.return_value = json.dumps(records).encode()
+                with self.assertRaises(ValueError):
+                    codeql.verify_upload(*args)
+            lookup.side_effect = [b'[]', json.dumps([record]).encode()]
+            with redirect_stdout(io.StringIO()):
+                codeql.verify_upload(*args)
+            self.assertIn('sarif_id=upload', lookup.call_args.args[0])
+            lookup.reset_mock()
+            with self.assertRaises(ValueError):
+                codeql.verify_upload('owner/repo', '', record['ref'], 'abc', '/language:rust')
+            lookup.assert_not_called()
 
     def test_branch_preflight_can_overlap_codeql(self) -> None:
         """Check the workflow edges that permit overlap and enforce the final join."""

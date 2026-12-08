@@ -15,6 +15,12 @@ git diff &&
 git diff --cached
 ```
 
+The save and push gates automatically use `local/python-qa` when it exists.
+You can run them from your regular terminal without activating the environment.
+On a fresh checkout they use the supported CPython on `PATH`. If a local QA
+environment is incomplete or uses a retired Python, recreate it using the
+[Python QA setup instructions](python-qa.md).
+
 Also inspect all untracked files before saving. `git-save.sh` stages all
 non-ignored changes, including untracked files.
 

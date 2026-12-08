@@ -1,0 +1,51 @@
+{
+  "task": "CODEC-GATES-01",
+  "date": "2026-12-08",
+  "baseline_commit": "9e7ef0c5fa6abcd53da36173e3bc1a2ce9ff23fc",
+  "scope": "Security workflow and release eligibility regression. Previous native and scientific results remain in prior_evidence. Hosted acceptance of the new workflow is pending.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.6/codec-gates-01.json",
+    "sha256": "3d25872f7f2ae86740c548bcbfde16fdefc440eb456528a455cfdc4db7f252bd"
+  },
+  "changed_fingerprints": [
+    "tools/ci/test_validation.py"
+  ],
+  "tests": {
+    "passed": 189,
+    "failed": 0,
+    "ci": 123,
+    "release": 66
+  },
+  "executed": [
+    "actionlint .github/workflows/ci.yml",
+    "python3 -B tools/validation/python_qa.py --static",
+    "python3 -m unittest discover -s tools/ci",
+    "python3 -m unittest discover -s tools/release",
+    "Verified the v0.8.7 tag record was rejected and the same-commit master record with 87 rules was accepted by the upload verifier."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "04d9abea57d2a5243647339b0bc27b4de782f926f9a9f184e97dce96f4b67824",
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/cli/tests/codec_cli.rs": "148baf6003a7314d636715fd1b78372f163eff4a6e5c4c25249841b1b6d58743",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "docs/development/features/pnm-codec/design.md": "ff8cb225be4aec1d4d010ddd68aa26926df62cd0e5be3d5a86886cafea4b79dd",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/coding-style/SKILL.md": "d572f47e8b9f81e0c44eb47c4a29dced7c6c56bb200c9783ebc821ba0ff4a357",
+    "skills/pnm-testing/SKILL.md": "6539dc38885574de3637682c34ae52e02f7c16a48a6e5591957e3330f0ece07f",
+    "skills/raven-development/SKILL.md": "3c46857502aa0134e0e34fbe085516cdadb2d64ce5e2766ddc0e2536a18c9b7c",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "1194688505e03444a26f61aa822fc1ff6be0b9359cc9cf07874e5cf1701c9bb9",
+    "tools/ci/test_python_qa.py": "f021ee20457609e40647ce4dd2681913370202cc0124d197218913c135ba0e01",
+    "tools/ci/test_validation.py": "31326126920497ba0e79234f164bff0e4fe2016ff2c0251bed8ba62bffb1b59c",
+    "tools/git/git-push.sh": "be3f4af694155625ecc946148891612903924f56c7f18974c05e346d1df562f4",
+    "tools/git/git-save.sh": "92cc99f52d5d22845ffa6b3460e335b7ff6b820a1b10b925634d8e7407552007",
+    "tools/validation/check.py": "de770a1807c612e17876d5a8c6bde150996b7a660e0f651c427ccc311080b47c",
+    "tools/validation/codec.py": "f6742bc9945d6e2e3594a0eea9d641f8a2f67823c9689e0f3069c31c368c4a34",
+    "tools/validation/codeql.py": "9f2f59bb7d8e220ba2e9ea9b4e4fc5db9ee36862d4915bc1b3fe8fd141a752ee",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8",
+    "tools/validation/python_qa.py": "885a010f5db42dbb6ce4cba15af8c88fffe99c57e53a5c12d7cb49605f874228"
+  }
+}

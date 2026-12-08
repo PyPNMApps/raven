@@ -30,7 +30,7 @@ from tools.validation.python_qa import run_native, run_static
 SHELL_SCRIPTS = (
     'install.sh', 'scripts/fetch-development-dependencies.sh', 'scripts/install-development.sh',
     'scripts/cargo-local.sh', 'tools/bump-version.sh', 'scripts/install-cli.sh',
-    'scripts/check-before-push.sh', 'scripts/sw-qa-hygiene.sh', 'scripts/qt-desktop.sh',
+    'scripts/validation-python.sh', 'scripts/check-before-push.sh', 'scripts/sw-qa-hygiene.sh', 'scripts/qt-desktop.sh',
     'scripts/setup-qt.sh', 'tools/git/git-save.sh', 'tools/git/git-push.sh',
 )
 

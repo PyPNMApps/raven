@@ -29,8 +29,12 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  codeql:
-    name: CodeQL
+  scan:
+    name: CodeQL / ${{ matrix.language }}
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [rust, python, actions]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -39,9 +43,30 @@ jobs:
           persist-credentials: false
       - uses: github/codeql-action/init@v4
         with:
-          languages: rust,python,actions
+          languages: ${{ matrix.language }}
           build-mode: none
       - uses: github/codeql-action/analyze@v4
+        id: analysis
+        with:
+          category: /language:${{ matrix.language }}
+      - name: Verify processed analysis on trusted refs
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SARIF_ID: ${{ steps.analysis.outputs.sarif-id }}
+          SCAN_LANGUAGE: ${{ matrix.language }}
+        run: python3 tools/validation/codeql.py
+  codeql:
+    # The release selector and branch protection consume this exact check name.
+    name: CodeQL
+    needs: scan
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every language scan
+        env:
+          SCAN_RESULT: ${{ needs.scan.result }}
+        run: test "$SCAN_RESULT" = success
   quality:
     name: Code checks
     runs-on: ubuntu-24.04

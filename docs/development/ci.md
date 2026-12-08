@@ -90,7 +90,15 @@ CodeQL ────────────────────────�
 Code checks + selected desktop/native jobs ──┴── Required checks
 ```
 
-CodeQL scans Rust, Python tooling and GitHub Actions. Required checks waits for
+CodeQL scans Rust, Python and GitHub Actions in three independent jobs. Each
+language uploads its own SARIF report and keeps its native column units. The
+`CodeQL` check requires all three jobs to succeed. On branch pushes, tags and
+manual runs, each job also looks up its upload ID in GitHub code scanning. It
+requires the matching ref, commit and language category, a positive rule
+count, and an empty analysis error and warning. A valid scan may find zero
+alerts. Pull requests keep the three scans and their normal upload checks.
+
+Required checks waits for
 CodeQL and the selected desktop or native jobs. On the full Ubuntu code-check
 route, rustup installs the channel and components from `rust-toolchain.toml`
 in a fresh directory under the runner temp folder. Subsequent steps use that
@@ -101,6 +109,24 @@ version consistency, Bash syntax and ShellCheck. Completing
 CodeQL analysis uploads findings to code scanning; it does not by itself mean
 there are no alerts. Configure repository code-scanning rules to block findings
 at the desired severity.
+
+### Reviewing CodeQL warnings before a release
+
+The [v0.8.7 CodeQL job](https://github.com/PyPNMApps/raven/actions/runs/48091417832/job/147565985746)
+completed its upload. GitHub recorded `Unknown Error` and zero rules for that
+tag. Its master scan at the same commit recorded 87 rules and seven results.
+The verifier checks processing and coverage separately from the alert count.
+
+Read the individual language logs for extractor diagnostics. With CodeQL
+2.27.6 the combined run reported 85 failures to expand CXX's nested
+`type_id!` in eight Qt bridges. The historical MERLIN comparison probe had
+no persistent Cargo manifest. The Python extractor also reported two unresolved
+`._native` imports. Its relative-import resolver recognizes `.py` and `.pyw`;
+RAVEN supplies a PyO3 extension and a `.pyi` interface. A passing native build
+tests the extension and Qt bridges. It does not establish CodeQL coverage of
+those expansions. Keep these source paths in the scans and recheck the raw
+diagnostics on the next CodeQL update. Verify the tag has a processed
+`/language:rust`, `/language:python` and `/language:actions` report.
 
 To diagnose a slow run, inspect the individual job and step times. Use the
 attempt number to distinguish a failed runner from its retry.
@@ -285,9 +311,9 @@ failures still warn and keep optional cache artifacts out of uploads.
 
 Warnings observed in v0.2.2 that need separate follow-up:
 
-- CodeQL reports a column-kind mismatch while merging its own language SARIF
-  files; analysis and result upload succeed. Do not rewrite generated positions
-  or disable a language scan to silence this tooling warning.
+- The combined CodeQL upload emitted a column-kind mismatch through v0.8.7.
+  Separate language uploads remove that merge step. Before accepting the next
+  release, check the three processed reports against their exact tag.
 - `ilammy/msvc-dev-cmd@v1` still declares Node 20. Its latest published release,
   v1.13.0, has no Node 24 replacement as of this investigation. The forced Node
   24 execution passed; upgrading first-party cache/artifact actions does not

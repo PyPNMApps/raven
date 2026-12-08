@@ -1,0 +1,48 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-08",
+  "baseline_commit": "9e7ef0c5fa6abcd53da36173e3bc1a2ce9ff23fc",
+  "scope": "Revalidate the Git validation launcher, its shell regression and registration in the lint list. Prior scientific, platform and security workflow acceptance is recorded separately.",
+  "prior_evidence": {
+    "path": "docs/development/codeql-validation/arc-01.json",
+    "sha256": "653242daceb964feffefd86bdd61f5c052f7ced1b44de057df1b0150e7efcc47"
+  },
+  "changed_fingerprints": [
+    "scripts/check-before-push.sh"
+  ],
+  "tests": {
+    "passed": 279,
+    "failed": 0,
+    "ci": 124,
+    "git": 34,
+    "installer_sdk": 98,
+    "rust_codec": 18,
+    "installed_python_codec": 5
+  },
+  "executed": [
+    "CI, Git helper and installer/SDK unit suites under the checkout QA interpreter.",
+    "ShellCheck on the modified shell entry points plus pinned Ruff and strict mypy.",
+    "Shared codec correctness: golden evidence, locked Rust library/CLI tests, built/installed wheel and native Python codec parity from a shell with CPython 3.10 on PATH and checkout CPython 3.12.15."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "04d9abea57d2a5243647339b0bc27b4de782f926f9a9f184e97dce96f4b67824",
+    ".gitignore": "d19b93252ca365a1fe210336e5e9ba3df12c4a3a5146228ebb698a65f259b0d8",
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "docs/development/README.md": "7f9f4bf695fc4f01f5ea83bba7630f3192f3fd54bdf6336e57a19a624e001b77",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "scripts/check-before-push.sh": "627a3003170e750514a7373c7d307aae591fcb5f90b1847957befb0e1e9f5333",
+    "scripts/platform_support.py": "b90cdf5fbc9aef435668236029fc5cffbbef719157658e0eb63e5ce5dd2affa5",
+    "scripts/validation-python.sh": "aba162ca4fbcb328b9f1871539c8fc68bdc62e735f28fb9ba61e1b970458a446",
+    "skills/raven-development/SKILL.md": "3c46857502aa0134e0e34fbe085516cdadb2d64ce5e2766ddc0e2536a18c9b7c",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "skills/raven-release/SKILL.md": "9bb5ec4aac272568611e819b01e5c915eec5059294d4020f01628b7977bf1295",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/ci/test_codec_gate.py": "79c826626e94d06b1035de929c488ecd24ee58c985cc28539132ccc0323cd1ef",
+    "tools/ci/test_validation.py": "31326126920497ba0e79234f164bff0e4fe2016ff2c0251bed8ba62bffb1b59c",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a",
+    "tools/validation/codeql.py": "9f2f59bb7d8e220ba2e9ea9b4e4fc5db9ee36862d4915bc1b3fe8fd141a752ee"
+  }
+}

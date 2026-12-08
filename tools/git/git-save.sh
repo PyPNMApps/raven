@@ -85,7 +85,8 @@ if ! git -C "${PROJECT_DIR}" rev-parse --is-inside-work-tree >/dev/null 2>&1; th
 fi
 
 reject_nested_skill_checkouts
-python3 "${PROJECT_DIR}/tools/security/pnm-mac-updater.py"
+VALIDATION_PYTHON="${PROJECT_DIR}/scripts/validation-python.sh"
+"${VALIDATION_PYTHON}" "${PROJECT_DIR}/tools/security/pnm-mac-updater.py"
 git -C "${PROJECT_DIR}" add --all
 
 if git -C "${PROJECT_DIR}" ls-files --stage -- \
@@ -107,8 +108,8 @@ mkdir -p "${PROJECT_DIR}/local/validation"
 CODEC_RECEIPT="$(mktemp "${PROJECT_DIR}/local/validation/codec-save-receipt-XXXXXX.json")"
 (
   cd "${PROJECT_DIR}"
-  python3 -m tools.validation.codec --save --receipt "${CODEC_RECEIPT}"
-  python3 -m tools.validation.codec --verify --receipt "${CODEC_RECEIPT}"
+  "${VALIDATION_PYTHON}" -m tools.validation.codec --save --receipt "${CODEC_RECEIPT}"
+  "${VALIDATION_PYTHON}" -m tools.validation.codec --verify --receipt "${CODEC_RECEIPT}"
 )
 
 git -C "${PROJECT_DIR}" commit -m "${COMMIT_MSG}"
