@@ -212,7 +212,8 @@ on Ubuntu 24.04/26.04, complete assets, budgets and verified publication.
 Tests and packaging share native hosts to avoid a second cold compilation matrix.
 The old Ubuntu-only workflow is manual troubleshooting only; never trigger both
 for an automatic tag. Source/unknown Master/PR runs CodeQL/static checks plus lightweight
-Windows/Mac packaging and Mac Cocoa QML preflight without Rust compilation.
+Windows/macOS packaging and QML preflight without Rust compilation. Use
+offscreen Qt on Windows and native Cocoa on both Macs.
 Allowlisted documentation-only branch/PR changes keep CodeQL, ARC, hygiene,
 version/script and documentation checks; omit application compilation and desktop
 preflight. Required checks must verify the route and the expected selected jobs.

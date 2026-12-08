@@ -1,0 +1,41 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-07",
+  "baseline_commit": "17177b91af4b7abf2b3d8dc3d7cc1a69110e403d",
+  "scope": "Windows IUC header geometry, QML preflight and its documented ownership. Prior feature acceptance is preserved in the linked receipt.",
+  "prior_evidence": {
+    "path": "docs/development/features/platform-support/revalidation/arc-01.json",
+    "sha256": "bb95f914d7be253bf55a53fc3076b3183398c7b04c35178051442e9ef4bdffd8"
+  },
+  "changed_fingerprints": [
+    "AGENTS.md",
+    "skills/raven-release/SKILL.md"
+  ],
+  "tests": {
+    "passed": 275,
+    "failed": 0,
+    "qml": 246,
+    "tooling": 29
+  },
+  "executed": [
+    "GitHub Windows job 147149648339 passed wide and narrow cases and reported Stop at 726 pixels in the enlarged-text case at width 520.",
+    "python3 scripts/qt-sdk.py qml-test: 246 passed, including the wide, narrow and large-text IUC cases.",
+    "python3 -m unittest tools.ci.test_validation tools.ci.test_platform_support: 29 passed. actionlint passed on .github/workflows/desktop-preflight.yml; quick_validate.py passed on the release skill. Hosted acceptance is separate."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "bfb0915de28418c0678e19884f522832b5fd4a47d017a7a42165141f47aeac82",
+    ".gitignore": "d19b93252ca365a1fe210336e5e9ba3df12c4a3a5146228ebb698a65f259b0d8",
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "docs/development/README.md": "80bc13863cb70e8c7eecb1e3c43e2089222d9e6a47fedc40887534738ec9227b",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/raven-development/SKILL.md": "41bb3d813f1c1d3adfc8a48f331ee77728b47e8a2118565a9d430395f3079e0f",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "skills/raven-release/SKILL.md": "9bb5ec4aac272568611e819b01e5c915eec5059294d4020f01628b7977bf1295",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  }
+}

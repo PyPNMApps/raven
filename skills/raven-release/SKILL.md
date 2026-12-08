@@ -174,8 +174,9 @@ development installer and documentation; do not install them while validating.
 
 ## Catch platform failures before tags
 
-Master/PR desktop preflight runs packaging tests on Windows and both Macs, and
-the complete QML suite under Cocoa on both Macs, without Rust compilation. Push
+Master/PR desktop preflight runs packaging tests and the complete QML suite
+on Windows and both Macs without Rust compilation. Check the Windows
+offscreen result and both Cocoa results before tagging a desktop fix. Push
 the implementation branch separately and inspect Required checks before offering
 a release tag. Combined tag-push still performs local checks and an atomic push;
 it does not itself wait for branch CI. Full native/tag runs skip duplicate

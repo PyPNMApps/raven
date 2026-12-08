@@ -1,0 +1,36 @@
+{
+  "task": "RELEASE-MSG-01",
+  "date": "2026-12-07",
+  "baseline_commit": "17177b91af4b7abf2b3d8dc3d7cc1a69110e403d",
+  "scope": "Windows IUC header geometry, QML preflight and its documented ownership. Prior feature acceptance is preserved in the linked receipt.",
+  "prior_evidence": {
+    "path": "docs/development/features/platform-support/revalidation/release-msg-01.json",
+    "sha256": "cea4a438c8b48c02d2f737297bdddb5790a16af9b25e4bbacb693efeb96ab96d"
+  },
+  "changed_fingerprints": [
+    "AGENTS.md",
+    "skills/raven-release/SKILL.md"
+  ],
+  "tests": {
+    "passed": 275,
+    "failed": 0,
+    "qml": 246,
+    "tooling": 29
+  },
+  "executed": [
+    "GitHub Windows job 147149648339 passed wide and narrow cases and reported Stop at 726 pixels in the enlarged-text case at width 520.",
+    "python3 scripts/qt-sdk.py qml-test: 246 passed, including the wide, narrow and large-text IUC cases.",
+    "python3 -m unittest tools.ci.test_validation tools.ci.test_platform_support: 29 passed. actionlint passed on .github/workflows/desktop-preflight.yml; quick_validate.py passed on the release skill. Hosted acceptance is separate."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/documentation-validation.json": "d2139161c93fc64a068c76bce2031ee055a2ef5b0b6f411257f1d259bbbd1206",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "skills/raven-release/SKILL.md": "9bb5ec4aac272568611e819b01e5c915eec5059294d4020f01628b7977bf1295",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  }
+}

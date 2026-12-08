@@ -28,24 +28,25 @@ jobs:
         run: python -m unittest discover -s scripts/tests -p 'test_qt_sdk.py'
       - name: Test version and packaging tools
         run: python -m unittest discover -s tools/release -p 'test_*.py'
+      - name: Select the Windows x64 Qt environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
       - name: Identify pinned native Qt SDK
-        if: runner.os == 'macOS'
         id: qt-sdk-key
         run: python scripts/qt-sdk.py cache-key
       - name: Cache pinned native Qt SDK
-        if: runner.os == 'macOS'
         uses: actions/cache@v5
         with:
           path: local/qt
           key: qt-sdk-${{ matrix.os }}-${{ runner.arch }}-${{ steps.qt-sdk-key.outputs.sdk_key }}
       - name: Prepare pinned native Qt SDK
-        if: runner.os == 'macOS'
         run: python scripts/qt-sdk.py setup --download-attempts 3
-      - name: Test native Cocoa presentation
-        if: runner.os == 'macOS'
+      - name: Test native QML presentation
         run: python scripts/qt-sdk.py qml-test
       - name: Retain QML test reports
-        if: always() && runner.os == 'macOS'
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: preflight-qml-${{ matrix.os }}

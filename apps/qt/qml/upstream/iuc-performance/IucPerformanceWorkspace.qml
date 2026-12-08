@@ -61,17 +61,21 @@ ColumnLayout {
     }
     onInputsChanged: syncCatalog()
     spacing: 10
-    GridLayout {
+    Item {
+        id: header
         Layout.fillWidth: true
         Layout.minimumWidth: 0
-        columns: workspace.width >= heading.implicitWidth + actions.implicitWidth + columnSpacing ? 2 : 1
-        columnSpacing: 8
-        rowSpacing: 4
+        Layout.maximumWidth: workspace.width
+        readonly property bool stacked: width < heading.implicitWidth + actions.implicitWidth + 8
+        implicitHeight: stacked ? heading.implicitHeight + 4 + actions.implicitHeight
+                                : Math.max(heading.implicitHeight, actions.implicitHeight)
 
         RowLayout {
             id: heading
-            Layout.fillWidth: true
-            Layout.minimumWidth: 0
+            anchors.left: parent.left
+            anchors.right: header.stacked ? parent.right : actions.left
+            anchors.rightMargin: header.stacked ? 0 : 8
+            y: header.stacked ? 0 : (header.height - height) / 2
             spacing: 8
             Label {
                 Layout.fillWidth: true
@@ -99,7 +103,8 @@ ColumnLayout {
         }
         RowLayout {
             id: actions
-            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            anchors.right: parent.right
+            y: header.stacked ? heading.height + 4 : (header.height - height) / 2
             spacing: 8
             ThemeButton {
                 objectName: "iucFecResults"

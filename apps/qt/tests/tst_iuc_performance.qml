@@ -195,6 +195,8 @@ RenderTestCase {
             service.prepared = true
             service.busy = true
             service.running = true
+            const stopAtEdge = () => Math.abs(stop.mapToItem(workspace, stop.width, 0).x - workspace.width) < 2
+            tryVerify(stopAtEdge, 5000, "Wait for the resized toolbar to reach the workspace edge")
             verify(waitForFrame(stop))
             const left = results.mapToItem(workspace, 0, 0)
             const right = stop.mapToItem(workspace, stop.width, 0)

@@ -28,8 +28,9 @@ hosted success remains to be established for this revised configuration.
 
 For source and unknown changes, branch and PR CI starts CodeQL and code checks
 together. Passing code checks start lightweight desktop preflight:
-packaging/tooling tests on Windows and both Macs, plus Cocoa QML tests on both
-Macs. These jobs perform no Rust compilation or installer build. Manual CI can
+packaging, tooling and the full QML suite on Windows and both Macs. Windows
+uses its packaged Qt platform metrics with offscreen rendering. macOS uses
+Cocoa. These jobs perform no Rust compilation or installer build. Manual CI can
 request the full native test matrix without packages; tags always require it
 with packages and skip the redundant preflight jobs.
 [The former Ubuntu-only workflow](../../.github/workflows/ubuntu-deb-temp.yml)
