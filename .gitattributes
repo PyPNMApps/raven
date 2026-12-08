@@ -8,3 +8,10 @@
 
 # The wheel audit verifies the bundled license against its reviewed SHA-256.
 /bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt -text
+
+# Compare the committed Sphinx distribution byte-for-byte on native checkouts.
+/docs/generated/python-api/** -text
+
+# Keep upstream template whitespace verbatim in the generated site.
+/docs/generated/python-api/*.html whitespace=-trailing-space
+/docs/generated/python-api/_static/alabaster.css whitespace=-trailing-space

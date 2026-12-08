@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Inspect a capture &#8212; RAVEN Python API</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Public Python reference" href="reference.html" />
+    <link rel="prev" title="Installation and compatibility" href="installation.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="inspect-a-capture">
+<h1>Inspect a capture<a class="headerlink" href="#inspect-a-capture" title="Link to this heading">¶</a></h1>
+<p>Download the <a class="reference external" href="../../../tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin">CMTS golden binary</a>
+alongside the <a class="reference external" href="../../../bindings/python/examples/inspect_capture.py">standalone example</a>.
+Run the example with the Python interpreter from your installed environment.
+The example reports a source offset for malformed inputs and retains valid zero readings.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">raven_pnm</span><span class="w"> </span><span class="kn">import</span> <span class="n">CmtsUsOfdmaRxMer</span><span class="p">,</span> <span class="n">CodecDocument</span><span class="p">,</span> <span class="n">PnmFile</span>
+
+<span class="n">capture</span> <span class="o">=</span> <span class="n">PnmFile</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"golden.bin"</span><span class="p">)</span>
+<span class="n">measurement</span> <span class="o">=</span> <span class="n">capture</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+<span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">measurement</span><span class="p">,</span> <span class="n">CmtsUsOfdmaRxMer</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">measurement</span><span class="o">.</span><span class="n">statistics</span><span class="p">[</span><span class="s2">"arithmetic_mean_db"</span><span class="p">])</span>  <span class="c1"># 21.875 dB</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">capture</span><span class="o">.</span><span class="n">to_codec</span><span class="p">()</span><span class="o">.</span><span class="n">to_json</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">CodecDocument</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">()</span> <span class="o">==</span> <span class="n">capture</span><span class="o">.</span><span class="n">original_bytes</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Use <a class="reference internal" href="downstream.html#raven_pnm.DsChannelEstimation" title="raven_pnm.DsChannelEstimation"><code class="xref py py-class docutils literal notranslate"><span class="pre">raven_pnm.DsChannelEstimation</span></code></a> and <a class="reference internal" href="upstream.html#raven_pnm.UsOfdmaPreEq" title="raven_pnm.UsOfdmaPreEq"><code class="xref py py-class docutils literal notranslate"><span class="pre">raven_pnm.UsOfdmaPreEq</span></code></a>
+for complex samples. <a class="reference internal" href="downstream.html#raven_pnm.DsFecSummary" title="raven_pnm.DsFecSummary"><code class="xref py py-class docutils literal notranslate"><span class="pre">raven_pnm.DsFecSummary</span></code></a> exposes captured interval
+counters. The <a class="reference external" href="../../../bindings/python/README.md">integration guide</a> covers
+bounded pages, memory ownership, JSON export, error handling and optional NumPy.</p>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">RAVEN Python API</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation and compatibility</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Inspect a capture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Public Python reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scientific-semantics.html">Scientific conventions and capabilities</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="installation.html" title="previous chapter">Installation and compatibility</a></li>
+      <li>Next: <a href="reference.html" title="next chapter">Public Python reference</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2000, RAVEN contributors.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

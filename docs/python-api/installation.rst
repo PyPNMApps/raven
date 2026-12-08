@@ -1,0 +1,13 @@
+Installation and compatibility
+==============================
+
+Use a platform-matching wheel with regular CPython 3.12, 3.13 or 3.14.
+Install the downloaded wheel in a virtual environment and import
+``raven_pnm``. An independent consumer needs neither Qt nor Rust.
+The `wheel installation guide <../../../bindings/python/README.md>`_
+identifies actual release artifacts, their retention, source-build
+prerequisites and platform coverage. Pin the wheel and retain its checksum.
+
+Downloaded repositories can browse this site offline by opening
+``docs/generated/python-api/index.html``. GitHub's repository viewer displays
+the HTML source. Keep the checkout layout to follow links to the Markdown guides.

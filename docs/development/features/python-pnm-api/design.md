@@ -172,3 +172,27 @@ unchanged. Current acceptance is recorded separately in the original ARC.
 ## External consumers
 
 The [documentation review](public-api-review.md) verifies the boundaries of this façade against the Rust core, CLI and optional MERLIN application adapters. Public installation and examples live in the [Python guide](../../../../bindings/python/README.md); the [availability matrix](../../../reference/api-capabilities.md) is the entry point for selecting a surface. Regenerate API references from Rustdoc and the installed wheel after changing exports.
+
+## Generated Python reference
+
+Consumers can open the [public API site](../../../generated/python-api/index.html) from a checkout and search by symbol offline. GitHub shows the tracked HTML as a file. Keep the checkout layout for links to the Markdown installation guide, scientific conventions, availability matrix, examples and Rustdoc instructions. The historical DOCS-02 review records the earlier pydoc-only baseline. Rustdoc continues to own the Rust API.
+
+**Producer.** The [development installer](../../../../scripts/install-development.sh) provisions the existing QA environment. From an already provisioned development checkout, use the following commands.
+
+```bash
+./scripts/validation-python.sh tools/validation/python_qa.py --setup
+./scripts/generate-api-docs.sh --generate
+./scripts/generate-api-docs.sh --check
+```
+
+The default invocation generates the site. Edit the [Sphinx sources](../../../python-api) and regenerate when public exports, signatures, docstrings, the guide or documentation dependencies change. The tool builds in a fresh ignored directory under `local/docs/sphinx/`, treats warnings as errors, verifies navigation and all installed exports, then replaces the distributable directory. Check mode compares every file, including CSS, JavaScript, search and the symbol inventory. A missing, different or extra file fails the check. Review changes to the generated files alongside their sources.
+
+**Provenance.** The generator verifies package version, the current Rust/binding build-input fingerprint, installed Python implementation and stub bytes, the native extension hash, and import location inside the QA environment. It reuses the current native QA build receipt or builds and installs a wheel with the existing packaging helper. A release-number change is verified even when its public interfaces render identically. The landing page links to the checkout's VERSION so a version-only bump does not invalidate identical API pages.
+
+**Toolchain decision, 2026-12-08.** Sphinx 9.1.1 is the latest stable release compatible with RAVEN's entire regular CPython 3.12–3.14 range. Sphinx 9.2.0 requires Python 3.13 or newer. The version-specific PyPI record listed no known vulnerabilities for 9.1.1 at review time. Recheck support, advisories and compatibility when any interpreter or documentation pin changes. [Sphinx 9.1.1 metadata](https://pypi.org/pypi/Sphinx/9.1.1/json) · [Sphinx 9.2.0 metadata](https://pypi.org/pypi/Sphinx/9.2.0/json) · [Sphinx security policy](https://github.com/sphinx-doc/sphinx/security/policy)
+
+The [documentation-only lock](../../../../tools/validation/sphinx-requirements.txt) pins the full dependency closure. Alabaster 1.0.0 is Sphinx's maintained default theme. Bundled autodoc renders installed signatures, classes and docstrings, and Napoleon interprets their parameter and attribute sections. Intersphinx would require an external inventory for links already owned by this repository. The stable documentation label for the measurement union replaces CPython's version-specific built-in prose while autodoc renders the actual member types. Sphinx and the theme are absent from the wheel's runtime requirements. [Bundled extensions](https://www.sphinx-doc.org/en/master/usage/extensions/index.html) · [Sphinx themes](https://www.sphinx-doc.org/en/master/usage/theming.html)
+
+**QA and Git.** Full SW-QA invokes the standalone check after the native tests and before Qt. The Ubuntu CI path invokes the same check after its wheel test, once per selected workflow route. Git-save retains its bounded codec validation. A full master or release push uses the central gate. The gate never updates the tracked site. Sphinx does not configure hosting or upload anything. Local acceptance and limitations are recorded under [DOCS-SPHINX-01](../../../../development/checklist.md#arc-docs-sphinx-01).
+
+**Governance.** The implementation follows the local PDE repository's API contracts, build validation, documentation freshness, development provisioning and CI guidance. The initial review used `01f9cf72a162f9e9b4083aaec75da1c417676962`. The public-reference guidance was reviewed at `feaa151cbd4207bf7b1a535b66eefad23949a1b5`. RAVEN's existing QA and canonical ARC own the implementation.

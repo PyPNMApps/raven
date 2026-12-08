@@ -23,6 +23,7 @@ The [technical reference index](reference/README.md) separates binary/JSON
 contracts, Rust/Python decoding APIs, mathematical interpretation and examples.
 
 - [Public API availability by surface](reference/api-capabilities.md) · [Use the Rust crate](development/rust.md#use-pnm-from-another-crate) · [Install and use the Python wheel](../bindings/python/README.md#install-a-v087-wheel)
+- [Searchable Python API reference](generated/python-api/index.html) · Open the HTML from a local checkout to use offline search.
 - [Supported formats, limits and evidence](reference/formats.md)
 - [Complete CLI JSON and synthetic HEX examples](cli/examples/README.md)
 - [CMTS upstream RxMER wire format](reference/cmts-upstream-rxmer/format.md)

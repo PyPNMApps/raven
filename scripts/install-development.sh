@@ -106,7 +106,7 @@ if [[ "$MODE" == check ]]; then
   exit $?
 fi
 if [[ "$MODE" == dry-run ]]; then
-  printf 'Would prepare pinned Ruff, mypy and maturin in local/python-qa.\n'
+  printf 'Would prepare pinned Ruff, mypy, maturin and Sphinx documentation tools in local/python-qa.\n'
   printf 'Would register the project-root export in managed Bash startup blocks.\n'
   bash "${SCRIPT_DIR}/fetch-development-dependencies.sh" --dry-run
   printf 'Would install missing Qt/build packages and Rust with rustfmt/Clippy.\nLocal tools: %s/local/; run scripts/setup-qt.sh separately for the Qt SDK.\n' "$PROJECT_DIR"

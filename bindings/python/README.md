@@ -61,14 +61,9 @@ The golden capture has five carriers, four valid readings, one unavailable readi
 
 ## Installed reference and notebook access
 
-Use `python -m pydoc raven_pnm.PnmFile` in the installed interpreter for constructors, class methods, properties, parameters and return annotations. Prefer the public `from_file(path, *, limits=...)` and `from_bytes(capture_bytes, *, limits=...)` factories to the native-object constructors. The [root export list](python/raven_pnm/__init__.py) and the family table below identify measurement records, catalog/diagnostic enums and the `DecodedMeasurement` union. Native boundary declarations ship in the [extension stub](python/raven_pnm/_native.pyi). An application imports the façade.
+Open the [searchable Python API reference](../../docs/generated/python-api/index.html) in a browser from a local checkout. It covers constructors, file and byte factories, parameters, defaults, return annotations and inherited methods. Search works offline. On GitHub, the link opens the tracked file. Use `python -m pydoc raven_pnm.PnmFile` to inspect the version installed in your own interpreter.
 
-To generate local HTML, run these commands in the directory containing your environment. Open `reference/raven_pnm.html`; family pages include inherited methods, typed records and member documentation.
-
-```bash
-mkdir -p reference
-(cd reference && ../.venv/bin/python -I -m pydoc -w raven_pnm raven_pnm.file raven_pnm.codec raven_pnm.common raven_pnm.measurement raven_pnm.rxmer raven_pnm.complex raven_pnm.histogram raven_pnm.fec raven_pnm.modulation raven_pnm.latency raven_pnm.spectrum)
-```
+Use the public `from_file(path, *, limits=...)` and `from_bytes(capture_bytes, *, limits=...)` factories to load measurements. The [root exports](python/raven_pnm/__init__.py) and the family table below identify measurement records, diagnostic enums and the `DecodedMeasurement` union. The [native extension stub](python/raven_pnm/_native.pyi) ships with the wheel.
 
 In a notebook with optional NumPy already installed, keep each carrier aligned with its frequency. This example uses the same CMTS golden capture:
 

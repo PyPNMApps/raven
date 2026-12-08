@@ -30,7 +30,7 @@ from tools.validation.python_qa import run_native, run_static
 SHELL_SCRIPTS = (
     'install.sh', 'scripts/fetch-development-dependencies.sh', 'scripts/install-development.sh',
     'scripts/cargo-local.sh', 'tools/bump-version.sh', 'scripts/install-cli.sh',
-    'scripts/validation-python.sh', 'scripts/check-before-push.sh', 'scripts/sw-qa-hygiene.sh', 'scripts/qt-desktop.sh',
+    'scripts/generate-api-docs.sh', 'scripts/validation-python.sh', 'scripts/check-before-push.sh', 'scripts/sw-qa-hygiene.sh', 'scripts/qt-desktop.sh',
     'scripts/setup-qt.sh', 'tools/git/git-save.sh', 'tools/git/git-push.sh',
 )
 
@@ -91,6 +91,7 @@ def full(root: Path, environment: dict[str, str]) -> None:
                 codec_performance(root, environment)
         else:
             print('Python native integration: unsupported locally; required on Ubuntu CI.', flush=True)
+        stage('Sphinx public API freshness', ['bash', 'scripts/generate-api-docs.sh', '--check'])
     parallel(tooling, rust)
     stage('Qt presentation and native', ['bash', 'scripts/qt-desktop.sh', 'check'])
 

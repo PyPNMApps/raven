@@ -143,6 +143,7 @@ jobs:
         run: |
           cargo build --release --locked -p pnm-decode
           python3 -B tools/validation/python_qa.py --native
+          bash scripts/generate-api-docs.sh --check
       - name: Retain individual Python QA results
         if: always()
         uses: actions/upload-artifact@v6

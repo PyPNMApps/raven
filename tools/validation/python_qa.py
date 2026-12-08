@@ -19,7 +19,7 @@ from tools.validation.execution import install_termination_handler, run_stage
 # One explicit scope for both tools; no generated files, copied fixtures or SDKs.
 SOURCES = (
     'bindings/python/python', 'bindings/python/tests', 'tools/validation',
-    'tools/ci/test_toolchain.py', 'tools/ci/test_python_qa.py', 'tools/ci/test_python_package.py', 'tools/ci/test_codec_gate.py', 'tools/ci/test_directional_ownership.py', 'scripts/tests/test_install.py',
+    'docs/python-api/conf.py', 'tools/ci/test_sphinx_docs.py', 'tools/ci/test_toolchain.py', 'tools/ci/test_python_qa.py', 'tools/ci/test_python_package.py', 'tools/ci/test_codec_gate.py', 'tools/ci/test_directional_ownership.py', 'scripts/tests/test_install.py',
 )
 REQUIREMENTS = 'tools/validation/python-requirements.txt'
 
@@ -43,11 +43,13 @@ def check_tools(
                 if line and not line.startswith('#'))
     program = (
         'import importlib.metadata,json,sys; '
+        'from pathlib import Path; from tools.validation.sphinx_docs import verify_pins; '
         'from scripts.platform_support import require_python; require_python(); '
         'pins=json.loads(sys.argv[1]); '
         'actual={name:importlib.metadata.version(name) for name in pins}; '
-        'print(json.dumps(actual,sort_keys=True)); '
-        'sys.exit(0 if actual==pins else "Pinned Python QA tool versions differ; run --setup")'
+        'print(json.dumps(actual,sort_keys=True))\n'
+        'if actual != pins: sys.exit("Pinned Python QA tool versions differ; run --setup")\n'
+        'verify_pins(Path.cwd())'
     )
     run_stage(label, [str(interpreter(root)), '-c', program, json.dumps(pins)], root, environment)
 
@@ -148,7 +150,8 @@ def main() -> int:
             run_stage('Check existing QA interpreter', [str(interpreter(ROOT)), '-B',
                       'scripts/platform_support.py', 'python'], ROOT, environment)
         run_stage('Create Python QA venv', [sys.executable, '-m', 'venv', str(ROOT / 'local/python-qa')], ROOT, environment)
-        run_stage('Install Python QA tools', [str(interpreter(ROOT)), '-m', 'pip', 'install', '-r', REQUIREMENTS], ROOT, environment)
+        run_stage('Install Python QA tools', [str(interpreter(ROOT)), '-m', 'pip', 'install', '-r', REQUIREMENTS,
+                  '-r', 'tools/validation/sphinx-requirements.txt'], ROOT, environment)
         check_tools(ROOT, environment)
     elif arguments.check_tools:
         environment.pop('RAVEN_VALIDATION_LOG_DIR', None)

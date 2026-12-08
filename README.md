@@ -101,6 +101,7 @@ See [platform support and local validation](docs/development/features/platform-s
 - [Development setup](docs/install/development.md) · [Qt build and checks](docs/development/qt.md)
 - [Common commands: VM UI launch, cleanup, tests and Git](docs/development/common-command.md)
 - [Public capability matrix](docs/reference/api-capabilities.md) · [Python wheel installation and external example](bindings/python/README.md#install-a-v087-wheel)
+- [Searchable Python API reference](docs/generated/python-api/index.html) · Open the HTML from a local checkout to use offline search.
 - [Rust APIs and examples](docs/development/rust.md)
 - [Developer guide](docs/development/README.md) · [Version bumps and releases](docs/development/releasing.md)
 - [Technical reference](docs/reference/README.md) · [Release documentation](docs/release/README.md) · [History and evidence](docs/history/README.md)

@@ -145,7 +145,24 @@ class PythonQaTests(unittest.TestCase):
                       'Release CLI build', 'Qt presentation and native', 'Python static', 'Python native'):
             self.assertIn(label, trace)
         self.assertLess(trace.index('Release CLI build'), trace.index('Python native'))
-        self.assertLess(trace.index('Python native'), trace.index('Qt presentation and native'))
+        self.assertEqual(trace.count('Sphinx public API freshness'), 1)
+        self.assertLess(trace.index('Python native'), trace.index('Sphinx public API freshness'))
+        self.assertLess(trace.index('Sphinx public API freshness'), trace.index('Qt presentation and native'))
+
+    def test_full_gate_propagates_stale_public_reference(self) -> None:
+        """Abort the full validation route when the shared Sphinx check exits nonzero."""
+        def verify(label: str, command: Sequence[str], root: Path, env: dict[str, str]) -> CargoStageResult:
+            if label == 'CLI JSON smoke':
+                Path(command[-1]).write_text('{}')
+            if label == 'Sphinx public API freshness':
+                self.assertEqual(list(command), ['bash', 'scripts/generate-api-docs.sh', '--check'])
+                raise subprocess.CalledProcessError(1, command)
+            return {'stage': label, 'seconds': 0.0, 'rebuilt_units': 0, 'fresh_units': 0, 'exit_code': 0}
+
+        with patch.object(gate, 'run_stage', side_effect=verify), patch.object(gate, 'run_native'), \
+                patch.object(gate, 'parallel', side_effect=lambda tooling, rust: rust()), \
+                self.assertRaises(subprocess.CalledProcessError):
+            gate.full(self.root, {})
 
     def test_native_wheel_is_fresh_installed_and_tested_in_isolation(self) -> None:
         """Never use an old wheel or an import from the source tree as acceptance."""

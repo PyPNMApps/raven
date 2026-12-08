@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Downstream measurements &#8212; RAVEN Python API</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=7f41d439"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Upstream and shared sample records" href="upstream.html" />
+    <link rel="prev" title="Loading, diagnostics and codec" href="files.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="downstream-measurements">
+<h1>Downstream measurements<a class="headerlink" href="#downstream-measurements" title="Link to this heading">¶</a></h1>
+<section id="dsofdmrxmer">
+<h2>DsOfdmRxMer<a class="headerlink" href="#dsofdmrxmer" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">DsOfdmRxMer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NativeMeasurement</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer" title="Link to this definition">¶</a></dt>
+<dd><p>Downstream RxMER with native physical grid, raw codes and nullable dB readings.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.from_bytes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.from_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Decode complete bytes with Rust and enforce this concrete family.</p>
+<p>Raises ParseFailure for source/limit/type errors and ValueError for invalid
+policy. Owns one native original-byte copy; no Python parser is involved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.from_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read/decode a bounded regular file through Rust; preserve OSError versus ParseFailure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="files.html#raven_pnm.PnmHeader" title="raven_pnm.common.PnmHeader"><span class="pre">PnmHeader</span></a></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.header" title="Link to this definition">¶</a></dt>
+<dd><p>Return a canonical header copy; absent epoch time stays None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.metadata">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DsRxMerMetadata</span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Return copied native device/grid metadata without decoding samples in Python.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.original_bytes">
+<span class="sig-name descname"><span class="pre">original_bytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.original_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Return an explicit independent copy of the complete original capture.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.raw_values">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw_values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.raw_values" title="Link to this definition">¶</a></dt>
+<dd><p>Copy original encoded MER octets, preserving unavailable 255 markers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.samples">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RecordSequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="upstream.html#raven_pnm.RxMerSample" title="raven_pnm.rxmer.RxMerSample"><span class="pre">RxMerSample</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.samples" title="Link to this definition">¶</a></dt>
+<dd><p>Access source-ordered immutable samples through bounded native pages.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.to_codec">
+<span class="sig-name descname"><span class="pre">to_codec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="files.html#raven_pnm.CodecDocument" title="raven_pnm.CodecDocument"><span class="pre">CodecDocument</span></a></span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.to_codec" title="Link to this definition">¶</a></dt>
+<dd><p>Copy exact native wire fields into an owned, validated reconstruction model.</p>
+<p>This explicit O(n) conversion is distinct from original-byte retention.
+The new codec operation uses its explicit limits or default DecodeLimits.
+Unsupported input retains the existing structured Rust diagnostics.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsOfdmRxMer.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#raven_pnm.DsOfdmRxMer.to_json" title="Link to this definition">¶</a></dt>
+<dd><p>Export exact Rust canonical JSON on request, raising ValueError on output limits.</p>
+<p>Revalidates/serializes the retained original input in Rust, O(n) work;
+does not cache an additional full JSON representation.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="dschannelestimation">
+<h2>DsChannelEstimation<a class="headerlink" href="#dschannelestimation" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">DsChannelEstimation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NativeMeasurement</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.DsChannelEstimation" title="Link to this definition">¶</a></dt>
+<dd><p>Downstream channel estimates, exclusion gaps and native magnitude/group delay.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.from_bytes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.from_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Decode complete bytes with Rust and enforce this concrete family.</p>
+<p>Raises ParseFailure for source/limit/type errors and ValueError for invalid
+policy. Owns one native original-byte copy; no Python parser is involved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.from_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read/decode a bounded regular file through Rust; preserve OSError versus ParseFailure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="files.html#raven_pnm.PnmHeader" title="raven_pnm.common.PnmHeader"><span class="pre">PnmHeader</span></a></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.header" title="Link to this definition">¶</a></dt>
+<dd><p>Return a canonical header copy; absent epoch time stays None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.metadata">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ComplexGridMetadata</span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Return native grid/reference metadata and explicit grid-analysis availability.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.original_bytes">
+<span class="sig-name descname"><span class="pre">original_bytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.original_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Return an explicit independent copy of the complete original capture.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.raw_iq">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw_iq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.raw_iq" title="Link to this definition">¶</a></dt>
+<dd><p>Copy original encoded I/Q octets without reinterpreting their Q-format.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.samples">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RecordSequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="upstream.html#raven_pnm.ComplexSample" title="raven_pnm.complex.ComplexSample"><span class="pre">ComplexSample</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.samples" title="Link to this definition">¶</a></dt>
+<dd><p>Read native I/Q and applicable response values through bounded pages.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.to_codec">
+<span class="sig-name descname"><span class="pre">to_codec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="files.html#raven_pnm.CodecDocument" title="raven_pnm.CodecDocument"><span class="pre">CodecDocument</span></a></span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.to_codec" title="Link to this definition">¶</a></dt>
+<dd><p>Copy exact native wire fields into an owned, validated reconstruction model.</p>
+<p>This explicit O(n) conversion is distinct from original-byte retention.
+The new codec operation uses its explicit limits or default DecodeLimits.
+Unsupported input retains the existing structured Rust diagnostics.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsChannelEstimation.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#raven_pnm.DsChannelEstimation.to_json" title="Link to this definition">¶</a></dt>
+<dd><p>Export exact Rust canonical JSON on request, raising ValueError on output limits.</p>
+<p>Revalidates/serializes the retained original input in Rust, O(n) work;
+does not cache an additional full JSON representation.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="dsconstellationdisplay">
+<h2>DsConstellationDisplay<a class="headerlink" href="#dsconstellationdisplay" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">DsConstellationDisplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NativeMeasurement</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay" title="Link to this definition">¶</a></dt>
+<dd><p>Measured constellation symbols with existing Rust reference and MER/EVM analysis.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.from_bytes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.from_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Decode complete bytes with Rust and enforce this concrete family.</p>
+<p>Raises ParseFailure for source/limit/type errors and ValueError for invalid
+policy. Owns one native original-byte copy; no Python parser is involved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.from_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read/decode a bounded regular file through Rust; preserve OSError versus ParseFailure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="files.html#raven_pnm.PnmHeader" title="raven_pnm.common.PnmHeader"><span class="pre">PnmHeader</span></a></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.header" title="Link to this definition">¶</a></dt>
+<dd><p>Return a canonical header copy; absent epoch time stays None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.metadata">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ConstellationMetadata</span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Return acquisition settings and native analysis without changing measured I/Q.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.original_bytes">
+<span class="sig-name descname"><span class="pre">original_bytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.original_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Return an explicit independent copy of the complete original capture.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.raw_iq">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">raw_iq</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.raw_iq" title="Link to this definition">¶</a></dt>
+<dd><p>Copy original encoded I/Q octets without reinterpreting their Q-format.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.samples">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">samples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RecordSequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="upstream.html#raven_pnm.ComplexSample" title="raven_pnm.complex.ComplexSample"><span class="pre">ComplexSample</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.samples" title="Link to this definition">¶</a></dt>
+<dd><p>Read native I/Q and applicable response values through bounded pages.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.to_codec">
+<span class="sig-name descname"><span class="pre">to_codec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="files.html#raven_pnm.CodecDocument" title="raven_pnm.CodecDocument"><span class="pre">CodecDocument</span></a></span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.to_codec" title="Link to this definition">¶</a></dt>
+<dd><p>Copy exact native wire fields into an owned, validated reconstruction model.</p>
+<p>This explicit O(n) conversion is distinct from original-byte retention.
+The new codec operation uses its explicit limits or default DecodeLimits.
+Unsupported input retains the existing structured Rust diagnostics.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsConstellationDisplay.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#raven_pnm.DsConstellationDisplay.to_json" title="Link to this definition">¶</a></dt>
+<dd><p>Export exact Rust canonical JSON on request, raising ValueError on output limits.</p>
+<p>Revalidates/serializes the retained original input in Rust, O(n) work;
+does not cache an additional full JSON representation.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="dshistogram">
+<h2>DsHistogram<a class="headerlink" href="#dshistogram" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">DsHistogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NativeMeasurement</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.DsHistogram" title="Link to this definition">¶</a></dt>
+<dd><p>Downstream histogram; dwell bins precede hit bins, with source ordering retained.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.bins">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bins</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RecordSequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#raven_pnm.HistogramBin" title="raven_pnm.histogram.HistogramBin"><span class="pre">HistogramBin</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#raven_pnm.DsHistogram.bins" title="Link to this definition">¶</a></dt>
+<dd><p>Read immutable dwell/hit bins through bounded native pages.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.from_bytes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsHistogram.from_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Decode complete bytes with Rust and enforce this concrete family.</p>
+<p>Raises ParseFailure for source/limit/type errors and ValueError for invalid
+policy. Owns one native original-byte copy; no Python parser is involved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.from_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsHistogram.from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read/decode a bounded regular file through Rust; preserve OSError versus ParseFailure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="files.html#raven_pnm.PnmHeader" title="raven_pnm.common.PnmHeader"><span class="pre">PnmHeader</span></a></span><a class="headerlink" href="#raven_pnm.DsHistogram.header" title="Link to this definition">¶</a></dt>
+<dd><p>Return a canonical header copy; absent epoch time stays None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.metadata">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">HistogramMetadata</span></span><a class="headerlink" href="#raven_pnm.DsHistogram.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Return encoded symmetry and independent series sizes from native metadata.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.original_bytes">
+<span class="sig-name descname"><span class="pre">original_bytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#raven_pnm.DsHistogram.original_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Return an explicit independent copy of the complete original capture.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.to_codec">
+<span class="sig-name descname"><span class="pre">to_codec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="files.html#raven_pnm.CodecDocument" title="raven_pnm.CodecDocument"><span class="pre">CodecDocument</span></a></span></span><a class="headerlink" href="#raven_pnm.DsHistogram.to_codec" title="Link to this definition">¶</a></dt>
+<dd><p>Copy exact native wire fields into an owned, validated reconstruction model.</p>
+<p>This explicit O(n) conversion is distinct from original-byte retention.
+The new codec operation uses its explicit limits or default DecodeLimits.
+Unsupported input retains the existing structured Rust diagnostics.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsHistogram.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#raven_pnm.DsHistogram.to_json" title="Link to this definition">¶</a></dt>
+<dd><p>Export exact Rust canonical JSON on request, raising ValueError on output limits.</p>
+<p>Revalidates/serializes the retained original input in Rust, O(n) work;
+does not cache an additional full JSON representation.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="histogrambin">
+<h2>HistogramBin<a class="headerlink" href="#histogrambin" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.HistogramBin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">HistogramBin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">series</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HistogramSeries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bin_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.HistogramBin" title="Link to this definition">¶</a></dt>
+<dd><p>One native count: series identity, original zero-based bin index and unsigned count.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.HistogramBin.bin_index">
+<span class="sig-name descname"><span class="pre">bin_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.HistogramBin.bin_index" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.HistogramBin.count">
+<span class="sig-name descname"><span class="pre">count</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.HistogramBin.count" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.HistogramBin.series">
+<span class="sig-name descname"><span class="pre">series</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">HistogramSeries</span></span><a class="headerlink" href="#raven_pnm.HistogramBin.series" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="dsfecsummary">
+<h2>DsFecSummary<a class="headerlink" href="#dsfecsummary" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">DsFecSummary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NativeMeasurement</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.DsFecSummary" title="Link to this definition">¶</a></dt>
+<dd><p>Timestamped downstream FEC intervals, ordered by source profile and interval.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.from_bytes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.from_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Decode complete bytes with Rust and enforce this concrete family.</p>
+<p>Raises ParseFailure for source/limit/type errors and ValueError for invalid
+policy. Owns one native original-byte copy; no Python parser is involved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.from_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read/decode a bounded regular file through Rust; preserve OSError versus ParseFailure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="files.html#raven_pnm.PnmHeader" title="raven_pnm.common.PnmHeader"><span class="pre">PnmHeader</span></a></span><a class="headerlink" href="#raven_pnm.DsFecSummary.header" title="Link to this definition">¶</a></dt>
+<dd><p>Return a canonical header copy; absent epoch time stays None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.intervals">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">intervals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RecordSequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#raven_pnm.FecInterval" title="raven_pnm.fec.FecInterval"><span class="pre">FecInterval</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.intervals" title="Link to this definition">¶</a></dt>
+<dd><p>Read full-precision counters and epoch times without expanding all profiles.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.metadata">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">FecMetadata</span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Return original summary selection and immutable native profile descriptors.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.original_bytes">
+<span class="sig-name descname"><span class="pre">original_bytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.original_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Return an explicit independent copy of the complete original capture.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.to_codec">
+<span class="sig-name descname"><span class="pre">to_codec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="files.html#raven_pnm.CodecDocument" title="raven_pnm.CodecDocument"><span class="pre">CodecDocument</span></a></span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.to_codec" title="Link to this definition">¶</a></dt>
+<dd><p>Copy exact native wire fields into an owned, validated reconstruction model.</p>
+<p>This explicit O(n) conversion is distinct from original-byte retention.
+The new codec operation uses its explicit limits or default DecodeLimits.
+Unsupported input retains the existing structured Rust diagnostics.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsFecSummary.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#raven_pnm.DsFecSummary.to_json" title="Link to this definition">¶</a></dt>
+<dd><p>Export exact Rust canonical JSON on request, raising ValueError on output limits.</p>
+<p>Revalidates/serializes the retained original input in Rust, O(n) work;
+does not cache an additional full JSON representation.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="fecinterval">
+<h2>FecInterval<a class="headerlink" href="#fecinterval" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">FecInterval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total_codewords</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">corrected</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uncorrectable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.FecInterval" title="Link to this definition">¶</a></dt>
+<dd><p>One profile interval: epoch seconds and original unsigned codeword counters.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval.corrected">
+<span class="sig-name descname"><span class="pre">corrected</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.FecInterval.corrected" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval.interval_index">
+<span class="sig-name descname"><span class="pre">interval_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.FecInterval.interval_index" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval.profile_id">
+<span class="sig-name descname"><span class="pre">profile_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.FecInterval.profile_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval.timestamp">
+<span class="sig-name descname"><span class="pre">timestamp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.FecInterval.timestamp" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval.total_codewords">
+<span class="sig-name descname"><span class="pre">total_codewords</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.FecInterval.total_codewords" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.FecInterval.uncorrectable">
+<span class="sig-name descname"><span class="pre">uncorrectable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.FecInterval.uncorrectable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="dsmodulationprofile">
+<h2>DsModulationProfile<a class="headerlink" href="#dsmodulationprofile" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">DsModulationProfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">NativeMeasurement</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.DsModulationProfile" title="Link to this definition">¶</a></dt>
+<dd><p>Compressed downstream profiles with native assignment semantics and gross capacity.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.from_bytes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">capture_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.from_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Decode complete bytes with Rust and enforce this concrete family.</p>
+<p>Raises ParseFailure for source/limit/type errors and ValueError for invalid
+policy. Owns one native original-byte copy; no Python parser is involved.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.from_file">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">PathLike</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">MeasurementT</span></span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.from_file" title="Link to this definition">¶</a></dt>
+<dd><p>Read/decode a bounded regular file through Rust; preserve OSError versus ParseFailure.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="files.html#raven_pnm.PnmHeader" title="raven_pnm.common.PnmHeader"><span class="pre">PnmHeader</span></a></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.header" title="Link to this definition">¶</a></dt>
+<dd><p>Return a canonical header copy; absent epoch time stays None.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.metadata">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">metadata</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ModulationMetadata</span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Return native grid and profile summaries; unknown assignments retain null rates.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.original_bytes">
+<span class="sig-name descname"><span class="pre">original_bytes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.original_bytes" title="Link to this definition">¶</a></dt>
+<dd><p>Return an explicit independent copy of the complete original capture.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.schemes">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">schemes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RecordSequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#raven_pnm.RangeScheme" title="raven_pnm.modulation.RangeScheme"><span class="pre">RangeScheme</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#raven_pnm.SkipScheme" title="raven_pnm.modulation.SkipScheme"><span class="pre">SkipScheme</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.schemes" title="Link to this definition">¶</a></dt>
+<dd><p>Read compact typed range/skip records in profile/source order through native pages.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.to_codec">
+<span class="sig-name descname"><span class="pre">to_codec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="files.html#raven_pnm.DecodeLimits" title="raven_pnm.common.DecodeLimits"><span class="pre">DecodeLimits</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="files.html#raven_pnm.CodecDocument" title="raven_pnm.CodecDocument"><span class="pre">CodecDocument</span></a></span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.to_codec" title="Link to this definition">¶</a></dt>
+<dd><p>Copy exact native wire fields into an owned, validated reconstruction model.</p>
+<p>This explicit O(n) conversion is distinct from original-byte retention.
+The new codec operation uses its explicit limits or default DecodeLimits.
+Unsupported input retains the existing structured Rust diagnostics.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="raven_pnm.DsModulationProfile.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#raven_pnm.DsModulationProfile.to_json" title="Link to this definition">¶</a></dt>
+<dd><p>Export exact Rust canonical JSON on request, raising ValueError on output limits.</p>
+<p>Revalidates/serializes the retained original input in Rust, O(n) work;
+does not cache an additional full JSON representation.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="rangescheme">
+<h2>RangeScheme<a class="headerlink" href="#rangescheme" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.RangeScheme">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">RangeScheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assignment</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModulationAssignment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_subcarriers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.RangeScheme" title="Link to this definition">¶</a></dt>
+<dd><p>One compact contiguous assignment, retaining source profile and scheme order.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.RangeScheme.assignment">
+<span class="sig-name descname"><span class="pre">assignment</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ModulationAssignment</span></span><a class="headerlink" href="#raven_pnm.RangeScheme.assignment" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.RangeScheme.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="pre">SchemeKind.RANGE</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'range'</span></span><a class="headerlink" href="#raven_pnm.RangeScheme.kind" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.RangeScheme.num_subcarriers">
+<span class="sig-name descname"><span class="pre">num_subcarriers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.RangeScheme.num_subcarriers" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.RangeScheme.profile_id">
+<span class="sig-name descname"><span class="pre">profile_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.RangeScheme.profile_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.RangeScheme.scheme_index">
+<span class="sig-name descname"><span class="pre">scheme_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.RangeScheme.scheme_index" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="skipscheme">
+<h2>SkipScheme<a class="headerlink" href="#skipscheme" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">raven_pnm.</span></span><span class="sig-name descname"><span class="pre">SkipScheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModulationAssignment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ModulationAssignment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_subcarriers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#raven_pnm.SkipScheme" title="Link to this definition">¶</a></dt>
+<dd><p>Native alternating main/skip assignment without expanding its carrier array.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="pre">SchemeKind.SKIP</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'skip'</span></span><a class="headerlink" href="#raven_pnm.SkipScheme.kind" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme.main">
+<span class="sig-name descname"><span class="pre">main</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ModulationAssignment</span></span><a class="headerlink" href="#raven_pnm.SkipScheme.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme.num_subcarriers">
+<span class="sig-name descname"><span class="pre">num_subcarriers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.SkipScheme.num_subcarriers" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme.profile_id">
+<span class="sig-name descname"><span class="pre">profile_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.SkipScheme.profile_id" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme.scheme_index">
+<span class="sig-name descname"><span class="pre">scheme_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#raven_pnm.SkipScheme.scheme_index" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="raven_pnm.SkipScheme.skip">
+<span class="sig-name descname"><span class="pre">skip</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ModulationAssignment</span></span><a class="headerlink" href="#raven_pnm.SkipScheme.skip" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">RAVEN Python API</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation and compatibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integration.html">Inspect a capture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="reference.html">Public Python reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="files.html">Loading, diagnostics and codec</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Downstream measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upstream.html">Upstream and shared sample records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spectrum-latency.html">Spectrum and latency</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scientific-semantics.html">Scientific conventions and capabilities</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="reference.html">Public Python reference</a><ul>
+      <li>Previous: <a href="files.html" title="previous chapter">Loading, diagnostics and codec</a></li>
+      <li>Next: <a href="upstream.html" title="next chapter">Upstream and shared sample records</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2000, RAVEN contributors.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
