@@ -3,13 +3,23 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+// CXX-Qt 0.7.3 emits automatically_derived on inherent property setters.
+// Keep the exception on the QObject modules until the bridge is upgraded.
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod ai;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod backend;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod channel_estimation_collection;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod iuc_performance;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod profile_performance;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod reports;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod spectrum_collection;
+#[expect(unused_attributes, reason = "CXX-Qt 0.7.3 generated property impls")]
 mod update;
 use cxx_qt_lib::{QGuiApplication, QQmlApplicationEngine, QUrl};
 use std::process::ExitCode;

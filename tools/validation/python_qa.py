@@ -19,7 +19,7 @@ from tools.validation.execution import install_termination_handler, run_stage
 # One explicit scope for both tools; no generated files, copied fixtures or SDKs.
 SOURCES = (
     'bindings/python/python', 'bindings/python/tests', 'tools/validation',
-    'tools/ci/test_python_qa.py', 'tools/ci/test_python_package.py', 'tools/ci/test_codec_gate.py', 'tools/ci/test_directional_ownership.py', 'scripts/tests/test_install.py',
+    'tools/ci/test_toolchain.py', 'tools/ci/test_python_qa.py', 'tools/ci/test_python_package.py', 'tools/ci/test_codec_gate.py', 'tools/ci/test_directional_ownership.py', 'scripts/tests/test_install.py',
 )
 REQUIREMENTS = 'tools/validation/python-requirements.txt'
 

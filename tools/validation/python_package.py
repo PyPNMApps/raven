@@ -15,6 +15,7 @@ from typing import TypeAlias
 
 from scripts.platform_support import POLICY, require_ubuntu
 from tools.validation.execution import run_stage
+from tools.validation.toolchain import verify_rust
 
 PythonWheelPath: TypeAlias = Path
 
@@ -90,6 +91,7 @@ def build_wheel(
     destination must be empty; never reuse a stale wheel or add Qt prerequisites.
     Existing timed execution owns diagnostics and process cancellation.
     """
+    environment = verify_rust(root, environment)
     destination.mkdir(parents=True, exist_ok=True)
     if any(destination.iterdir()):
         raise ValueError("Use an empty wheel output directory")
@@ -134,13 +136,6 @@ def main() -> None:
     root = Path(__file__).resolve().parents[2]
     environment = os.environ.copy()
     check_tools(root, environment)
-    if (root / "local/cargo/bin/cargo").exists():
-        environment.update(
-            CARGO_HOME=str(root / "local/cargo"), RUSTUP_HOME=str(root / "local/rustup")
-        )
-        environment["PATH"] = (
-            str(root / "local/cargo/bin") + os.pathsep + environment["PATH"]
-        )
     wheel = build_wheel(root, interpreter(root), args.output.resolve(), environment)
     print("Built standalone Python wheel:", wheel.name)
 

@@ -134,9 +134,10 @@ fn complex_records(
     encoded: &[u8],
     context: ComplexRecordContext<'_>,
 ) -> Records {
+    let (encoded_pairs, _) = encoded.as_chunks::<ENCODED_IQ_PAIR_BYTES>();
     Records::Complex(
         samples
-            .zip(encoded.chunks_exact(ENCODED_IQ_PAIR_BYTES))
+            .zip(encoded_pairs)
             .enumerate()
             .map(|(index, (iq, bytes))| ComplexRecord {
                 sample_index: index,
@@ -144,7 +145,7 @@ fn complex_records(
                 frequency_hz: context
                     .frequencies_hz
                     .and_then(|axis| axis.get(index).copied()),
-                encoded_iq: [bytes[0], bytes[1], bytes[2], bytes[3]],
+                encoded_iq: *bytes,
                 iq,
                 valid: iq.is_some(),
                 magnitude_db: context

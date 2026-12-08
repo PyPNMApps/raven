@@ -19,6 +19,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Verify selected Rust and wheel build contracts
+        run: |
+          rustup show
+          python -B tools/validation/toolchain.py check
       - name: Prepare pinned Python build tools
         run: python tools/validation/python_qa.py --setup
       - name: Build standalone release wheel without Qt

@@ -140,3 +140,5 @@ Use `raven-release` for current product release operations; see
 [the migration guide](../../docs/history/raven-rebranding.md).
 
 Before selecting platform dependencies, Python tools, CI targets or release baselines, consult the [RAVEN lifecycle policy](../../platform-support.json) and its [adoption and acceptance procedure](../../docs/development/features/platform-support/design.md). Record any change to supported versions in the original ARC and test package declarations against the policy.
+
+For new or changed languages, SDKs, build tools or QA tools, apply the [toolchain lifecycle review](../../docs/development/features/toolchain-lifecycle/design.md). Record minimum, development, release and actually tested versions separately. Ordinary setup consumes existing pins. Changes to supported versions need a separately authorized compatibility review.

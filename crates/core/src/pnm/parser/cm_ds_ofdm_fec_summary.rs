@@ -141,7 +141,8 @@ impl FecProfile<'_> {
 struct FecRecords<'input>(&'input [u8]);
 impl FecRecords<'_> {
     fn entries(&self) -> impl Iterator<Item = CodewordEntry> + '_ {
-        self.0.chunks_exact(FEC_RECORD_BYTES).map(|record| {
+        let (records, _) = self.0.as_chunks::<FEC_RECORD_BYTES>();
+        records.iter().map(|record| {
             let counter = |offset| {
                 CounterValue::from_be_bytes([
                     record[offset],

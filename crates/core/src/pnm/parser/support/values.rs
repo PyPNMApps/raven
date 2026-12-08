@@ -29,7 +29,8 @@ impl IqSamples<'_> {
     /// # Returns
     /// Fixed-point real/imaginary pairs or None for configured exclusions.
     pub(crate) fn iq(&self) -> impl Iterator<Item = Option<IqPair>> + '_ {
-        self.bytes.chunks_exact(IQ_PAIR_BYTES).map(|pair| {
+        let (pairs, _) = self.bytes.as_chunks::<IQ_PAIR_BYTES>();
+        pairs.iter().map(|pair| {
             let in_phase = i16::from_be_bytes([pair[0], pair[1]]);
             let quadrature = i16::from_be_bytes([pair[2], pair[3]]);
             if self.excluded_pair
@@ -67,9 +68,8 @@ impl CounterValues<'_> {
     /// # Returns
     /// Counters in original capture order.
     pub(crate) fn values(&self) -> impl Iterator<Item = CounterValue> + '_ {
-        self.0
-            .chunks_exact(COUNTER_BYTES)
-            .map(|bytes| u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]))
+        let (counters, _) = self.0.as_chunks::<COUNTER_BYTES>();
+        counters.iter().copied().map(u32::from_be_bytes)
     }
 }
 impl Serialize for CounterValues<'_> {

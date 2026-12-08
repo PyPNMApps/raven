@@ -80,7 +80,9 @@ def export_sdk_cache_key():
 
 def sdk_path():
     """Resolve an explicit SDK override or the native repository-local SDK."""
-    return Path(os.environ.get('QT_SDK_DIR', ROOT / 'local/qt' / QT_VERSION / sdk_layout()[2])).resolve()
+    if 'QT_SDK_DIR' in os.environ:
+        return Path(os.environ['QT_SDK_DIR']).resolve()
+    return (ROOT / 'local/qt' / QT_VERSION / sdk_layout()[2]).resolve()
 
 
 def msvc_environment(environment):
@@ -316,7 +318,7 @@ def main():
     """Dispatch SDK checks or CI linker export and report failures clearly."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release-build', action='store_true', help='Check the optimized normal UI used by packaging')
-    parser.add_argument('action', choices=('setup', 'check', 'qml-test', 'export-msvc-linker', 'cache-key'))
+    parser.add_argument('action', choices=('setup', 'check', 'qml-test', 'export-msvc-linker', 'cache-key', 'sdk-path'))
     parser.add_argument('--download-attempts', type=int, choices=range(1, 4), default=1,
                         help='Qt archive download attempts for setup (default: 1)')
     args = parser.parse_args()
@@ -327,6 +329,8 @@ def main():
     try:
         if args.action == 'setup':
             setup(args.download_attempts)
+        elif args.action == 'sdk-path':
+            print(Path(qt_environment()['QMAKE']).parent.parent)
         elif args.action == 'check':
             check(args.release_build)
         elif args.action == 'qml-test':

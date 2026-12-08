@@ -69,7 +69,9 @@ jobs:
           restore-keys: |
             cpp-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('scripts/qt-sdk.py') }}-
       - name: Load pinned Rust toolchain
-        run: rustup show
+        run: |
+          rustup show
+          python -B tools/validation/toolchain.py check
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:

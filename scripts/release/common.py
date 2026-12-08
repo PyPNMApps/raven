@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'tools/release'))
 import importlib
 qt = importlib.import_module('qt-sdk')
 from versions import synchronize, validate
+from tools.validation.toolchain import verify_rust
 
 PRODUCT = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
 PROJECT_URL = "https://github.com/" + PRODUCT["repository"]
@@ -29,6 +30,8 @@ DEPENDENCY_NOTICES = None
 
 def run(command, **kwargs):
     """Run an argument list from the checkout and propagate subprocess errors."""
+    if command[0] == 'cargo':
+        kwargs['env'] = verify_rust(ROOT, kwargs.get('env'))
     return subprocess.run([str(item) for item in command], cwd=ROOT, check=True, **kwargs)
 
 

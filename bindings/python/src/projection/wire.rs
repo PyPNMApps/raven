@@ -164,7 +164,7 @@ pub(super) fn byte_array_into_python<'py, const OCTET_COUNT: usize>(
 /// # Errors
 /// Propagates Python list allocation failures.
 pub(super) fn byte_vec_into_python<'py>(
-    octets: Cow<'_, Vec<u8>>,
+    octets: Cow<'_, [u8]>,
     py: Python<'py>,
 ) -> PyResult<Bound<'py, PyAny>> {
     Ok(PyList::new(py, octets.iter().copied())?.into_any())

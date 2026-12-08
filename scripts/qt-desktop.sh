@@ -40,11 +40,7 @@ for argument in "$@"; do
   fi
 done
 set -- "${RUN_ARGUMENTS[@]}"
-QT_SDK_DIR="${QT_SDK_DIR:-${PROJECT_DIR}/local/qt/6.8.3/gcc_64}"
-if [[ ! -x "${QT_SDK_DIR}/bin/qmake" ]]; then
-  printf 'Qt SDK missing: %s\nSee docs/development/qt.md for setup.\n' "${QT_SDK_DIR}" >&2
-  exit 1
-fi
+QT_SDK_DIR="$(python3 -B "${SCRIPT_DIR}/qt-sdk.py" sdk-path)"
 export PATH="${QT_SDK_DIR}/bin:${PATH}"
 export LD_LIBRARY_PATH="${QT_SDK_DIR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 export QMAKE="${QT_SDK_DIR}/bin/qmake"

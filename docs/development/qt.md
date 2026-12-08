@@ -305,8 +305,8 @@ release page only when both verified DEBs are offered. Its existing authenticate
 installer, verification and restart path is unchanged. Native Mac installer
 selection has unit coverage; interactive macOS installation still needs a device.
 
-The HTTPS dependency is pinned; both lockfiles retain Rust-1.85.1-compatible
-IDNA dependencies. Preserve that compatibility when refreshing dependencies.
+The HTTPS dependency is pinned; both lockfiles retain the reviewed IDNA dependencies.
+Verify changes against the [Rust compiler contract](rust.md).
 Core parsers and pnm-decode have no update networking dependency.
 
 Tests use local HTTP fixtures and mocked QML update state. They do not require

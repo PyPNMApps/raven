@@ -28,6 +28,16 @@ import verify
 class PackageContractTests(unittest.TestCase):
     """Reject corrupt artifacts and unsafe execution without native installers."""
 
+    def test_cargo_builds_and_metadata_use_verified_toolchain(self):
+        """Packaging must pass the checked environment to both Cargo operations."""
+        env = {'PATH': 'pinned-build-tools'}
+        with patch.object(common, 'verify_rust', return_value=env) as verify_tools, \
+                patch.object(subprocess, 'run') as command:
+            for operation in ('build', 'metadata'):
+                common.run(['cargo', operation], env={'QT_VERSION_MAJOR': '6'})
+                verify_tools.assert_called_with(common.ROOT, {'QT_VERSION_MAJOR': '6'})
+                self.assertEqual(command.call_args.kwargs['env'], env)
+
     def test_dmg_retries_busy_with_fresh_images_and_preserves_inputs(self):
         """Retry transient busy errors without reusing a partial image or app."""
         with tempfile.TemporaryDirectory() as directory:

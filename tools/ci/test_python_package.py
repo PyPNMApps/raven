@@ -10,12 +10,26 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
-from tools.validation.python_package import audit_wheel
+from tools.validation.python_package import audit_wheel, build_wheel
 
 
 class PythonPackageTests(unittest.TestCase):
     """Archive audits reject desktop dependencies, missing native APIs and unsafe paths."""
+
+    def test_compiler_mismatch_prevents_wheel_build(self) -> None:
+        """Reject a mismatched Cargo environment before invoking maturin or writing output."""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            destination = root / "wheel"
+            with patch("tools.validation.python_package.verify_rust", side_effect=ValueError("wrong rustc")), patch(
+                "tools.validation.python_package.run_stage"
+            ) as build:
+                with self.assertRaisesRegex(ValueError, "wrong rustc"):
+                    build_wheel(root, root / "python", destination, {})
+                build.assert_not_called()
+            self.assertFalse(destination.exists())
 
     def wheel(self, root: Path, extra: str | None = None) -> Path:
         """Create a deliberately tiny structural fixture, not a claimed runnable native wheel."""

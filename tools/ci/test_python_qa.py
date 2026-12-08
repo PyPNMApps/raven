@@ -161,6 +161,7 @@ class PythonQaTests(unittest.TestCase):
         with patch.object(python_qa, 'check_tools'), patch.object(sys, 'platform', 'linux'), \
                 patch.object(python_qa, 'run_stage', side_effect=record), \
                 patch.object(python_package, 'run_stage', side_effect=record), \
+                patch.object(python_package, 'verify_rust', side_effect=lambda root, env: env), \
                 patch.object(python_package, 'audit_wheel'), \
                 patch('tools.validation.codec.record_build'), \
                 patch('tools.validation.codec.source_identity', return_value='fixed'):

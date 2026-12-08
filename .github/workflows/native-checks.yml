@@ -99,7 +99,9 @@ jobs:
         if: runner.os == 'macOS'
         run: echo 'MACOSX_DEPLOYMENT_TARGET=13.0' >> "$GITHUB_ENV"
       - name: Load pinned Rust toolchain
-        run: rustup show
+        run: |
+          rustup show
+          python -B tools/validation/toolchain.py check
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
@@ -135,7 +137,7 @@ jobs:
       - name: Test workspace and CLI
         run: |
           python tools/maintenance/rust_clean.py --if-disk-full
-          cargo test --workspace --features viewer/merlin-fec --locked
+          cargo test --workspace --features viewer/merlin-fec,viewer/merlin-iuc --locked
       - name: Test version and packaging tools
         run: python -m unittest discover -s tools/release -p 'test_*.py'
       - name: Test Linux installer and push tooling

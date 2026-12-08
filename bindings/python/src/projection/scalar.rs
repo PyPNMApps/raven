@@ -221,9 +221,10 @@ pub(super) fn spectrum(capture: &CmSpectrumAnalysis<'_>) -> Projection {
         Ok(axis) => (Some(axis), None),
         Err(error) => (None, Some(error)),
     };
+    let (encoded_samples, _) = capture.raw_values().as_chunks::<ENCODED_AMPLITUDE_BYTES>();
     let records = capture
         .amplitudes_db()
-        .zip(capture.raw_values().chunks_exact(ENCODED_AMPLITUDE_BYTES))
+        .zip(encoded_samples)
         .enumerate()
         .map(|(sample_index, (amplitude_dbmv, bytes))| SpectrumRecord {
             sample_index,
@@ -233,7 +234,7 @@ pub(super) fn spectrum(capture: &CmSpectrumAnalysis<'_>) -> Projection {
                 .as_ref()
                 .and_then(|axis| axis.get(sample_index).copied()),
             amplitude_dbmv,
-            encoded_amplitude: [bytes[0], bytes[1]],
+            encoded_amplitude: *bytes,
         })
         .collect();
     let metadata = SpectrumMetadata {

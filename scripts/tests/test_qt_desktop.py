@@ -5,6 +5,7 @@
 """Exercise the Linux VM launcher without Qt, Cargo, or a real desktop."""
 import json
 import os
+import runpy
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,10 +27,13 @@ class QtDesktopLauncherTests(unittest.TestCase):
         self.launcher = self.root / 'scripts/qt-desktop.sh'
         self.launcher.parent.mkdir()
         shutil.copyfile(SOURCE, self.launcher)
+        shutil.copyfile(SOURCE.with_name('qt-sdk.py'), self.launcher.with_name('qt-sdk.py'))
+        (self.root / 'tools').symlink_to(SOURCE.parents[1] / 'tools', target_is_directory=True)
         self.sdk = self.root / 'Qt SDK'
         qmake = self.sdk / 'bin/qmake'
         qmake.parent.mkdir(parents=True)
-        qmake.write_text('#!/bin/sh\nexit 0\n')
+        version = runpy.run_path(str(SOURCE.with_name('qt-sdk.py')))['QT_VERSION']
+        qmake.write_text(f'#!/bin/sh\necho {version}\n')
         qmake.chmod(0o755)
         cargo = self.sdk / 'bin/cargo'
         cargo.write_text('#!/bin/sh\necho CARGO_MUST_NOT_RUN >&2\nexit 91\n')
@@ -56,6 +60,14 @@ class QtDesktopLauncherTests(unittest.TestCase):
                 arguments, libraries = json.loads(result.stdout)
                 self.assertEqual(arguments, ['--ofdm-smoke', 'file with spaces.bin'])
                 self.assertEqual(libraries.split(os.pathsep)[0], str(self.sdk / 'lib'))
+
+    def test_mismatched_sdk_rejected_before_launch(self) -> None:
+        """Even skip-build must use the selected SDK for dynamic runtime loading."""
+        (self.sdk / 'bin/qmake').write_text('#!/bin/sh\necho 6.0.1\n')
+        result = self.launch('--skip-build')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('found 6.0.1', result.stderr)
+        self.assertNotIn('CARGO_MUST_NOT_RUN', result.stderr)
 
     def test_missing_binary_fails_without_falling_back_to_build(self):
         """Missing outputs give a build instruction rather than launching Cargo."""

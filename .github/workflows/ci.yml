@@ -96,6 +96,9 @@ jobs:
           rustup which cargo-clippy
           rustup which rustfmt
           echo "RUSTUP_HOME=$RUSTUP_HOME" >> "$GITHUB_ENV"
+      - name: Verify active Rust and wheel build contracts
+        if: steps.validation-route.outputs.route != 'docs'
+        run: python3 -B tools/validation/toolchain.py check
       - name: Check workspace and desktop formatting
         if: steps.validation-route.outputs.route != 'docs'
         run: |
@@ -103,7 +106,7 @@ jobs:
           cargo fmt --manifest-path apps/qt/Cargo.toml -- --check
       - name: Clippy
         if: steps.validation-route.outputs.route != 'docs'
-        run: cargo clippy --workspace --all-targets --features viewer/merlin-fec --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets --features viewer/merlin-fec,viewer/merlin-iuc --locked -- -D warnings
       - name: Test installed Python binding on Ubuntu
         # Full native runs perform this once on their Ubuntu 24.04 host.
         if: steps.validation-route.outputs.route != 'docs' && inputs.run_native_checks != true

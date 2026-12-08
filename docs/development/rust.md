@@ -12,7 +12,7 @@ implements HasPnmHeader. Default trait methods expose common file type, version
 and optional capture time. Trait objects support polymorphic access without
 class inheritance, duplicated decoding, or treating every format as one header.
 
-Rust 1.85.1 is pinned. Serde and serde_json provide output serialization;
+RAVEN builds with Rust 1.100.1 and supports compilation from 1.100.0. Serde and serde_json provide output serialization;
 exact direct dependency versions and Cargo.lock are committed. The locally installed
 toolchain lives in ignored local/cargo and local/rustup; no shell profile was
 changed. Run `./install.sh --development` to prepare the local toolchain and native

@@ -1,0 +1,48 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-07",
+  "baseline_commit": "f0e7e8eba8ca7d4b7b6d80198aa36cda9483f39a",
+  "scope": "Revalidate affected inputs under Rust 1.100.1. Original acceptance and platform limitations remain in the prior evidence.",
+  "prior_evidence": {
+    "path": "docs/development/ci-preflight-validation/windows-iuc/arc-01.json",
+    "sha256": "182b8ce19c89731aad6590c80a8f8999654d97804b45e340de1218947a4a46fa"
+  },
+  "changed_fingerprints": [
+    ".github/workflows/ci.yml",
+    "docs/development/README.md",
+    "skills/raven-development/SKILL.md"
+  ],
+  "tests": {
+    "passed": 920,
+    "failed": 0,
+    "breakdown": {
+      "workspace-rust-tests": 320,
+      "qt-presentation-and-native": 10,
+      "QML": 246,
+      "python-native-parity-tests": 30,
+      "release-helper-tests": 66,
+      "git-helper-tests": 34,
+      "installer-and-sdk-tests": 98,
+      "ci-tooling-tests": 116
+    }
+  },
+  "executed": [
+    "See docs/development/features/toolchain-lifecycle/validation.json for native and scientific tests and their platform scope."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "6fa7c102f53d93148cd70d7c085e3486de063b82796a99202185553c03c8a4d0",
+    ".gitignore": "d19b93252ca365a1fe210336e5e9ba3df12c4a3a5146228ebb698a65f259b0d8",
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "docs/development/README.md": "29d89879038b7ee981ca065a728b5f557679b3c69277b75fd7ad5a1e523a0458",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/raven-development/SKILL.md": "3c46857502aa0134e0e34fbe085516cdadb2d64ce5e2766ddc0e2536a18c9b7c",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "skills/raven-release/SKILL.md": "9bb5ec4aac272568611e819b01e5c915eec5059294d4020f01628b7977bf1295",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  }
+}

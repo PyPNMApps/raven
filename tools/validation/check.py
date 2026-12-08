@@ -61,6 +61,7 @@ def full(root: Path, environment: dict[str, str]) -> None:
         cargo = [str(root / 'scripts/cargo-local.sh')]
     def stage(label: str, command: list[str]) -> CargoStageResult:
         return run_stage(label, command, root, environment)
+    stage('Toolchain contracts', [sys.executable, '-B', 'tools/validation/toolchain.py', 'check'])
     stage('Rust disk guard', [sys.executable, 'tools/maintenance/rust_clean.py', '--if-disk-full'])
     stage('CI tooling tests', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tools/ci', '-p', 'test_*.py'])
     def tooling() -> None:

@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -25,7 +26,7 @@ class InstallerTests(unittest.TestCase):
         self.project = Path(self.workspace.name)
         for relative in ("install.sh", "scripts/install-development.sh", "scripts/platform_support.py", "platform-support.json", "tools/development/project_environment.py",
                          "scripts/fetch-development-dependencies.sh", "scripts/cargo-local.sh",
-                         "rust-toolchain.toml"):
+                         "tools/validation/toolchain.py", "rust-toolchain.toml"):
             destination = self.project / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(PROJECT_DIR / relative, destination)
@@ -73,6 +74,31 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse((self.project / "local").exists())
         self.assertFalse((self.project / "forbidden").exists())
+
+    def test_floating_rust_pin_fails_before_provisioning(self) -> None:
+        """A moving compiler must fail before any package installation or local writes."""
+        (self.project / "rust-toolchain.toml").write_text('[toolchain]\nchannel="stable"\n')
+        result = self.run_installer("--development", "--dry-run")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("exact stable", result.stderr)
+        self.assertFalse((self.project / "forbidden").exists())
+        self.assertFalse((self.project / "local").exists())
+
+    def test_compiler_override_stops_before_installation(self) -> None:
+        """A conflicting caller toolchain must fail before privileged or local setup."""
+        self.environment["RUSTUP_TOOLCHAIN"] = "nightly"
+        result = self.run_installer("--development")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("RUSTUP_TOOLCHAIN conflicts", result.stderr)
+        self.assertFalse((self.project / "forbidden").exists())
+
+    def test_native_qualified_compiler_override(self) -> None:
+        """Accept the matching rustup host-qualified name from a developer shell."""
+        selected = tomllib.loads((self.project / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
+        self.environment["RUSTUP_TOOLCHAIN"] = f"{selected}-x86_64-unknown-linux-gnu"
+        result = self.run_installer("--development", "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.project / "local").exists())
 
     def test_missing_python_qa_fails_read_only_check(self) -> None:
         """Ready Rust cannot conceal missing mandatory local Python tooling."""
@@ -152,6 +178,7 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(commands, [
             f"fetch --manifest-path {self.project / 'Cargo.toml'} --locked",
             f"fetch --manifest-path {self.project / 'apps/qt/Cargo.toml'} --locked",
+            f"fetch --manifest-path {self.project / 'bindings/python/Cargo.toml'} --locked",
         ] * 2)
 
     @unittest.skipIf(os.geteuid() == 0, "Installer intentionally rejects root")

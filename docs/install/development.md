@@ -51,9 +51,10 @@ download failures stop setup and propagate a nonzero exit status.
   and libb2. The exact package list lives in `scripts/install-development.sh`.
 - Utilities: Git, CA certificates, curl, wget, file, xz-utils, unzip, Python 3,
   Python development headers, venv and ShellCheck. Python supports repository tooling, not the app.
-- Rust: the channel from `rust-toolchain.toml`, with rustfmt and Clippy, installed
+- Rust: 1.100.1, selected by `rust-toolchain.toml`, with rustfmt and Clippy, installed
   into `local/cargo` and `local/rustup`. Bootstrap uses the official HTTPS rustup
-  installer at https://sh.rustup.rs without modifying shell profiles.
+  installer at https://sh.rustup.rs without modifying shell profiles. On a supported Ubuntu checkout, rerun
+  `./install.sh --development` to add the new selection alongside older local toolchains.
 - Python QA: pinned Ruff, strict mypy and the existing maturin wheel builder
   in `local/python-qa/`; see [scope and commands](../development/python-qa.md).
 - Qt SDK: pinned project-local Qt/CXX-Qt setup, documented in the
@@ -71,8 +72,8 @@ and old local tool caches are not automatically uninstalled.
 ## Locked Rust dependency sources
 
 After Rust setup, development installation calls
-`scripts/fetch-development-dependencies.sh`. This fetches both workspace and Qt
-sources with `cargo fetch --locked`, including the optional MERLIN FEC engine
+`scripts/fetch-development-dependencies.sh`. This fetches the root, Qt desktop and standalone Python binding
+workspaces with `cargo fetch --locked`, including the optional MERLIN FEC engine
 pinned in `apps/viewer/Cargo.toml`. Cargo keeps sources in `local/cargo`; it does
 not create a separate MERLIN checkout. The desktop enables FEC in its Cargo dependency.
 Existing cached sources are reused. Missing sources require network access.
@@ -130,3 +131,5 @@ After preparing the Rust toolchain, use `./install.sh --cli --prefix DIRECTORY`.
 This builds the decoder without Qt dependencies. See [CLI usage](../cli/usage.md).
 
 See the [platform and runtime lifecycle](../development/features/platform-support/design.md) for supported environments, migration and validation.
+
+For tool versions, SDK overrides and compatibility decisions, see the [toolchain lifecycle guide](../development/features/toolchain-lifecycle/design.md).

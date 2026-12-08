@@ -60,12 +60,14 @@ if ! command -v python3 >/dev/null; then
 fi
 python3 -B "${SCRIPT_DIR}/platform_support.py" ubuntu --development "${ID:-}" "${VERSION_ID:-}" "$HOST_ARCH"
 python3 -B "${SCRIPT_DIR}/platform_support.py" python
-# Extract the quoted channel assignment, e.g. channel = "1.85.1" -> 1.85.1.
-RUST_VERSION="$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' "${PROJECT_DIR}/rust-toolchain.toml")"
-if [[ -z "$RUST_VERSION" ]]; then
-  printf 'Missing Rust channel in rust-toolchain.toml.\n' >&2
+RUST_VERSION="$(python3 -B "${PROJECT_DIR}/tools/validation/toolchain.py" rust-channel)"
+if [[ -n "${RUSTUP_TOOLCHAIN:-}" && "${RUSTUP_TOOLCHAIN}" != "${RUST_VERSION}" &&
+      "${RUSTUP_TOOLCHAIN}" != "${RUST_VERSION}-${HOST_ARCH}-unknown-linux-gnu" ]]; then
+  printf 'RUSTUP_TOOLCHAIN conflicts with rust-toolchain.toml (%s). Unset it before setup.\n' "${RUST_VERSION}" >&2
   exit 2
 fi
+# Use the checked-in profile and components even for a matching shell override.
+unset RUSTUP_TOOLCHAIN
 export CARGO_HOME="${PROJECT_DIR}/local/cargo"
 export RUSTUP_HOME="${PROJECT_DIR}/local/rustup"
 export PATH="${CARGO_HOME}/bin:${PATH}"
@@ -126,7 +128,7 @@ if [[ "$RUST_READY" != 1 ]]; then
     curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs -o "${TEMP_DIR}/rustup-init.sh"
     bash "${TEMP_DIR}/rustup-init.sh" -y --no-modify-path --profile minimal --default-toolchain none
   fi
-  "${CARGO_HOME}/bin/rustup" toolchain install "$RUST_VERSION" --profile minimal --component rustfmt --component clippy
+  (cd "${PROJECT_DIR}" && "${CARGO_HOME}/bin/rustup" toolchain install --no-self-update)
 fi
 bash "${SCRIPT_DIR}/fetch-development-dependencies.sh"
 if [[ "$PYTHON_QA_READY" != 1 ]]; then

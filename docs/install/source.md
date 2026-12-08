@@ -1,6 +1,6 @@
 # Build the CLI from source
 
-From a checkout of `raven`, with the pinned Rust toolchain available:
+From a checkout of `raven`, with the [selected Rust 1.100.1 toolchain](../../rust-toolchain.toml) available:
 
 ```bash
 cargo build --release --locked -p pnm-decode

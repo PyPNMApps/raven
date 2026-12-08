@@ -1,0 +1,53 @@
+{
+  "task": "CODEC-PACKAGE-01",
+  "date": "2026-12-07",
+  "baseline_commit": "f0e7e8eba8ca7d4b7b6d80198aa36cda9483f39a",
+  "scope": "Revalidate affected inputs under Rust 1.100.1. Original acceptance and platform limitations remain in the prior evidence.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.3/codec-package-01.json",
+    "sha256": "45cbb2cc9a5b40da7eeceb175f256e86b9d04b43010e15be0f24ccd1e76c3751"
+  },
+  "changed_fingerprints": [
+    ".github/workflows/python-package.yml",
+    "bindings/python/Cargo.toml",
+    "tools/ci/test_python_package.py",
+    "tools/validation/python_package.py"
+  ],
+  "tests": {
+    "passed": 920,
+    "failed": 0,
+    "breakdown": {
+      "workspace-rust-tests": 320,
+      "qt-presentation-and-native": 10,
+      "QML": 246,
+      "python-native-parity-tests": 30,
+      "release-helper-tests": 66,
+      "git-helper-tests": 34,
+      "installer-and-sdk-tests": 98,
+      "ci-tooling-tests": 116
+    }
+  },
+  "executed": [
+    "See docs/development/features/toolchain-lifecycle/validation.json for native and scientific tests and their platform scope."
+  ],
+  "source_sha256": {
+    ".github/workflows/python-package.yml": "d02fa50baa54cdc646d19b1196369cdf8393c7e11def29bdf5c7c88172d8fbc8",
+    "bindings/python/Cargo.lock": "16ae3e778b1422763d7fd02cdcfb1cfb76ddbf6b39e6b5aa00b414ca19d8aab4",
+    "bindings/python/Cargo.toml": "45389080f00d919be18f67ce14b5e6a445d80bdda369f27f1764598aa1cc6948",
+    "bindings/python/LICENSE": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "bindings/python/README.md": "f4c571e28cc0da282cce635ddc186522096cbd053139762d70739897e731da6f",
+    "bindings/python/pyproject.toml": "9b8cc36d1fb62be8e136028fcaec3ff3adcc13f40d1ed564ad3865d285b732c0",
+    "bindings/python/python/raven_pnm/NOTICE": "d855fe50248298fe3868e44c5b188717a5ceef55663872ddc3ce39ae8551f151",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e",
+    "bindings/python/python/raven_pnm/__init__.py": "c822ee0872290eb0a5aa859be1a37e7befc053caf5a25c342278b9e98db3a96f",
+    "bindings/python/python/raven_pnm/_native.pyi": "6d1ad8c7ec46293d366a7b247f1a45c0418b3efc0b3a968a8881ae8aaf3cd5cb",
+    "bindings/python/python/raven_pnm/license-provenance.json": "960f2dcb8b1effdf3753f04f26ce6c81b29128cf320c1838dffe20bb8f8a68c5",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "docs/development/features/pnm-codec/design.md": "0068b99d2ecc810723adfeff591b6bcd21f1051843e4b99b7a75459c9cc4c419",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_python_package.py": "70a821187063516f40cfbe6c70ffb0b9fa75d5611be37e92409baf51b37eec82",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8"
+  }
+}

@@ -43,6 +43,7 @@ if [[ "$(uname -s)" == Linux && -r /etc/os-release ]]; then
     python3 -B "${SCRIPT_DIR}/platform_support.py" ubuntu "$ID" "${VERSION_ID:-}" "$(uname -m)"
   fi
 fi
+python3 -B "${PROJECT_DIR}/tools/validation/toolchain.py" check
 mkdir -p -- "${INSTALL_PREFIX}"
 INSTALL_PREFIX="$(cd -- "${INSTALL_PREFIX}" && pwd)"
 DESTINATIONS=("bin/pnm-decode" "share/man/man1/pnm-decode.1" "share/doc/pnm-decode/LICENSE" "share/doc/pnm-decode/NOTICE")

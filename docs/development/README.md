@@ -76,3 +76,5 @@ The [history index](../history/README.md) explains dated findings and protected
 records. Preserve old URLs/anchors when consolidating a guide.
 
 See the [platform and runtime lifecycle](features/platform-support/design.md) for supported environments, migration and validation.
+
+See the [toolchain inventory, version contracts and modernization review](features/toolchain-lifecycle/design.md) for Rust, Python, Qt and MERLIN.

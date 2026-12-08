@@ -2,6 +2,9 @@
 members = ["crates/core", "crates/logging", "tests/fixtures", "crates/cli", "apps/viewer"]
 resolver = "2"
 
+[workspace.package]
+rust-version = "1.100"
+
 # Match Qt numerical-kernel optimization without disabling debug assertions.
 [profile.dev.package.docsis-ofdm-fec]
 opt-level = 3

@@ -1,5 +1,11 @@
 # Native packaging
 
+Native installer and standalone wheel producers use the release compiler in
+[rust-toolchain.toml](../../rust-toolchain.toml). Both check the active Cargo
+and rustc versions before compiling. Packaged users can install the desktop,
+CLI or Python wheel without a Rust compiler.
+
+
 [CI and release ordering](../development/ci.md) · [Versioning](versioning.md)
 
 The project remains **under development**. Tag releases require native tests,

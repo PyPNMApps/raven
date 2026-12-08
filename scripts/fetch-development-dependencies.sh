@@ -13,7 +13,7 @@ case "${1:-}" in
   '') ;;
   --dry-run) DRY_RUN=1 ;;
   -h|--help)
-    printf 'Usage: scripts/fetch-development-dependencies.sh [--dry-run]\nFetch locked workspace/MERLIN and Qt sources without building.\n'
+    printf 'Usage: scripts/fetch-development-dependencies.sh [--dry-run]\nFetch locked workspace/MERLIN, Qt and Python binding sources without building.\n'
     exit 0
     ;;
   *) printf 'Unknown argument: %s\n' "$1" >&2; exit 2 ;;
@@ -22,7 +22,7 @@ if [[ $# -gt 1 ]]; then
   printf 'Choose no arguments or --dry-run.\n' >&2
   exit 2
 fi
-MANIFESTS=("${PROJECT_DIR}/Cargo.toml" "${PROJECT_DIR}/apps/qt/Cargo.toml")
+MANIFESTS=("${PROJECT_DIR}/Cargo.toml" "${PROJECT_DIR}/apps/qt/Cargo.toml" "${PROJECT_DIR}/bindings/python/Cargo.toml")
 for manifest in "${MANIFESTS[@]}"; do
   ARGUMENTS=(fetch --manifest-path "$manifest" --locked)
   if [[ "$DRY_RUN" == 1 ]]; then

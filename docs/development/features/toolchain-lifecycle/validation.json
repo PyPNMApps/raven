@@ -1,0 +1,222 @@
+{
+  "task": "TOOLCHAIN-01",
+  "date": "2026-12-07",
+  "baseline_commit": "f0e7e8eba8ca7d4b7b6d80198aa36cda9483f39a",
+  "pde": {
+    "base_commit": "e833360da1ed5d0725002ee4b1fff2e1d09b1804",
+    "working_tree_policy": "docs/toolchain-lifecycle.md",
+    "sha256": "a1ec45bc4c3a791e16798db8e65f14f13fdfe3501001a732e1d1e0499669f507"
+  },
+  "environment": {
+    "supplemental_host": "Ubuntu 22.04.5 x86_64 (retired); project-local CPython 3.12.15",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "rustfmt": "rustfmt 1.11.0-stable (20ddd01716 2026-11-25)",
+    "clippy": "clippy 0.1.100 (20ddd01716 2026-11-25)",
+    "Qt": "6.8.3",
+    "C++": "GCC 11.4.0, C++17",
+    "GNU ld": "2.38",
+    "binding": "PyO3 0.30.1, maturin 1.8.3, cp312-abi3",
+    "analysis": "MERLIN v0.6.0, downstream FEC and upstream IUC"
+  },
+  "tests": {
+    "passed": 920,
+    "failed": 0,
+    "breakdown": {
+      "workspace-rust-tests": 320,
+      "qt-presentation-and-native": 10,
+      "QML": 246,
+      "python-native-parity-tests": 30,
+      "release-helper-tests": 66,
+      "git-helper-tests": 34,
+      "installer-and-sdk-tests": 98,
+      "ci-tooling-tests": 116
+    }
+  },
+  "executed": [
+    "Fresh Rust 1.100.1 validation: tools.validation.check.full. Cargo formatting, locked Clippy -D warnings, Rust tests with downstream FEC/upstream IUC, CLI version/help/JSON, clean native wheel/parity, QML/native bridge and unchanged rebuild, installer/CI/release/Git helpers, Bash and ShellCheck, strict mypy and Ruff. Exit 0. See breakdown.",
+    "Eleven versioned fixture hashes and bounded performance smoke passed, without a performance-comparison baseline.",
+    "Supplemental Ubuntu 22.04.5 QA with managed CPython 3.12.15 does not grant platform support."
+  ],
+  "artifacts": {
+    "source_verification": {
+      "wheel": "199 current inputs including toolchain, product source, fixtures and dependency declarations match the actual isolated build inputs byte for byte.",
+      "debs": "1042 current inputs including toolchain, product source, fixtures and dependency declarations match the actual isolated build inputs byte for byte."
+    },
+    "wheel": {
+      "raven_pnm-0.8.3-cp312-abi3-manylinux_2_35_x86_64.whl": {
+        "sha256": "77447fffef8e670687ce92e4cd6118e0c525a6a602c97028f6faa274fcec520b",
+        "bytes": 749069
+      }
+    },
+    "debs": {
+      "pnm-decode_0.8.3_amd64.deb": {
+        "sha256": "f85abb2c858b5aa0723315d16bd1eb97251cb07f77f5a4c61b3e3a1af5337ad0",
+        "bytes": 860368
+      },
+      "raven_0.8.3_amd64.deb": {
+        "sha256": "8cb29ad3bc31670599d51896eaac87f41e1095430caac9a75c9b3f103e380d0c",
+        "bytes": 35674148
+      }
+    }
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "6fa7c102f53d93148cd70d7c085e3486de063b82796a99202185553c03c8a4d0",
+    ".github/workflows/native-checks.yml": "f560dd4b04a0cb3aba13e4da8e960ef72bf4f3aeaec2c44401778f42c09bb223",
+    ".github/workflows/python-package.yml": "d02fa50baa54cdc646d19b1196369cdf8393c7e11def29bdf5c7c88172d8fbc8",
+    ".github/workflows/ubuntu-deb-temp.yml": "0d01753a09683da356abb3cfb1bdc20d941aba0d4c23579c9bb2d649b7dd1b38",
+    "Cargo.lock": "cc5e27b775ef8d86274d9075381ea7ba317b40b86be70de016494d6518a28cb6",
+    "Cargo.toml": "b7d51157212d33c1dae5b4d1e5472eac39de8895eaf3a9a3e4e9b930d2b38cbd",
+    "LICENSES/merlin/SOURCE.txt": "f001d8d7aae76ebf9f88ee3d2b3733621b6210073bdd632b65d68782ba7b21c8",
+    "VERSION": "780363b8ef02ff7e83eb72709f6396b09dec21a26403bb44f58ea8d6757fe33d",
+    "apps/qt/Cargo.lock": "b7445a8183ddb880eee1e0c429d7e319b3e2794b3da50b98b64a550ffecfca19",
+    "apps/qt/Cargo.toml": "255d8c3cdfee50bf91d28d2d6489373180e3f67359a591d7de84ef2a78b32ab4",
+    "apps/qt/build.rs": "efbc968e22cb86b7736b55e18188879dba9a7d5d1bcd23740b2da0718eb2227f",
+    "apps/qt/src/main.rs": "cea30efa49f7ae75879048c141b888da0bcf219a72a8df370037493705bf23be",
+    "apps/viewer/Cargo.toml": "9a76fb40a79d5def7ebc661e07c205457baeb048e5b4b46ef558cfde7c7d848e",
+    "bindings/python/Cargo.lock": "16ae3e778b1422763d7fd02cdcfb1cfb76ddbf6b39e6b5aa00b414ca19d8aab4",
+    "bindings/python/Cargo.toml": "45389080f00d919be18f67ce14b5e6a445d80bdda369f27f1764598aa1cc6948",
+    "bindings/python/pyproject.toml": "9b8cc36d1fb62be8e136028fcaec3ff3adcc13f40d1ed564ad3865d285b732c0",
+    "bindings/python/src/projection/complex.rs": "d86f401c941764faef51a80479319870ea84bf68bc833d4e51f8e5a8f5014314",
+    "bindings/python/src/projection/scalar.rs": "c9803f3d5562337028674f6cf067a2c7da6279d329339f3c85064396f07ed2af",
+    "bindings/python/src/projection/wire.rs": "6e05f875b5ac9bdb30107023d97f236a04dd1c756d6ea04d20462c8c8234ee58",
+    "crates/cli/Cargo.toml": "c7a4cda6a2dcf94d786ec550e0a98f7b219358411ee03e3b04c1c783a396edf2",
+    "crates/core/Cargo.toml": "d1891b4b6c36b409b9fa17526f77278adbce41f3d4acd9b518eaa5f80e2f9f71",
+    "crates/core/build/qam_boundaries.rs": "acfc5d306e8071748256d3ccc4ac55c104a8f796a476cff579dc96b00a36b945",
+    "crates/core/examples/generate_spectrum_demo.rs": "d4557540762c746c606b1df3ff85bd3d43e11e433dffb58de41b54c512e05967",
+    "crates/core/src/pnm/parser/cm_ds_ofdm_fec_summary.rs": "f13bad19dd97037afb9970f03e5c7589d6cc3bb06bd3a3264354fe6370584cdc",
+    "crates/core/src/pnm/parser/cm_spectrum_analysis.rs": "ad4ba7b247d12966b583d522df982ffe25ad1ac085ebfb6ad8ad1015e96a1803",
+    "crates/core/src/pnm/parser/support/values.rs": "578751c9c6f7aca9c5c5f87344dbdc0c153118afa398f10085db5237f4e70405",
+    "crates/logging/Cargo.toml": "381d240dda33c23e89e6f0e278ea8e5c34e222c50a7c1bafd66bda08d36daeac",
+    "docs/development/README.md": "29d89879038b7ee981ca065a728b5f557679b3c69277b75fd7ad5a1e523a0458",
+    "docs/development/features/toolchain-lifecycle/design.md": "719d1489adb8755b39768a7f27d5a9479bb5c1aba48ae77be10b9631a680fd2f",
+    "docs/development/qt.md": "92fccbd184a7a5659d1489813cdfd2267eec3b77eab1ef5d0daa51befe5a40af",
+    "docs/development/rust.md": "d6209c14c260610b9c81d64c27b2e66201ca7fbecd75921ca14cb6eb15a29ad4",
+    "docs/install/development.md": "51591365b0150c69b6a0d5ec595571a002367f833ccd05ab55e20d9ffafbfcb1",
+    "docs/install/source.md": "756f1a6413784ee72c52e85e7bf3dbcd87a5d183b41e89eaf234292aea6beaaa",
+    "docs/release/packaging.md": "21f1a376693cad76197799598617340a5fd9245b0846f6bf2c9a4900fb62698f",
+    "platform-support.json": "9a657e21ffa9aaaf3369f7626a9e40adcb10fafbee8170a2a1069c89b3d7dc97",
+    "pyproject.toml": "3bc40c4a3b54aafde0b6ea5c21642443c01caf40ae9c02bd1d28475785668d47",
+    "rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "scripts/fetch-development-dependencies.sh": "35bbd71212968f224c4f1fa9d2afdf609d598bcd58716d827988ff1aebe8a4ac",
+    "scripts/install-cli.sh": "c16312d1336d53c904eccfbcdb9e5e040025f42d34de4b9179970577e8b3a5c3",
+    "scripts/install-development.sh": "0b1be185719cbd89fbb9e1e781fbdf5b5f38adf5c468d5a6040ee699aee09832",
+    "scripts/qt-desktop.sh": "1aa524eeb72d49a0935d7edbe2060bb826d0d2e319c575752892a6bd5db2f828",
+    "scripts/qt-sdk.py": "4950e2201920d4f528cc198e9fcf2f974b5ea4ad46c325ec1dd4eff87cbd7f99",
+    "scripts/release/common.py": "52abfa08f07825af457bc17b3d90b8a6aacf7fe05bc600bcdde1777843d95316",
+    "scripts/tests/test_install.py": "3926002b50d817edee583a284fffb03d25dbadedba03aee91255b390c91f2541",
+    "scripts/tests/test_qt_desktop.py": "40e2a5cd0890b31c8902ffd85e508f00d5accc1eb46386fb9224d6aab11caa45",
+    "skills/raven-development/SKILL.md": "3c46857502aa0134e0e34fbe085516cdadb2d64ce5e2766ddc0e2536a18c9b7c",
+    "tests/fixtures/Cargo.toml": "162840f77dccb4595cd123f14cb762a895ab610e042b950ec7470f9f8617c0e9",
+    "tools/ci/test_python_package.py": "70a821187063516f40cfbe6c70ffb0b9fa75d5611be37e92409baf51b37eec82",
+    "tools/ci/test_python_qa.py": "f021ee20457609e40647ce4dd2681913370202cc0124d197218913c135ba0e01",
+    "tools/ci/test_toolchain.py": "1c89629171d80f01555b4a6cf4d0be48a6a00b73511fa6cb30e5f39b6694e912",
+    "tools/release/test_packages.py": "0705e5a6a2b5e2dcae6483433e56e7911fcce6e15401f65a05cd53862be46760",
+    "tools/validation/check.py": "de770a1807c612e17876d5a8c6bde150996b7a660e0f651c427ccc311080b47c",
+    "tools/validation/python-requirements.txt": "8a209a065c77458586c7f70a8e6abcb49ddbddf0497dd413f660ee5dd94a2df3",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8",
+    "tools/validation/python_qa.py": "885a010f5db42dbb6ce4cba15af8c88fffe99c57e53a5c12d7cb49605f874228",
+    "tools/validation/toolchain.py": "83fcaede7b124f50946cdb2bee097d54b15e075008cda2b65053b883fbaf8e43"
+  },
+  "limits": [
+    "Hosted GitHub CI, native Windows MSI, both native macOS DMGs, Linux arm64 and signing were not run in this local change.",
+    "Rust was the authorized upgrade. All dependency lockfiles, RAVEN 0.8.3, Qt, the conventional CPython ABI and MERLIN v0.6.0 were retained."
+  ],
+  "scientific_comparison": {
+    "inputs": [
+      "apps/viewer/examples/fec_notch.rs --notch",
+      "apps/viewer/examples/iuc_performance.rs (synthetic IUCs 12/13)"
+    ],
+    "method": "Compare complete decoded JSON across binaries identified by their embedded rustc version. Exclude wall-clock elapsed_ms at any nesting level. No other field was excluded.",
+    "from": "Rust 1.85.1",
+    "to": "Rust 1.100.1",
+    "canonical_json_sha256": {
+      "downstream": "dfec5c15611a3e82ffd271f011130f6fa5dbd69a7d32a4f67840819f5ee7e79c",
+      "upstream": "b7460d7b323556231c777b1ed01f2cc052627aa705cf61087f75999803294de2"
+    }
+  },
+  "compiler_minimum": {
+    "rustc": "1.100.0 (0ef1bc386 2026-11-09)",
+    "commands": [
+      "cargo check --workspace --all-targets --features viewer/merlin-iuc --locked",
+      "cargo check --manifest-path bindings/python/Cargo.toml --all-targets --locked",
+      "cargo check --manifest-path apps/qt/Cargo.toml --all-targets --locked"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "scope": "Compile-time floor on supplemental x64 VM; integration, wheels and DEBs used 1.100.1."
+  },
+  "setup_acceptance": {
+    "environment": "Isolated Ubuntu 24.04.5 x64, CPython 3.12.3, unprivileged developer account",
+    "commands": [
+      "bash install.sh --development",
+      "bash install.sh --development --check",
+      "python3 -B tools/validation/toolchain.py check",
+      "bash install.sh --cli --prefix /tmp/raven100-user-cli",
+      "/tmp/raven100-user-cli/bin/pnm-decode --version"
+    ],
+    "initial_state": "Toolchain and Python QA absent; OS prerequisites and locked dependency source download cache available.",
+    "result": "Pinned compiler, Cargo, rustfmt, Clippy and Python QA installed. Locked prefetch succeeded for all three workspaces. Both consecutive readiness checks passed. Source CLI installed and ran under the new toolchain.",
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "native_wheel_acceptance": {
+    "producer": "Ubuntu 24.04.5, Rust 1.100.1, PyO3 0.30.1, maturin 1.8.3, conventional cp312-abi3",
+    "build_command": "python3 -m tools.validation.python_package --output /tmp/result-rust100-wheel",
+    "consumer_commands": [
+      "pip install --no-index --no-deps <wheel> in a fresh venv",
+      "python -I; compare old/new decoded JSON and lossless JSON, verify fixture hashes, and regenerate original bytes"
+    ],
+    "tested": {
+      "Ubuntu 24.04.5 x64": [
+        "3.12.3"
+      ],
+      "Ubuntu 26.04.1 x64": [
+        "3.13.18",
+        "3.14.4"
+      ]
+    },
+    "baseline_wheel_sha256": "573fd24f61337c9fd1cf0f62886d7ebf7b1b0e3962cff90081da8afc4fdf1df6",
+    "golden_round_trips": 33,
+    "exit_code": 0
+  },
+  "ubuntu_packages": {
+    "commands": [
+      "python3 scripts/release/build.py --output /tmp/raven100-packages",
+      "python3 scripts/release/verify.py --packages /tmp/raven100-packages",
+      "sha256sum --check; apt-get install desktop DEB alone; xvfb-run -a python3 scripts/release/smoke.py --gui /opt/raven/raven --cli /opt/raven/pnm-decode",
+      "apt-get install CLI DEB; remove desktop; exercise CLI; remove CLI"
+    ],
+    "producer": "Ubuntu 24.04.5 x64: GCC 13.3.0, GNU ld 2.42, Rust 1.100.1, Qt 6.8.3",
+    "consumers": [
+      "Ubuntu 24.04.5 x64",
+      "Ubuntu 26.04.1 x64"
+    ],
+    "captures_rendered_and_exported_on_each": [
+      "rxmer.bin",
+      "spectrum_analyzer.bin",
+      "channel_estimation.bin",
+      "histogram.bin",
+      "fec_summary.bin",
+      "modulation_profile.bin",
+      "const_display.bin",
+      "us_pre_equalizer_coef.bin",
+      "us_pre_equalizer_coef_last.bin"
+    ],
+    "contract": "Identical package bytes on both runtimes, with no rustc or Cargo on PATH before and after installation. Both isolated consumer container lifecycles exited 0.",
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
