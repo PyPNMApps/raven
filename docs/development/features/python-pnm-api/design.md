@@ -168,3 +168,7 @@ The separately authorized [codec feature](../pnm-codec/design.md) adds typed raw
 reconstruction and standalone packaging under REQ-CODEC-01 through 04. It
 preserves this design and its historical evidence; existing analysis JSON stays
 unchanged. Current acceptance is recorded separately in the original ARC.
+
+## External consumers
+
+The [documentation review](public-api-review.md) verifies the boundaries of this façade against the Rust core, CLI and optional MERLIN application adapters. Public installation and examples live in the [Python guide](../../../../bindings/python/README.md); the [availability matrix](../../../reference/api-capabilities.md) is the entry point for selecting a surface. Regenerate API references from Rustdoc and the installed wheel after changing exports.

@@ -232,7 +232,7 @@ impl Session {
     }
     /// Stores a power-selection band using source-view coordinates, never plot samples.
     /// # Arguments
-    /// * `first`, `last` - Mouse fractions in [0,1], in either direction.
+    /// * `first`, `last` - Mouse fractions in `[0, 1]`, in either direction.
     /// # Returns
     /// A validated interval; power is recalculated against the active original/mean trace.
     /// # Errors

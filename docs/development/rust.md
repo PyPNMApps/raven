@@ -36,6 +36,56 @@ Validation is organized by parser, shared header/dispatch, numeric helpers and
 CLI behavior. See the test organization below. Native Windows/macOS validation
 is pending.
 
+## Use pnm from another crate
+
+For v0.8.7, select the Apache-2.0 `pnm` package from the RAVEN repository. The crates.io package with the same name has a different owner and purpose. Pin the peeled release commit and commit the consumer's Cargo.lock. A local path dependency on the same checkout's `crates/core` also works. Core has no optional Cargo features and does not require the viewer, Qt, Python or MERLIN. Rust 1.100.0 is the declared minimum and 1.100.1 is the selected toolchain. The core pins serde 1.0.228 and serde_json 1.0.145. [Crate manifest](../../crates/core/Cargo.toml) · [Release tag](https://github.com/PyPNMApps/raven/releases/tag/v0.8.7)
+
+```toml
+[dependencies]
+pnm = { git = "https://github.com/PyPNMApps/raven.git", rev = "9e7ef0c5fa6abcd53da36173e3bc1a2ce9ff23fc" }
+```
+
+This consumer reads a small example file, asks the registry to dispatch on its wire identity and prints the original carrier frequencies and optional dB readings for downstream RxMER. Supply a path to the [public RxMER binary](../../tests/fixtures/pypnm/tests/files/rxmer.bin). The caller sets its I/O budget before allocation when accepting untrusted or large files; the [runnable parser examples](../../crates/core/examples/README.md) demonstrate bounded loading.
+
+```rust
+use pnm::pnm::parser::{
+    parse_limits::ParseLimits,
+    pnm_file::{DecodedPnm, PnmFile},
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let path = std::env::args_os().nth(1).ok_or("supply a capture path")?;
+    let bytes = std::fs::read(path)?;
+    let file = PnmFile::from_bytes(&bytes);
+    match file.decode(ParseLimits::default())? {
+        DecodedPnm::RxMer(rxmer) => {
+            for (hz, db) in rxmer.frequencies_hz()?.zip(rxmer.values_db()).take(5) {
+                println!("{hz} Hz: {db:?} dB");
+            }
+        }
+        measurement => println!("{}", measurement.to_json(16 * 1024 * 1024)?),
+    }
+    Ok(())
+}
+```
+
+The file and decoded measurement borrow the input slice. Keep its owner alive for the full iteration. `file.bytes()` still returns the original input after a header error; `file.header()` reports that first diagnostic. `decode` returns a typed `DecodedPnm` or a `pnm::diagnostic::ParseError` with code, field and zero-based byte offset. Handle file I/O and bounded serialization failures separately. The default parser budget is 65,536 items; the caller supplies a separate JSON byte budget. Analysis JSON serves measurement consumers. Use the [owned lossless codec](../reference/pnm-codec.md#rust-api) when the original wire representation must be reconstructible.
+
+### Science and generated Rust reference
+
+Use the [five-surface inventory](../reference/api-capabilities.md) to choose a public analysis owner. For example, `pnm::pnm::analysis::upstream::rxmer::statistics` consumes a borrowed CMTS capture and returns available-only counts, extrema and arithmetic dB mean. The [CMTS example](../reference/cmts-upstream-rxmer/api.md) shows typed inputs, outputs and units. The derived temporal series instead take explicit compatible capture series. Public examples in the viewer crate for profile/IUC performance require its separate MERLIN features.
+
+Generate searchable Rustdoc from the development checkout:
+
+```bash
+RUSTDOCFLAGS="-D rustdoc::broken_intra_doc_links" scripts/cargo-local.sh doc --locked --no-deps -p pnm
+scripts/cargo-local.sh test --locked --doc -p pnm
+```
+
+To inspect the separate application adapters as well, run `scripts/cargo-local.sh doc --locked --no-deps -p pnm@0.8.7 -p viewer --features viewer/merlin-fec,viewer/merlin-iuc`. The version qualifier selects RAVEN’s core when MERLIN also brings in an older package named `pnm`.
+
+Open `target/doc/pnm/index.html` (under the configured target directory if overridden). Rustdoc includes signatures, traits, returned types and module paths from this build. Availability and intended consumer scope are maintained in the inventory. Pre-v1 callers should revalidate their fixtures when changing the pinned revision.
+
 ## RxMER behavior and evidence
 
 See development/specs/field-provenance.csv and development/specs/coverage.csv. Layout: I27 Table 68,

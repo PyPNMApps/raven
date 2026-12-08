@@ -1,0 +1,24 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-08",
+  "baseline_commit": "fca748a5879fedc2b77ca59a09820aa944994066",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.4/iuc-layout/raven-p5.json",
+    "sha256": "9c1664f12ba9ce7b168aa3511599a6d54895a0b1abb716de9bc097b695605db1"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/README.md"
+  ],
+  "tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "executed": [
+    "Six whole-tree documentation regressions, two installed public-guide cases and one core Rustdoc example passed. Previous scope-specific outcomes remain in the historical receipt."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "5021becbd6fa85b6f578bdf9ec5dc5ec61ef381c87acc0474ab5d4cac51e6da1",
+    "docs/development/features/direction-workspaces/design.md": "731f103fb14668169c198537e936ebe91628ce3908bc0fa42d4c30f816af4a2a",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

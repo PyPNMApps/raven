@@ -128,54 +128,7 @@ retains its atomic no-replace behavior.
 
 ## Standalone wheels
 
-The existing distribution is `raven-pnm`, import `raven_pnm`. A native wheel
-contains Python interfaces, the compiled Apache-2.0 Rust core, typing markers,
-and dependency notices. It contains no Qt, desktop executable, UI sources,
-MERLIN adapter, test captures or benchmark history. Wheel users need CPython,
-not Rust, maturin or the RAVEN source checkout.
-
-| Target | Delivery configuration | Executed evidence |
-| --- | --- | --- |
-| Ubuntu/Linux x64 | Native release stable-ABI wheel | See the [platform validation record](../development/features/platform-support/design.md). The earlier cp310 wheel has separate historical evidence. |
-| Windows x64 | Native Windows build-only job | Prepared; no local Windows runtime acceptance |
-| macOS Apple Silicon | Native arm64 build-only job | Prepared; no local macOS runtime acceptance |
-| macOS Intel | Native x64 build-only job | Prepared; no local macOS runtime acceptance |
-
-CPython 3.12 stable ABI is selected; Python 3.13 and 3.14 still
-need their own runtime verification. PyPy/free-threaded Python, other Linux
-libc/architectures and unsupported OS versions are not certified by this work.
-The [manual wheel workflow](../../.github/workflows/python-package.yml) builds
-and tests native artifacts without Qt and never publishes to a package registry.
-It has not been triggered by this local task. Actual Windows/macOS artifacts
-require those native runs; configuration is not runtime evidence.
-
-Install the matching downloaded wheel in a venv, without a RAVEN checkout:
-
-```bash
-python3 -m venv raven-pnm-env
-raven-pnm-env/bin/python -m pip install /path/to/raven_pnm.whl
-raven-pnm-env/bin/python -m raven_pnm.codec_cli --help
-```
-
-Replace `/path/to/raven_pnm.whl` with the actual platform wheel. On Windows use
-`py -3.12 -m venv raven-pnm-env`, then
-`raven-pnm-env\Scripts\python.exe` for the same commands. There is no claim that
-these wheels have been published to PyPI or a GitHub release.
-
-Build locally from the loaded development checkout using the existing pinned
-QA environment and an empty output directory:
-
-```bash
-cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
-python3 tools/validation/python_qa.py --setup &&
-python3 -m tools.validation.python_package --output dist/python
-```
-
-No Qt provisioning or system-wide installation occurs. The builder audits the
-stable-ABI tag, API/stub/notice inclusion, archive paths, no-desktop content and
-the project artifact budget. Keep original third-party notices and review the
-adjacent license provenance when native dependencies change. CI platform build
-configuration remains separate from release publication/signing.
+Install the independent `raven-pnm` wheel to use the codec from Python or via `raven-pnm-codec`. The [release-specific install guide](../../bindings/python/README.md#install-a-v087-wheel) lists the four v0.8.7 Actions artifacts, tested runtimes, and independent-venv commands. The [source build procedure](../../bindings/python/README.md#build-a-wheel-from-source) uses the locked builder. The wheel contains the compiled Rust binding, typing and license files. Download example captures separately. The [builder audit](../../tools/validation/python_package.py) checks ABI, contents, notices, paths and size; preserve the packaged license inventory when redistributing.
 
 ## Errors, limits and ownership
 

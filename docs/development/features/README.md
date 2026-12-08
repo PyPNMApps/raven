@@ -6,6 +6,7 @@ These documents explain implementation ownership and decisions. Canonical
 architecture, requirements and checklist records remain the status authority.
 
 - [Unified Python PNM API design and inventory](python-pnm-api/design.md)
+- [Public API documentation gap assessment and validation](python-pnm-api/public-api-review.md)
 - [Python/Rust measurement parity matrix](python-pnm-api/parity.md)
 
 - [PNM lossless codec design and baseline](pnm-codec/design.md)

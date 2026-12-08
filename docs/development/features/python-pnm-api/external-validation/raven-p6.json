@@ -1,0 +1,24 @@
+{
+  "task": "RAVEN-P6",
+  "date": "2026-12-08",
+  "baseline_commit": "fca748a5879fedc2b77ca59a09820aa944994066",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.4/iuc-layout/raven-p6.json",
+    "sha256": "712476d3e3dc67a2926705da28b4dc14dbc29e4794fd7c5f4d654af1b24248ee"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/README.md"
+  ],
+  "tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "executed": [
+    "Six whole-tree documentation regressions, two installed public-guide cases and one core Rustdoc example passed. Previous scope-specific outcomes remain in the historical receipt."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "5021becbd6fa85b6f578bdf9ec5dc5ec61ef381c87acc0474ab5d4cac51e6da1",
+    "docs/development/features/direction-workspaces/completeness-review.md": "741652c1c6af0321f87f7b26b945382d526685132e2d9b7b7e22a665f13939c4",
+    "docs/development/features/direction-workspaces/design.md": "731f103fb14668169c198537e936ebe91628ce3908bc0fa42d4c30f816af4a2a"
+  }
+}

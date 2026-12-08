@@ -1,0 +1,71 @@
+{
+  "task": "DOCS-02",
+  "date": "2026-12-08",
+  "baseline_commit": "fca748a5879fedc2b77ca59a09820aa944994066",
+  "release_commit": "9e7ef0c5fa6abcd53da36173e3bc1a2ce9ff23fc",
+  "tests": {
+    "passed": 9,
+    "failed": 0,
+    "documentation_unittests": 6,
+    "installed_example_unittests": 2,
+    "core_doctests": 1
+  },
+  "executed": [
+    "Six existing documentation regressions plus changed-link and shell example lint.",
+    "Built Rustdoc for pnm@0.8.7 and viewer with both MERLIN features and denied broken intra-doc links; ran the core doctest and compiled all core examples.",
+    "Compiled the exact external Rust guide program using its release-pinned Cargo Git source, resolved from the identical local tag; checked 640000000 Hz, 42.75 dB.",
+    "Compared Rust typed-example JSON to the independent v0.8.7 Python installation and reconstructed binary bytes for all 11 decoded identities; ran the 11 concrete Rust family/header examples.",
+    "Installed the GitHub Actions Linux artifact in an independent CPython 3.12.15 venv, ran both public-guide tests and generated 12 pydoc HTML pages.",
+    "Compared all 30 exports and their available signatures, descriptors and annotations across installed tag and checkout wheels; compared Python/native source and Rust non-documentation lines.",
+    "Ruff and strict mypy for the new script and tests."
+  ],
+  "wheel_run": "https://github.com/PyPNMApps/raven/actions/runs/48091417066",
+  "wheels_sha256": {
+    "raven_pnm-0.8.7-cp312-abi3-macosx_11_0_arm64.whl": "7ec4e7300ab6d087290434bb16307eb6dd7bee6b940706c5ee91ace73888a0c0",
+    "raven_pnm-0.8.7-cp312-abi3-macosx_11_0_x86_64.whl": "ad9e19a2132fd084a1fde2da2e7120a257b5d2675ea74c79cbb227c529089706",
+    "raven_pnm-0.8.7-cp312-abi3-manylinux_2_35_x86_64.whl": "aa25869c3d54cbd32c71ecd81d2950c6f8a8f98f23bbdfcfe50af730c2229dd6",
+    "raven_pnm-0.8.7-cp312-abi3-win_amd64.whl": "0e9a94976143940946cbd963c4341675a51fe5a8270f2ac867142504703ec1df"
+  },
+  "public_surface_snapshot_sha256": "d38944dcc836c1381b225c85b6d515b90430d953b0d267c488edf670487b155f",
+  "limits": [
+    "Windows and both macOS wheels inspected on Linux; native runtime evidence is from the six existing hosted jobs. Supplemental local host is Ubuntu 22.04, not a supported release target.",
+    "Optional NumPy/Jupyter execution and Sphinx generation not exercised. No hosted documentation publication or external equipment."
+  ],
+  "source_sha256": {
+    "README.md": "9d881f328a8f6ce3220f370808236a25d19cdb626b1cfec3969e0b9b25abd3ac",
+    "apps/viewer/src/measurements/spectrum_analysis/collection/session.rs": "d9db3d6c13d437628d7a41b47919a775093056bef97b5515d555f509c4ccce36",
+    "bindings/python/README.md": "8eeeef932c9ab40a92488f034df39e4d501571ba12590d5bd5ea581512f099b5",
+    "bindings/python/examples/inspect_capture.py": "29807c762b6c909c2f5847dd72a636ca5e097f18dee247e08e5d46177aea2bb2",
+    "bindings/python/tests/test_public_guide.py": "2bf62076cb69378737d080257c39cd2a4ad71be0602f55ec9ffa80a465d1cb79",
+    "crates/core/src/lib.rs": "6f3dbf95dbfa5e02dde29824812e5d434332f70fa2a233d00e2fe93d959c19de",
+    "docs/README.md": "1ef7191a7dc91d68eee9185955d731fe092106bafc75f38c525f35adfae6dce6",
+    "docs/development/README.md": "63a9eebfb3a4b877989a90bb5f54b346ec098f705eef51ca28e342428f132daa",
+    "docs/development/features/README.md": "5021becbd6fa85b6f578bdf9ec5dc5ec61ef381c87acc0474ab5d4cac51e6da1",
+    "docs/development/features/python-pnm-api/design.md": "a738a15fca2017214b256a4e323a86cbf402b6baecf38a387504b5a329696bcc",
+    "docs/development/features/python-pnm-api/public-api-review.md": "a781a927315f30bd85215386fc1cb78c3aa6c3fc48492932a7882906c2eb2afe",
+    "docs/development/rust.md": "1ef78eba2e28eafc30c859b2ada6a7c5ab3ba23fa403462e2441b65ad9537990",
+    "docs/reference/README.md": "f8cabe1fbdc1e490b5e4d3936906335619c4b5f0578fcbbfd8fabe1601587496",
+    "docs/reference/api-capabilities.md": "a67e557b8771fb2438749c35f61c03cdfcf6722102dce57561db5e464f10a33a",
+    "docs/reference/pnm-codec.md": "bebe560c0f9f2aef94aafd942cd0731352f280c76b04829ca5b70ccd10590f0e"
+  },
+  "full_local_gate": {
+    "command": "CARGO_BUILD_JOBS=2 bash scripts/check-before-push.sh --release",
+    "status": "passed",
+    "seconds": 164.701,
+    "documentation": {
+      "local_links": 1484,
+      "bash_examples": 15
+    },
+    "workspace_rust_passed": 321,
+    "installed_python_passed": 32,
+    "qml_passed": 247,
+    "desktop_rust_passed": 10,
+    "ci_tooling_passed": 124,
+    "release_helper_passed": 66,
+    "git_helper_passed": 34,
+    "installer_sdk_passed": 98,
+    "fixture_hygiene_passed": 10,
+    "codec_performance_smoke": "11 golden inputs; no established performance comparison",
+    "diagnostic": "Qt native build reported the gold linker deprecation."
+  }
+}

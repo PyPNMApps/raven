@@ -3,28 +3,86 @@
 `raven_pnm` provides typed access to every measurement currently decoded by
 RAVEN's Rust core. CPython 3.12, 3.13 or 3.14 is required. The existing PyO3/maturin
 package depends on `crates/core`, never Qt or the viewer. Desktop installers do
-not contain Python. This work builds local wheels; it does not publish a package.
+not contain Python. The release-specific artifact table below identifies the wheels available to independent applications.
 
-## Build and installation
+## Install a v0.8.7 wheel
 
-Use the existing development Rust prerequisites and a checkout-local Python
-virtual environment. Ubuntu also needs `python3-venv` and native Python build
-headers. No administrator access or global pip installation is part of these
-commands:
+Use standard CPython 3.12, 3.13 or 3.14 with a matching CPU and platform. The distribution is `raven-pnm`; import `raven_pnm`. A compatible prebuilt wheel contains the native extension, typed Python code and notices. At runtime it needs neither a RAVEN checkout nor a compiler, maturin, Qt, desktop installation, PNM equipment or a provider account.
+
+On December 8, 2026 the [v0.8.7 release](https://github.com/PyPNMApps/raven/releases/tag/v0.8.7) contained desktop/CLI installers and their checksum list. The wheels were downloadable separately as artifacts of the successful [Standalone Python wheels run](https://github.com/PyPNMApps/raven/actions/runs/48091417066). No distribution was listed at the [PyPI package endpoint](https://pypi.org/pypi/raven-pnm/json). The [workflow](../../.github/workflows/python-package.yml) retains artifacts for three days; use an archived matching wheel or build the tag if the artifacts expire.
+
+| System | Actions artifact to download and unzip | Platform tag inside the v0.8.7 wheel |
+| --- | --- | --- |
+| Ubuntu x64 | `raven-pnm-ubuntu-24.04` | `manylinux_2_35_x86_64` |
+| Windows x64 | `raven-pnm-windows-2022` | `win_amd64` |
+| macOS Apple Silicon | `raven-pnm-macos-15` | `macosx_11_0_arm64` |
+| macOS Intel | `raven-pnm-macos-15-intel` | `macosx_11_0_x86_64` |
+
+The filename is `raven_pnm-0.8.7-cp312-abi3-<platform>.whl`. Pip checks the interpreter/ABI and platform tag. The four builders tested fresh installs on CPython 3.12; separate Ubuntu 26.04 jobs installed the same Linux wheel on 3.13 and 3.14. Windows/macOS 3.13 and 3.14 were not separately exercised in that run. The tag describes binary compatibility; supported OS releases are listed in the [platform policy](../../platform-support.json). Other CPUs, musl, PyPy and free-threaded Python have no validated wheel here.
+
+On Linux or macOS, put the single unpacked wheel for your platform in a directory, open a terminal there and run:
 
 ```bash
-cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" &&
-python3 -B tools/validation/python_qa.py --setup &&
-python3 -B tools/validation/python_qa.py --static &&
-scripts/cargo-local.sh build --release --locked -p pnm-decode &&
-python3 -B tools/validation/python_qa.py --native
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --no-index --no-deps ./raven_pnm-0.8.7-cp312-abi3-*.whl
+.venv/bin/python -I -c 'from importlib.metadata import version; from raven_pnm import supported_formats; print(version("raven-pnm"), len(supported_formats()))'
 ```
 
-The final command formats/checks the native target, builds a fresh locked wheel,
-installs it in `local/python-qa/`, and runs isolated imports and CLI parity tests.
-Run examples with `local/python-qa/bin/python`. PyO3 0.30.1 and maturin 1.16.0 are
-pinned; version metadata follows root `VERSION`. The wheel targets the current
-native platform. The [validation record](../../docs/development/features/platform-support/design.md) covers the same Ubuntu-built wheel on CPython 3.12, 3.13 and 3.14. Windows and macOS use separate native wheels.
+On Windows, from the directory containing the downloaded wheel:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --no-index --no-deps .\raven_pnm-0.8.7-cp312-abi3-win_amd64.whl
+.\.venv\Scripts\python.exe -I -c "from importlib.metadata import version; import raven_pnm; print(version('raven-pnm'))"
+```
+
+For reproducible deployment retain the exact wheel with its tag, build/run identity and SHA-256. Generate a pip hash with `python -m pip hash your-wheel.whl`. An installer checksum list covers its listed release assets only. Pick a new wheel and rerun your capture tests when upgrading.
+
+## Build a wheel from source
+
+Use the [development installation](../../docs/install/development.md) when building locally. The v0.8.7 source selects Rust 1.100.1, PyO3 0.30.1 with `abi3-py312`, and maturin 1.16.0. Use the tag's checkout and its locks, the supported CPython/venv and native build prerequisites. The Linux wheel producer requires Ubuntu 24.04 x64. From that checkout with its development environment loaded:
+
+```bash
+python3.12 tools/validation/python_qa.py --setup
+local/python-qa/bin/python -m tools.validation.python_package --output local/public-api-wheels
+```
+
+Use a fresh output directory and then install its wheel with the same independent-venv procedure. The commands use Linux checkout paths; the platform-specific build commands are in the wheel workflow above.
+
+## Independent application example
+
+Download the [example script](examples/inspect_capture.py) and [small synthetic CMTS capture](../../tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin) to the wheel directory. Existing DS examples include a [measured RxMER capture](../../tests/fixtures/pypnm/tests/files/rxmer.bin). Only the script, input and installed wheel are needed. From that directory run:
+
+```bash
+.venv/bin/python -I inspect_capture.py golden.bin
+```
+
+The golden capture has five carriers, four valid readings, one unavailable reading and a native arithmetic mean of 21.875 dB. The script keeps a valid zero distinct from missing and handles both file errors and structured parse errors. Supply a different family to inspect its header. Use `measurement.to_json()` to export the canonical measurement or `capture.to_codec()` for [byte-exact reconstruction](../../docs/reference/pnm-codec.md). File/type detection, numerical results and error offsets come from Rust.
+
+## Installed reference and notebook access
+
+Use `python -m pydoc raven_pnm.PnmFile` in the installed interpreter for constructors, class methods, properties, parameters and return annotations. Prefer the public `from_file(path, *, limits=...)` and `from_bytes(capture_bytes, *, limits=...)` factories to the native-object constructors. The [root export list](python/raven_pnm/__init__.py) and the family table below identify measurement records, catalog/diagnostic enums and the `DecodedMeasurement` union. Native boundary declarations ship in the [extension stub](python/raven_pnm/_native.pyi). An application imports the façade.
+
+To generate local HTML, run these commands in the directory containing your environment. Open `reference/raven_pnm.html`; family pages include inherited methods, typed records and member documentation.
+
+```bash
+mkdir -p reference
+(cd reference && ../.venv/bin/python -I -m pydoc -w raven_pnm raven_pnm.file raven_pnm.codec raven_pnm.common raven_pnm.measurement raven_pnm.rxmer raven_pnm.complex raven_pnm.histogram raven_pnm.fec raven_pnm.modulation raven_pnm.latency raven_pnm.spectrum)
+```
+
+In a notebook with optional NumPy already installed, keep each carrier aligned with its frequency. This example uses the same CMTS golden capture:
+
+```python
+import numpy as np
+from raven_pnm import CmtsUsOfdmaRxMer
+
+samples = CmtsUsOfdmaRxMer.from_file("golden.bin").samples
+hz = np.array([sample.frequency_hz for sample in samples], dtype=np.int64)
+mer_db = np.array([np.nan if sample.rxmer_db is None else sample.rxmer_db
+                   for sample in samples], dtype=np.float64)
+```
+
+The arrays are independent copies; NaN represents a missing plotted value. Use the package's native `statistics` property for its descriptive convention. Jupyter and NumPy are optional consumer tools. The [capability matrix](../../docs/reference/api-capabilities.md) distinguishes single-file projections from aggregate and simulation operations.
 
 ## Identify and decode
 
@@ -53,7 +111,7 @@ decoding is cached by the file facade. The concrete classes also provide
 `diagnostic` retains the original header failure without destroying input access.
 `header` can raise that failure. PNN1 supports header inspection only; its
 `decode()` raises `UnsupportedDecoder`. Recognized legacy PNM105 remains
-`UnsupportedLayout`. There is no fallback decoder or binary encoder.
+`UnsupportedLayout`. These identities have no fallback decoder or lossless encoder.
 
 ## Typed measurements
 
@@ -193,7 +251,7 @@ The installed suite covers all eleven families, canonical CLI parity, independen
 literal anchors, pre-refactor adapter fingerprints, unavailable/excluded values,
 wrong types/versions, malformed/trailing data, input/output limits and lifetime.
 Synthetic CMTS/latency cases are labeled; these do not establish instrument or
-real-CMTS interoperability. Other native Python targets remain unverified.
+real-CMTS interoperability. Version-specific native wheel results appear in the installation table above.
 
 To exercise all generated CMTS malformed cases in a new local directory:
 
@@ -235,12 +293,4 @@ limits, error behavior and [CLI/wheel installation](../../docs/reference/pnm-cod
 are maintained in the codec guide; [technical ownership](../../docs/development/features/pnm-codec/design.md)
 remains subordinate to original ARC.
 
-The standalone `raven-pnm` native wheel uses the CPython 3.12 stable ABI on supported CPython releases. It includes API/stubs and dependency notices, without Qt, the
-RAVEN desktop or captures. No full UI checkout, Rust compiler or maturin is
-needed to install a prebuilt wheel. Windows and both macOS architectures have
-prepared manual build/test jobs; their runtime results and publication remain
-separate. No wheels are published by this task.
-
-The wheel installs `raven-pnm-codec`; `python -m raven_pnm.codec_cli` is equivalent.
-Source developers build with the existing pinned setup and
-`python3 -m tools.validation.python_package --output dist/python` from the checkout.
+See [wheel installation](#install-a-v087-wheel) for tested platform artifacts and [source builds](#build-a-wheel-from-source) for the pinned builder. The wheel installs `raven-pnm-codec`; `python -m raven_pnm.codec_cli` is equivalent.
