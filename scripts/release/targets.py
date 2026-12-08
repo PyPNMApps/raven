@@ -8,7 +8,14 @@ import argparse
 import json
 from pathlib import Path
 
-RUNNERS = {'native-ubuntu-22.04': 'ubuntu-22.04', 'native-windows-2022': 'windows-2022',
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from platform_support import POLICY
+
+UBUNTU_BASELINE = 'ubuntu-' + POLICY['ubuntu']['minimum']
+UBUNTU_RUNNERS = ['ubuntu-' + version for version in POLICY['ubuntu']['supported']]
+RUNNERS = {'native-' + UBUNTU_BASELINE: UBUNTU_BASELINE, 'native-windows-2022': 'windows-2022',
            'native-macos-15': 'macos-15', 'native-macos-15-intel': 'macos-15-intel'}
 
 
@@ -17,7 +24,7 @@ def eligible(jobs, artifacts, require_ubuntu_lifecycle=False):
 
     jobs/artifacts are GitHub API records, not arbitrary paths. Require global
     CodeQL/code checks. With require_ubuntu_lifecycle, require successful native
-    and installed lifecycle jobs on all three Ubuntu versions before publishing
+    and installed lifecycle jobs on all supported Ubuntu versions before publishing
     Linux. Match individual jobs rather than trusting a reusable workflow's
     aggregate result. Failed, canceled, duplicate or absent jobs never qualify.
     """
@@ -31,9 +38,9 @@ def eligible(jobs, artifacts, require_ubuntu_lifecycle=False):
     for name, runner in RUNNERS.items():
         if name not in available or not passed('Native / ' + runner):
             continue
-        if runner == 'ubuntu-22.04' and require_ubuntu_lifecycle:
+        if runner == UBUNTU_BASELINE and require_ubuntu_lifecycle:
             if not all(passed(kind + ' / ' + ubuntu)
-                       for ubuntu in ('ubuntu-22.04', 'ubuntu-24.04', 'ubuntu-26.04')
+                       for ubuntu in UBUNTU_RUNNERS
                        for kind in ('Native', 'DEB lifecycle')):
                 continue
         selected.append(name)
@@ -56,7 +63,7 @@ def main():
     artifacts = [item for page in json.loads(args.artifacts.read_text()) for item in page['artifacts']]
     names = eligible(jobs, artifacts, args.require_ubuntu_lifecycle)
     with args.output.open('a') as output:
-        output.write('ubuntu=' + str('native-ubuntu-22.04' in names).lower() + '\n')
+        output.write('ubuntu=' + str('native-' + UBUNTU_BASELINE in names).lower() + '\n')
         output.write('names=' + json.dumps(names) + '\n')
 
 

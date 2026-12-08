@@ -1,0 +1,54 @@
+{
+  "task": "RAVEN-P1",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/math-validation/raven-p1.json",
+    "sha256": "33439e8f52b1db66a247a3fc911c3d0a747f73de44b771e77f7f2c84c52f0066"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    "README.md",
+    "docs/development/features/README.md",
+    "docs/ui/README.md"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    "README.md": "4615be76dec03a6eeaa874fefdabecb1899a7a1bbd9ca6d875f1359ef46eca51",
+    "apps/qt/build.rs": "efbc968e22cb86b7736b55e18188879dba9a7d5d1bcd23740b2da0718eb2227f",
+    "apps/qt/qml/DirectionNavigation.qml": "3039b2785f29cc3309bf8723d84f1de991e89dd9156d371fe13ee195e104bed3",
+    "apps/qt/qml/Main.qml": "8d05110f5fcaa94c23aa7cfd6c808b49e8b4fbdd0c9ea28321811ab410aa7868",
+    "apps/qt/qml/OfdmProfileWorkspace.qml": "729443e11f61d98f1a8c9c02b6cb3de99a4021dd5720bd609b1c0438ced7fed0",
+    "apps/qt/qml/SmokeTest.qml": "2103de85bd390965906fe426a606278f7dd9fb56fea7bf8e4d035bda99c67112",
+    "apps/qt/src/backend.rs": "2af8b7a8f2615b329c141e99ef8c1f6e5f395dfa7bf05754872edc5ac4361ce8",
+    "apps/qt/tests/tst_direction_navigation.qml": "b2e7cc29e538ca6f7a7ca07422a6b917d14e78a91c9469a1efae661f2263d86b",
+    "apps/qt/tests/tst_ofdm_profile.qml": "6b1eeb2e097391877cf96390dedab280ceb09ba0d777b6e3502d51d1a037a4e0",
+    "apps/viewer/src/capture/file.rs": "bb2716b1eeedd7c9bdf31d8476166ce674a8745cc0bb460da9f33c207a9faaf7",
+    "apps/viewer/tests/measurement_identity.rs": "ac0259596af1226c553a20a3ddc4cac2cf1cf33deae4396966c269c70bddb5cc",
+    "crates/core/src/pnm/parser/measurement_identity.rs": "de304a569842e9e5572901dc164410c7aed1666dc64e02dc1fa22aef60c99401",
+    "crates/core/src/pnm/parser/mod.rs": "dce016bd98d21468a6f2ddf9be57855e68c916fb20f7fbde0d1b3216495cd668",
+    "crates/core/tests/measurement_identity.rs": "f05037db360e63a1ed897cb0f6ea6ab441ee35e50ca1b633da9510f020e0c8fb",
+    "docs/development/features/README.md": "d7b368773ff5555c05d40c947b6deb4bace03ef97a732f0dd726a105c8fb4c2a",
+    "docs/development/features/direction-workspaces/design.md": "1070237be4824af61bfabf665d4a92816865d4588fed2a854cdfcc581c7a9595",
+    "docs/development/ofdm-profile-performance.md": "3c521f5032ffadd0485d984c1a0b8595152b5df2d91fdca87d2b6f06a0b2bf92",
+    "docs/ui/README.md": "132950d86907d6fd8e9305ab3e2137eec1909ef34a06552ebd2b14c45391f5b8",
+    "docs/ui/direction-workspaces.md": "4809705a014c2be1f8e4aa2406f76ad879cdcfb63b92136f98767425f4c8f8d1",
+    "docs/ui/examples.md": "bb81c887972cc806f90e1751a60817068f7050ffa332ee6ee346909f058b0445",
+    "docs/ui/images/home/direction-home-dark.png": "1a675f14d2362d4b0d0400844239bc76593741a402e6c283cdafb73c9ffb8e81",
+    "docs/ui/images/home/direction-home-light.png": "dce52d4c85a507d2e3d76089b7495e7e6f77257b6c6fc6f3743ff9aa01746da9",
+    "docs/ui/measurements.md": "dfd81ad9bbdae21f9c02cd8ed588d7b624e0ed8e32fde7b60107798c6437c521",
+    "docs/ui/measurements/ofdm-profile-performance/README.md": "aed85771d1c8b60a8fce0a6b188c4df93b26b59cc95806476b5d8ddd10c42d0e",
+    "docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png": "189e2d1c7caee003167ee76ba2ecc311cbbb55f943c248d3a52dde92bf733b26",
+    "docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-light.png": "667316bee4165ed56a7c9fa8c5700ebfb74a20055d2a000624c3b6206dd21ee3"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

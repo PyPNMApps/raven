@@ -6,7 +6,7 @@
 ## Temporary tag delivery
 
 This section preserves the earlier Ubuntu-only rollout. It is superseded by
-[automatic multi-OS delivery](ci.md#automatic-multi-os-releases), including all six
+[automatic multi-OS delivery](ci.md#automatic-multi-os-releases), including all five
 native targets and installed lifecycle gates. The Ubuntu-only workflow is now
 manual troubleshooting only; its old behavior below is historical context.
 
@@ -14,7 +14,7 @@ manual troubleshooting only; its old behavior below is historical context.
 <summary>Original temporary-delivery notes</summary>
 
 Tag push commands are unchanged. They currently trigger only the
-[Ubuntu 22.04 development workflow](../../.github/workflows/ubuntu-deb-temp.yml)
+[Ubuntu 24.04 development workflow](../../.github/workflows/ubuntu-deb-temp.yml)
 and produce downloadable Actions artifacts after Ubuntu checks/lifecycle tests.
 After verification, a final job uploads assets to a temporary draft, verifies
 remote metadata and downloaded bytes, then automatically publishes the Ubuntu-only

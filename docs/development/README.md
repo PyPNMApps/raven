@@ -74,3 +74,5 @@ The former [commands page](commands.md), [spectrum math page](spectrum-power.md)
 and [rebranding page](rebranding.md) forward to their authoritative owners.
 The [history index](../history/README.md) explains dated findings and protected
 records. Preserve old URLs/anchors when consolidating a guide.
+
+See the [platform and runtime lifecycle](features/platform-support/design.md) for supported environments, migration and validation.

@@ -1,0 +1,29 @@
+{
+  "task": "MAINT-CLEAN-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/disk-cleanup-validation.json",
+    "sha256": "d760c118d4740a90d8fa47a64c60f6634c09cc27fcc0348973c112ada9a43ffc"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    "tools/maintenance/disk_cleanup.py",
+    "scripts/tests/test_disk_cleanup.py"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    "tools/maintenance/disk_cleanup.py": "0742fa1fd3a3b9fc03d48a7a02315ade2f5e34c5ade45c25b6f573938d1e91c8",
+    "scripts/tests/test_disk_cleanup.py": "e4c4c1fad22fe8a6f0088316d106d691fc5297cc4a6cb0a2e0be493fcd1eb456"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

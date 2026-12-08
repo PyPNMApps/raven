@@ -13,7 +13,7 @@ From an existing checkout, register without installing dependencies or building:
 ./install.sh --register-env --check
 ```
 
-The helper requires Python 3.10+ and Bash. Normal successful `--development` setup
+The helper requires a supported CPython interpreter and Bash. Normal successful `--development` setup
 also registers the root. Package/CLI/Python installation modes remain separate.
 `--check` and `--dry-run` do not write files, backups or caches and never install
 packages, fetch dependencies or build the application.
@@ -30,8 +30,9 @@ malformed managed blocks and modified generated exports are refused before write
 Log out and back in, open a new Bash terminal, or load it in the current terminal:
 
 ```bash
+# shellcheck source=/dev/null
 . "${XDG_CONFIG_HOME:-$HOME/.config}/project-env/raven.sh"
-cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}"
+cd "${RAVEN_PROJECT_ROOT:?Load the project environment first}" || exit
 ```
 
 A child installer cannot change its parent terminal's environment. Shell hooks

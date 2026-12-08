@@ -1,0 +1,133 @@
+{
+  "task": "PLATFORM-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "policy": "platform-support.json",
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release: full local gate (exit 0), supplemental Ubuntu 22.04 host with isolated CPython 3.12.",
+    "python3 tools/development/arc.py --check-changes; actionlint on the four edited workflows; quick_validate.py via canonical and discovery skill paths: exit 0.",
+    "Ubuntu 22.04 development dry run and CPython 3.10 probe rejected before provisioning with the expected exit code 2.",
+    "Both supported x64 Ubuntu containers: python3 -B -m unittest tools.ci.test_platform_support passed (5 cases each).",
+    "Ubuntu 24.04: installed declared development libraries; bash install.sh --development --check found all packages, pinned Rust 1.85.1 and local Python QA ready.",
+    "Ubuntu 26.04: root and standalone development dry-run configuration and apt resolution; pinned Python tooling passed Ruff and strict mypy under system CPython 3.14.",
+    "Ubuntu 24.04: python3 -m tools.validation.python_package --output /tmp/raven-wheel; pip installed the same wheel without dependencies under all three CPython minors. Each decoded, JSON-serialized and byte-exactly regenerated eleven golden capture files.",
+    "Ubuntu 24.04: python3 scripts/release/build.py --output /tmp/raven-packages and python3 scripts/release/verify.py --packages /tmp/raven-packages passed. The initial disposable source copy lacked Git metadata required by demo hygiene. Restoring its local Git metadata allowed packaging with the existing compiler outputs. Compared 392 software and packaging sources and six workspace declarations with the working checkout.",
+    "Both Ubuntu containers verified SHA-256, installed the desktop alone, invoked xvfb-run with scripts/release/smoke.py, installed the standalone CLI, removed the viewer and verified the remaining CLI before its removal."
+  ],
+  "wheel": {
+    "file": "raven_pnm-0.8.1-cp312-abi3-manylinux_2_38_x86_64.whl",
+    "sha256": "bf0a819152ba7d1148ed1bd7cd0cec414ad9aee564f64dd9f01644775082f034",
+    "tested_interpreters": {
+      "3.12.3": {
+        "ubuntu": "24.04",
+        "golden_round_trips": 11
+      },
+      "3.13.18": {
+        "ubuntu": "26.04",
+        "golden_round_trips": 11
+      },
+      "3.14.4": {
+        "ubuntu": "26.04",
+        "golden_round_trips": 11
+      }
+    }
+  },
+  "deb_sha256": {
+    "pnm-decode_0.8.1_amd64.deb": "65940544f6dda1426c69746c95bfbe038dc6f1cdca49d6e83f4cfa16b65ce524",
+    "raven_0.8.1_amd64.deb": "3efac184ff11ac4432ed94d5e2540cb1a7e7ceb7258e3264245e2d9e0ad29e7e"
+  },
+  "installed_render_export_fixtures": {
+    "24.04": [
+      "rxmer.bin",
+      "spectrum_analyzer.bin",
+      "channel_estimation.bin",
+      "histogram.bin",
+      "fec_summary.bin",
+      "modulation_profile.bin",
+      "const_display.bin",
+      "us_pre_equalizer_coef.bin",
+      "us_pre_equalizer_coef_last.bin"
+    ],
+    "26.04": [
+      "rxmer.bin",
+      "spectrum_analyzer.bin",
+      "channel_estimation.bin",
+      "histogram.bin",
+      "fec_summary.bin",
+      "modulation_profile.bin",
+      "const_display.bin",
+      "us_pre_equalizer_coef.bin",
+      "us_pre_equalizer_coef_last.bin"
+    ]
+  },
+  "limits": [
+    "Local x86_64 containers. No hosted GitHub run, release publication, Windows/macOS execution or ARM64 provisioning. The full desktop upgrade, reboot and real-session paths remain per-tag release checks."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "bfb0915de28418c0678e19884f522832b5fd4a47d017a7a42165141f47aeac82",
+    ".github/workflows/native-checks.yml": "edae7a0c36a89dfab30749032384a522850495f07f55ef599d79cd46e7f6edee",
+    ".github/workflows/python-package.yml": "b42431435e5e02a1b3f5fd617fb056f95a77b3ab0c2afcfba260ebd9aba7d4a1",
+    ".github/workflows/ubuntu-deb-temp.yml": "7a5072fae0028e6819960c6444d3e15e56b41f3fccf2d07f9dc9d9030a90ab63",
+    "AGENTS.md": "7e1fdb27a9e8041a65c8555e8055edaa2e01d8ae716f7d32b4fc9497818081d1",
+    "README.md": "4615be76dec03a6eeaa874fefdabecb1899a7a1bbd9ca6d875f1359ef46eca51",
+    "bindings/python/Cargo.toml": "284d92dbd4e850e246c5ce3557b0dc11f2debd804a3af004f671c64b0f919f6b",
+    "bindings/python/README.md": "f4c571e28cc0da282cce635ddc186522096cbd053139762d70739897e731da6f",
+    "bindings/python/pyproject.toml": "9b8cc36d1fb62be8e136028fcaec3ff3adcc13f40d1ed564ad3865d285b732c0",
+    "bindings/python/python/raven_pnm/measurement.py": "d1deb244c3e443f3a89dd6c80684e597a231d8bea148cbddd9b69fccc08a1927",
+    "docs/cli/usage.md": "47ee401d0b4883e4cdf771315b07b71d8695d2ee83e1ea97ce9e1b0419da050c",
+    "docs/development/README.md": "80bc13863cb70e8c7eecb1e3c43e2089222d9e6a47fedc40887534738ec9227b",
+    "docs/development/ci.md": "3317c7bdd111f9d6be4ecd6687fe341c5c77ce942249d0c90a48f7d86d0cca34",
+    "docs/development/disk-cleanup.md": "5ca1cc923137753663f18e486d77872e8543b074a52a8f585111ad930221ef5c",
+    "docs/development/features/README.md": "d7b368773ff5555c05d40c947b6deb4bace03ef97a732f0dd726a105c8fb4c2a",
+    "docs/development/features/platform-support/design.md": "403af68c56a1f67ec37d0682337997383387a07a2ef4ff1f49cbe06bbe14ee81",
+    "docs/development/features/pnm-codec/design.md": "0068b99d2ecc810723adfeff591b6bcd21f1051843e4b99b7a75459c9cc4c419",
+    "docs/development/project-environment.md": "d01671afa32c35b930654b8a3cf2f0f203acb5e04ea23c5b63bdc3e74f158cb9",
+    "docs/development/python-qa.md": "7c443d5c77da8ff6f1267c70b180c3cc2f2058de08b7f90df6731fa2d9356ba3",
+    "docs/development/qt.md": "1deb67bf671faad3fd864ed2e680303ede679c4d954c19ae6eaa572e90d31823",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "docs/development/validation-performance-plan.md": "dfbb9c176ab6730f6bf39628d2da791a8567e3be7a46e7b1cddbbc9b5c969770",
+    "docs/install/README.md": "70b3042eec497ece6cae92b042e4bccfc20584d92294636165d81145e9c958fa",
+    "docs/install/development.md": "f48200c735c547bbbb5ee6b4d9ec08614536854346407582790bd93534197747",
+    "docs/install/source.md": "04a3eb558d6646c543e2227d5ebaf011b81e15113fb2d950f933d48bd2d74088",
+    "docs/install/ubuntu.md": "24c17ce2e4bc8bdce1f03bdcc50fc7b70ea080565a0061b604f6cd8a52d0137c",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "docs/release/packaging.md": "555b90ad7cd266bb7de5afb4fc8b7e79f4d6e78cbf1a71565c5ef5b5cfe9b3dc",
+    "docs/release/release-notes.md": "5eb582e6929d1b873b2d1b723e00ed5cce2513edf7c515fa88399bf4bbb66b85",
+    "docs/release/ubuntu-deb-notes.md": "9a0d9f4264f56150fcffa28a86e17325dc40d7129b5f7fea791696d377becca0",
+    "docs/release/ubuntu-deb-testing.md": "f0a239ff3d7965c7c4c39353024b5c98e1ebab3de74b617ddb0510e99a5c18f9",
+    "docs/ui/README.md": "132950d86907d6fd8e9305ab3e2137eec1909ef34a06552ebd2b14c45391f5b8",
+    "platform-support.json": "9a657e21ffa9aaaf3369f7626a9e40adcb10fafbee8170a2a1069c89b3d7dc97",
+    "pyproject.toml": "3bc40c4a3b54aafde0b6ea5c21642443c01caf40ae9c02bd1d28475785668d47",
+    "scripts/ci/native_cache.py": "76e613b910fe7d6b0017cc753c41112267fab4f88afe51510c483d2832572a7f",
+    "scripts/install-cli.sh": "645db75d8851748dba5a3b9ff1970c1c90877391cd8c10f6c3757b44478d24c6",
+    "scripts/install-development.sh": "14ee17f5a3bd5a854cd28a0c1b475972fcaa361e697f1c999222b5ff03faed66",
+    "scripts/platform_support.py": "b90cdf5fbc9aef435668236029fc5cffbbef719157658e0eb63e5ce5dd2affa5",
+    "scripts/release/build.py": "167ed73dcd159d214a1b3160f0c97125164efaf4a94cf032c111810d956cc420",
+    "scripts/release/linux.py": "c161b3b2acd0e85972818eb234f9d2ad44a540ca281230c55d10154b43885464",
+    "scripts/release/notes.py": "8ff6cac13dfdf0c0db1b998d98f050e897a7664856d98cee99e1f46c930e9957",
+    "scripts/release/targets.py": "7a819d6847271d9e1e200ca16ca189526b8eb72ebbba983db8eff121154c0293",
+    "scripts/tests/test_disk_cleanup.py": "e4c4c1fad22fe8a6f0088316d106d691fc5297cc4a6cb0a2e0be493fcd1eb456",
+    "scripts/tests/test_install.py": "75c148c6d260d96590cb47da77793ca77367c5e51cf7881df130e84a6de25bb3",
+    "skills/coding-style/SKILL.md": "d572f47e8b9f81e0c44eb47c4a29dced7c6c56bb200c9783ebc821ba0ff4a357",
+    "skills/raven-development/SKILL.md": "41bb3d813f1c1d3adfc8a48f331ee77728b47e8a2118565a9d430395f3079e0f",
+    "skills/raven-release/SKILL.md": "dc76e4c8b41718ff51fd02468349b35ffb37df7fd10b80a6d700bd0cbb3adbdc",
+    "tools/ci/test_codec_gate.py": "1194688505e03444a26f61aa822fc1ff6be0b9359cc9cf07874e5cf1701c9bb9",
+    "tools/ci/test_documentation.py": "b62948fdb8dee5699d1c170d8b9dd0c1e33c72ab9232e79088ad98bc081e8914",
+    "tools/ci/test_platform_support.py": "adb6fc591e3d35f06855fc829c52c15e2fe05ece5d1b58752748a8c058b32069",
+    "tools/ci/test_python_package.py": "04943919597bf310cad5ced09b682ad10efb4183b2a0dfdf2f58c8826d7b1fcc",
+    "tools/maintenance/disk_cleanup.py": "0742fa1fd3a3b9fc03d48a7a02315ade2f5e34c5ade45c25b6f573938d1e91c8",
+    "tools/release/test_packages.py": "869d65e574ff790b64cd36464d42eb3e24ae16501b302fb5dcfb4dc690ee8b39",
+    "tools/release/test_release_notes.py": "f19b04cbab67b292bcf78f6193a36d4f4e6a5465191c164e8d39c4a471b5e98c",
+    "tools/release/test_targets.py": "5adc4040d9ca88050e300fc27f90edadea938d919ac0c49369bf2145336e2b14",
+    "tools/validation/documentation.py": "334b3c51493e181fb4abff33929547f55f19324761e062919154b4014d0bc146",
+    "tools/validation/python_package.py": "1a51e5d81d0ea4f332cb141ee2cd879d789f7cce79f66c3778b9156e954d59a3",
+    "tools/validation/python_qa.py": "62ffd643e31778eb9b140b5743626e34f1d99090609bed4e81ad142a5d13719d"
+  }
+}

@@ -196,7 +196,7 @@ and preserve old URLs/anchors for justified moves. Compare actual content before
 consolidating, and update the relevant audience/topic indexes.
 
 Native CI/release ordering: docs/development/ci.md. Keep master and tag validation
-shared; require Ubuntu 22.04/24.04/26.04, Windows x64 and macOS arm64/x64 checks.
+shared; require Ubuntu 24.04/26.04, Windows x64 and macOS arm64/x64 checks.
 Every desktop installer must bundle the same-version CLI/manual and install without a separate CLI package. Keep the standalone CLI independently installable with no desktop dependency or file conflicts. Tag packaging targets Qt and includes the same-version CLI/manual. Native package lifecycle tests run on disposable CI runners;
 local builds do not authorize system installation or publication.
 
@@ -206,9 +206,9 @@ for Qt changes and capture-layer changes.
 ## Multi-OS release delivery
 
 User instruction on 2026-11-04 restores automatic multi-OS tag releases, superseding
-the earlier Ubuntu-only pause. release.yml requires CodeQL/static checks, all six
+the earlier Ubuntu-only pause. release.yml requires CodeQL/static checks, all five
 native test jobs, MSI/DMG packaging and installed lifecycle checks, baseline DEBs
-on Ubuntu 22.04/24.04/26.04, complete assets, budgets and verified publication.
+on Ubuntu 24.04/26.04, complete assets, budgets and verified publication.
 Tests and packaging share native hosts to avoid a second cold compilation matrix.
 The old Ubuntu-only workflow is manual troubleshooting only; never trigger both
 for an automatic tag. Source/unknown Master/PR runs CodeQL/static checks plus lightweight
@@ -220,7 +220,7 @@ Full native checks remain available manually. No failing native tests may be ski
 User authorization on 2026-11-05 permits a clearly labeled partial prerelease
 from successful same-run platforms when another platform fails. Global identity,
 CodeQL and code checks must pass. Each published platform must pass its native
-and installed lifecycle checks; Linux requires all three Ubuntu versions. Keep
+and installed lifecycle checks; Linux requires both Ubuntu versions. Keep
 the workflow failed, omit failed targets and never mark a partial release latest.
 Complete stable publication still requires the full matrix. Public assets remain
 immutable; missing platforms require a new tag rather than modifying a release.
@@ -314,5 +314,7 @@ after the lanes join. Preserve explicit caller build settings; defaults match CI
 3 settings in both Cargo workspaces. Keep the workspaces/features separate.
 Package-producing native hosts validate the optimized normal UI and reuse that
 profile in packaging; all debug Rust tests, Clippy, QML, freshness and installed
-checks remain. Keep the six native targets and automatic 95% cleanup policy.
+checks remain. Keep the five native targets and automatic 95% cleanup policy.
 See docs/development/validation-performance-plan.md for measured results and scope.
+
+Consult [Platform and runtime lifecycle](docs/development/features/platform-support/design.md) before choosing a development interpreter, Ubuntu dependency, runner, deployment floor or release producer.

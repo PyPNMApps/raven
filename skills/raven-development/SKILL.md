@@ -138,3 +138,5 @@ Names and checksums in the original bootstrap/provenance are historical records.
 The RAVEN rebrand retains this skill name for historical bootstrap/source links.
 Use `raven-release` for current product release operations; see
 [the migration guide](../../docs/history/raven-rebranding.md).
+
+Before selecting platform dependencies, Python tools, CI targets or release baselines, consult the [RAVEN lifecycle policy](../../platform-support.json) and its [adoption and acceptance procedure](../../docs/development/features/platform-support/design.md). Record any change to supported versions in the original ARC and test package declarations against the policy.

@@ -19,7 +19,7 @@ class PythonPackageTests(unittest.TestCase):
 
     def wheel(self, root: Path, extra: str | None = None) -> Path:
         """Create a deliberately tiny structural fixture, not a claimed runnable native wheel."""
-        path = root / "raven_pnm-0.0.0-cp310-abi3-linux_x86_64.whl"
+        path = root / "raven_pnm-0.0.0-cp312-abi3-linux_x86_64.whl"
         with zipfile.ZipFile(path, "w") as archive:
             for name in (
                 "__init__.py",
@@ -62,7 +62,7 @@ class PythonPackageTests(unittest.TestCase):
         """Native package acceptance cannot silently use a different interpreter contract."""
         with tempfile.TemporaryDirectory() as directory:
             path = self.wheel(Path(directory))
-            wrong = path.with_name(path.name.replace("cp310-abi3", "cp311-cp311"))
+            wrong = path.with_name(path.name.replace("cp312-abi3", "cp311-cp311"))
             path.rename(wrong)
             with self.assertRaises(ValueError):
                 audit_wheel(wrong)
@@ -85,5 +85,5 @@ class PythonPackageTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertNotIn("pypi", workflow.lower())
         self.assertNotIn("qt-desktop", workflow)
-        for target in ("ubuntu-22.04", "windows-2022", "macos-15", "macos-15-intel"):
+        for target in ("ubuntu-24.04", "windows-2022", "macos-15", "macos-15-intel"):
             self.assertIn(target, workflow)

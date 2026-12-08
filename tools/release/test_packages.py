@@ -304,9 +304,18 @@ class PackageContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 common.native_target()
         builder = importlib.import_module('build')
-        with tempfile.TemporaryDirectory() as directory, patch.object(builder, 'run') as command:
+        with tempfile.TemporaryDirectory() as directory, patch.object(builder, 'run') as command, \
+                patch.object(builder, 'native_target', return_value=('Linux', 'x64')), \
+                patch.object(builder.platform, 'machine', return_value='x86_64'), \
+                patch.object(builder.platform, 'freedesktop_os_release') as release:
+            release.return_value = {'ID': 'ubuntu', 'VERSION_ID': '24.04'}
             with self.assertRaisesRegex(ValueError, 'Output exists'):
                 builder.build(Path(directory))
+            release.return_value = {'ID': 'ubuntu', 'VERSION_ID': '22.04'}
+            output = Path(directory) / 'packages'
+            with self.assertRaisesRegex(ValueError, 'RETIRED'):
+                builder.build(output)
+            self.assertFalse(output.exists())
             command.assert_not_called()
 
 

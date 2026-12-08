@@ -1,0 +1,29 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/iuc-fec-table-raven-p5-validation.json",
+    "sha256": "50dfd5c59abcade90cb3ba5673bc831ddbe9c2a8adf33c878f7266e0e95d46e2"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    "docs/development/features/README.md"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    "docs/development/features/README.md": "d7b368773ff5555c05d40c947b6deb4bace03ef97a732f0dd726a105c8fb4c2a",
+    "docs/development/features/direction-workspaces/design.md": "1070237be4824af61bfabf665d4a92816865d4588fed2a854cdfcc581c7a9595",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

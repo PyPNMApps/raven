@@ -7,7 +7,7 @@ installer lifecycle checks and complete-set integrity/size validation before
 verified stable publication. A platform failure keeps CI failed while successful
 platforms can publish a labeled partial prerelease with the same integrity checks;
 see [partial release policy](../development/ci.md#partial-releases-after-a-platform-failure).
-The same Ubuntu baseline is tested on three
+The same Ubuntu baseline is tested on both supported
 versions; Windows x64 produces an MSI and both Mac architectures produce DMGs.
 This describes configured gates; use the tagged workflow's results as evidence.
 External signing and Apple notarization remain separate actions.
@@ -16,7 +16,7 @@ External signing and Apple notarization remain separate actions.
 
 | Native builder | Viewer | Standalone CLI |
 | --- | --- | --- |
-| Ubuntu 22.04 x64 | `raven_VERSION_amd64.deb` with bundled CLI/manual | DEB and `.tar.gz` |
+| Ubuntu 24.04 x64 | `raven_VERSION_amd64.deb` with bundled CLI/manual | DEB and `.tar.gz` |
 | Windows x64 | `RAVEN-VERSION-windows-x64.msi` | `.zip` |
 | macOS Apple Silicon | `RAVEN-VERSION-macos-arm64.dmg` | `.tar.gz` |
 | macOS Intel | `RAVEN-VERSION-macos-x64.dmg` | `.tar.gz` |
@@ -29,7 +29,7 @@ icon, and `raven` launcher. From 0.4.2 it bundles `/opt/raven/pnm-decode`
 and `/opt/raven/share/pnm-decode.1` without depending on the CLI DEB. The optional
 standalone `pnm-decode` package owns `/usr/bin/pnm-decode` and its global manual.
 The two packages can coexist and be removed independently.
-The same Ubuntu 22.04 artifacts must pass installed tests on 22.04, 24.04 and
+The same Ubuntu 24.04 artifacts must pass installed tests on 24.04 and
 26.04; never rebuild a different DEB to make a newer OS check pass.
 
 Windows installs per machine under Program Files with a Start Menu shortcut and

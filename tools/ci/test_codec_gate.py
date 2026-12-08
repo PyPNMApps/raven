@@ -179,11 +179,13 @@ class CodecGateTests(unittest.TestCase):
 
     def test_actual_save_helper_cannot_commit_after_gate_failure(self) -> None:
         """A real copied helper invokes the new gate before commit; test shim replaces expensive work only."""
-        for name in ("tools/git", "tools/security", "tools/validation"):
+        for name in ("tools/git", "tools/security", "tools/validation", "scripts"):
             (self.root / name).mkdir(parents=True, exist_ok=True)
         shutil.copy2(
             ROOT / "tools/git/git-save.sh", self.root / "tools/git/git-save.sh"
         )
+        for dependency in ("scripts/platform_support.py", "platform-support.json"):
+            shutil.copy2(ROOT / dependency, self.root / dependency)
         for file in (ROOT / "tools/validation").glob("*.py"):
             shutil.copy2(file, self.root / "tools/validation" / file.name)
         (self.root / "tools/security/pnm-mac-updater.py").write_text("pass\n")

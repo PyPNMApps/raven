@@ -44,7 +44,7 @@ jobs:
       - uses: github/codeql-action/analyze@v4
   quality:
     name: Code checks
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
       route: ${{ steps.validation-route.outputs.route }}
@@ -105,7 +105,7 @@ jobs:
         if: steps.validation-route.outputs.route != 'docs'
         run: cargo clippy --workspace --all-targets --features viewer/merlin-fec --locked -- -D warnings
       - name: Test installed Python binding on Ubuntu
-        # Full native runs perform this once on their Ubuntu 22.04 host.
+        # Full native runs perform this once on their Ubuntu 24.04 host.
         if: steps.validation-route.outputs.route != 'docs' && inputs.run_native_checks != true
         env:
           RAVEN_VALIDATION_LOG_DIR: local/python-validation
@@ -142,7 +142,7 @@ jobs:
     needs: [quality]
     uses: ./.github/workflows/native-checks.yml
     with:
-      runners: '["ubuntu-22.04"]'
+      runners: '["ubuntu-24.04"]'
       package_release: true
   native:
     # Tags request the full matrix; branch/PR checks use desktop preflight.
@@ -151,7 +151,7 @@ jobs:
     needs: [quality]
     uses: ./.github/workflows/native-checks.yml
     with:
-      runners: ${{ inputs.package_release && '["ubuntu-24.04", "ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]' || '["ubuntu-22.04", "ubuntu-24.04", "ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]' }}
+      runners: ${{ inputs.package_release && '["ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]' || '["ubuntu-24.04", "ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]' }}
       package_release: ${{ inputs.package_release == true }}
   required:
     name: Required checks

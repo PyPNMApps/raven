@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from scripts.platform_support import require_python
 from tools.validation.execution import install_termination_handler, run_stage
 
 # One explicit scope for both tools; no generated files, copied fixtures or SDKs.
@@ -42,6 +43,7 @@ def check_tools(
                 if line and not line.startswith('#'))
     program = (
         'import importlib.metadata,json,sys; '
+        'from scripts.platform_support import require_python; require_python(); '
         'pins=json.loads(sys.argv[1]); '
         'actual={name:importlib.metadata.version(name) for name in pins}; '
         'print(json.dumps(actual,sort_keys=True)); '
@@ -141,6 +143,10 @@ def main() -> int:
     arguments = parser.parse_args()
     environment = os.environ.copy()
     if arguments.setup:
+        require_python()
+        if interpreter(ROOT).exists():
+            run_stage('Check existing QA interpreter', [str(interpreter(ROOT)), '-B',
+                      'scripts/platform_support.py', 'python'], ROOT, environment)
         run_stage('Create Python QA venv', [sys.executable, '-m', 'venv', str(ROOT / 'local/python-qa')], ROOT, environment)
         run_stage('Install Python QA tools', [str(interpreter(ROOT)), '-m', 'pip', 'install', '-r', REQUIREMENTS], ROOT, environment)
         check_tools(ROOT, environment)

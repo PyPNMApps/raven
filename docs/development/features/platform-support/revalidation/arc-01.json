@@ -1,0 +1,45 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/git-ignore-validation/arc-01.json",
+    "sha256": "275df86690f75f5bfdf3a70a6683f7819ef77b79bbb6853938fd611a3e20570a"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "docs/development/README.md",
+    "docs/development/releasing.md",
+    "skills/raven-development/SKILL.md",
+    "skills/raven-release/SKILL.md"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "bfb0915de28418c0678e19884f522832b5fd4a47d017a7a42165141f47aeac82",
+    ".gitignore": "d19b93252ca365a1fe210336e5e9ba3df12c4a3a5146228ebb698a65f259b0d8",
+    "AGENTS.md": "7e1fdb27a9e8041a65c8555e8055edaa2e01d8ae716f7d32b4fc9497818081d1",
+    "docs/development/README.md": "80bc13863cb70e8c7eecb1e3c43e2089222d9e6a47fedc40887534738ec9227b",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/raven-development/SKILL.md": "41bb3d813f1c1d3adfc8a48f331ee77728b47e8a2118565a9d430395f3079e0f",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "skills/raven-release/SKILL.md": "dc76e4c8b41718ff51fd02468349b35ffb37df7fd10b80a6d700bd0cbb3adbdc",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

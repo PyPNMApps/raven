@@ -7,7 +7,7 @@ on:
       runners:
         description: JSON native runner list; release baseline runs separately
         type: string
-        default: '["ubuntu-22.04", "ubuntu-24.04", "ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]'
+        default: '["ubuntu-24.04", "ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]'
       package_release:
         description: Build installer assets and exercise native installation
         type: boolean
@@ -55,7 +55,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y lld build-essential cmake python3-venv libgl1-mesa-dev libegl1 libopengl0 libdbus-1-dev libdbus-1-3 libfontconfig1 libfreetype6 libx11-xcb1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0 libxcb-sync1 libxcb-render0 libsm6 libice6 libgtk-3-0 libb2-1 ccache patchelf shellcheck
+          sudo apt-get install -y lld build-essential cmake python3-venv libgl-dev libegl1 libopengl0 libdbus-1-dev libdbus-1-3 libfontconfig1 libfreetype6 libx11-xcb1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0 libxcb-sync1 libxcb-render0 libsm6 libice6 libgtk-3-0t64 libb2-1 ccache patchelf shellcheck
       - name: Ensure macOS compiler cache is available
         if: runner.os == 'macOS'
         env:
@@ -112,7 +112,7 @@ jobs:
           # Tag caches cannot be restored by later tags; retain ancestor artifacts.
           save-if: ${{ github.ref_type != 'tag' }}
       - name: Find reusable native outputs from an ancestor release
-        if: inputs.package_release && (matrix.os == 'ubuntu-22.04' || runner.os == 'macOS')
+        if: inputs.package_release && (matrix.os == 'ubuntu-24.04' || runner.os == 'macOS')
         id: native-cache-source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -156,7 +156,7 @@ jobs:
           "$binary" tests/fixtures/pypnm/tests/files/rxmer.bin --output "$RUNNER_TEMP/rxmer.json"
           test -s "$RUNNER_TEMP/rxmer.json"
       - name: Test installed Python binding on designated Ubuntu host
-        if: matrix.os == 'ubuntu-22.04'
+        if: matrix.os == 'ubuntu-24.04'
         env:
           RAVEN_VALIDATION_LOG_DIR: local/python-validation
         run: |
@@ -164,10 +164,10 @@ jobs:
           python -B tools/validation/python_qa.py --setup
           python -B tools/validation/python_qa.py --native
       - name: Retain Python native integration results
-        if: always() && matrix.os == 'ubuntu-22.04'
+        if: always() && matrix.os == 'ubuntu-24.04'
         uses: actions/upload-artifact@v6
         with:
-          name: python-qa-native-ubuntu-22.04
+          name: python-qa-native-ubuntu-24.04
           path: local/python-validation/
           if-no-files-found: ignore
           retention-days: 3
@@ -187,7 +187,7 @@ jobs:
           mkdir -p local/native-timings
           export RAVEN_VALIDATION_LOG_DIR="$GITHUB_WORKSPACE/local/native-timings"
           args=(check)
-          if [[ "${{ inputs.package_release }}" == true && ( "$RUNNER_OS" != Linux || "${{ matrix.os }}" == ubuntu-22.04 ) ]]; then
+          if [[ "${{ inputs.package_release }}" == true && ( "$RUNNER_OS" != Linux || "${{ matrix.os }}" == ubuntu-24.04 ) ]]; then
             args+=(--release-build)
           fi
           python scripts/qt-sdk.py "${args[@]}"
@@ -208,10 +208,10 @@ jobs:
           retention-days: 3
 
       - name: Build native release packages
-        if: inputs.package_release && (matrix.os == 'ubuntu-22.04' || runner.os != 'Linux')
+        if: inputs.package_release && (matrix.os == 'ubuntu-24.04' || runner.os != 'Linux')
         run: python scripts/release/build.py --output dist/release
       - name: Verify native release package bytes
-        if: inputs.package_release && (matrix.os == 'ubuntu-22.04' || runner.os != 'Linux')
+        if: inputs.package_release && (matrix.os == 'ubuntu-24.04' || runner.os != 'Linux')
         run: python scripts/release/verify.py --packages dist/release
       - name: Test installed MSI or DMG lifecycle
         if: inputs.package_release && runner.os != 'Linux'
@@ -223,7 +223,7 @@ jobs:
           fi
           python scripts/release/test-installed.py "${args[@]}" 2>&1 | tee lifecycle.log
       - name: Retain verified native packages
-        if: inputs.package_release && (matrix.os == 'ubuntu-22.04' || runner.os != 'Linux')
+        if: inputs.package_release && (matrix.os == 'ubuntu-24.04' || runner.os != 'Linux')
         uses: actions/upload-artifact@v6
         with:
           name: native-${{ matrix.os }}
@@ -231,7 +231,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Export native dependency cache
-        if: inputs.package_release && (matrix.os == 'ubuntu-22.04' || runner.os == 'macOS')
+        if: inputs.package_release && (matrix.os == 'ubuntu-24.04' || runner.os == 'macOS')
         id: native-cache-export
         run: python3 scripts/ci/native_cache.py pack
       - name: Retain dependency outputs for following tags
@@ -265,11 +265,11 @@ jobs:
   ubuntu-install:
     name: DEB lifecycle / ${{ matrix.os }}
     needs: native
-    if: ${{ !cancelled() && inputs.package_release && contains(fromJSON(inputs.runners), 'ubuntu-22.04') && needs.native.result == 'success' }}
+    if: ${{ !cancelled() && inputs.package_release && contains(fromJSON(inputs.runners), 'ubuntu-24.04') && needs.native.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
+        os: [ubuntu-24.04, ubuntu-26.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -278,7 +278,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: native-ubuntu-22.04
+          name: native-ubuntu-24.04
           path: release
       - name: Verify unchanged baseline package bytes
         run: python3 scripts/release/verify.py --packages release

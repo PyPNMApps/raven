@@ -61,10 +61,10 @@ The staged proposal below is retained as the approved design.
 Its approval conditions were satisfied by the user's implementation request.
 No workspace merge, cache deletion or release LTO/codegen change was needed.
 
-All six native targets, debug tests, QML checks, installer lifecycle tests,
+All supported native targets, debug tests, QML checks, installer lifecycle tests,
 75,000,000-byte budgets and publication guards remain required. Package-producing
 jobs now validate the optimized normal UI that packaging consumes, rather than
-also building a development UI. Ubuntu 24.04/26.04 retain their development UI
+also building a development UI. Non-producing Ubuntu runners retain their development UI
 checks. The macOS deployment baseline is established before the first CLI build
 and is included in native-cache identity. The first changed cache key will miss.
 
@@ -212,7 +212,7 @@ before the gate returns. Never leave a compiler running after a failed push.
 
 ## Stage 4 — Apply measured improvements to native CI and packaging
 
-Keep all six native targets, all Ubuntu lifecycle checks, CodeQL, artifact
+Keep all supported native targets, all Ubuntu lifecycle checks, CodeQL, artifact
 budgets, verified downloads and complete/partial publication policy.
 
 Audit the uncached quality-job compilation and existing native dependency-cache

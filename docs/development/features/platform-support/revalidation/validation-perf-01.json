@@ -1,0 +1,60 @@
+{
+  "task": "VALIDATION-PERF-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/git-ignore-validation/validation-perf-01.json",
+    "sha256": "11ad8c50d6f362aff297e49939ece9ac079f63de945b0784d58d337fc4d3b56d"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/native-checks.yml",
+    "AGENTS.md",
+    "docs/development/ci.md",
+    "docs/development/qt.md",
+    "docs/development/validation-performance-plan.md",
+    "scripts/ci/native_cache.py",
+    "tools/validation/documentation.py"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "bfb0915de28418c0678e19884f522832b5fd4a47d017a7a42165141f47aeac82",
+    ".github/workflows/native-checks.yml": "edae7a0c36a89dfab30749032384a522850495f07f55ef599d79cd46e7f6edee",
+    "AGENTS.md": "7e1fdb27a9e8041a65c8555e8055edaa2e01d8ae716f7d32b4fc9497818081d1",
+    "Cargo.toml": "4f0b0196de9fb8de831095679f90b702407842a36cbfd35432e29fe1d636e6bf",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/ci.md": "3317c7bdd111f9d6be4ecd6687fe341c5c77ce942249d0c90a48f7d86d0cca34",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
+    "docs/development/git.md": "2da7a10909d6e3dea33f607e4d7bd17e48e4b59245af3dfe5d1a5b0eca64c052",
+    "docs/development/qt.md": "1deb67bf671faad3fd864ed2e680303ede679c4d954c19ae6eaa572e90d31823",
+    "docs/development/validation-performance-plan.md": "dfbb9c176ab6730f6bf39628d2da791a8567e3be7a46e7b1cddbbc9b5c969770",
+    "scripts/cargo-local.sh": "f7e74ca285155a0b57e789d231ed2fa54191fd178b26f91ef59ee8148b1658ad",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "scripts/ci/native_cache.py": "76e613b910fe7d6b0017cc753c41112267fab4f88afe51510c483d2832572a7f",
+    "scripts/qt-sdk.py": "6d42fd64d9b684367abf0ae5dfc35308e528c7528c9f4b18a29c272443b5979c",
+    "scripts/tests/test_qt_sdk.py": "be2ec9ea91709600b5c8bda4a6495d7559cf989760dee9cd1dcc8df77d9cc581",
+    "tools/__init__.py": "17000d6c40e5ffa4bb6e9286a63c244c0d56f8f3c71ca5982b8ac08b6a7ae1be",
+    "tools/ci/test_native_cache.py": "2c834bcdd5f48d68a78cad3edc250727cca229da4c463076e927d202204d539d",
+    "tools/ci/test_validation.py": "1a3c2d8186e8a8a9d9b4b9d761d4e349a2b68758f453df6a93f4154d4c19510d",
+    "tools/git/git-push.sh": "be3f4af694155625ecc946148891612903924f56c7f18974c05e346d1df562f4",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_push.py": "7b0b39f2c58753b905d33152b6e1f62eafea8070b8e5e90e2575574b8fa91de2",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a",
+    "tools/validation/changes.py": "19c5b96d8cb55970d8b6e3381e8e03994ec7c8fe8594b0c8e0eb39f277a4c149",
+    "tools/validation/check.py": "6bf58a21488796beaa626712574c0462cffb3fb40d41eddd43b6afdfc29006fb",
+    "tools/validation/documentation.py": "334b3c51493e181fb4abff33929547f55f19324761e062919154b4014d0bc146",
+    "tools/validation/execution.py": "dc13518c3ae74201197117c0787805ac3312c9d01bfaacaf50aa56aef062bff0"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

@@ -13,9 +13,10 @@ from urllib.parse import quote
 from common import PRODUCT, MAX_PACKAGE_BYTES, ROOT, release_version
 from collect import EXPECTED_TARGETS
 from verify import verify
+from platform_support import POLICY
 
 PLATFORMS = {
-    ('Linux', 'x64'): 'Ubuntu 22.04 / 24.04 / 26.04 x64',
+    ('Linux', 'x64'): 'Ubuntu ' + ' / '.join(POLICY['ubuntu']['supported']) + ' x64',
     ('Windows', 'x64'): 'Windows x64',
     ('Darwin', 'arm64'): 'macOS Apple Silicon (arm64)',
     ('Darwin', 'x64'): 'macOS Intel (x64)',
@@ -48,7 +49,7 @@ def render(template, manifests, version, tag, repository, ubuntu_only=False, par
     platforms = PLATFORMS
     expected_targets = EXPECTED_TARGETS
     if ubuntu_only:
-        platforms = {('Linux', 'x64'): 'Ubuntu 22.04 x64 only'}
+        platforms = {('Linux', 'x64'): f"Ubuntu {POLICY['ubuntu']['minimum']} x64 only"}
         expected_targets = set(platforms)
     required_packages = {
         ('Linux', 'x64'): {f'raven_{version}_amd64.deb', f'pnm-decode_{version}_amd64.deb'},

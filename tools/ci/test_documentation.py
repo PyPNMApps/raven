@@ -5,7 +5,6 @@
 #
 """Keep documentation navigable without moving scientific evidence or ARC."""
 import json
-import os
 from pathlib import Path
 import re
 import sys
@@ -15,12 +14,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.development import arc
-from tools.validation.documentation import check
+from tools.validation.documentation import check, link_destination
 
-TEMPLATES = {
-    'docs/release/release-notes.md', 'docs/release/partial-notes.md',
-    'docs/release/ubuntu-deb-notes.md',
-}
 MOVED = {
     'docs/development/spectrum-power.md': 'docs/reference/spectrum-power.md',
     'docs/development/rebranding.md': 'docs/history/raven-rebranding.md',
@@ -44,26 +39,10 @@ def prose(path):
     return '\n'.join(rows)
 
 
-def destination(source, target):
-    """Resolve ordinary links or known publisher tokens through the ARC owner.
-
-    Source-template URLs refer to real checkout paths after substitution.
-    The runs URL is a remote placeholder. Unknown local tokens remain errors.
-    This does not render, execute or change the publication templates.
-    """
-    if source in TEMPLATES:
-        if target == '{{RUNS_URL}}':
-            return None
-        if target.startswith('{{SOURCE_URL}}/'):
-            target = target.removeprefix('{{SOURCE_URL}}/')
-            target = os.path.relpath(ROOT / target, (ROOT / source).parent)
-    return arc.resolve(ROOT, source, target)
-
-
 def links(source):
     """Return validated local Markdown destinations for one repository page."""
     return [target for _, url in arc.LINK.findall(prose(ROOT / source))
-            if (target := destination(source, url)) is not None]
+            if (target := link_destination(ROOT, source, url)) is not None]
 
 
 class DocumentationTests(unittest.TestCase):
@@ -93,7 +72,7 @@ class DocumentationTests(unittest.TestCase):
             with self.subTest(source=source):
                 links(source)
                 for target in re.findall(r'(?:src|srcset)="([^"]+)"', prose(page)):
-                    destination(source, target)
+                    link_destination(ROOT, source, target)
 
     def test_every_guide_is_reachable_through_topic_indexes(self):
         """An audit's inventory table cannot substitute for audience navigation."""

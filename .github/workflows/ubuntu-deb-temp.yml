@@ -1,7 +1,7 @@
 # Copyright 2026 RAVEN contributors
 # SPDX-License-Identifier: Apache-2.0
 # Temporary Ubuntu-only development artifacts; never a full release gate.
-name: Ubuntu 22.04 DEB (temporary)
+name: Ubuntu 24.04 DEB (temporary)
 on:
   # Historical troubleshooting path; automatic tags use release.yml.
   workflow_dispatch:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   tag:
     name: Validate development tag
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
         with:
@@ -35,9 +35,9 @@ jobs:
     with:
       run_native_checks: false
   deb:
-    name: Build and test Ubuntu 22.04 DEBs
+    name: Build and test Ubuntu 24.04 DEBs
     needs: code-checks
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
       contents: read
@@ -60,14 +60,14 @@ jobs:
       - name: Install build and lifecycle prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y lld ccache build-essential cmake python3-venv shellcheck patchelf xvfb xauth libgl1-mesa-dev libegl1 libopengl0 libdbus-1-dev libdbus-1-3 libfontconfig1 libfreetype6 libx11-xcb1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0 libxcb-sync1 libxcb-render0 libsm6 libice6 libgtk-3-0 libb2-1
+          sudo apt-get install -y lld ccache build-essential cmake python3-venv shellcheck patchelf xvfb xauth libgl-dev libegl1 libopengl0 libdbus-1-dev libdbus-1-3 libfontconfig1 libfreetype6 libx11-xcb1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0 libxcb-sync1 libxcb-render0 libsm6 libice6 libgtk-3-0t64 libb2-1
       - name: Cache C and C++ compilation
         uses: actions/cache@v5
         with:
           path: local/ccache
-          key: cpp-ubuntu-22.04-${{ runner.arch }}-${{ hashFiles('scripts/qt-sdk.py') }}-${{ github.sha }}
+          key: cpp-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('scripts/qt-sdk.py') }}-${{ github.sha }}
           restore-keys: |
-            cpp-ubuntu-22.04-${{ runner.arch }}-${{ hashFiles('scripts/qt-sdk.py') }}-
+            cpp-ubuntu-24.04-${{ runner.arch }}-${{ hashFiles('scripts/qt-sdk.py') }}-
       - name: Load pinned Rust toolchain
         run: rustup show
       - name: Cache Rust dependencies
@@ -76,7 +76,7 @@ jobs:
           # Reuse compatible native-check caches from master; tag-only caches
           # cannot be restored by later tags.
           shared-key: native
-          key: ubuntu-22.04-qt-${{ hashFiles('scripts/qt-sdk.py') }}
+          key: ubuntu-24.04-qt-${{ hashFiles('scripts/qt-sdk.py') }}
           workspaces: |
             . -> target
             apps/qt -> target
@@ -107,7 +107,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: local/qt
-          key: qt-sdk-ubuntu-22.04-${{ runner.arch }}-${{ steps.qt-sdk-key.outputs.sdk_key }}
+          key: qt-sdk-ubuntu-24.04-${{ runner.arch }}-${{ steps.qt-sdk-key.outputs.sdk_key }}
       - name: Prepare pinned native Qt SDK
         run: python scripts/qt-sdk.py setup --download-attempts 3
       - name: Run workspace, CLI, tooling and native Qt checks
@@ -118,14 +118,14 @@ jobs:
         run: python scripts/release/build.py --output dist/release
       - name: Verify package bytes
         run: python scripts/release/verify.py --packages dist/release
-      - name: Test installed Ubuntu 22.04 packages
+      - name: Test installed Ubuntu 24.04 packages
         run: |
           set -o pipefail
           xvfb-run -a python scripts/release/test-installed.py --packages dist/release --ci-disposable-host 2>&1 | tee lifecycle.log
       - name: Retain verified development packages
         uses: actions/upload-artifact@v6
         with:
-          name: ubuntu-22.04-deb-${{ github.ref_name }}
+          name: ubuntu-24.04-deb-${{ github.ref_name }}
           path: dist/release/*
           if-no-files-found: error
           retention-days: 1
@@ -148,7 +148,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: ubuntu-22.04-diagnostics-${{ github.ref_name }}
+          name: ubuntu-24.04-diagnostics-${{ github.ref_name }}
           path: |
             checks.log
             lifecycle.log
@@ -161,16 +161,16 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           {
-            echo '### Ubuntu 22.04 development packages'
+            echo '### Ubuntu 24.04 development packages'
             echo "Tag: $RELEASE_TAG"
-            echo 'Download the ubuntu-22.04-deb artifact for the paired viewer and CLI DEBs, checksums and build metadata.'
-            echo 'Only Ubuntu 22.04 was built and tested. A separate job verifies uploaded assets and automatically publishes the Ubuntu-only release.'
+            echo 'Download the ubuntu-24.04-deb artifact for the paired viewer and CLI DEBs, checksums and build metadata.'
+            echo 'Only Ubuntu 24.04 was built and tested. A separate job verifies uploaded assets and automatically publishes the Ubuntu-only release.'
             echo 'Installed smoke tests cover installation, viewing/export and removal. Upgrade from an older package remains a separate test.'
           } >> "$GITHUB_STEP_SUMMARY"
   publish:
     name: Publish verified Ubuntu-only release
     needs: deb
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -179,7 +179,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: ubuntu-22.04-deb-${{ github.ref_name }}
+          name: ubuntu-24.04-deb-${{ github.ref_name }}
           path: native-artifacts/ubuntu
       - name: Verify packages and render Ubuntu-only notes
         env:
@@ -197,4 +197,4 @@ jobs:
         run: |
           python3 scripts/release/publish.py --assets release-assets --notes release-page.md \
             --tag "$RELEASE_TAG" --repository "$RELEASE_REPOSITORY" \
-            --title "RAVEN $RELEASE_TAG — Ubuntu 22.04 development"
+            --title "RAVEN $RELEASE_TAG — Ubuntu 24.04 development"

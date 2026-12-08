@@ -198,12 +198,16 @@ class CleanupTests(unittest.TestCase):
 
     def test_real_open_file_is_detected_in_owner_processes(self):
         candidate = self.cache()
-        executable = self.base / 'temporary-python'
-        shutil.copy2(sys.executable, executable)
-        process = subprocess.Popen([str(executable), '-c',
-            'import sys; handle=open(sys.argv[1],"rb"); print("ready",flush=True); sys.stdin.read()',
-            str(candidate / 'compiled.o')], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        # A copied CPython can lose its sibling stdlib or shared library.
+        # An ordinary Linux process holding the inherited fd exercises /proc.
+        executable = self.base / 'temporary-cat'
+        shutil.copy2(shutil.which('cat'), executable)
+        with (candidate / 'compiled.o').open('rb') as held:
+            process = subprocess.Popen([str(executable)], pass_fds=(held.fileno(),),
+                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         try:
+            process.stdin.write('ready\n')
+            process.stdin.flush()
             self.assertEqual(process.stdout.readline().strip(), 'ready')
             executable.unlink()  # Unlinked running executables must not hide their open files.
 

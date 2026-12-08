@@ -1,0 +1,68 @@
+{
+  "task": "DOCS-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/git-ignore-validation/docs-01.json",
+    "sha256": "fb1377589d46542f8f3718b22e1e9ca613daf3a23f4c9af31c7e8abab5caa59e"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    "AGENTS.md",
+    "README.md",
+    "docs/development/README.md",
+    "docs/install/README.md",
+    "skills/raven-development/SKILL.md",
+    "tools/ci/test_documentation.py",
+    "tools/validation/documentation.py"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    "AGENTS.md": "7e1fdb27a9e8041a65c8555e8055edaa2e01d8ae716f7d32b4fc9497818081d1",
+    "README.md": "4615be76dec03a6eeaa874fefdabecb1899a7a1bbd9ca6d875f1359ef46eca51",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "80bc13863cb70e8c7eecb1e3c43e2089222d9e6a47fedc40887534738ec9227b",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/channel-estimation-collections.md": "3eb118700ffb69cd1dae25276b3fe01a9bc3ab467a0dfa4e842d38816b4c61bf",
+    "docs/development/common-command-validation.json": "29085c468d91f79d7c588aea09a855f92e94f3c6b03099a621c92b6e2bd36a4a",
+    "docs/development/documentation-review.md": "2cb2a500d00b091fc86890df344c4c489396b54e8598d9977ac1cc2148b82ca5",
+    "docs/development/documentation.md": "5698f2d0b441247d82c7201528be3b5b8df306a3b77dd48d5ef766e9a11e8800",
+    "docs/development/qt-measurements.md": "5728f26e883cc2c2972cd4694154bc775ace986ceac5a468cf20c402952f3be8",
+    "docs/development/rebranding.md": "13f81962bfd0aa86c883abe780f7348274bd74661bc6ee9bb75f612b3dab3aa2",
+    "docs/development/spectrum-power.md": "95eefa9b8f0d39c32aafd111ae967e66dfd1fa0ee290be116f30dd5e4920d4c7",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/history/README.md": "2f61c579cecbe298e91488fee284632320853c9c471877c4a4e244d260371d2f",
+    "docs/history/raven-rebranding.md": "51b2b09b541363d71baf5c663d2fd94c41d1e35970defdf1416ca126acea461e",
+    "docs/install/README.md": "70b3042eec497ece6cae92b042e4bccfc20584d92294636165d81145e9c958fa",
+    "docs/reference/README.md": "04d7a1cf75d95d3165d20318d1627d93854849c65526aa462b36a79f2dc39d12",
+    "docs/reference/formats.md": "0f2856e901d27b5c288486864ae8e7897667c4d001425cd02d598b03058f9709",
+    "docs/reference/spectrum-collections.md": "fea8b0fd5ad784776fc4d6d24a880214a66014ab4ea2d3934d87e7e2a3b5347d",
+    "docs/reference/spectrum-power.md": "cce892e7c846d7c061f8a26577ecb4a3ab6c159f1b5b80344a0c9b2b4d35575b",
+    "docs/release/README.md": "2247d7ce354920b21886d9765284cc55b8b0bbae1ea82b601f3eaa3fc8db93df",
+    "docs/release/maturity.md": "532015e4fc447840b273a4b0d9e802acc5e5f5a60a058058c5e2eec79382737f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "docs/ui/measurements/spectrum-analyzer/README.md": "a1a15542a59fe5210e54fdf5c64bbade8c6b48959a4621d78ade8f5103f29cff",
+    "skills/raven-development/SKILL.md": "41bb3d813f1c1d3adfc8a48f331ee77728b47e8a2118565a9d430395f3079e0f",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "tools/ci/test_documentation.py": "b62948fdb8dee5699d1c170d8b9dd0c1e33c72ab9232e79088ad98bc081e8914",
+    "tools/validation/documentation.py": "334b3c51493e181fb4abff33929547f55f19324761e062919154b4014d0bc146",
+    "docs/development/ofdm-profile-performance.md": "3c521f5032ffadd0485d984c1a0b8595152b5df2d91fdca87d2b6f06a0b2bf92",
+    "crates/core/src/common/signal_processing/shannon.rs": "3eceab518a1449a4cc02e90cc9095bcc87732d67111caa5ff8483fa5582b136a",
+    "crates/core/src/common/signal_processing/spectrum_power.rs": "a5a55cd853c292c521f54e56e271e975b714b7456cf75b99c9adad4b9f8ba4ff",
+    "crates/core/src/pnm/analysis/downstream/channel_estimation/mod.rs": "083fb197a03ad84830cf00d047d07750b094dd3edb2764f4b47469161e72a690",
+    "crates/core/tests/test_channel_estimation_aggregate.rs": "11224cad92e0c787d6e907f5b01605ad412a200e884b3b837babf94fafa841b3",
+    "crates/core/tests/test_shannon.rs": "687fcbef866b73166e997f1930f94ab86747ea801c479d4c2c7fb5539c1e759a",
+    "crates/core/tests/test_spectrum_power.rs": "24d185e672cdf9a87d8f9f1aeb919cc954771252066a23acf4d9651b6f08124b",
+    "crates/core/tests/test_spectrum_bandwidth.rs": "b0d1039b0f700ba21f8b62d619dc587167e40d7ed11aaa77854b6da2a1f44ef8"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

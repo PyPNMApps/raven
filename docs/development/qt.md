@@ -100,7 +100,7 @@ This keeps QML, formatting, debug Rust tests and all-target Clippy, then builds
 and probes the optimized normal UI instead of additionally building a debug UI.
 The package builder reuses that release profile; standalone developer checks
 still leave the normal debug executable for `--skip-build`. Ubuntu 24.04/26.04
-retain normal debug builds because they install the Ubuntu 22.04 baseline DEBs.
+retain normal debug builds because they install the Ubuntu 24.04 baseline DEBs.
 macOS checks and packaging use the shared 13.0 deployment baseline.
 
 ## Local Demo AI

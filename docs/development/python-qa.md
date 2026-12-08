@@ -115,16 +115,12 @@ paths, Rust or Qt retain the existing full route; releases always require full.
 
 The existing Ubuntu quality job runs the same setup and static commands for
 full changes. Branch/PR runs build/test the native wheel there. When the full
-native matrix is selected, wheel integration runs once on its Ubuntu 22.04
+native matrix is selected, wheel integration runs once on its Ubuntu 24.04
 host, after the CLI build; the quality job avoids duplicating that wheel build.
-CodeQL, formatting, Clippy, QML/Qt, shell, docs, ARC and all six native desktop
+CodeQL, formatting, Clippy, QML/Qt, shell, docs, ARC and all five native desktop
 platform gates remain intact. Docs-only runs retain the original optimization.
 
-Native wheel integration is currently designated for Ubuntu/Linux, with local
-Ubuntu 22.04 evidence. Windows/macOS Python-wheel integration remains unsupported
-by this QA profile and is reported explicitly; their existing desktop CI checks
-remain mandatory. Configuration changes here do not constitute a hosted CI run
-or cross-platform wheel acceptance.
+The local full gate exercises the installed wheel on Linux. The [platform validation record](features/platform-support/design.md) describes the baseline wheel checks on three CPython versions. The manual wheel workflow separately tests Windows and macOS. Native desktop checks remain mandatory on each target.
 
 ## Python/Rust compatibility and ownership
 

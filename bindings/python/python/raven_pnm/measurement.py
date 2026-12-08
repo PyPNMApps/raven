@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 RecordT = TypeVar('RecordT', covariant=True)
 MeasurementT = TypeVar('MeasurementT', bound='Measurement')
 
-# slice is runtime-generic only on newer interpreters; retain Python 3.10 support.
+# Keep parameterized slice annotations separate from the runtime slice object.
 if TYPE_CHECKING:
     RecordSlice: TypeAlias = slice[int | None, int | None, int | None]
 else:

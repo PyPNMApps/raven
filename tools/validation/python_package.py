@@ -8,10 +8,12 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import zipfile
 from pathlib import Path
 from typing import TypeAlias
 
+from scripts.platform_support import POLICY, require_ubuntu
 from tools.validation.execution import run_stage
 
 PythonWheelPath: TypeAlias = Path
@@ -28,8 +30,10 @@ def audit_wheel(path: PythonWheelPath) -> None:
     This archive inspection supplements actual native install/import tests; it
     cannot establish another platform's runtime compatibility.
     """
-    if path.suffix != ".whl" or path.stem.split("-")[-3:-1] != ["cp310", "abi3"]:
-        raise ValueError("Expected a CPython 3.10 stable-ABI native wheel")
+    minimum = POLICY["cpython"]["minimum"]
+    abi_tag = "cp" + minimum.replace(".", "")
+    if path.suffix != ".whl" or path.stem.split("-")[-3:-1] != [abi_tag, "abi3"]:
+        raise ValueError(f"Expected a CPython {minimum} stable-ABI native wheel")
     if path.stat().st_size > MAX_WHEEL_BYTES:
         raise ValueError("Python wheel exceeds project artifact budget")
     with zipfile.ZipFile(path) as archive:
@@ -124,6 +128,9 @@ def main() -> None:
         "--output", required=True, type=Path, help="New/empty wheel output directory"
     )
     args = parser.parse_args()
+    if platform.system() == "Linux":
+        distro = platform.freedesktop_os_release()
+        require_ubuntu(distro["ID"], distro["VERSION_ID"], platform.machine(), producer=True)
     root = Path(__file__).resolve().parents[2]
     environment = os.environ.copy()
     check_tools(root, environment)

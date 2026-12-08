@@ -10,16 +10,18 @@ from pathlib import Path
 import shutil
 
 from common import PRODUCT, ROOT, binary_path, inventory, notices, qt, run
+from platform_support import POLICY
 from samples import DEMO_DIRECTORY, bundle
 
+LIBC_DEPENDENCY = 'libc6 (>= ' + POLICY['ubuntu']['minimum_glibc'] + ')'
 SYSTEM_DEPENDENCIES = (
-    'libc6 (>= 2.35), libstdc++6, libgcc-s1, libgl1, libegl1, libopengl0, '
+    f'{LIBC_DEPENDENCY}, libstdc++6, libgcc-s1, libgl1, libegl1, libopengl0, '
     'libdbus-1-3, libfontconfig1, libfreetype6, libx11-6, libx11-xcb1, '
     'libxkbcommon0, libxkbcommon-x11-0, libxcb1, libxcb-cursor0, libxcb-icccm4, '
     'libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-shape0, '
     'libxcb-randr0, libxcb-xfixes0, libxcb-sync1, libxcb-render0, libxcb-shm0, '
-    'libsm6, libice6, libglib2.0-0 | libglib2.0-0t64, '
-    'pkexec, libgtk-3-0 | libgtk-3-0t64, libzstd1, zlib1g, libpcre2-16-0, libb2-1'
+    'libsm6, libice6, libglib2.0-0t64, '
+    'pkexec, libgtk-3-0t64, libzstd1, zlib1g, libpcre2-16-0, libb2-1'
 )
 
 
@@ -111,7 +113,7 @@ def build(stage, output, version):
     manual = cli_stage / 'usr/share/man/man1'
     manual.mkdir(parents=True)
     shutil.copy2(ROOT / 'crates/cli/man/pnm-decode.1', manual / 'pnm-decode.1')
-    control(cli_stage, 'pnm-decode', version, 'libc6 (>= 2.35), libgcc-s1',
+    control(cli_stage, 'pnm-decode', version, f'{LIBC_DEPENDENCY}, libgcc-s1',
             'Offline DOCSIS PNM decoder (development build)')
     run(['dpkg-deb', '--root-owner-group', '-Zxz', '--build', cli_stage,
          output / f'pnm-decode_{version}_amd64.deb'])

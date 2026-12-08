@@ -22,7 +22,7 @@ earlier releases contain Ubuntu 22.04 packages only.
 
 | Platform | Desktop viewer | CLI only |
 | --- | --- | --- |
-| Ubuntu 22.04 / 24.04 / 26.04 x64 | Complete viewer DEB with bundled CLI; standalone CLI DEB optional | CLI DEB |
+| Ubuntu 24.04 / 26.04 x64 | Complete viewer DEB with bundled CLI; standalone CLI DEB optional | CLI DEB |
 | Windows x64 | Per-machine MSI installer with private Qt, Microsoft runtime DLLs and bundled CLI | Bundled CLI or source build |
 | macOS Apple Silicon | arm64 DMG; drag the app into Applications | Bundled CLI or source build |
 | macOS Intel | x64 DMG; drag the app into Applications | Bundled CLI or source build |

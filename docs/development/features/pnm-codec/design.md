@@ -203,7 +203,7 @@ implicit Git hooks or published project assertions.
 
 ## Standalone packaging and remaining platform boundary
 
-The existing package gains `abi3-py310`, retaining CPython >=3.10 and concise root
+The original release used `abi3-py310`. Current releases use `abi3-py312` with CPython 3.12–3.14 and concise root
 imports. It builds native wheels without Qt. Native dependency license texts
 were collected verbatim from the pinned local Cargo registry, including build
 dependencies; adjacent provenance records every source hash. Existing PyPNM

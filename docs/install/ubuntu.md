@@ -3,7 +3,7 @@
 [Installation overview](README.md) · [Windows](windows.md) · [macOS](macos.md)
 
 RAVEN is **under development**. Release validation targets Ubuntu
-22.04, 24.04 and 26.04 on x64, using the same DEBs built on 22.04. Check the
+24.04 and 26.04 on x64, using the same DEBs built on 24.04. Check the
 release's assets and workflow results; older releases may cover only 22.04.
 
 ## Download and install

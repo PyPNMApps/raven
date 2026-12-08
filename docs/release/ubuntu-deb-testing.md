@@ -4,7 +4,7 @@
 [Packaging](packaging.md) · [Version/tag commands](../development/releasing.md)
 
 The project is in development. Automatic tags now use the full native release
-workflow, including the same 22.04-built DEBs on Ubuntu 22.04, 24.04 and 26.04.
+workflow, including the same 24.04-built DEBs on Ubuntu 24.04 and 26.04.
 All native/platform and integrity gates must pass before publication. The former
 Ubuntu-only workflow remains available for explicit manual troubleshooting.
 The instructions below describing its artifact are historical/manual scope;
@@ -12,9 +12,9 @@ normal users should use the [Ubuntu installation guide](../install/ubuntu.md).
 
 ## Get the packages
 
-For an explicitly requested troubleshooting run, open **Actions → Ubuntu 22.04 DEB
+For an explicitly requested troubleshooting run, open **Actions → Ubuntu 24.04 DEB
 (temporary)** and select its successful run. Download the
-`ubuntu-22.04-deb-vMAJOR.MINOR.PATCH` artifact, available for 30 days.
+`ubuntu-24.04-deb-vMAJOR.MINOR.PATCH` artifact, available for 30 days.
 Extract it into a fresh directory, keeping one version per directory. It includes:
 
 - `pnm-decode_VERSION_amd64.deb` — CLI/manual.
@@ -23,7 +23,7 @@ Extract it into a fresh directory, keeping one version per directory. It include
 
 The job enforces version/master ancestry, CodeQL/static checks, Rust and Qt/QML
 checks, package sizes/checksums and installed viewing/export/removal checks on
-Ubuntu 22.04. Failed builds retain diagnostics rather than a successful package
+Ubuntu 24.04. Failed builds retain diagnostics rather than a successful package
 artifact. A final job stages an Ubuntu-only draft, verifies uploaded metadata
 and downloads the uploaded bytes, then automatically publishes with installation
 notes. It refuses to change an already public release.
@@ -33,7 +33,7 @@ notes. It refuses to change an already public release.
 Releases through 0.4.1 require both same-version DEBs. New desktop packages
 bundle the CLI/manual; install the separate CLI DEB only for a global CLI.
 
-On a disposable Ubuntu 22.04 x64 test VM, open a terminal in the extracted
+On a disposable Ubuntu 24.04 x64 test VM, open a terminal in the extracted
 artifact directory. Verify its bytes, then install the complete desktop package (from 0.4.2):
 
 ```bash

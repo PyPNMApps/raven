@@ -19,3 +19,5 @@ architecture, requirements and checklist records remain the status authority.
 
 - [Directional ownership migration](direction-workspaces/migration-review.md)
   includes the pre-move inventory and compatibility/resource map.
+
+See the [platform and runtime lifecycle](platform-support/design.md) for supported environments, migration and validation.

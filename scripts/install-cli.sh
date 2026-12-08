@@ -36,6 +36,13 @@ case "$(uname -s)" in
   Linux|Darwin) ;;
   *) echo "Source installer supports Linux/macOS; Windows packaging is pending." >&2; exit 2 ;;
 esac
+if [[ "$(uname -s)" == Linux && -r /etc/os-release ]]; then
+  # shellcheck source=/dev/null
+  source /etc/os-release
+  if [[ "${ID:-}" == ubuntu ]]; then
+    python3 -B "${SCRIPT_DIR}/platform_support.py" ubuntu "$ID" "${VERSION_ID:-}" "$(uname -m)"
+  fi
+fi
 mkdir -p -- "${INSTALL_PREFIX}"
 INSTALL_PREFIX="$(cd -- "${INSTALL_PREFIX}" && pwd)"
 DESTINATIONS=("bin/pnm-decode" "share/man/man1/pnm-decode.1" "share/doc/pnm-decode/LICENSE" "share/doc/pnm-decode/NOTICE")

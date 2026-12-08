@@ -1,6 +1,6 @@
-# RAVEN {{TAG}} — Ubuntu 22.04 development build
+# RAVEN {{TAG}} — Ubuntu 24.04 development build
 
-This temporary release contains **Ubuntu 22.04 x64 packages only**. The project
+This temporary release contains **Ubuntu 24.04 x64 packages only**. The project
 is under development. Other platforms are not validated by this workflow; their
 full workflows are preserved for manual execution. The workflow uploads to a temporary draft, verifies the uploaded metadata and
 downloaded bytes, then automatically publishes the release for update discovery.
@@ -13,7 +13,7 @@ downloaded bytes, then automatically publishes the release for update discovery.
 in [workflow artifacts]({{RUNS_URL}}); license notices stay inside the packages.
 Verify downloaded package hashes before installation.
 
-## Ubuntu 22.04 x64 — install or upgrade
+## Ubuntu 24.04 x64 — install or upgrade
 
 [Ubuntu installation and uninstall guide]({{SOURCE_URL}}/docs/install/ubuntu.md)
 
@@ -31,11 +31,11 @@ viewer and use the APT commands below from your Downloads folder.
   chmod 755 "$download_dir"
   cd "$download_dir"
   release_url="https://github.com/PyPNMApps/raven/releases/download/{{TAG}}"
-  for asset in SHA256SUMS raven_{{VERSION}}_amd64.deb; do
+  for asset in SHA256SUMS "raven_{{VERSION}}_amd64.deb"; do
     curl -fL --retry 3 "$release_url/$asset" -o "$asset"
   done
   sha256sum --ignore-missing --check SHA256SUMS
-  sudo apt install ./raven_{{VERSION}}_amd64.deb
+  sudo apt install "./raven_{{VERSION}}_amd64.deb"
   /opt/raven/pnm-decode --version
 )
 ```
@@ -49,7 +49,7 @@ your browser, open a terminal in their directory and run:
 
 ```bash
 sha256sum --ignore-missing --check SHA256SUMS &&
-sudo apt install ./raven_{{VERSION}}_amd64.deb
+sudo apt install "./raven_{{VERSION}}_amd64.deb"
 /opt/raven/pnm-decode --version
 raven
 ```
@@ -80,7 +80,7 @@ steps when those assets are available in a future multi-OS release.
 
 ## Validation and use
 
-This build passed its Ubuntu 22.04 Rust/CLI/tooling/Qt/QML checks, package
+This build passed its Ubuntu 24.04 Rust/CLI/tooling/Qt/QML checks, package
 size/checksum gates, and installed open/render/export/removal checks. It does not
 claim validation on Ubuntu 24.04/26.04, Windows or macOS.
 

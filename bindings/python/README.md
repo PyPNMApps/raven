@@ -1,7 +1,7 @@
 # Optional Rust-backed Python API
 
 `raven_pnm` provides typed access to every measurement currently decoded by
-RAVEN's Rust core. Python 3.10 or later is required. The existing PyO3/maturin
+RAVEN's Rust core. CPython 3.12, 3.13 or 3.14 is required. The existing PyO3/maturin
 package depends on `crates/core`, never Qt or the viewer. Desktop installers do
 not contain Python. This work builds local wheels; it does not publish a package.
 
@@ -24,8 +24,7 @@ The final command formats/checks the native target, builds a fresh locked wheel,
 installs it in `local/python-qa/`, and runs isolated imports and CLI parity tests.
 Run examples with `local/python-qa/bin/python`. PyO3 0.30.1 and maturin 1.8.3 are
 pinned; version metadata follows root `VERSION`. The wheel targets the current
-native CPython/platform. Ubuntu 22.04/Python 3.10 is tested locally; Windows,
-macOS and additional Python runtimes need separate native acceptance.
+native platform. The [validation record](../../docs/development/features/platform-support/design.md) covers the same Ubuntu-built wheel on CPython 3.12, 3.13 and 3.14. Windows and macOS use separate native wheels.
 
 ## Identify and decode
 
@@ -236,9 +235,7 @@ limits, error behavior and [CLI/wheel installation](../../docs/reference/pnm-cod
 are maintained in the codec guide; [technical ownership](../../docs/development/features/pnm-codec/design.md)
 remains subordinate to original ARC.
 
-The standalone `raven-pnm` native wheel requires CPython 3.10 or later compatible
-with its stable ABI, with local runtime evidence currently limited to 3.10 on
-Ubuntu 22.04. It includes API/stubs and dependency notices, without Qt, the
+The standalone `raven-pnm` native wheel uses the CPython 3.12 stable ABI on supported CPython releases. It includes API/stubs and dependency notices, without Qt, the
 RAVEN desktop or captures. No full UI checkout, Rust compiler or maturin is
 needed to install a prebuilt wheel. Windows and both macOS architectures have
 prepared manual build/test jobs; their runtime results and publication remain

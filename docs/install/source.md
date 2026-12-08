@@ -54,5 +54,4 @@ man -l local/cli-install/share/man/man1/pnm-decode.1
 The installer builds from source and installs the executable, man page, license
 and NOTICE. It does not modify PATH, request sudo or install UI dependencies.
 It refuses existing installation files; upgrade/uninstall support is pending.
-The Bash installer accepts Linux/macOS, but only Ubuntu 22.04 x86_64 has been
-verified. Windows source builds use Cargo directly; Windows packaging is pending.
+On Ubuntu, the source installer checks the [supported release and architecture](../development/features/platform-support/design.md) before creating the prefix. The same entry point accepts macOS. Windows source builds use Cargo directly.

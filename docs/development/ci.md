@@ -7,13 +7,13 @@
 A `v*` tag starts [Native releases](../../.github/workflows/release.yml):
 
 1. Validate VERSION and master ancestry, then start CodeQL and code checks.
-2. After code checks pass, run the six-platform native matrix alongside CodeQL. Build packages on Ubuntu 22.04, Windows
+2. After code checks pass, run the five-platform native matrix alongside CodeQL. Build packages on Ubuntu 24.04, Windows
    x64, macOS arm64 and macOS Intel **in the same jobs after their tests**. This
    reuses dependency outputs instead of starting a second cold packaging matrix.
 3. Exercise Windows MSI baseline/major-upgrade/downgrade/uninstall and both Mac
    DMG copied-app lifecycles on those native hosts.
-4. As soon as the Ubuntu 22.04 native job finishes, install its identical DEBs
-   on 22.04, 24.04 and 26.04 while the other native platforms continue.
+4. As soon as the Ubuntu 24.04 native job finishes, install its identical DEBs
+   on 24.04 and 26.04 while the other native platforms continue.
 5. Verify the complete asset set, hashes and 75 MB budgets, then upload to a draft,
    verify remote metadata and downloaded bytes, and publish automatically.
 
@@ -40,7 +40,7 @@ Ubuntu and both macOS architectures carry dependency artifacts between successfu
 ancestor release runs with matching compiler/image/Qt identity. Native checkout
 uses full history so ancestry can be verified; a shallow checkout fails explicitly
 instead of silently missing every older commit. Mac artifacts use a separate
-prefix, with architecture included in the fingerprint. Only Ubuntu 22.04 and
+prefix, with architecture included in the fingerprint. Only Ubuntu 24.04 and
 the two Mac packaging hosts export/restore these archives; Windows retains its
 existing Rust/Qt caches. Qt test setup changes
 correctly change the current fingerprint, so the first revised release may be
@@ -81,7 +81,7 @@ use the native matrix below.
 
 ```text
 Code checks ──pass──┬── Master/PR: desktop preflight
-                   └── Full native/tag: six native jobs
+                   └── Full native/tag: five native jobs
                          Rust/tooling tests, CLI build/smoke
                          Qt Rust/QML tests, Clippy, native build
                          Packages and installed lifecycle tests
@@ -119,7 +119,6 @@ When full native mode is explicitly enabled, its matrix requires:
 
 | Runner | Architecture |
 | --- | --- |
-| Ubuntu 22.04 | x64 |
 | Ubuntu 24.04 | x64 |
 | Ubuntu 26.04 | x64 |
 | Windows Server 2022 | x64 |
@@ -127,30 +126,30 @@ When full native mode is explicitly enabled, its matrix requires:
 | macOS 15 Intel | x64 |
 
 Each OS runs all workspace parser/math/header/CLI tests, version/packaging-tool
-unit tests, a release CLI build and RxMER JSON smoke test. All three Ubuntu
+unit tests, a release CLI build and RxMER JSON smoke test. Both Ubuntu
 versions also run mocked installer and push-tool tests. Desktop checks run Qt Rust tests,
 Clippy/build and QML presentation tests. Every matrix uses `fail-fast: false`
 so one failure does not hide results from other platforms.
 
 `native-checks.yml` is a reusable child with no independent push trigger.
-Its six jobs start after code checks pass and overlap CodeQL analysis.
+Its five jobs start after code checks pass and overlap CodeQL analysis.
 Required checks and publication still require CodeQL success, including partial
 release eligibility. A failed CodeQL run can leave unused native outputs, but
 none can be published. Tests, release CLI
 build/smoke and desktop checks share one runner per platform. This replaces the
 three separate six-platform matrices, reducing hosted runner allocations from
-18 to six while retaining every check on every platform. In full mode, a failed,
+18 to five while retaining every check on every platform. In full mode, a failed,
 canceled or skipped stage makes **Required checks** fail. Lean master/PR
 mode for source changes requires desktop preflight, CodeQL and quality to pass; only its full
 native jobs may be deliberately skipped. Full-native mode instead requires the
 preflight job to be deliberately skipped.
 
 For tag packaging, CI calls the same native workflow twice: a one-runner
-`native-baseline` call for Ubuntu 22.04, and a five-runner `native` call for the
-remaining platforms. The baseline call owns the three `DEB lifecycle` jobs,
+`native-baseline` call for Ubuntu 24.04, and a four-runner `native` call for the
+remaining platforms. The baseline call owns the two `DEB lifecycle` jobs,
 which depend only on its completed native job. They do not wait for the Mac or
 Windows builds. No native host is duplicated. Manual full checks without
-packaging still use one six-runner call. Required checks covers both release
+packaging still use one five-runner call. Required checks covers both release
 calls, including all lifecycle outcomes, before stable publication.
 
 In GitHub repository settings, protect `master` with the **Required checks**
@@ -363,7 +362,7 @@ Ubuntu native and lifecycle job result; it never treats the presence of a DEB
 artifact as proof of successful installation.
 
 Publication selects only same-run packages whose native jobs passed. Linux also
-requires native checks and installed lifecycle checks on all three Ubuntu
+requires native checks and installed lifecycle checks on both Ubuntu
 versions. Global identity, CodeQL and code checks remain mandatory. Failed,
 canceled, missing or ambiguous platform evidence excludes that platform.
 No passing targets means no release. Package hashes, sizes, uploaded metadata
@@ -382,8 +381,8 @@ can be manually dispatched against a selected tag. It requires exact `vMAJOR.MIN
 manifest/lockfile, plus tag-commit ancestry in `origin/master`. It calls the same
 CI workflow on that exact tagged commit, then builds packages on native runners.
 
-The Ubuntu 22.04-built DEBs are downloaded unchanged and installed/tested on
-**22.04, 24.04 and 26.04**. Windows and each macOS architecture test their own
+The Ubuntu 24.04-built DEBs are downloaded unchanged and installed/tested on
+**24.04 and 26.04**. Windows and each macOS architecture test their own
 native installers/images. Every test checks package hashes, GUI open/render/JSON
 export for all current measurements, CLI operation, manual installation and
 removal. Linux also verifies that removing the viewer preserves the CLI package.
@@ -684,4 +683,4 @@ the same focused owner as full local validation. Documentation-only routing,
 CodeQL and existing Rust/Qt/native/release checks remain required as before.
 Static analysis is distinct from installed imports and Rust/CLI parity; failed or
 missing tools cannot report success. Full native runs build the wheel once on
-the designated Ubuntu 22.04 job rather than repeating the quality-job build.
+the designated Ubuntu 24.04 job rather than repeating the quality-job build.

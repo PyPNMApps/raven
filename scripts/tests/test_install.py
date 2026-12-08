@@ -23,7 +23,7 @@ class InstallerTests(unittest.TestCase):
         self.workspace = tempfile.TemporaryDirectory()
         self.addCleanup(self.workspace.cleanup)
         self.project = Path(self.workspace.name)
-        for relative in ("install.sh", "scripts/install-development.sh", "tools/development/project_environment.py",
+        for relative in ("install.sh", "scripts/install-development.sh", "scripts/platform_support.py", "platform-support.json", "tools/development/project_environment.py",
                          "scripts/fetch-development-dependencies.sh", "scripts/cargo-local.sh",
                          "rust-toolchain.toml"):
             destination = self.project / relative
@@ -33,7 +33,7 @@ class InstallerTests(unittest.TestCase):
         script = self.project / "scripts/install-development.sh"
         script.write_text(script.read_text().replace(
             "source /etc/os-release",
-            "ID=ubuntu; VERSION_ID=22.04; PRETTY_NAME='Test Ubuntu'"))
+            "ID=ubuntu; VERSION_ID=24.04; PRETTY_NAME='Test Ubuntu'"))
         self.bin_dir = self.project / "fake-bin"
         self.bin_dir.mkdir()
         self.environment = dict(os.environ, PATH=f"{self.bin_dir}:{os.environ['PATH']}", HOME=str(self.project / "home"), XDG_CONFIG_HOME=str(self.project / "home/.config"))
@@ -100,6 +100,20 @@ class InstallerTests(unittest.TestCase):
         self.command("uname", 'case "$1" in -s) echo Linux;; -m) echo riscv64;; esac')
         self.assertEqual(self.run_installer("--development").returncode, 2)
         self.assertFalse((self.project / "forbidden").exists())
+
+    def test_retired_and_future_ubuntu_stop_before_setup(self) -> None:
+        """Report the support decision before downloads, sudo or local writes."""
+        script = self.project / "scripts/install-development.sh"
+        baseline = script.read_text()
+        for version, state in (("22.04", "RETIRED"), ("28.04", "NOT_VALIDATED")):
+            with self.subTest(version=version):
+                script.write_text(baseline.replace("VERSION_ID=24.04", "VERSION_ID=" + version))
+                result = self.run_installer("--development")
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(state, result.stderr)
+                self.assertIn("24.04", result.stderr)
+                self.assertFalse((self.project / "forbidden").exists())
+                self.assertFalse((self.project / "local").exists())
 
     def test_unsupported_os(self) -> None:
         """Reject other Linux distributions before package installation."""

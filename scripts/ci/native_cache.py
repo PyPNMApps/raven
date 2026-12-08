@@ -20,7 +20,7 @@ TREES = ('target', 'apps/qt/target', 'local/ccache')
 MAX_BYTES = 6_000_000_000
 MAX_ARCHIVE_BYTES = 1_500_000_000
 MAX_ENTRIES = 200_000
-ARTIFACT_NAME = 'ubuntu-22.04-native-build-cache'
+ARTIFACT_NAME = 'ubuntu-24.04-native-build-cache'
 MACOS_ARTIFACT_NAME = 'macos-native-build-cache'
 
 

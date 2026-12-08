@@ -28,11 +28,10 @@ Dry run prints the plan and exits 0 on a supported host even when dependencies
 are missing. Both inspection modes avoid network access, sudo and filesystem
 writes. Do not combine them.
 
-Installation supports Ubuntu 22.04 and 24.04 on x86_64 and ARM64. It rejects other
+Installation supports Ubuntu 24.04 and 26.04 on x86_64 and ARM64. It rejects other
 platforms and root execution before installation. The Qt SDK setup supports the
 native architectures listed in the Qt guide; installer architecture acceptance
-alone does not establish Qt SDK availability. The local native viewer has been
-exercised on Ubuntu 22.04 x86_64; other combinations require their own evidence.
+alone does not establish Qt SDK availability. See the linked platform validation record for exercised host and runtime combinations.
 
 Missing OS packages are installed with `sudo apt-get update` and
 `sudo apt-get install -y --no-install-recommends`. Sudo may request your password.
@@ -129,3 +128,5 @@ The native desktop and CLI retain their existing installation requirements.
 
 After preparing the Rust toolchain, use `./install.sh --cli --prefix DIRECTORY`.
 This builds the decoder without Qt dependencies. See [CLI usage](../cli/usage.md).
+
+See the [platform and runtime lifecycle](../development/features/platform-support/design.md) for supported environments, migration and validation.

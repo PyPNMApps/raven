@@ -6,6 +6,7 @@
 """Build native RAVEN packages without installing or publishing."""
 import argparse
 import json
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,6 +14,8 @@ import zipfile
 
 from common import (ROOT, binary_path, inventory, native_target, notices, qt,
                     release_version, run, verify_artifacts)
+
+from platform_support import require_ubuntu
 
 
 def cli_archive(source, output, system):
@@ -42,6 +45,9 @@ def build(output):
     diagnosis; do not install, upload, tag or publish. Enforce package budgets.
     """
     system, architecture = native_target()
+    if system == 'Linux':
+        distribution = platform.freedesktop_os_release()
+        require_ubuntu(distribution['ID'], distribution['VERSION_ID'], platform.machine(), producer=True)
     version = release_version()
     output = output.resolve()
     if output.exists():

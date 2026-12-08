@@ -65,7 +65,7 @@ working application, tested platform, packaged artifact, or published release.
 
 Read `docs/development/ci.md` and `docs/release/packaging.md` for tag automation.
 A pushed stable tag must match VERSION and belong to master. The tag workflow
-calls the same ordered CI as master before packaging; all Ubuntu 22.04/24.04/26.04,
+calls the same ordered CI as master before packaging; all Ubuntu 24.04/26.04,
 Windows x64 and macOS arm64/x64 checks are required. Do not skip a platform to
 make a release pass. Missing, skipped and canceled jobs block the aggregate.
 
@@ -77,15 +77,15 @@ and the 75,000,000-byte budget with `scripts/release/verify.py`.
 Installed lifecycle checks belong on disposable GitHub runners; do not set
 GITHUB_ACTIONS locally to bypass their guard. Report local relocated-binary smoke
 checks separately from native install/remove checks. Ubuntu installs the same
-22.04-built DEBs on all three versions, and removing the UI must preserve the CLI.
+24.04-built DEBs on both supported versions, and removing the UI must preserve the CLI.
 
 User authorization on 2026-11-04 supersedes the earlier draft-only rule.
 Complete stable releases require every target and installed lifecycle gate.
 On 2026-11-05 the user authorized publishing successful same-run platforms as
 a labeled partial prerelease when another target fails. Keep all failed jobs
 and the overall workflow failed. Global identity/CodeQL/code checks must pass;
-every included platform must pass native and installed checks. Linux needs all
-three Ubuntu native/lifecycle checks. Continue Ubuntu installation tests when
+every included platform must pass native and installed checks. Linux needs
+native and installed-package checks on both supported Ubuntu versions. Continue Ubuntu installation tests when
 its baseline is available despite an unrelated failure. Exclude failed targets,
 list missing platforms, reject an empty set and use prerelease/latest=false.
 Never offer partial releases through the stable in-app update path. Existing
@@ -106,15 +106,15 @@ and macOS in-app installers/MSP patches are deferred; manual installer releases
 come first. External signing/notarization remain separate.
 A workflow file or local build is not proof of hosted platform success.
 
-Native dependency artifacts span successful ancestor tags for Ubuntu 22.04 and
+Native dependency artifacts span successful ancestor tags for Ubuntu 24.04 and
 both Mac architectures. Preserve full checkout history, compiler/image/Qt and
 architecture fingerprints, bounded extraction and exclusion of workspace/test
 outputs. The first revised Mac tag seeds its cache; measure restoration on a
 later compatible tag. Never skip tests or change public assets to warm a cache.
 
-For tag packaging, keep Ubuntu 22.04 in its own call to the shared native
-workflow so its three installed lifecycle jobs can overlap the other five
-native runners. Manual non-packaging checks retain the six-runner call. Required
+For tag packaging, keep Ubuntu 24.04 in its own call to the shared native
+workflow so its two installed lifecycle jobs can overlap the other four
+native runners. Manual non-packaging checks retain the five-runner call. Required
 checks must include both calls; publication must inspect successful individual
 Ubuntu native and lifecycle results, rejecting missing/duplicate evidence.
 Linux and both Mac hosts wrap C/C++ with ccache; preserve its content/flag/source
@@ -193,3 +193,5 @@ missing. Keep Windows MSI and Intel/Apple Silicon DMG cases independently tested
 From 0.4.2, Ubuntu manual downloads select the complete desktop DEB directly.
 Preserve verified in-app installation/restart and legacy paired-DEB support. Keep one compact update status and the installed
 version header, with Windows Uninstall under Software.
+
+Before selecting platform dependencies, Python tools, CI targets or release baselines, consult the [RAVEN lifecycle policy](../../platform-support.json) and its [adoption and acceptance procedure](../../docs/development/features/platform-support/design.md). Record any change to supported versions in the original ARC and test package declarations against the policy.

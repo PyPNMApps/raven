@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-22.04, windows-2022, macos-15, macos-15-intel]
+        runner: [ubuntu-24.04, windows-2022, macos-15, macos-15-intel]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.12'
       - name: Prepare pinned Python build tools
         run: python tools/validation/python_qa.py --setup
       - name: Build standalone release wheel without Qt
@@ -44,3 +44,26 @@ jobs:
           path: dist/python/*.whl
           retention-days: 3
           if-no-files-found: error
+
+  linux-runtime:
+    name: Install baseline wheel · CPython ${{ matrix.python }}
+    needs: wheel
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: raven-pnm-ubuntu-24.04
+          path: dist/python
+      - name: Install the unchanged baseline wheel and round-trip a PNM capture
+        run: |
+          python -m venv local/wheel-smoke
+          local/wheel-smoke/bin/python -m pip install --no-index --no-deps dist/python/*.whl
+          local/wheel-smoke/bin/python -I -c "from pathlib import Path; from raven_pnm import PnmFile; data = Path('tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin').read_bytes(); assert PnmFile.from_bytes(data).to_codec().to_bytes() == data"

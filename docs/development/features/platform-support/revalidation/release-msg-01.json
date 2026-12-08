@@ -1,0 +1,37 @@
+{
+  "task": "RELEASE-MSG-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/git-ignore-validation/release-msg-01.json",
+    "sha256": "38ba9f0595b70f78fb630df08372cac3d93e052cde908128cb38c3e8e88211de"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    "AGENTS.md",
+    "docs/development/releasing.md",
+    "skills/raven-release/SKILL.md"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    "AGENTS.md": "7e1fdb27a9e8041a65c8555e8055edaa2e01d8ae716f7d32b4fc9497818081d1",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/documentation-validation.json": "d2139161c93fc64a068c76bce2031ee055a2ef5b0b6f411257f1d259bbbd1206",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "skills/raven-release/SKILL.md": "dc76e4c8b41718ff51fd02468349b35ffb37df7fd10b80a6d700bd0cbb3adbdc",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

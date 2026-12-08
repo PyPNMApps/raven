@@ -8,7 +8,7 @@
 
 Sizes above are compressed download bytes expressed in decimal MB, not installed sizes. A complete release has five installers and `SHA256SUMS` for verification. Build reports and standalone CLI archives remain workflow artifacts linked under [workflow results]({{RUNS_URL}}). GitHub's **Source code** ZIP/tar archives contain source, not installers.
 
-## Ubuntu 22.04 / 24.04 / 26.04 — x64
+## Ubuntu 24.04 / 26.04 — x64
 
 ### Download and install the latest release from a terminal
 
@@ -55,7 +55,7 @@ Download the desktop DEB and `SHA256SUMS` from this release. In the download dir
 
 ```bash
 sha256sum --ignore-missing --check SHA256SUMS &&
-sudo apt install ./raven_{{VERSION}}_amd64.deb
+sudo apt install "./raven_{{VERSION}}_amd64.deb"
 ```
 
 Launch **RAVEN** from the application menu, or run `raven` inside your graphical desktop session. The bundled CLI is `/opt/raven/pnm-decode`; read its manual with `man /opt/raven/share/pnm-decode.1`. The optional CLI-only DEB provides global `pnm-decode` and `man pnm-decode` commands.
@@ -129,15 +129,15 @@ Download `SHA256SUMS` with your chosen package and compare its matching entry ag
 
 ```bash
 # Ubuntu
-sha256sum raven_{{VERSION}}_amd64.deb
+sha256sum "raven_{{VERSION}}_amd64.deb"
 # macOS Apple Silicon; substitute macos-x64 for an Intel package
-shasum -a 256 RAVEN-{{VERSION}}-macos-arm64.dmg
+shasum -a 256 "RAVEN-{{VERSION}}-macos-arm64.dmg"
 ```
 
 ```powershell
 Get-FileHash .\RAVEN-{{VERSION}}-windows-x64.msi -Algorithm SHA256
 ```
 
-These packages are assembled only after CodeQL, code checks, the complete native matrix, package integrity/size checks and installed-package lifecycle tests pass for this tag. Lifecycle tests cover install, open/render/export and removal on all three Ubuntu versions, Windows x64, macOS arm64 and macOS x64. See [this tag's workflow runs]({{RUNS_URL}}) for results. These development builds are not a release-readiness claim. Publication is automatic only after uploaded asset metadata and downloaded bytes are verified.
+These packages are assembled only after CodeQL, code checks, the complete native matrix, package integrity/size checks and installed-package lifecycle tests pass for this tag. Lifecycle tests cover install, open/render/export and removal on both Ubuntu versions, Windows x64, macOS arm64 and macOS x64. See [this tag's workflow runs]({{RUNS_URL}}) for results. These development builds are not a release-readiness claim. Publication is automatic only after uploaded asset metadata and downloaded bytes are verified.
 
 [Packaging, licenses and prerequisites]({{SOURCE_URL}}/docs/release/packaging.md) · [JSON field contracts]({{SOURCE_URL}}/docs/reference/formats.md)

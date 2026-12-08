@@ -71,7 +71,7 @@ class ReleasePageTests(unittest.TestCase):
                     self.assertNotIn(link, page)
         self.assertIn('(2.20 MB)', page)
         self.assertIn(base + '/blob/' + self.tag + '/docs/ui/README.md', page)
-        self.assertIn('sudo apt install ./raven_12.34.56_amd64.deb', page)
+        self.assertIn('sudo apt install "./raven_12.34.56_amd64.deb"', page)
         self.assertNotIn('sudo apt install ./pnm-decode_', page)
         self.assertIn('/opt/raven/pnm-decode', page)
         self.assertIn('raven_12.34.56_amd64.deb', page)
@@ -164,7 +164,7 @@ class ReleasePageTests(unittest.TestCase):
         """Render paired DEBs in temporary mode; retain full target requirements."""
         template = (ROOT / 'docs/release/ubuntu-deb-notes.md').read_text(encoding='utf-8')
         page = self.render(template=template, manifests=self.index[:1], ubuntu_only=True)
-        self.assertIn('Ubuntu 22.04 x64 only', page)
+        self.assertIn('Ubuntu 24.04 x64 only', page)
         self.assertIn(f'pnm-decode_{self.version}_amd64.deb', page)
         self.assertIn('automatically publishes', ' '.join(page.split()))
         with self.assertRaisesRegex(ValueError, 'Incomplete'):
@@ -199,7 +199,7 @@ class ReleasePageTests(unittest.TestCase):
                        '--assets', str(folder), '--tag', 'v' + version, '--output', str(output)]
             result = subprocess.run(command, cwd=folder, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn('Ubuntu 22.04 development build', output.read_text())
+            self.assertIn('Ubuntu 24.04 development build', output.read_text())
             (folder / manifest['artifacts'][0]['name']).write_bytes(b'tampered')
             output.unlink()
             result = subprocess.run(command, cwd=folder, capture_output=True, text=True)

@@ -13,7 +13,7 @@
 [![Under development](https://img.shields.io/badge/status-under%20development-orange)](docs/release/maturity.md)
 [![CI](https://github.com/PyPNMApps/raven/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/PyPNMApps/raven/actions/workflows/ci.yml)
 [![Native releases](https://github.com/PyPNMApps/raven/actions/workflows/release.yml/badge.svg)](https://github.com/PyPNMApps/raven/actions/workflows/release.yml)
-[![Ubuntu matrix](https://img.shields.io/badge/Ubuntu-22.04%20%7C%2024.04%20%7C%2026.04-E95420?logo=ubuntu)](docs/development/ci.md)
+[![Ubuntu matrix](https://img.shields.io/badge/Ubuntu-24.04%20%7C%2026.04-E95420?logo=ubuntu)](docs/development/ci.md)
 [![Windows matrix](https://img.shields.io/badge/Windows-x64%20MSI-0078D4)](docs/development/ci.md)
 [![macOS matrix](https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel%20DMG-555555?logo=apple)](docs/development/ci.md)
 [![Component licenses](https://img.shields.io/badge/license-Apache--2.0%20%2F%20GPL--3.0--only-blue)](LICENSE)
@@ -90,9 +90,8 @@ double-click to reset; the I/Q dots and density view shows the full capture.
 
 Tag builds automatically publish [native packages](docs/release/packaging.md)
 after all required checks and uploaded-byte verification pass. Automatic tag
-delivery retains Ubuntu, Windows and both macOS architectures. Local
-builds have been exercised on Ubuntu 22.04 x86_64; hosted results for the full
-platform matrix remain pending.
+delivery covers Ubuntu 24.04 and 26.04 x64, Windows x64 and both macOS architectures.
+See [platform support and local validation](docs/development/features/platform-support/design.md) for the development baseline and test evidence.
 
 ## CLI and development
 

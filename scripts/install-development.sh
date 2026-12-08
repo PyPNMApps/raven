@@ -18,7 +18,7 @@ usage() {
 Usage: ./install.sh --development [--check | --dry-run]
        ./install.sh --register-env [--check | --dry-run] [--replace]
 
-  -d, --development  Install development tools (Ubuntu 22.04/24.04)
+  -d, --development  Install development tools (supported Ubuntu LTS)
       --check        Report missing prerequisites; exit 1 if incomplete
       --dry-run      Print setup plan without changing anything
   -h, --help         Show this help
@@ -48,19 +48,18 @@ if [[ "$DEVELOPMENT" != 1 ]]; then
   exit 2
 fi
 if [[ "$(uname -s)" != Linux || ! -r /etc/os-release ]]; then
-  printf 'Supported hosts: Ubuntu 22.04/24.04 Linux.\n' >&2
+  printf 'Supported hosts: supported Ubuntu LTS Linux.\n' >&2
   exit 2
 fi
 # shellcheck source=/dev/null
 source /etc/os-release
-case "${ID:-}:${VERSION_ID:-}" in
-  ubuntu:22.04|ubuntu:24.04) ;;
-  *) printf 'Unsupported host: %s\n' "${PRETTY_NAME:-unknown}" >&2; exit 2 ;;
-esac
-case "$(uname -m)" in
-  x86_64|aarch64) HOST_ARCH="$(uname -m)" ;;
-  *) printf 'Unsupported CPU architecture.\n' >&2; exit 2 ;;
-esac
+HOST_ARCH="$(uname -m)"
+if ! command -v python3 >/dev/null; then
+  echo 'Install the Ubuntu python3 package before running the RAVEN installer.' >&2
+  exit 2
+fi
+python3 -B "${SCRIPT_DIR}/platform_support.py" ubuntu --development "${ID:-}" "${VERSION_ID:-}" "$HOST_ARCH"
+python3 -B "${SCRIPT_DIR}/platform_support.py" python
 # Extract the quoted channel assignment, e.g. channel = "1.85.1" -> 1.85.1.
 RUST_VERSION="$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' "${PROJECT_DIR}/rust-toolchain.toml")"
 if [[ -z "$RUST_VERSION" ]]; then
@@ -72,10 +71,10 @@ export RUSTUP_HOME="${PROJECT_DIR}/local/rustup"
 export PATH="${CARGO_HOME}/bin:${PATH}"
 PACKAGES=(
   ca-certificates curl git build-essential pkg-config libdbus-1-dev libssl-dev lld ccache patchelf
-  cmake libgl1-mesa-dev libegl1 libopengl0 libxkbcommon-x11-0
+  cmake libgl-dev libegl1 libopengl0 libxkbcommon-x11-0
   libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1
   libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0
-  libxcb-sync1 libgtk-3-0 libb2-1
+  libxcb-sync1 libgtk-3-0t64 libb2-1
   wget file xz-utils unzip python3 python3-dev python3-venv python3-pil shellcheck xvfb xauth
 )
 MISSING_PACKAGES=()

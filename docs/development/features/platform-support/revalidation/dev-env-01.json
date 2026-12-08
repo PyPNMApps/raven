@@ -1,0 +1,37 @@
+{
+  "task": "DEV-ENV-01",
+  "date": "2026-12-07",
+  "baseline_commit": "e06412cc5da9daff883abed9081398c50e7a48dd",
+  "prior_evidence": {
+    "path": "docs/development/raven-attribution/dev-env-01.json",
+    "sha256": "d8798186fcc16845c2029a7f884df4c9d02be1af90aa999161949eb505c184a3"
+  },
+  "scope": "Platform support and full-gate regressions for the affected sources. Previous task validation is retained separately.",
+  "changed_fingerprints": [
+    "README.md",
+    "docs/development/README.md",
+    "scripts/install-development.sh"
+  ],
+  "tests": {
+    "passed": 914,
+    "failed": 0,
+    "rust": 330,
+    "qt": 245,
+    "python_and_helpers": 339
+  },
+  "source_sha256": {
+    "README.md": "4615be76dec03a6eeaa874fefdabecb1899a7a1bbd9ca6d875f1359ef46eca51",
+    "docs/README.md": "45b9fcb87fda090dbd094803b78e1f85b9017937bb03eb990535d7596abbb423",
+    "docs/development/README.md": "80bc13863cb70e8c7eecb1e3c43e2089222d9e6a47fedc40887534738ec9227b",
+    "docs/development/commands.md": "eaf8eb485e5e07c24b7f77a11d132218ca67a7ba9b089095a6ab7a29e157c4c5",
+    "docs/development/common-command.md": "001a9db28527874cff721b7ad49fe405ed8c6aac945ff75cc7fdc041733addf8",
+    "install.sh": "df1140b4904e3a13a96adfc2cfb67a842f7798b7868aa0a7ec13c5105e5afc2a",
+    "scripts/install-development.sh": "14ee17f5a3bd5a854cd28a0c1b475972fcaa361e697f1c999222b5ff03faed66",
+    "scripts/tests/test_project_environment.py": "eae818d9ee02c7a5df9d1d7dd447c99811940b4c88d269ab96e8df44a673c444",
+    "tools/development/project_environment.py": "031fc650d18b2705254fa607663196d1508a96ae8feed5526f39277eacfce8ae"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release passed on Ubuntu with 914 tests.",
+    "Verified the current source digests against the preceding task receipt and reviewed every changed source."
+  ]
+}

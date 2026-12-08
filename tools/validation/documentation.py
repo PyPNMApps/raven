@@ -17,6 +17,18 @@ from tools.development import arc
 from tools.validation.changes import git, paths
 
 
+def link_destination(root: Path, source: str, target: str) -> str | None:
+    """Resolve local links including the two URL tokens in release-page templates."""
+    if source in ('docs/release/release-notes.md', 'docs/release/partial-notes.md',
+                  'docs/release/ubuntu-deb-notes.md'):
+        if target == '{{RUNS_URL}}':
+            return None
+        if target.startswith('{{SOURCE_URL}}/'):
+            target = '../../' + target.removeprefix('{{SOURCE_URL}}/')
+    destination: str | None = arc.resolve(root, source, target)
+    return destination
+
+
 def check(root: Path, changed: Sequence[str]) -> dict[str, int]:
     """Validate changed Markdown links and Bash examples without running examples.
 
@@ -63,7 +75,7 @@ def check(root: Path, changed: Sequence[str]) -> dict[str, int]:
         if fence is not None:
             raise ValueError(f'Unclosed code fence: {name}')
         for _, target in arc.LINK.findall('\n'.join(prose)):
-            if arc.resolve(root, name, target) is not None:
+            if link_destination(root, name, target) is not None:
                 links += 1
     if removed:
         for name in paths(git(root, 'ls-files', '-z')):

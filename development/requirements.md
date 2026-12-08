@@ -164,10 +164,10 @@ Changes: 2026-12-02 — Enroll the existing requirement in the original baseline
 ## REQ-PLATFORMS-01 — Native platform support
 
 Status: Active
-Contract: RAVEN MUST retain Ubuntu 22.04/24.04/26.04 x64, Windows x64 and macOS arm64/x64 native gates without claiming runtime success from configuration alone.
+Contract: RAVEN MUST provision only approved Ubuntu development hosts, build Linux packages on the minimum x64 baseline, validate identical DEBs on every supported Ubuntu release, and retain Windows x64 and macOS arm64/x64 gates. Apply the [platform policy](../platform-support.json) to CPython QA and wheel metadata. New versions require explicit admission.
 Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
-Tasks: [ARC-02](checklist.md#arc-arc-02)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+Tasks: [ARC-02](checklist.md#arc-arc-02), [PLATFORM-01](checklist.md#arc-platform-01)
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-07 — Retire the former Ubuntu 22.04 and Python through 3.11 obligations. Select Ubuntu 24.04 and CPython 3.12 as the minimums and preserve the historical evidence. 2026-12-07 — Track local adoption separately from release acceptance.
 
 <a id="arc-req-packaging-01"></a>
 ## REQ-PACKAGING-01 — Complete desktop and independent CLI
@@ -792,11 +792,11 @@ Changes: 2026-12-06 — Register the verified implementation and acceptance boun
 ## REQ-CODEC-04 — Standalone native Python distribution
 
 Status: Active
-Contract: The existing raven-pnm package MUST expose codec functionality without Qt, the desktop executable or an entire UI source download. Prepare architecture-specific native CPython wheels for Ubuntu/Linux x64, Windows x64 and macOS arm64/x64 with the existing pinned PyO3/maturin stack. Use the CPython 3.10 stable ABI where supported, audit package contents and test actual installed imports. Provide reproducible build/install/CLI docs and manually invokable build-only CI; no package publication or cross-platform runtime claim without execution. Desktop controls remain deferred by explicit user selection.
+Contract: The existing raven-pnm package MUST expose codec functionality without Qt, the desktop executable or an entire UI source download. Prepare architecture-specific native CPython wheels for Ubuntu/Linux x64, Windows x64 and macOS arm64/x64 with the existing pinned PyO3/maturin stack. Use the policy-defined minimum CPython stable ABI where supported, audit package contents and test actual installed imports. Provide reproducible build/install/CLI docs and manually invokable build-only CI; no package publication or cross-platform runtime claim without execution. Desktop controls remain deferred by explicit user selection.
 Architecture: [ARCH-CODEC](architecture.md#arc-arch-codec)
 Tasks: [CODEC-PACKAGE-01](checklist.md#arc-codec-package-01), [CODEC-PACKAGE-02](checklist.md#arc-codec-package-02)
 Feature documentation: [design](../docs/development/features/pnm-codec/design.md)
-Changes: 2026-12-06 — Integrate the user-requested standalone OS packages within the same canonical feature and retain core/CLI-only desktop scope.
+Changes: 2026-12-06 — Integrate the user-requested standalone OS packages within the same canonical feature and retain core/CLI-only desktop scope. 2026-12-07 — Supersede the original cp310 wheel target for future builds.
 
 
 <a id="arc-req-direction-01"></a>

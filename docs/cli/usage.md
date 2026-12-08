@@ -190,8 +190,7 @@ own default/`--output` destinations.
 
 See the [man page](../../crates/cli/man/pnm-decode.1), installed as
 `pnm-decode(1)`. Windows users can use `pnm-decode.exe --help` and this guide.
-Local validation has been performed on Ubuntu 22.04 x86_64; consult the native
-CI results for Windows/macOS validation.
+See the [platform validation record](../development/features/platform-support/design.md) for local Ubuntu checks and the tag’s workflow results for native release acceptance.
 
 ## RxMER bit-loading analysis
 

@@ -1,0 +1,17 @@
+{
+  "effective": "2026-12-07",
+  "ubuntu": {
+    "minimum": "24.04",
+    "supported": ["24.04", "26.04"],
+    "retired_through": "22.04",
+    "development_architectures": ["x86_64", "aarch64"],
+    "package_architecture": "x86_64",
+    "minimum_glibc": "2.39"
+  },
+  "cpython": {
+    "minimum": "3.12",
+    "supported": ["3.12", "3.13", "3.14"],
+    "retired_through": "3.11"
+  },
+  "exceptions": []
+}

@@ -136,12 +136,12 @@ not Rust, maturin or the RAVEN source checkout.
 
 | Target | Delivery configuration | Executed evidence |
 | --- | --- | --- |
-| Ubuntu/Linux x64 | Native release stable-ABI wheel | Local Ubuntu 22.04 / CPython 3.10 install and API/CLI tests |
+| Ubuntu/Linux x64 | Native release stable-ABI wheel | See the [platform validation record](../development/features/platform-support/design.md). The earlier cp310 wheel has separate historical evidence. |
 | Windows x64 | Native Windows build-only job | Prepared; no local Windows runtime acceptance |
 | macOS Apple Silicon | Native arm64 build-only job | Prepared; no local macOS runtime acceptance |
 | macOS Intel | Native x64 build-only job | Prepared; no local macOS runtime acceptance |
 
-CPython 3.10 stable ABI is selected; later compatible CPython versions still
+CPython 3.12 stable ABI is selected; Python 3.13 and 3.14 still
 need their own runtime verification. PyPy/free-threaded Python, other Linux
 libc/architectures and unsupported OS versions are not certified by this work.
 The [manual wheel workflow](../../.github/workflows/python-package.yml) builds
@@ -158,7 +158,7 @@ raven-pnm-env/bin/python -m raven_pnm.codec_cli --help
 ```
 
 Replace `/path/to/raven_pnm.whl` with the actual platform wheel. On Windows use
-`py -3.10 -m venv raven-pnm-env`, then
+`py -3.12 -m venv raven-pnm-env`, then
 `raven-pnm-env\Scripts\python.exe` for the same commands. There is no claim that
 these wheels have been published to PyPI or a GitHub release.
 
