@@ -255,7 +255,8 @@ The activity indicator stays visible through this interval. File import,
 preparation and export use the separate busy state. The header measures the
 heading, activity status and action buttons using the current font. When they
 exceed the available width, the three actions move together to a second,
-right-aligned row.
+right-aligned row. Its width is capped at the viewport. Start and Stop keep their
+intrinsic widths, and the results label wraps into the remaining space.
 
 ### Configured IUC modulation and FEC comparison
 

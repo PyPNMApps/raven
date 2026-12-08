@@ -103,11 +103,16 @@ ColumnLayout {
         }
         RowLayout {
             id: actions
+            width: Math.min(implicitWidth, header.width)
             anchors.right: parent.right
             y: header.stacked ? heading.height + 4 : (header.height - height) / 2
             spacing: 8
             ThemeButton {
+                id: resultsButton
                 objectName: "iucFecResults"
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                Binding { target: resultsButton.contentItem; property: "wrapMode"; value: Text.Wrap }
                 theme: workspace.theme
                 text: "IUC Performance Results"
                 enabled: !workspace.service.busy && fecDialog.entries.length > 0

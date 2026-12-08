@@ -1,0 +1,38 @@
+{
+  "task": "RAVEN-P2",
+  "date": "2026-12-07",
+  "scope": "IUC action-row sizing and its documented behavior. Prior acceptance is retained in the linked evidence. Native Windows acceptance is a separate hosted check.",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/iuc-responsive-header-raven-p2.json",
+    "sha256": "6f50928685666fa15397ba866c4210f30cd0783623420930bf4d5d5f96b61e2c"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "tests": {
+    "passed": 247,
+    "failed": 0
+  },
+  "executed": [
+    "GitHub Windows job 147230737314 passed normal narrow/wide cases and failed the left-bound/status assertion with enlarged text.",
+    "Reproduced on Qt 6.8.3 at a 350-pixel workspace: the results button began 141 pixels outside its left edge before the fix.",
+    "After the fix, all 247 local QML cases passed. Focused wide, narrow and enlarged-font layout checks also passed at both 96 and 144 DPI, including full multiline label height."
+  ],
+  "source_sha256": {
+    "apps/viewer/examples/upstream_fixtures.rs": "4a1295237b2f0c3ffbdedf2e2c6d1526cd21bb533f5eec6d4267900933bb0964",
+    "apps/viewer/tests/upstream_foundation.rs": "5f964e448a670e6f4a5ed5ae01dd8ac79191be064810b842a7ab014dddf1f465",
+    "bindings/python/tests/test_upstream_foundation.py": "8081e497d1c4c4c4c463dcb27283bbc3643993201f6b32c445c00259be122aaf",
+    "crates/core/examples/cmts_rxmer_fixtures.rs": "277ed2c47f378ee4f5ee7a9aa2cb903a7ceda0396b7749dc9d27dd71a08d6471",
+    "crates/core/tests/test_upstream_foundation.rs": "183b37b6c3cac094e2a90d5681e827612af47233ace76014a711be8540745f6c",
+    "docs/development/features/direction-workspaces/design.md": "731f103fb14668169c198537e936ebe91628ce3908bc0fa42d4c30f816af4a2a",
+    "docs/ui/examples.md": "bb81c887972cc806f90e1751a60817068f7050ffa332ee6ee346909f058b0445",
+    "tests/fixtures/lib.rs": "cd506e67930ac6f6c3a4604b03ad11604176e2da7f7c31b70b2576464d40d898",
+    "tests/fixtures/synthetic/generation.rs": "f63dc2bc09002f501ab47b9e9fd21ae415c1417605f6cd2993998bc6111b1658",
+    "tests/fixtures/synthetic/upstream-foundation/README.md": "c5be60bef8f0f6c82d2c1ccb1d6534aac9c29b2226ea6224624e961a755ffe80",
+    "tests/fixtures/synthetic/upstream-foundation/manifest.json": "43a6ac68e94a5c786916d7c46538852804936628887ad14943ff410a9c9af528",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-current.bin": "1e319a9893c612c244abb15cbb81a3ad553e0e40e3d27544b1ce2d9564fe47e2",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-b-last-update.bin": "48ff12c9015f501be1e752592bcaa2c6d0817b7a9ecc266779a99f7aa12e2da7",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be"
+  }
+}

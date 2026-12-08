@@ -1,0 +1,73 @@
+{
+  "task": "PYTHON-API-01",
+  "date": "2026-12-07",
+  "release_candidate": "v0.8.4",
+  "baseline_commit": "79804afe772fd7cb6c699c5aef2120aaa3c3d75e",
+  "scope": "Version-only Cargo metadata revalidation. Prior scientific and platform acceptance remains in the original evidence. Native hosted package validation is separate.",
+  "prior_evidence": {
+    "path": "docs/development/features/toolchain-lifecycle/revalidation/python-api-01.json",
+    "sha256": "c5e2f8db2bc24762a6811839c0958d9f57d1feb8571cb00d05d8d4a44df49270"
+  },
+  "changed_version_files": [
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml"
+  ],
+  "tests": {
+    "passed": 355,
+    "failed": 0,
+    "rust": 320,
+    "platform_policy": 5,
+    "installed_native_python": 30
+  },
+  "executed": [
+    "python3 tools/release/versions.py --tag v0.8.4; independently compared all eleven version files with the release synchronizer output from the baseline commit.",
+    "python3 -m unittest tools.ci.test_platform_support",
+    "scripts/cargo-local.sh test --workspace --features viewer/merlin-fec,viewer/merlin-iuc --locked",
+    "scripts/cargo-local.sh build --release --locked -p pnm-decode; python3 -B tools/validation/python_qa.py --native"
+  ],
+  "source_sha256": {
+    "bindings/python/Cargo.lock": "c2405d68eaa5e5ffb7d37149dce86660a6348d7c578cd7ffc34da080382dcf67",
+    "bindings/python/Cargo.toml": "8ae7362806a9aeb854894fc9b5122f3bf15d9b63f10e5c591e7c5612ebeb3aff",
+    "bindings/python/README.md": "f4c571e28cc0da282cce635ddc186522096cbd053139762d70739897e731da6f",
+    "bindings/python/pyproject.toml": "9b8cc36d1fb62be8e136028fcaec3ff3adcc13f40d1ed564ad3865d285b732c0",
+    "bindings/python/python/raven_pnm/__init__.py": "c822ee0872290eb0a5aa859be1a37e7befc053caf5a25c342278b9e98db3a96f",
+    "bindings/python/python/raven_pnm/_json.py": "dd372603fad74c46f1347f207c24cfe8c1d66e78589092e889f9a3c23d04ab4a",
+    "bindings/python/python/raven_pnm/_native.pyi": "6d1ad8c7ec46293d366a7b247f1a45c0418b3efc0b3a968a8881ae8aaf3cd5cb",
+    "bindings/python/python/raven_pnm/common.py": "05451027865d3d67f12745ca8f1e668bda4c56960ee0273272f8b546cea10cc3",
+    "bindings/python/python/raven_pnm/complex.py": "3592674f46ece1d5a0a1786bb34593b0b277eff8b83d4a63e64f18abfd2fbbe0",
+    "bindings/python/python/raven_pnm/fec.py": "d71d9765374f93b8a3f1346d410a59a886271d5e568a0c9519a1e5872bef972a",
+    "bindings/python/python/raven_pnm/file.py": "b1e75c3cae862249cb8c274bf171bff80e72b12f20568a1781eb9a772f8ca545",
+    "bindings/python/python/raven_pnm/histogram.py": "eda7f64596cae6d7306cdfb65a38d31b2292780f1d07fcb2e1654ba6fa130f87",
+    "bindings/python/python/raven_pnm/latency.py": "25d65354d78daffbf4406c716926f2d8181474519731a9f35865285568a1df2d",
+    "bindings/python/python/raven_pnm/measurement.py": "d1deb244c3e443f3a89dd6c80684e597a231d8bea148cbddd9b69fccc08a1927",
+    "bindings/python/python/raven_pnm/modulation.py": "b460f66cc5366bf77e9507f67b56972fe8a8f0a67aae2cd6a9d794fd99714c89",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/python/raven_pnm/rxmer.py": "7b2dac9dbb4cddba2767611513244d98d7d1452e19359b7c82a303ccab7a4133",
+    "bindings/python/python/raven_pnm/spectrum.py": "dc412b8ad4b4ad810aab3ebab066a4284c2900eef16a9e4456b7897f8efd534d",
+    "bindings/python/src/generic.rs": "115b20aa4ab9cd3b983ba8637e45b5b0ccab5e956e499886a2a736c3066d3cd4",
+    "bindings/python/src/lib.rs": "7452cd6d055cc3a2fb28449db4b0561ee1e84bf5c142d2616a03d9e405ce4785",
+    "bindings/python/src/projection/complex.rs": "d86f401c941764faef51a80479319870ea84bf68bc833d4e51f8e5a8f5014314",
+    "bindings/python/src/projection/mod.rs": "ca2df73ca6680b50f4500007c2505bf1b8326ddb64339bbde8bdf91df0bf8e48",
+    "bindings/python/src/projection/nested.rs": "cc276f3533d7dd288e17a672a69ed1756e40101df7dcef759f797fee4c5f0f00",
+    "bindings/python/src/projection/scalar.rs": "c9803f3d5562337028674f6cf067a2c7da6279d329339f3c85064396f07ed2af",
+    "bindings/python/src/projection/wire.rs": "6e05f875b5ac9bdb30107023d97f236a04dd1c756d6ea04d20462c8c8234ee58",
+    "bindings/python/src/records.rs": "336a5121b535911345f5825e027f5f84d760b3cdcc19e01330eca546e38cd840",
+    "bindings/python/tests/adapter-compatibility.json": "ba3f787945a8e4e4c024a0cccf4e59d6a0c746ab7e3d0f1a53749ff8ae331a26",
+    "bindings/python/tests/test_catalog.py": "91beacf7db03982f1f946e8f5c0d3634b7056d0a9db60ef76bfda404f729d810",
+    "bindings/python/tests/test_rxmer.py": "c8ed2d7c607b8d4411b14e0aed8e8600d5c9f9afc28ddc04e3d1139a9465f93b",
+    "docs/development/README.md": "29d89879038b7ee981ca065a728b5f557679b3c69277b75fd7ad5a1e523a0458",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/features/README.md": "d7b368773ff5555c05d40c947b6deb4bace03ef97a732f0dd726a105c8fb4c2a",
+    "docs/development/features/python-pnm-api/design.md": "54ef9854cea149f7a26c97df81ce31e96e2b9f69f04fb2493e6093a81da12d99",
+    "docs/development/features/python-pnm-api/parity.md": "81fffa776620111af20e154d9bfde10232caacd760d6362c55db68636e5076f0",
+    "docs/development/python-qa.md": "7c443d5c77da8ff6f1267c70b180c3cc2f2058de08b7f90df6731fa2d9356ba3",
+    "skills/coding-style/SKILL.md": "d572f47e8b9f81e0c44eb47c4a29dced7c6c56bb200c9783ebc821ba0ff4a357",
+    "skills/pnm-testing/SKILL.md": "6539dc38885574de3637682c34ae52e02f7c16a48a6e5591957e3330f0ece07f",
+    "skills/raven-development/SKILL.md": "3c46857502aa0134e0e34fbe085516cdadb2d64ce5e2766ddc0e2536a18c9b7c",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/ci/test_python_qa.py": "f021ee20457609e40647ce4dd2681913370202cc0124d197218913c135ba0e01",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/validation/python_qa.py": "885a010f5db42dbb6ce4cba15af8c88fffe99c57e53a5c12d7cb49605f874228"
+  }
+}

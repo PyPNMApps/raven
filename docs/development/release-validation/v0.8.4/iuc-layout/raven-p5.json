@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-07",
+  "scope": "IUC action-row sizing and its documented behavior. Prior acceptance is retained in the linked evidence. Native Windows acceptance is a separate hosted check.",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/iuc-responsive-header-raven-p5.json",
+    "sha256": "cc9e5651715dc119aa7996158318659559a7c9799d8995aa7f10d99f507f7c11"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "tests": {
+    "passed": 247,
+    "failed": 0
+  },
+  "executed": [
+    "GitHub Windows job 147230737314 passed normal narrow/wide cases and failed the left-bound/status assertion with enlarged text.",
+    "Reproduced on Qt 6.8.3 at a 350-pixel workspace: the results button began 141 pixels outside its left edge before the fix.",
+    "After the fix, all 247 local QML cases passed. Focused wide, narrow and enlarged-font layout checks also passed at both 96 and 144 DPI, including full multiline label height."
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "d7b368773ff5555c05d40c947b6deb4bace03ef97a732f0dd726a105c8fb4c2a",
+    "docs/development/features/direction-workspaces/design.md": "731f103fb14668169c198537e936ebe91628ce3908bc0fa42d4c30f816af4a2a",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  }
+}

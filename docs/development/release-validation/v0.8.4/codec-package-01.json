@@ -1,0 +1,48 @@
+{
+  "task": "CODEC-PACKAGE-01",
+  "date": "2026-12-07",
+  "release_candidate": "v0.8.4",
+  "baseline_commit": "79804afe772fd7cb6c699c5aef2120aaa3c3d75e",
+  "scope": "Version-only Cargo metadata revalidation. Prior scientific and platform acceptance remains in the original evidence. Native hosted package validation is separate.",
+  "prior_evidence": {
+    "path": "docs/development/features/toolchain-lifecycle/revalidation/codec-package-01.json",
+    "sha256": "d3ec8b283c20ce5367d640ffb877904e122f5ab50692105f820d7a1b12672034"
+  },
+  "changed_version_files": [
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml"
+  ],
+  "tests": {
+    "passed": 355,
+    "failed": 0,
+    "rust": 320,
+    "platform_policy": 5,
+    "installed_native_python": 30
+  },
+  "executed": [
+    "python3 tools/release/versions.py --tag v0.8.4; independently compared all eleven version files with the release synchronizer output from the baseline commit.",
+    "python3 -m unittest tools.ci.test_platform_support",
+    "scripts/cargo-local.sh test --workspace --features viewer/merlin-fec,viewer/merlin-iuc --locked",
+    "scripts/cargo-local.sh build --release --locked -p pnm-decode; python3 -B tools/validation/python_qa.py --native"
+  ],
+  "source_sha256": {
+    ".github/workflows/python-package.yml": "d02fa50baa54cdc646d19b1196369cdf8393c7e11def29bdf5c7c88172d8fbc8",
+    "bindings/python/Cargo.lock": "c2405d68eaa5e5ffb7d37149dce86660a6348d7c578cd7ffc34da080382dcf67",
+    "bindings/python/Cargo.toml": "8ae7362806a9aeb854894fc9b5122f3bf15d9b63f10e5c591e7c5612ebeb3aff",
+    "bindings/python/LICENSE": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "bindings/python/README.md": "f4c571e28cc0da282cce635ddc186522096cbd053139762d70739897e731da6f",
+    "bindings/python/pyproject.toml": "9b8cc36d1fb62be8e136028fcaec3ff3adcc13f40d1ed564ad3865d285b732c0",
+    "bindings/python/python/raven_pnm/NOTICE": "d855fe50248298fe3868e44c5b188717a5ceef55663872ddc3ce39ae8551f151",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e",
+    "bindings/python/python/raven_pnm/__init__.py": "c822ee0872290eb0a5aa859be1a37e7befc053caf5a25c342278b9e98db3a96f",
+    "bindings/python/python/raven_pnm/_native.pyi": "6d1ad8c7ec46293d366a7b247f1a45c0418b3efc0b3a968a8881ae8aaf3cd5cb",
+    "bindings/python/python/raven_pnm/license-provenance.json": "960f2dcb8b1effdf3753f04f26ce6c81b29128cf320c1838dffe20bb8f8a68c5",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "docs/development/features/pnm-codec/design.md": "0068b99d2ecc810723adfeff591b6bcd21f1051843e4b99b7a75459c9cc4c419",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_python_package.py": "70a821187063516f40cfbe6c70ffb0b9fa75d5611be37e92409baf51b37eec82",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8"
+  }
+}

@@ -178,7 +178,8 @@ RenderTestCase {
         return [
             {tag: "wide", width: 1180, largeText: false, stacked: false},
             {tag: "narrow", width: 520, largeText: false, stacked: true},
-            {tag: "narrow-large-text", width: 520, largeText: true, stacked: true}
+            {tag: "narrow-large-text", width: 520, largeText: true, stacked: true},
+            {tag: "wrapped-results", width: 350, largeText: true, stacked: true}
         ]
     }
     function test_run_buttons_stay_at_the_right_edge(data) {
@@ -203,7 +204,13 @@ RenderTestCase {
             const statusEnd = status.mapToItem(workspace, status.width, status.height)
             verify(Math.abs(right.x - workspace.width) < 2,
                    "Stop right edge " + right.x + ", workspace width " + workspace.width)
-            verify(left.x >= 0 && status.visible)
+            verify(left.x >= 0, "Results left edge " + left.x + ", workspace width " + workspace.width)
+            verify(status.visible, "Run status must remain visible")
+            if (data.tag === "wrapped-results") {
+                verify(results.contentItem.lineCount > 1, "The full results label must wrap")
+                verify(results.contentItem.contentHeight <= results.contentItem.height + 1,
+                       "The button must accommodate every line of its label")
+            }
             if (data.stacked) {
                 verify(statusEnd.y <= left.y, "Run status must fit above the action row")
             } else {
