@@ -12,7 +12,12 @@ implements HasPnmHeader. Default trait methods expose common file type, version
 and optional capture time. Trait objects support polymorphic access without
 class inheritance, duplicated decoding, or treating every format as one header.
 
-RAVEN builds with Rust 1.100.1 and supports compilation from 1.100.0. Serde and serde_json provide output serialization;
+Rust 1.100.1 is the minimum supported Rust version (MSRV) for first-party
+RAVEN source builds. Development, CI and release builds select that exact
+compiler. Third-party crates declare their own compiler requirements.
+[Workspace MSRV](../../Cargo.toml) · [Toolchain selection](../../rust-toolchain.toml)
+
+Serde and serde_json provide output serialization;
 exact direct dependency versions and Cargo.lock are committed. The locally installed
 toolchain lives in ignored local/cargo and local/rustup; no shell profile was
 changed. Run `./install.sh --development` to prepare the local toolchain and native
@@ -38,7 +43,7 @@ is pending.
 
 ## Use pnm from another crate
 
-For v0.8.7, select the Apache-2.0 `pnm` package from the RAVEN repository. The crates.io package with the same name has a different owner and purpose. Pin the peeled release commit and commit the consumer's Cargo.lock. A local path dependency on the same checkout's `crates/core` also works. Core has no optional Cargo features and does not require the viewer, Qt, Python or MERLIN. Rust 1.100.0 is the declared minimum and 1.100.1 is the selected toolchain. The core pins serde 1.0.228 and serde_json 1.0.145. [Crate manifest](../../crates/core/Cargo.toml) · [Release tag](https://github.com/PyPNMApps/raven/releases/tag/v0.8.7)
+For v0.8.7, select the Apache-2.0 `pnm` package from the RAVEN repository. The crates.io package with the same name has a different owner and purpose. Pin the peeled release commit and commit the consumer's Cargo.lock. A local path dependency on the same checkout's `crates/core` also works. Core has no optional Cargo features and does not require the viewer, Qt, Python or MERLIN. The v0.8.7 core inherits the workspace MSRV of Rust 1.100.1. The core pins serde 1.0.228 and serde_json 1.0.145. [Crate manifest](../../crates/core/Cargo.toml) · [Release tag](https://github.com/PyPNMApps/raven/releases/tag/v0.8.7)
 
 ```toml
 [dependencies]
@@ -82,7 +87,7 @@ RUSTDOCFLAGS="-D rustdoc::broken_intra_doc_links" scripts/cargo-local.sh doc --l
 scripts/cargo-local.sh test --locked --doc -p pnm
 ```
 
-To inspect the separate application adapters as well, run `scripts/cargo-local.sh doc --locked --no-deps -p pnm@0.8.7 -p viewer --features viewer/merlin-fec,viewer/merlin-iuc`. The version qualifier selects RAVEN’s core when MERLIN also brings in an older package named `pnm`.
+To inspect the separate application adapters as well, run `scripts/cargo-local.sh doc --locked --no-deps -p "pnm@$(cat VERSION)" -p viewer --features viewer/merlin-fec,viewer/merlin-iuc`. The version qualifier selects RAVEN’s core when MERLIN also brings in an older package named `pnm`.
 
 Open `target/doc/pnm/index.html` (under the configured target directory if overridden). Rustdoc includes signatures, traits, returned types and module paths from this build. Availability and intended consumer scope are maintained in the inventory. Pre-v1 callers should revalidate their fixtures when changing the pinned revision.
 

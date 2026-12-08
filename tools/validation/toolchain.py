@@ -25,9 +25,11 @@ def rust_channel(root: Path) -> str:
 
 def verify_declarations(root: Path) -> None:
     """Check compiler floors, the common PNM serializer and the wheel builder."""
-    selected = tuple(map(int, rust_channel(root).split(".")))
+    selected = rust_channel(root)
     workspace = tomllib.loads((root / "Cargo.toml").read_text())["workspace"]
     workspace_minimum = workspace["package"]["rust-version"]
+    if workspace_minimum != selected:
+        raise ValueError(f"Workspace rust-version {workspace_minimum} must match the selected compiler {selected}")
     for member in [*workspace["members"], "apps/qt", "bindings/python"]:
         manifest = root / member / "Cargo.toml"
         minimum = tomllib.loads(manifest.read_text())["package"]["rust-version"]
@@ -35,10 +37,6 @@ def verify_declarations(root: Path) -> None:
             minimum = workspace_minimum
         if minimum != workspace_minimum:
             raise ValueError(f"{manifest}: rust-version must match the workspace minimum {workspace_minimum}")
-        if not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", minimum):
-            raise ValueError(f"{manifest}: expected numeric rust-version")
-        if tuple(map(int, minimum.split("."))) > selected:
-            raise ValueError(f"{manifest}: rust-version {minimum} exceeds the selected compiler")
     # These independently built consumers expose the same Rust JSON contract.
     serializer_version: str | None = None
     for lock in (root / "Cargo.lock", root / "apps/qt/Cargo.lock", root / "bindings/python/Cargo.lock"):

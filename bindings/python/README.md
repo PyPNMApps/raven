@@ -40,7 +40,7 @@ For reproducible deployment retain the exact wheel with its tag, build/run ident
 
 ## Build a wheel from source
 
-Use the [development installation](../../docs/install/development.md) when building locally. The v0.8.7 source selects Rust 1.100.1, PyO3 0.30.1 with `abi3-py312`, and maturin 1.16.0. Use the tag's checkout and its locks, the supported CPython/venv and native build prerequisites. The Linux wheel producer requires Ubuntu 24.04 x64. From that checkout with its development environment loaded:
+Use the [development installation](../../docs/install/development.md) when building locally. Building the RAVEN wheel from source requires Rust 1.100.1, the selected compiler. The v0.8.7 binding uses PyO3 0.30.1 with `abi3-py312` and maturin 1.16.0. Use the tag's checkout and its locks, the supported CPython/venv and native build prerequisites. The Linux wheel producer requires Ubuntu 24.04 x64. From that checkout with its development environment loaded:
 
 ```bash
 python3.12 tools/validation/python_qa.py --setup

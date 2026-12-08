@@ -1,0 +1,39 @@
+{
+  "task": "DOCS-02",
+  "date": "2026-12-08",
+  "baseline_commit": "db8e428c0d0b48518fe9160f19bcd7c16056030a",
+  "prior_evidence": {
+    "path": "docs/development/features/python-pnm-api/sphinx-validation/docs-02.json",
+    "sha256": "6aa1eb008e20333e76335024b304d9a1a3d1b3d669605dc7d0fa3e12b042fed2"
+  },
+  "changed_fingerprints": [
+    "bindings/python/README.md",
+    "docs/development/features/python-pnm-api/public-api-review.md",
+    "docs/development/rust.md"
+  ],
+  "tests": {
+    "passed": 32,
+    "failed": 0,
+    "command": "scripts/validation-python.sh -m unittest tools.ci.test_toolchain tools.ci.test_documentation tools.ci.test_sphinx_docs tools.ci.test_platform_support"
+  },
+  "executed": [
+    "Revalidated current Rust source and wheel installation guidance, version checks and documentation tooling. Prior milestone results retain their original scope."
+  ],
+  "source_sha256": {
+    "README.md": "c10d2f8170b12567bb7d7c6653d421f1e9b8b71cc7df9c34be0da1d4043e5bdf",
+    "apps/viewer/src/measurements/spectrum_analysis/collection/session.rs": "d9db3d6c13d437628d7a41b47919a775093056bef97b5515d555f509c4ccce36",
+    "bindings/python/README.md": "5db8780b8b3e6a043f01fc190bba43597bf5fbff5c97b897ec06ffe15b2bd7f5",
+    "bindings/python/examples/inspect_capture.py": "29807c762b6c909c2f5847dd72a636ca5e097f18dee247e08e5d46177aea2bb2",
+    "bindings/python/tests/test_public_guide.py": "2bf62076cb69378737d080257c39cd2a4ad71be0602f55ec9ffa80a465d1cb79",
+    "crates/core/src/lib.rs": "6f3dbf95dbfa5e02dde29824812e5d434332f70fa2a233d00e2fe93d959c19de",
+    "docs/README.md": "7b95503f203a91956aed315a9fedad605b4c2c8d3b5c31bea74e9de8bf573668",
+    "docs/development/README.md": "63a9eebfb3a4b877989a90bb5f54b346ec098f705eef51ca28e342428f132daa",
+    "docs/development/features/README.md": "5021becbd6fa85b6f578bdf9ec5dc5ec61ef381c87acc0474ab5d4cac51e6da1",
+    "docs/development/features/python-pnm-api/design.md": "4db38db293f4d68b7644a7b21a23ff7641df88655fb7292e21a468189f42aabf",
+    "docs/development/features/python-pnm-api/public-api-review.md": "45abc923829d7714315f069f08a810e9eca22c44cbc6d79e34896750bc5eded0",
+    "docs/development/rust.md": "90b06fc8beb075de0aa415478332cf639280c33a62a8ccb4f49b8b81027ea650",
+    "docs/reference/README.md": "f8cabe1fbdc1e490b5e4d3936906335619c4b5f0578fcbbfd8fabe1601587496",
+    "docs/reference/api-capabilities.md": "a67e557b8771fb2438749c35f61c03cdfcf6722102dce57561db5e464f10a33a",
+    "docs/reference/pnm-codec.md": "bebe560c0f9f2aef94aafd942cd0731352f280c76b04829ca5b70ccd10590f0e"
+  }
+}

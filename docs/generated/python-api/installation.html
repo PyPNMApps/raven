@@ -37,7 +37,10 @@
 <h1>Installation and compatibility<a class="headerlink" href="#installation-and-compatibility" title="Link to this heading">¶</a></h1>
 <p>Use a platform-matching wheel with regular CPython 3.12, 3.13 or 3.14.
 Install the downloaded wheel in a virtual environment and import
-<code class="docutils literal notranslate"><span class="pre">raven_pnm</span></code>. An independent consumer needs neither Qt nor Rust.
+<code class="docutils literal notranslate"><span class="pre">raven_pnm</span></code>. A prebuilt wheel needs neither Qt nor Rust.
+Building the native extension from source requires Rust 1.100.1.
+See the <a class="reference external" href="../../development/rust.md">Rust developer guide</a> for the
+first-party compiler minimum and selected toolchain.
 The <a class="reference external" href="../../../bindings/python/README.md">wheel installation guide</a>
 identifies actual release artifacts, their retention, source-build
 prerequisites and platform coverage. Pin the wheel and retain its checksum.</p>
