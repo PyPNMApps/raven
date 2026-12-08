@@ -1163,7 +1163,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "logging"
-version = "0.8.7"
+version = "0.8.8"
 dependencies = [
  "tracing-subscriber",
 ]
@@ -1447,7 +1447,7 @@ dependencies = [
 
 [[package]]
 name = "pnm"
-version = "0.8.7"
+version = "0.8.8"
 dependencies = [
  "delaunator",
  "logging",
@@ -1459,16 +1459,16 @@ dependencies = [
 
 [[package]]
 name = "pnm-decode"
-version = "0.8.7"
+version = "0.8.8"
 dependencies = [
- "pnm 0.8.7",
+ "pnm 0.8.8",
  "pnm-fixtures",
  "serde_json",
 ]
 
 [[package]]
 name = "pnm-fixtures"
-version = "0.8.7"
+version = "0.8.8"
 
 [[package]]
 name = "pnm-input"
@@ -2279,14 +2279,14 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "viewer"
-version = "0.8.7"
+version = "0.8.8"
 dependencies = [
  "base64",
  "docsis-ofdm-fec",
  "flate2",
  "keyring",
  "merlin",
- "pnm 0.8.7",
+ "pnm 0.8.8",
  "pnm-fixtures",
  "pulldown-cmark",
  "ring",
