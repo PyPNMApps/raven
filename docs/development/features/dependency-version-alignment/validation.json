@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-08",
+  "branch": "master",
+  "baseline_commit": "b73a2ba7d3a1b0b40084e65f56bb6646b3f9ff4d",
+  "application_version": "0.8.6",
+  "decision": {
+    "maturin": "1.16.0 accepted",
+    "rust_minimum": "1.100.1 accepted",
+    "serde_json": "1.0.157 blocked; all three locks retained at 1.0.145",
+    "hosted_native": "Not Executed for this change: Windows x64 and macOS x64/arm64. Native workflows preserved; no remote Git operation."
+  },
+  "tools": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "maturin": "1.16.0",
+    "pyo3": "0.30.1, abi3-py312",
+    "qt": "6.8.3 gcc_64, Qt Quick Test with the native Linux desktop build",
+    "host": "Ubuntu 22.04 x64 (supplemental development VM, not a supported installer producer); project-local CPython 3.12.15"
+  },
+  "validation_counts": {
+    "passed": 936,
+    "failed": 0,
+    "ci_tooling": 121,
+    "release_helpers": 66,
+    "git_helpers": 34,
+    "installer_and_sdk": 98,
+    "python_native_api": 30,
+    "workspace_rust": 320,
+    "qt_rust": 10,
+    "qml": 247,
+    "fixture_hygiene": 10
+  },
+  "counting": "Named unittest, Rust and QML cases counted once per full gate. Separate wheel installations repeat 30 cases each; benchmarks, static checks and expected rejections are excluded from that total.",
+  "wheel": {
+    "file": "raven_pnm-0.8.6-cp312-abi3-manylinux_2_35_x86_64.whl",
+    "sha256": "dbfa29640707665ae80fe6261163f949ee9e5b70675b3bb543ca8470d7b3f2cc",
+    "bytes": 764375,
+    "metadata": [
+      "Wheel-Version: 1.0",
+      "Generator: maturin (1.16.0)",
+      "Root-Is-Purelib: false",
+      "Tag: cp312-abi3-manylinux_2_35_x86_64"
+    ]
+  },
+  "pep517_checkout_wheel": {
+    "file": "raven_pnm-0.8.6-cp312-abi3-linux_x86_64.whl",
+    "sha256": "702e6d8e5b65035cfcb5277698b7f991f11437a49fc058a1702f627321ccb909",
+    "bytes": 764365,
+    "metadata": [
+      "Wheel-Version: 1.0",
+      "Generator: maturin (1.16.0)",
+      "Root-Is-Purelib: false",
+      "Tag: cp312-abi3-linux_x86_64"
+    ]
+  },
+  "installed_interpreters": {
+    "312": {
+      "ubuntu": "24.04",
+      "architecture": "x86_64",
+      "python": "3.12.3",
+      "installed_api_tests_passed": 30,
+      "golden_fixture_roundtrips": 11,
+      "exit_code": 0
+    },
+    "313": {
+      "ubuntu": "26.04",
+      "architecture": "x86_64",
+      "python": "3.13.18",
+      "installed_api_tests_passed": 30,
+      "golden_fixture_roundtrips": 11,
+      "exit_code": 0
+    },
+    "314": {
+      "ubuntu": "26.04",
+      "architecture": "x86_64",
+      "python": "3.14.4",
+      "installed_api_tests_passed": 30,
+      "golden_fixture_roundtrips": 11,
+      "exit_code": 0
+    },
+    "pep517": {
+      "ubuntu": "24.04",
+      "architecture": "x86_64",
+      "python": "3.12.3",
+      "installed_api_tests_passed": 30,
+      "golden_fixture_roundtrips": 11,
+      "exit_code": 0
+    }
+  },
+  "wheel_comparison": {
+    "baseline_wheel_sha256": "c8ef702a7064ce6093b23a0744da2349a822e8b706859fe250c260aea8a848af",
+    "contents": "Identical archive paths and byte-identical package-side Python sources, stubs, notices and license inventory. Each final installed wheel passed 11 exact binary and decoded/codec JSON comparisons.",
+    "license_review": "The retained inventory fingerprints the 0.7.1 lock at 18e35f115082531d23a975746da4ac0fe3a6effa. All third-party lock entries and all reviewed component versions match the 0.8.6 lock. Only local package versions account for the different full-lock hash."
+  },
+  "dependency_graph": {
+    "locked_files_sha256": {
+      "Cargo.lock": "784602acad8fbb7743380e87f84c319796b321517b3b3b04c33a3e11df42c426",
+      "apps/qt/Cargo.lock": "6229432e5414463f7f961873b8177b64095622ba16ec3cf89af548154ab7ad96",
+      "bindings/python/Cargo.lock": "7fbced7f3b5ce7b45227393125196efff953859cca6b43afe4db7ae2b3ea441b"
+    },
+    "merlin": "d01235446557061d7587243eaab303aad099fa88",
+    "production_added_removed_or_updated_crates": [],
+    "feature_comparison": "Unchanged manifests for MERLIN feature selection; all-feature root and Qt resolve downstream and native-input. One serde_json version in each locked metadata graph.",
+    "candidate_workspace_resolver_exit": 101,
+    "candidate_qt_resolver_exit": 101,
+    "candidate_python_resolver_exit": 0,
+    "trial_only": [
+      "remove ryu 1.0.23",
+      "add zmij 1.0.23",
+      "serde_json 1.0.145 to 1.0.157"
+    ],
+    "public_number_probe": {
+      "1.0.145": "[1.7976931348623157e308,1e20,0.00001,-0.0]",
+      "1.0.157": "[1.7976931348623157e+308,1e+20,0.00001,-0.0]"
+    }
+  },
+  "scientific_comparison": {
+    "normalization": "Compare full parsed before/after data by sorting keys and dropping only the elapsed_ms member recursively; canonical compact JSON SHA-256. No tolerance or scientific field excluded.",
+    "sha256": {
+      "fec.json": "dfec5c15611a3e82ffd271f011130f6fa5dbd69a7d32a4f67840819f5ee7e79c",
+      "iuc/results.json": "b7460d7b323556231c777b1ed01f2cc052627aa705cf61087f75999803294de2",
+      "iuc/setup.json": "73128e79bc248ae32c3e88e4d693dc8366bc3f6bd954503d7cf854c3d0293dfb",
+      "iuc.json": "35bf95a3a980c774dcac57e02e3502b7d10f0c3962a246af4430c52633b8f804"
+    },
+    "upstream": [
+      {
+        "iuc": 12,
+        "compared_source_bits": 156504,
+        "bit_errors": 0,
+        "ber": 0.0,
+        "status": "Completed"
+      },
+      {
+        "iuc": 13,
+        "compared_source_bits": 77496,
+        "bit_errors": 0,
+        "ber": 0.0,
+        "status": "Completed"
+      }
+    ],
+    "fixture_comparison": "Retained released-vs-candidate CLI documents compared as raw bytes. Both wheel JSON strings compared as UTF-8 bytes; original binary rebuilt independently for every fixture.",
+    "cli_full_json_sha256": {
+      "PNN4": "372138157a91c6eddb7f36b3d071ca68e72b2a2a07708443acfa71ca99884f75",
+      "PNN2": "f6542b2d1a41904e742f8660e68b53340468d7499cb6857ae4d7cd0f78480f82",
+      "PNN3": "9ec9534470e5a2cfb59d5e2aa2324ccc9508b7d534ee5ac66f45df8d3b9eae5c",
+      "PNN5": "f13b01fc86d1420805152ed55ebd3b6dc54d22b24c08ca5c642d012737aabdd3",
+      "PNN6": "489137f70952bfdf078f76684365abe6202c8c05641ce87b22ea28e82f19a7f3",
+      "PNN7": "cabe42eee289d82b6df4abbe52ae241aa5818cf05738179c8ff6bd7ae9abfbf4",
+      "PNN8": "970595a9de980ea5592a022dbc1cb6fd023505a1fc062bc9c80e68b4a70d5c7a",
+      "PNN9": "15049fe00aae0813631aebe330750dfa7d3aea2df03554e7faf014026eb7261d",
+      "PNN10": "3ffcff04f7a720b5941d9950883062930170c54f2516539b14238e1869f21f3e",
+      "PNN105": "0a8dc3600989ba8a7e4db8fe4d065d285101f999c7d0832571b99a6f4c62ff9a",
+      "LLD01": "97b682a89c357c0ac23ca0f4b9512b6de3901cfcbbc225b325edf45a31f2daa2"
+    },
+    "python_decoded_and_codec_json_sha256": {
+      "LLD01": [
+        "6b4f7aa37a6d9affcc7a9483bc3d3c9e70ab6324dc3d60de37a60065a40a18a2",
+        "243115a1cb5897fca8f3782513526f98637055472b0ebd5087d5249407b83f8a"
+      ],
+      "PNN10": [
+        "974bb407bfe40637d0907b47ee50c378f6f37f1f92c8924246f973383747d67d",
+        "3c1fe2072dee22553ae73ccca14906e1672fc8ef2dcfabd53f26055791249ba3"
+      ],
+      "PNN105": [
+        "2ea395fa9718ebd55796b6a9d453c409cf312f1503da925d8dbfed527aa48f05",
+        "7cc777b5eb6a00f63b7b24c7e09102b14d1c6240a50e1403ce9fc2a1ede4f97b"
+      ],
+      "PNN2": [
+        "3edb6d378a262d3961346ddbf06109022f265cb5fe68f2ba7c2c3b6f23a3a0d8",
+        "398fae7b8c4e662767e65def91dc13371533e57f3a77a202adedb0c6621bdb96"
+      ],
+      "PNN3": [
+        "fa4c70ad5f89e5e503733fde7ec577074506c449a6925e374ae59ce77b6c17e6",
+        "e3fcb9033fc9060c44123ef634d705864228160552075b5d4d5c32e638a98a84"
+      ],
+      "PNN4": [
+        "dffdeb629c2a21c7f987a1008fbca75605f4d93327389ee4d6cee47523ba918d",
+        "9b50b91c2d8686fc202e88f20b630f56157aae862b1ae967292d30e230357429"
+      ],
+      "PNN5": [
+        "15140604cc69b770742dce364b3a520ab45272b8e3e819d3e155d8f41876bf20",
+        "24df7391b7d7a63c5ebc226da19bfa456415cee61c6cbd18648b89d1ae154ca9"
+      ],
+      "PNN6": [
+        "3777072e3d72a8983c42215ef9448e0e8b2c72ec474c696853ecab744622cf6e",
+        "9e35bb15737bff344738c7faef06955ef446f84576f2d489f5389819ebd4a512"
+      ],
+      "PNN7": [
+        "8d9f02759a1348f7a9a99ee0af5090fada5838b8c4c1e09bd499b544064d02d1",
+        "6193b9ad2a08dc65526ce51509bfb7a06c7dfe1f57e6d177086bbd6d11d2d500"
+      ],
+      "PNN8": [
+        "2c2700a3bc7525ba9dff3e984334202b6a85f201b509658472d38d6a7947c7df",
+        "9f281563706b0a0b8d4b9515abdefff5b1f05efd8f02ddc28971085dbcf2978e"
+      ],
+      "PNN9": [
+        "168d35463c288cca15d654184b8533bbea06ab2612dad118e9f2366194fbc7c7",
+        "daf021b28597a88eab39ed2bdffd27fa8ca24b0b37742bfa5c65940310badeb7"
+      ]
+    },
+    "downstream": {
+      "profile": 3,
+      "compared_source_bits": 18117336,
+      "bit_errors": 0,
+      "total_codewords": 1273,
+      "corrected_codewords": 1273,
+      "uncorrectable_codewords": 0
+    }
+  },
+  "test_owners": "Central full gate owns shell checks, decoded PNM/codec/analysis, all-feature MERLIN, CI helpers, Python static/native, Qt/QML tests, release verification tests and hygiene. The codec benchmark was executed as a smoke check; no comparative performance threshold was established.",
+  "execution": "See commands.md for exact invocations, exit codes and scope. No behavioral code, public schema, scientific input, release, tag or application version changed.",
+  "native_installers": {
+    "producer": "Ubuntu 24.04 LTS x86_64; locked release build with Qt 6.8.3; scripts/release/verify.py passed",
+    "sha256": {
+      "pnm-decode_0.8.6_amd64.deb": "47e6948bf998647436c9054be5a49e5203fdcc794c8aeaf2fe25d1299fe47f48",
+      "raven_0.8.6_amd64.deb": "73e23ba3a1d6bc0340d67395b821c501ab74851427d3a17f1b9d0ac9d1340577"
+    },
+    "runtime": {
+      "Ubuntu 24.04 x86_64": {
+        "exit_code": 0,
+        "installed_open_render_export": 9,
+        "desktop_only_includes_cli": true,
+        "standalone_cli_survives_desktop_uninstall": true,
+        "independent_package_removal": true
+      },
+      "Ubuntu 26.04 x86_64": {
+        "exit_code": 0,
+        "installed_open_render_export": 9,
+        "desktop_only_includes_cli": true,
+        "standalone_cli_survives_desktop_uninstall": true,
+        "independent_package_removal": true
+      }
+    },
+    "scope": "Installed X11 desktop exercised under Xvfb; session D-Bus was absent. No physical workstation interaction."
+  },
+  "local_gate": {
+    "command": "bash scripts/check-before-push.sh --release",
+    "exit_code": 0,
+    "arc_records": 124,
+    "canonical_skill_paths_and_aliases": 36,
+    "documentation_links": 1286,
+    "checked_shell_examples": 10,
+    "scope": "Local validation only. An initial CI documentation test caught a missing direct index link to the new command report. The index was corrected and the full gate passed.",
+    "fixture_hygiene_tests": 10
+  }
+}

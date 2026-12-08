@@ -1,0 +1,51 @@
+{
+  "task": "CODEC-PACKAGE-01",
+  "date": "2026-12-08",
+  "baseline_commit": "b73a2ba7d3a1b0b40084e65f56bb6646b3f9ff4d",
+  "scope": "Revalidation of the changed dependency declarations, validators or documentation in this task. Original scientific and native-platform acceptance remains in prior_evidence.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.6/codec-package-01.json",
+    "sha256": "16985ef634339ca96d8f64bd0a514d06c92b464ecefd1ea7121535116c7f9d8e"
+  },
+  "changed_fingerprints": [
+    "bindings/python/Cargo.toml",
+    "bindings/python/README.md",
+    "bindings/python/pyproject.toml"
+  ],
+  "tests": {
+    "passed": 936,
+    "failed": 0,
+    "ci_tooling": 121,
+    "release_helpers": 66,
+    "git_helpers": 34,
+    "installer_and_sdk": 98,
+    "python_native_api": 30,
+    "workspace_rust": 320,
+    "qt_rust": 10,
+    "qml": 247,
+    "fixture_hygiene": 10
+  },
+  "executed": [
+    "Full local component suites and final CI-tooling suite; see docs/development/features/dependency-version-alignment/validation.json for test boundaries, per-interpreter acceptance, resolver conflicts and numerical comparisons."
+  ],
+  "source_sha256": {
+    ".github/workflows/python-package.yml": "d02fa50baa54cdc646d19b1196369cdf8393c7e11def29bdf5c7c88172d8fbc8",
+    "bindings/python/Cargo.lock": "7fbced7f3b5ce7b45227393125196efff953859cca6b43afe4db7ae2b3ea441b",
+    "bindings/python/Cargo.toml": "dbb47e055a8e22208c81836830eb9391be15d79fe092619d9f17bd13d12b602e",
+    "bindings/python/LICENSE": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "bindings/python/README.md": "b52d18fffa0299b1cfcf9d5fd0c2483c1b7aa3cb6ddf122a830b8594bc4072f8",
+    "bindings/python/pyproject.toml": "e602268d6ca37bf5f61ad269f078b13ee6a37175a6f6b4ca9d954ac8ee9974b2",
+    "bindings/python/python/raven_pnm/NOTICE": "d855fe50248298fe3868e44c5b188717a5ceef55663872ddc3ce39ae8551f151",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e",
+    "bindings/python/python/raven_pnm/__init__.py": "c822ee0872290eb0a5aa859be1a37e7befc053caf5a25c342278b9e98db3a96f",
+    "bindings/python/python/raven_pnm/_native.pyi": "6d1ad8c7ec46293d366a7b247f1a45c0418b3efc0b3a968a8881ae8aaf3cd5cb",
+    "bindings/python/python/raven_pnm/license-provenance.json": "960f2dcb8b1effdf3753f04f26ce6c81b29128cf320c1838dffe20bb8f8a68c5",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "docs/development/features/pnm-codec/design.md": "ff8cb225be4aec1d4d010ddd68aa26926df62cd0e5be3d5a86886cafea4b79dd",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_python_package.py": "ff1149d5c35b6da0d8826a931a7a9097c6c422472a82b81d37f0fad468f87667",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8"
+  }
+}

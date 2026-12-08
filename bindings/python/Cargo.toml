@@ -2,7 +2,7 @@
 name = "raven-pnm-python"
 version = "0.8.6"
 edition = "2021"
-rust-version = "1.100"
+rust-version = "1.100.1"
 license = "Apache-2.0"
 publish = false
 

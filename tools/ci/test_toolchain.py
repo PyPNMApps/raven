@@ -29,9 +29,12 @@ class ToolchainTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        sources = ["Cargo.toml", "rust-toolchain.toml", "bindings/python/pyproject.toml",
-                   "tools/validation/python-requirements.txt", "apps/qt/Cargo.toml",
-                   "bindings/python/Cargo.toml"]
+        sources = [
+            "Cargo.toml", "Cargo.lock", "rust-toolchain.toml",
+            "apps/qt/Cargo.toml", "apps/qt/Cargo.lock",
+            "bindings/python/Cargo.toml", "bindings/python/Cargo.lock",
+            "bindings/python/pyproject.toml", "tools/validation/python-requirements.txt",
+        ]
         sources.extend(str(path.relative_to(ROOT)) for path in (ROOT / "crates").glob("*/Cargo.toml"))
         sources.extend(["apps/viewer/Cargo.toml", "tests/fixtures/Cargo.toml"])
         for source in sources:
@@ -63,6 +66,30 @@ class ToolchainTests(unittest.TestCase):
         """A selected compiler older than the common minimum cannot build the workspace."""
         (self.root / "rust-toolchain.toml").write_text('[toolchain]\nchannel="1.0.0"\n')
         with self.assertRaisesRegex(ValueError, "exceeds the selected compiler"):
+            verify_declarations(self.root)
+
+    def test_compiler_one_patch_below_minimum(self) -> None:
+        """A matching major and minor must not hide an unsupported patch."""
+        manifest = self.root / "rust-toolchain.toml"
+        manifest.write_text('[toolchain]\nchannel="1.100.0"\n')
+        with self.assertRaisesRegex(ValueError, "exceeds the selected compiler"):
+            verify_declarations(self.root)
+
+    def test_serializer_lock_drift(self) -> None:
+        """Reject a missing, different or ambiguous native serializer selection."""
+        lock = self.root / "bindings/python/Cargo.lock"
+        package = '[[package]]\nname = "serde_json"\nversion = "99.0.0"\n'
+        for contents in ('package = []', package, package * 2):
+            with self.subTest(contents=contents):
+                lock.write_text(contents)
+                with self.assertRaisesRegex(ValueError, "serde_json"):
+                    verify_declarations(self.root)
+
+    def test_unlocked_pep517_build(self) -> None:
+        """Pip source builds must enforce the binding lock just like release builds."""
+        metadata = self.root / "bindings/python/pyproject.toml"
+        metadata.write_text(metadata.read_text().replace("locked = true", "locked = false"))
+        with self.assertRaisesRegex(ValueError, "Cargo.lock"):
             verify_declarations(self.root)
 
     def test_wheel_builder_drift(self) -> None:

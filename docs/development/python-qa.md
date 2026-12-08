@@ -28,7 +28,7 @@ not a repository-wide lint survey.
 | --- | --- | --- |
 | Ruff 0.11.13 | E4/E7/E9 and F correctness, I imports, D1 public documentation, ANN annotations | Focused rules; no broad application formatting migration |
 | mypy 1.15.0 | Strict Python checking, explicit-Any rejection, missing-value narrowing | Check the native package/stubs/tests and the validation owner |
-| maturin 1.8.3 | Existing locked native-wheel builder | Build fresh wheels with the intended local interpreter |
+| maturin 1.16.0 | Existing locked native-wheel builder | Build fresh wheels with the intended local interpreter |
 | Pylint | None configured at baseline | Do not add overlapping diagnostics without a distinct need |
 | Pydantic v2 | Not required | Rust already validates these native inputs; avoid a second parser/runtime dependency |
 

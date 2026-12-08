@@ -3,7 +3,7 @@ members = ["crates/core", "crates/logging", "tests/fixtures", "crates/cli", "app
 resolver = "2"
 
 [workspace.package]
-rust-version = "1.100"
+rust-version = "1.100.1"
 
 # Match Qt numerical-kernel optimization without disabling debug assertions.
 [profile.dev.package.docsis-ofdm-fec]

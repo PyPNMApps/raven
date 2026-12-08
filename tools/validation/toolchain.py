@@ -24,7 +24,7 @@ def rust_channel(root: Path) -> str:
 
 
 def verify_declarations(root: Path) -> None:
-    """Check each owned crate's compiler floor and both consumers of the wheel builder."""
+    """Check compiler floors, the common PNM serializer and the wheel builder."""
     selected = tuple(map(int, rust_channel(root).split(".")))
     workspace = tomllib.loads((root / "Cargo.toml").read_text())["workspace"]
     workspace_minimum = workspace["package"]["rust-version"]
@@ -39,7 +39,19 @@ def verify_declarations(root: Path) -> None:
             raise ValueError(f"{manifest}: expected numeric rust-version")
         if tuple(map(int, minimum.split("."))) > selected:
             raise ValueError(f"{manifest}: rust-version {minimum} exceeds the selected compiler")
+    # These independently built consumers expose the same Rust JSON contract.
+    serializer_version: str | None = None
+    for lock in (root / "Cargo.lock", root / "apps/qt/Cargo.lock", root / "bindings/python/Cargo.lock"):
+        packages = tomllib.loads(lock.read_text())["package"]
+        versions = [package["version"] for package in packages if package["name"] == "serde_json"]
+        if len(versions) != 1:
+            raise ValueError(f"{lock}: expected one resolved serde_json")
+        if serializer_version is not None and versions[0] != serializer_version:
+            raise ValueError(f"{lock}: serde_json must match workspace version {serializer_version}")
+        serializer_version = versions[0]
     wheel = tomllib.loads((root / "bindings/python/pyproject.toml").read_text())
+    if wheel["tool"]["maturin"].get("locked") is not True:
+        raise ValueError("PEP 517 wheel builds must use the reviewed Cargo.lock")
     requirements = (root / "tools/validation/python-requirements.txt").read_text().splitlines()
     pins = [line for line in requirements if line.startswith("maturin==")]
     builders = [spec for spec in wheel["build-system"]["requires"] if re.match(r"^maturin\b", spec)]

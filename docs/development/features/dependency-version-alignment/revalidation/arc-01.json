@@ -1,0 +1,45 @@
+{
+  "task": "ARC-01",
+  "date": "2026-12-08",
+  "baseline_commit": "b73a2ba7d3a1b0b40084e65f56bb6646b3f9ff4d",
+  "scope": "Revalidation of the changed dependency declarations, validators or documentation in this task. Original scientific and native-platform acceptance remains in prior_evidence.",
+  "prior_evidence": {
+    "path": "docs/development/features/toolchain-lifecycle/revalidation/arc-01.json",
+    "sha256": "26a47b36bd1da321ca0657090481391eaf72c1ace52360d98462f8c84d5671eb"
+  },
+  "changed_fingerprints": [
+    "docs/development/README.md"
+  ],
+  "tests": {
+    "passed": 936,
+    "failed": 0,
+    "ci_tooling": 121,
+    "release_helpers": 66,
+    "git_helpers": 34,
+    "installer_and_sdk": 98,
+    "python_native_api": 30,
+    "workspace_rust": 320,
+    "qt_rust": 10,
+    "qml": 247,
+    "fixture_hygiene": 10
+  },
+  "executed": [
+    "Full local component suites and final CI-tooling suite; see docs/development/features/dependency-version-alignment/validation.json for test boundaries, per-interpreter acceptance, resolver conflicts and numerical comparisons."
+  ],
+  "source_sha256": {
+    ".github/workflows/ci.yml": "6fa7c102f53d93148cd70d7c085e3486de063b82796a99202185553c03c8a4d0",
+    ".gitignore": "d19b93252ca365a1fe210336e5e9ba3df12c4a3a5146228ebb698a65f259b0d8",
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "docs/development/README.md": "7f9f4bf695fc4f01f5ea83bba7630f3192f3fd54bdf6336e57a19a624e001b77",
+    "docs/development/arc.md": "6746d484950f699bdbc6a4e29ad1de072c707d70cd4300a00d3a06352d406cda",
+    "docs/development/releasing.md": "43b0e7775c81593b33070e83cf500923ee1b9a845a9ebc0551d5368f7c13cf5e",
+    "scripts/check-before-push.sh": "42609bbcd14408c9248d5a1ce6531bcdc14f297e54833e08b27250b6faba2cf9",
+    "skills/raven-development/SKILL.md": "3c46857502aa0134e0e34fbe085516cdadb2d64ce5e2766ddc0e2536a18c9b7c",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "skills/raven-release/SKILL.md": "9bb5ec4aac272568611e819b01e5c915eec5059294d4020f01628b7977bf1295",
+    "tools/ci/test_arc.py": "084ad6fedfe5180844eebd3419b282de1d6b5f7f2fb175fde96e0969375fcbd9",
+    "tools/development/arc.py": "ffb94c74937d2f486911deb0bbb4c4f97e42a356b2283196f824c609fb2bbf5e",
+    "tools/git/push-release.py": "bc41239a91e774851877c1dd027d6ea8b5002fba13a52b4ef3d443633d05c8ab",
+    "tools/git/tests/test_release.py": "b0c4d105adc242f2b1080ec761c1a2015a7fdfaff4255677d0014691741ee38a"
+  }
+}

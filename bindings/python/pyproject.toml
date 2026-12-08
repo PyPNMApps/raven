@@ -1,5 +1,5 @@
 [build-system]
-requires = ["maturin==1.8.3"]
+requires = ["maturin==1.16.0"]
 build-backend = "maturin"
 
 [project]
@@ -13,5 +13,11 @@ license = {file = "LICENSE"}
 raven-pnm-codec = "raven_pnm.codec_cli:main"
 
 [tool.maturin]
+locked = true
 python-source = "python"
 module-name = "raven_pnm._native"
+
+[tool.maturin.sbom]
+# Cargo path dependency identifiers embed the producer's checkout location.
+# The wheel ships its reviewed native dependency and license inventory.
+rust = false

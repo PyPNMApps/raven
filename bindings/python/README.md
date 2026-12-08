@@ -22,7 +22,7 @@ python3 -B tools/validation/python_qa.py --native
 
 The final command formats/checks the native target, builds a fresh locked wheel,
 installs it in `local/python-qa/`, and runs isolated imports and CLI parity tests.
-Run examples with `local/python-qa/bin/python`. PyO3 0.30.1 and maturin 1.8.3 are
+Run examples with `local/python-qa/bin/python`. PyO3 0.30.1 and maturin 1.16.0 are
 pinned; version metadata follows root `VERSION`. The wheel targets the current
 native platform. The [validation record](../../docs/development/features/platform-support/design.md) covers the same Ubuntu-built wheel on CPython 3.12, 3.13 and 3.14. Windows and macOS use separate native wheels.
 

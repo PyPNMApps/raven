@@ -51,11 +51,11 @@ download failures stop setup and propagate a nonzero exit status.
   and libb2. The exact package list lives in `scripts/install-development.sh`.
 - Utilities: Git, CA certificates, curl, wget, file, xz-utils, unzip, Python 3,
   Python development headers, venv and ShellCheck. Python supports repository tooling, not the app.
-- Rust: 1.100.1, selected by `rust-toolchain.toml`, with rustfmt and Clippy, installed
+- Rust: 1.100.1 is the minimum source compiler and the version selected by `rust-toolchain.toml`, with rustfmt and Clippy, installed
   into `local/cargo` and `local/rustup`. Bootstrap uses the official HTTPS rustup
   installer at https://sh.rustup.rs without modifying shell profiles. On a supported Ubuntu checkout, rerun
   `./install.sh --development` to add the new selection alongside older local toolchains.
-- Python QA: pinned Ruff, strict mypy and the existing maturin wheel builder
+- Python QA: pinned Ruff, strict mypy and maturin 1.16.0 for building native wheels
   in `local/python-qa/`; see [scope and commands](../development/python-qa.md).
 - Qt SDK: pinned project-local Qt/CXX-Qt setup, documented in the
   [Qt development guide](../development/qt.md#linux-development).
