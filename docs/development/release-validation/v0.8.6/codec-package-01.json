@@ -1,0 +1,49 @@
+{
+  "task": "CODEC-PACKAGE-01",
+  "date": "2026-12-07",
+  "release_candidate": "v0.8.6",
+  "baseline_commit": "212aa4f2d94555fcf522b866c49aeb3e6e61677f",
+  "scope": "Candidate version metadata and Windows checkout integrity for the standalone wheel license. Previous scientific and platform acceptance is retained. Native published installer verification is separate.",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.5/codec-package-01.json",
+    "sha256": "7cb1b7cff498c798d473b3d051985e7c03193b9e8e68714e9a528d56b38f1677"
+  },
+  "changed_fingerprints": [
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml",
+    "docs/development/features/pnm-codec/design.md",
+    "tools/ci/test_python_package.py"
+  ],
+  "tests": {
+    "passed": 361,
+    "failed": 0,
+    "workspace_rust": 320,
+    "platform_policy": 5,
+    "installed_native_python": 30,
+    "python_wheel_tooling": 6
+  },
+  "executed": [
+    "Compared every version file with independent synchronizer output from the committed baseline. Passed the platform policy tests, locked feature-enabled Rust workspace tests, release CLI build and installed native Python parity.",
+    "Reproduced Windows job 147261547595 with native Git checkout filters: automatic CRLF gave SHA-256 6ac84e7027d3d48a62b1fa404a7475da9caac69d4aadc639cccc47aecc761d80. After protecting the license file the same filter preserved ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e. All 6 wheel packaging tests passed, and the unmodified audit accepted the real Linux wheel."
+  ],
+  "source_sha256": {
+    ".github/workflows/python-package.yml": "d02fa50baa54cdc646d19b1196369cdf8393c7e11def29bdf5c7c88172d8fbc8",
+    "bindings/python/Cargo.lock": "7fbced7f3b5ce7b45227393125196efff953859cca6b43afe4db7ae2b3ea441b",
+    "bindings/python/Cargo.toml": "7f904058f5ed32635e77a733abaaf69f8609a8462a2aecc7e07524260c4e6b16",
+    "bindings/python/LICENSE": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "bindings/python/README.md": "f4c571e28cc0da282cce635ddc186522096cbd053139762d70739897e731da6f",
+    "bindings/python/pyproject.toml": "9b8cc36d1fb62be8e136028fcaec3ff3adcc13f40d1ed564ad3865d285b732c0",
+    "bindings/python/python/raven_pnm/NOTICE": "d855fe50248298fe3868e44c5b188717a5ceef55663872ddc3ce39ae8551f151",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e",
+    "bindings/python/python/raven_pnm/__init__.py": "c822ee0872290eb0a5aa859be1a37e7befc053caf5a25c342278b9e98db3a96f",
+    "bindings/python/python/raven_pnm/_native.pyi": "6d1ad8c7ec46293d366a7b247f1a45c0418b3efc0b3a968a8881ae8aaf3cd5cb",
+    "bindings/python/python/raven_pnm/license-provenance.json": "960f2dcb8b1effdf3753f04f26ce6c81b29128cf320c1838dffe20bb8f8a68c5",
+    "bindings/python/python/raven_pnm/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "docs/development/features/pnm-codec/design.md": "ff8cb225be4aec1d4d010ddd68aa26926df62cd0e5be3d5a86886cafea4b79dd",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_python_package.py": "ff1149d5c35b6da0d8826a931a7a9097c6c422472a82b81d37f0fad468f87667",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8"
+  }
+}

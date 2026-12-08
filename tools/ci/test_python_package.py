@@ -6,6 +6,7 @@
 
 import hashlib
 import json
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -17,6 +18,23 @@ from tools.validation.python_package import audit_wheel, build_wheel
 
 class PythonPackageTests(unittest.TestCase):
     """Archive audits reject desktop dependencies, missing native APIs and unsafe paths."""
+
+    def test_windows_checkout_preserves_reviewed_wheel_license_bytes(self) -> None:
+        """Apply real Git checkout filters before checking the reviewed wheel license hash."""
+        root = Path(__file__).resolve().parents[2]
+        bundle = Path("bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt")
+        provenance = json.loads((root / bundle.with_name("license-provenance.json")).read_bytes())
+        with tempfile.TemporaryDirectory() as directory:
+            git = ["git", "-C", directory, "-c", "core.autocrlf=true"]
+            subprocess.run([*git, "init", "--quiet"], check=True)
+            (Path(directory) / ".gitattributes").write_bytes((root / ".gitattributes").read_bytes())
+            blob = subprocess.check_output(
+                [*git, "hash-object", "-w", "--stdin"], input=(root / bundle).read_bytes()
+            ).decode("ascii").strip()
+            installed_bytes = subprocess.check_output(
+                [*git, "cat-file", "--filters", "--path=" + bundle.as_posix(), blob]
+            )
+        self.assertEqual(hashlib.sha256(installed_bytes).hexdigest(), provenance["bundle_sha256"])
 
     def test_compiler_mismatch_prevents_wheel_build(self) -> None:
         """Reject a mismatched Cargo environment before invoking maturin or writing output."""

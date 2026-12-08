@@ -210,6 +210,8 @@ dependencies; adjacent provenance records every source hash. Existing PyPNM
 NOTICE is retained. Archive audit checks its reviewed aggregate hash. Dependency
 updates require a license review; the recorded lock hash is historical provenance,
 not a reason to reject a version-only project bump. No private PDE data is copied.
+Git preserves the reviewed license bundle byte-for-byte across native checkouts.
+The wheel audit verifies its SHA-256 before the wheel can be installed or uploaded.
 
 The 75,000,000-byte project wheel ceiling mirrors existing primary-artifact policy;
 its narrow local constant avoids importing release/common, which loads Qt tooling.

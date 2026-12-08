@@ -1,0 +1,41 @@
+{
+  "task": "CODEC-PERF-01",
+  "date": "2026-12-07",
+  "release_candidate": "v0.8.6",
+  "baseline_commit": "212aa4f2d94555fcf522b866c49aeb3e6e61677f",
+  "scope": "Candidate version metadata and Windows checkout integrity for the standalone wheel license. Previous scientific and platform acceptance is retained. Native published installer verification is separate.",
+  "prior_evidence": {
+    "path": "docs/development/features/platform-support/revalidation/codec-perf-01.json",
+    "sha256": "3d9061d7dd989cf976e4e068e7ac3b2eda683163008faf005027baf805edaac6"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/pnm-codec/design.md"
+  ],
+  "tests": {
+    "passed": 361,
+    "failed": 0,
+    "workspace_rust": 320,
+    "platform_policy": 5,
+    "installed_native_python": 30,
+    "python_wheel_tooling": 6
+  },
+  "executed": [
+    "Compared every version file with independent synchronizer output from the committed baseline. Passed the platform policy tests, locked feature-enabled Rust workspace tests, release CLI build and installed native Python parity.",
+    "Reproduced Windows job 147261547595 with native Git checkout filters: automatic CRLF gave SHA-256 6ac84e7027d3d48a62b1fa404a7475da9caac69d4aadc639cccc47aecc761d80. After protecting the license file the same filter preserved ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e. All 6 wheel packaging tests passed, and the unmodified audit accepted the real Linux wheel."
+  ],
+  "source_sha256": {
+    "bindings/python/python/raven_pnm/codec.py": "3c75811088e972b8d7d543cd3377ea255b0365bbafe167c05cac33badd965343",
+    "bindings/python/src/codec.rs": "85d6d46c9d840926cad2ae9ceae4af73f48528ba13a1ff19f32760c136a6340e",
+    "crates/core/examples/pnm_codec.rs": "ebab31fdcd227fd3d34d11ef1090a9a3d0401eb8ebe2949aa287b15bf84f6b5d",
+    "crates/core/src/pnm/codec/mod.rs": "0c1d4b0d62df8212ccf4f7a83136d36b17aeec3892f2054492dd5476cff2872f",
+    "crates/core/src/pnm/codec/model.rs": "3830bbca9f17554bcdf1651c25a8c23345fa95c0afb4b25c25385f7785e565a5",
+    "crates/core/src/pnm/codec/projection.rs": "1e0575acc5bd29a8c4ff9cbba6ac6b8e1a8ebbfb90b2f323c0336c1f50e48d70",
+    "crates/core/src/pnm/codec/writer.rs": "ff96025ac47813a700fdbca3df78ee156ca3478a7ba93349fa5892fec4af3189",
+    "docs/development/features/pnm-codec/design.md": "ff8cb225be4aec1d4d010ddd68aa26926df62cd0e5be3d5a86886cafea4b79dd",
+    "docs/reference/pnm-codec.md": "67cd7a3aebe5c95cdad484a090817819740efa97aa3c339fb9ed5f3e97f2e605",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "1194688505e03444a26f61aa822fc1ff6be0b9359cc9cf07874e5cf1701c9bb9",
+    "tools/validation/codec.py": "f6742bc9945d6e2e3594a0eea9d641f8a2f67823c9689e0f3069c31c368c4a34",
+    "tools/validation/codec_benchmark.py": "097738cced12a7a233b6f9289e2cba045ed300e02407c89e772c6810c82755af"
+  }
+}

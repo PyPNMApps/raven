@@ -5,3 +5,6 @@
 /crates/core/resources/qam-table/*.txt -text
 /crates/core/resources/qam-table/LICENSE -text
 /crates/core/resources/qam-table/NOTICE -text
+
+# The wheel audit verifies the bundled license against its reviewed SHA-256.
+/bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt -text
