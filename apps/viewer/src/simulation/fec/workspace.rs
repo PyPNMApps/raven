@@ -80,6 +80,52 @@ impl Inputs {
         if !(2..=3).contains(&paths.len()) {
             return Err(Diagnostic::new("InputCount", "Select a modulation profile, RxMER and optional channel estimation (2 or 3 files)."));
         }
+        let next = Self::read_classified(paths)?;
+        next.check_association(tolerance_seconds)?;
+        let catalog = next.catalog()?;
+        *self = next;
+        Ok(catalog)
+    }
+
+    /// Merges dropped captures by their decoded roles, retaining other snapshots.
+    /// # Arguments
+    /// * `paths` - One to three local files from a single desktop drop.
+    /// * `tolerance_seconds` - Maximum capture association separation in seconds.
+    /// * `ignore_retained_channel` - Bypass an earlier channel for preflight.
+    ///   A newly dropped channel is always checked when the required pair exists.
+    /// # Returns
+    /// Updated catalog. Partial inputs can be completed with a later drop.
+    /// # Errors
+    /// Invalid files, duplicate roles or a failed preflight preserve all inputs.
+    pub fn drop_files(
+        &mut self,
+        paths: &[PathBuf],
+        tolerance_seconds: u32,
+        ignore_retained_channel: bool,
+    ) -> Result<Value, Diagnostic> {
+        if !(1..=3).contains(&paths.len()) {
+            return Err(Diagnostic::new(
+                "InputCount",
+                "Drop one to three OFDM capture files.",
+            ));
+        }
+        let dropped = Self::read_classified(paths)?;
+        let bypass_channel = ignore_retained_channel && dropped.channel.is_none();
+        let next = Self {
+            profile: dropped.profile.or_else(|| self.profile.clone()),
+            rxmer: dropped.rxmer.or_else(|| self.rxmer.clone()),
+            channel: dropped.channel.or_else(|| self.channel.clone()),
+        };
+        if next.profile.is_some() && next.rxmer.is_some() {
+            next.for_evaluation(bypass_channel)
+                .check_association(tolerance_seconds)?;
+        }
+        let catalog = next.catalog()?;
+        *self = next;
+        Ok(catalog)
+    }
+
+    fn read_classified(paths: &[PathBuf]) -> Result<Self, Diagnostic> {
         let mut next = Self::default();
         for path in paths {
             let capture = Arc::new(Capture::read(path)?);
@@ -108,8 +154,11 @@ impl Inputs {
             }
             *slot = Some(capture);
         }
-        let catalog = next.catalog()?;
-        let profile_id = next
+        Ok(next)
+    }
+
+    fn check_association(&self, tolerance_seconds: u32) -> Result<(), Diagnostic> {
+        let profile_id = self
             .profile
             .as_ref()
             .map(|profile| FecExperiment::profile_ids(profile))
@@ -122,9 +171,8 @@ impl Inputs {
                     "Select a modulation profile containing at least one profile.",
                 )
             })?;
-        Session::prepare(next.clone(), profile_id, false, tolerance_seconds)?;
-        *self = next;
-        Ok(catalog)
+        Session::prepare(self.clone(), profile_id, false, tolerance_seconds)?;
+        Ok(())
     }
 
     /// Creates run inputs without detaching an ignored channel from the selection.

@@ -188,6 +188,78 @@ fn multi_selection_rejects_invalid_sets_without_replacing_inputs() {
 }
 
 #[test]
+fn dropped_roles_merge_atomically_and_use_the_current_tolerance() {
+    let directory = tempfile::tempdir().unwrap();
+    let paths = [
+        ("a", pnm_fixtures::CHANNEL_ESTIMATE),
+        ("b", pnm_fixtures::RXMER),
+        ("c", pnm_fixtures::MODULATION_PROFILE),
+    ]
+    .map(|(name, bytes)| {
+        let path = directory.path().join(name);
+        std::fs::write(&path, bytes).unwrap();
+        path
+    });
+    let mut selected = Inputs::default();
+    let partial = selected.drop_files(&paths[..2], 86_400, false).unwrap();
+    assert!(partial["profile"].is_null());
+    assert_eq!(partial["rxmer"], "b");
+    assert_eq!(partial["channel"], "a");
+    assert!(selected.drop_files(&paths[2..], 0, false).is_err());
+    assert_eq!(selected.catalog().unwrap(), partial);
+    let complete = selected.drop_files(&paths[2..], 86_400, false).unwrap();
+    assert_eq!(complete["profile"], "c");
+    assert_eq!(complete["channel"], "a");
+    assert_eq!(
+        Inputs::default().drop_files(&paths, 86_400, false).unwrap(),
+        complete
+    );
+    assert_eq!(
+        selected.drop_files(&paths[1..], 86_400, false).unwrap(),
+        complete
+    );
+
+    let invalid = directory.path().join("unrelated");
+    std::fs::write(&invalid, pnm_fixtures::HISTOGRAM).unwrap();
+    for files in [
+        vec![],
+        vec![paths[2].clone(), paths[2].clone()],
+        vec![paths[0].clone(), invalid],
+    ] {
+        assert!(selected.drop_files(&files, 86_400, false).is_err());
+        assert_eq!(selected.catalog().unwrap(), complete);
+    }
+}
+
+#[test]
+fn a_drop_checks_a_new_channel_even_when_a_retained_channel_is_ignored() {
+    let directory = tempfile::tempdir().unwrap();
+    let channel = directory.path().join("foreign.bin");
+    let mut foreign_channel = pnm_fixtures::CHANNEL_ESTIMATE.to_vec();
+    let channel_offset = pnm::pnm::parser::pnm_file::PnmFile::from_bytes(&foreign_channel)
+        .header()
+        .unwrap()
+        .payload_offset();
+    foreign_channel[channel_offset] ^= 1;
+    std::fs::write(&channel, foreign_channel).unwrap();
+    let rxmer = directory.path().join("fresh.bin");
+    std::fs::write(&rxmer, pnm_fixtures::RXMER).unwrap();
+
+    let mut selected = inputs(false);
+    assert!(selected
+        .drop_files(std::slice::from_ref(&channel), 86_400, true)
+        .is_err());
+    assert!(selected.channel.is_none());
+    selected.select("channel", &channel).unwrap();
+    assert!(selected
+        .drop_files(std::slice::from_ref(&rxmer), 86_400, false)
+        .is_err());
+    let catalog = selected.drop_files(&[rxmer], 86_400, true).unwrap();
+    assert_eq!(catalog["channel"], "foreign.bin");
+    assert_eq!(catalog["rxmer"], "fresh.bin");
+}
+
+#[test]
 fn ignored_channel_uses_unity_without_detaching_the_capture() {
     let selected = inputs(true);
     let ignored = selected.for_evaluation(true);

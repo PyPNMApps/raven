@@ -803,11 +803,11 @@ Changes: 2026-12-06 — Integrate the user-requested standalone OS packages with
 ## REQ-DIRECTION-01 — Direction workspaces
 
 Status: Active
-Contract: RAVEN MUST route by Rust identity, distinguish RF direction from collection point, preserve neutral fallback and loaded sessions, and relocate downstream FEC to the sidebar without changing the simulator.
+Contract: RAVEN MUST route by Rust identity, distinguish RF direction from collection point, preserve neutral fallback and loaded sessions, and relocate downstream FEC to the sidebar without changing the simulator. The downstream performance input dialog MUST accept one to three local captures per drop, classify by content, retain other roles across drops, and preserve accepted inputs on failure. Continue requires the modulation profile and RxMER.
 Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P1](checklist.md#arc-raven-p1)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Map roadmap phase 1 to the original ARC without a competing status baseline.
+Changes: 2026-12-06 — Map roadmap phase 1 to the original ARC without a competing status baseline. 2026-12-08 — Add incremental drag-and-drop to downstream OFDM Profile Performance inputs.
 
 
 <a id="arc-req-direction-02"></a>

@@ -1,0 +1,41 @@
+{
+  "task": "MERLIN-DS-ADAPT",
+  "date": "2026-12-08",
+  "baseline_commit": "52b3f5e5037210ecd4518f4529649d2323715d4f",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v0.8.8/merlin-ds-adapt.json",
+    "sha256": "8c81128b3d16d549187fe85afa3b8cc7fc091ff89c9353ec5d108bf065d21b93"
+  },
+  "changed_fingerprints": [
+    "apps/viewer/src/simulation/fec/workspace.rs",
+    "apps/viewer/tests/fec_workspace.rs",
+    "docs/development/ofdm-profile-performance.md"
+  ],
+  "tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "executed": [
+    "Ran 10 fec_workspace Rust tests and 10 OFDM Profile Performance QML cases. Dropped real fixture file URLs through Qt window events into the running Linux desktop; checked populated roles and Continue. Retain prior milestone results at their original scope."
+  ],
+  "source_sha256": {
+    "Cargo.lock": "2c591b87d7040150779b05fd973ae909d4612997d3989bd3c3ad2c9e95515537",
+    "LICENSES/merlin/NOTICE": "f6ce8bac6a558f8b222742d88825ef9986efa4292907355214b3e89ed1567557",
+    "LICENSES/merlin/SOURCE.txt": "f001d8d7aae76ebf9f88ee3d2b3733621b6210073bdd632b65d68782ba7b21c8",
+    "apps/qt/Cargo.lock": "0fb095ecbd6110be214fe83f502a3be07e70898a42d7f18758302a73219cc297",
+    "apps/qt/Cargo.toml": "d9c0386de24e5c40fc37275ea029f7558824924c43e9b73fb999ab55ed354bd5",
+    "apps/viewer/Cargo.toml": "258503f2eb1f45eb6792f6c14519dcebb90527c9ef52b42c0d60ecac98ce8be6",
+    "apps/viewer/src/simulation/fec/mod.rs": "581b745b6a6551faecd19509373bd45c051ed9ac8f4f212da3b384ed4cf95b0f",
+    "apps/viewer/src/simulation/fec/results.rs": "858b8ce2f228163c0b46b70fc923f37648be2de5a573a4c1982b631c5f4cbab4",
+    "apps/viewer/src/simulation/fec/workspace.rs": "679e5367943627668aa21915a501dd91ba60d1713a188f6eedaaec6edd58f42d",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/fec_workspace.rs": "77ade224e1477aa0786874bc930014c9f480eef1d7e52500dcd051ae1476d3c0",
+    "docs/development/merlin-fec.md": "77d257f214d2a89cb2583a772b2add23858e50f21abd8b91388480c23d8eef5a",
+    "docs/development/merlin-v0.6.0/README.md": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+    "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+    "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+    "docs/development/ofdm-profile-performance.md": "8b95f1cc777b15932d73339d4ae46c84ead99b7fe8f00bfdca1f5ca7427cbeb7",
+    "scripts/tests/test_update_merlin.py": "d9dffb963b240f4c28483597850c16861336f7a5a9feffdf5a803af74e7584a2",
+    "tools/development/update-merlin.py": "e1fbc576e3612964a0042e5a377a3e3fb5e44039fcea90759721518a6ebe5fb1"
+  }
+}

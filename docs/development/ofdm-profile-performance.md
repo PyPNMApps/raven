@@ -39,6 +39,14 @@ and preparation implementation stays in the viewer feature folder.
 
 ## Input and receiver contracts
 
+The input dialog accepts one to three local file URLs per drop with the shared
+Qt copy-only drop target. Rust identifies each role from the PNM bytes on the
+input worker. A drop merges only the supplied roles. Once the required pair is
+present, the same MERLIN preflight used by the multi-file picker checks the
+candidate before publishing it. Ignore applies to a retained channel. A newly
+dropped channel is checked when the pair is available. A failed drop preserves
+the previous selection. The multi-file picker continues to replace the whole set.
+
 The input popup requires binary PNM modulation-profile and RxMER captures. Channel
 estimation is optional. Each role is checked before replacing its previous
 snapshot; choosing the wrong type or a malformed file produces the existing error

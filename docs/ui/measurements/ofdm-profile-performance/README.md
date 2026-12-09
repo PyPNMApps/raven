@@ -7,14 +7,14 @@ modulation profile against measured RxMER, with optional channel estimation.
 This is a decoder simulation rather than counters collected from your modem.
 
 1. Click **Select captures…** (the input popup opens on first use).
-2. Click **Select capture files…** and select the modulation-profile and RxMER
-   captures together, plus optional downstream channel estimation. Use Ctrl or
-   Command to select multiple files in the operating system's file picker.
-   The app identifies each capture by its contents, regardless of filename or order,
-   and checks compatibility using the capture-separation setting before loading.
-   Duplicate types, missing required inputs and incompatible files leave the current
-   selection unchanged. Selecting only the required pair clears any previous channel.
-   Individual **Browse…** buttons remain available to replace one input.
+2. Drag the modulation profile, RxMER and optional downstream channel estimation
+   from your file manager onto the **Inputs** dialog. Drop them together or one at
+   a time, in any order. Each filename appears beside its role. A later drop
+   replaces only the roles it contains. Once both required captures are present,
+   RAVEN checks the resulting set against the capture-separation setting.
+   A rejected drop leaves the previous selection available.
+   To replace the entire set, use **Select capture files…**. Selecting just the
+   required pair there clears the previous channel. **Browse…** selects one role.
 3. With channel estimation selected, enable **Use MCE**
    to estimate receiver correction from received pilots. Leave it off to use the
    supplied correction. Toggle **Ignore channel estimation** to use a unity channel

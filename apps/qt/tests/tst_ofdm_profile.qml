@@ -32,6 +32,12 @@ RenderTestCase {
         property var selectedProfiles:[]
         property string selectedUrls: ""
         property int selectedTolerance: -1
+        property var droppedUrls: []
+        function drop_files(urls,tolerance,ignore) {
+            droppedUrls = Array.from(urls, url => url.toString())
+            selectedTolerance = tolerance
+            ignoredChannel = ignore
+        }
         function choose_files(urls,tolerance){selectedUrls=urls;selectedTolerance=tolerance}
         function choose_file(role,url){}
         function prepare_many(profiles,mce,tolerance){busy=true;preparations++;selectedProfiles=JSON.parse(profiles);selectedProfile=selectedProfiles[0];requestedMce=mce}
@@ -53,6 +59,46 @@ RenderTestCase {
         service.inputs_json="{}";service.chart_json="{}";service.result_json="{}";service.error_message=""
         service.preparations=0;service.runs=0
         workspace.closeDialogs()
+    }
+    function test_drop_local_captures_to_open_idle_dialog() {
+        workspace.openInputs()
+        const dialog = findChild(workspace, "ofdmInputDialog")
+        tryCompare(dialog, "opened", true)
+        const target = findChild(dialog.background, "ofdmFileDrop")
+        const tolerance = findChild(workspace, "ofdmCaptureTolerance")
+        const ignore = findChild(workspace, "ofdmIgnoreChannel")
+        const files = ["file:///tmp/profile%20one.bin", "file:///tmp/rxmer.bin", "file:///tmp/channel.bin"]
+        function drop(urls, actions) {
+            const event = {urls: urls, hasUrls: urls.length > 0, supportedActions: actions,
+                accepted: false, accept: function(action) { compare(action, Qt.CopyAction); this.accepted = true }}
+            target.handleDrop(event)
+            return event.accepted
+        }
+        tolerance.text = "12"
+        verify(drop(files, Qt.CopyAction | Qt.MoveAction))
+        compare(service.droppedUrls, files)
+        compare(service.selectedTolerance, 12)
+        service.inputs_json = JSON.stringify({channel: "first.bin"})
+        ignore.checked = true
+        verify(drop([files[0]], Qt.CopyAction))
+        compare(service.ignoredChannel, true)
+        verify(!drop([], Qt.CopyAction))
+        verify(!drop(files.concat(files[0]), Qt.CopyAction))
+        verify(!drop(["https://example.invalid/file"], Qt.CopyAction))
+        verify(!drop(files, Qt.MoveAction))
+        tolerance.text = ""
+        verify(!drop(files, Qt.CopyAction))
+        tolerance.text = "86400"
+        service.busy = true
+        verify(!drop(files, Qt.CopyAction))
+        service.busy = false
+        ignore.checked = false
+        dialog.close()
+        tryCompare(dialog, "opened", false)
+        verify(!drop(files, Qt.CopyAction))
+        compare(service.droppedUrls, [files[0]])
+        compare(service.preparations, 0)
+        compare(service.runs, 0)
     }
     function test_multi_picker_is_native_and_busy_disables_selection(){
         workspace.openInputs()

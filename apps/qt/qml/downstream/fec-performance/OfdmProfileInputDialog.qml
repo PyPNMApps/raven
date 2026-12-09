@@ -10,6 +10,7 @@ import "../../common/controls"
 
 Dialog {
     id: dialog
+    objectName: "ofdmInputDialog"
     required property Theme theme
     required property var service
     property alias filePicker: picker
@@ -40,7 +41,23 @@ Dialog {
     modal: true
     title: "OFDM Profile Performance · Inputs"
     closePolicy: service.busy ? Popup.NoAutoClose : Popup.CloseOnEscape
-    background: Rectangle { radius: 10; color: dialog.theme.panel; border.color: dialog.theme.line }
+    background: Rectangle {
+        radius: 10
+        color: dialog.theme.panel
+        border.color: dropTarget.containsDrag ? dialog.theme.accent : dialog.theme.line
+        border.width: dropTarget.containsDrag ? 2 : 1
+        CaptureDropArea {
+            id: dropTarget
+            objectName: "ofdmFileDrop"
+            anchors.fill: parent
+            theme: dialog.theme
+            blocked: !dialog.opened || dialog.service.busy || !tolerance.acceptableInput
+                || picker.visible || capturePicker.visible
+            maximumFiles: 3
+            dropHint: "Drop OFDM capture files"
+            onFilesDropped: urls => dialog.service.drop_files(urls, Number(tolerance.text), ignoreChannel.checked)
+        }
+    }
     header: Label { text: dialog.title; padding: 16; color: dialog.theme.text; font.bold: true }
     function selectFile(role) {
         selectedRole = role
@@ -85,6 +102,13 @@ Dialog {
     }
     contentItem: ColumnLayout {
         spacing: 12
+        Label {
+            text: "Drop a modulation profile, RxMER and optional channel estimation here, together or one at a time."
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            color: dialog.theme.text
+            Layout.fillWidth: true
+        }
         ThemeButton {
             objectName: "ofdmChooseCaptures"
             theme: dialog.theme

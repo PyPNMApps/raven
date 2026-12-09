@@ -10,6 +10,8 @@ mod bridge {
         type QString = cxx_qt_lib::QString;
         include!("cxx-qt-lib/qurl.h");
         type QUrl = cxx_qt_lib::QUrl;
+        include!("cxx-qt-lib/qlist.h");
+        type QList_QUrl = super::FileUrls;
     }
     extern "RustQt" {
         #[qobject]
@@ -34,6 +36,14 @@ mod bridge {
         /// Identifies a bounded multi-file selection and validates compatibility.
         #[qinvokable]
         fn choose_files(self: Pin<&mut ProfilePerformanceBackend>, urls: &QString, tolerance: u32);
+        /// Merges identified input files dropped onto the open performance dialog.
+        #[qinvokable]
+        fn drop_files(
+            self: Pin<&mut ProfilePerformanceBackend>,
+            urls: &QList_QUrl,
+            tolerance: u32,
+            ignore_channel: bool,
+        );
         /// Validates captured identity/grid and explicit settings on a worker.
         #[qinvokable]
         fn prepare(
@@ -84,6 +94,8 @@ const MAX_PROFILE_SELECTION_BYTES: usize = 128;
 
 /// Bound the native multi-file URL message before deserialization.
 const MAX_CAPTURE_SELECTION_BYTES: usize = 16_384;
+
+type FileUrls = cxx_qt_lib::QList<QUrl>;
 
 /// Independent native session, with one active worker and stale-callback guards.
 pub struct State {
@@ -194,6 +206,31 @@ impl bridge::ProfilePerformanceBackend {
         match paths {
             Ok(paths) => self.update_inputs(move |inputs| inputs.select_many(&paths, tolerance)),
             Err(error) => self.fail(error),
+        }
+    }
+    /// Submits one desktop drop to the input worker as a single transaction.
+    /// # Arguments
+    /// * `urls` - Local URLs supplied by the file manager.
+    /// * `tolerance` - Maximum capture association separation in seconds.
+    /// * `ignore_channel` - Bypass a retained channel if the user selected Ignore.
+    /// # Errors
+    /// Invalid input is reported through the existing file error dialog.
+    pub fn drop_files(self: Pin<&mut Self>, urls: &FileUrls, tolerance: u32, ignore_channel: bool) {
+        if self.rust().busy {
+            return;
+        }
+        if !(1..=3).contains(&urls.len()) {
+            self.fail("Drop one to three OFDM capture files.");
+            return;
+        }
+        match urls
+            .iter()
+            .map(crate::backend::local_path)
+            .collect::<Result<Vec<_>, _>>()
+        {
+            Ok(paths) => self
+                .update_inputs(move |inputs| inputs.drop_files(&paths, tolerance, ignore_channel)),
+            Err(error) => self.fail(error.message),
         }
     }
     fn update_inputs(
