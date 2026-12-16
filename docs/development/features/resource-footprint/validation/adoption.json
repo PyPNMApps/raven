@@ -1,0 +1,271 @@
+{
+  "task": "RESOURCE-FOOTPRINT-01",
+  "date": "2026-12-16",
+  "baseline_commit": "08e9f8e1d55610c2912cf3f484cb1a6e0f982b8b",
+  "tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "executed": [
+    "local/python-qa/bin/python -m unittest tools.ci.test_resource_footprint -v",
+    "Native package verification regressions and skill discovery validated locally.",
+    "Full SW-QA passed on the recorded candidate content before finalizing this receipt. Local helper commit identity is verified against its staged tree after creation."
+  ],
+  "limitations": [
+    "Fixture and local QA evidence only. No native Windows/macOS qualification or application resource measurement."
+  ],
+  "source_sha256": {
+    "docs/development/README.md": "5e12c5f88254e285fefb42bee045438e152513df8915224162dcdc4b16de82fd",
+    "docs/development/features/README.md": "dc20e53b07d4b87dee78d581cb15156f48753f694c4cc8ee452818fc24b94b1e",
+    "docs/development/features/resource-footprint/design.md": "049b8c9260eb1dde59c0d770ca2255e668509a27a216a7c05b9ec122a4dee45d",
+    "docs/development/features/resource-footprint/examples/codec.md": "b768ed412bcad0db2eb29fe69db11382c6373a8039d4ec2654e4f68144851405",
+    "docs/development/features/resource-footprint/examples/desktop.md": "9bd7fe62ffaf302692d77a5b5f054d17152c7c77cca32fed35275e1018566387",
+    "docs/development/features/resource-footprint/footprint.md": "1d30cff1280b5f8aefeb4824c86cd0bb77884dcddd6451c74521631081ff1440",
+    "docs/development/features/resource-footprint/source-comparison.md": "2e23914168abce8d169d7487dc593b8fa5d98b56fe1f22c378f19d63f1a8c67a",
+    "docs/development/releasing.md": "a8948e895c078ddfd13d6f2845f213b1947c68fa899e753681dd3eb714267674",
+    "docs/development/templates/arc-software-resource-footprint.md": "94afd3496dd60cdcb9ff60ebe1dc100051ded5e5a0b676ff7f8d54798b557b2f",
+    "scripts/release/verify.py": "d1c6cda48e5cbb90c58effe728aea593eb4df741a47e1c3a50f5a8751f447979",
+    "skills/README.md": "ef17b4b4aaf5e76e8000b75b5949561a40cc40936b74d9f872ae11d69db6cbcc",
+    "skills/coding-style/SKILL.md": "c9ed73be759b7c841f302b30aaa8c03b1f19eec6e718ea197c36c3e7aaa6cc65",
+    "skills/raven-development/SKILL.md": "7a0c7e816bd6ad86ed111d951ba836c971f57620aab6ecc20ebb7c58e380e6f8",
+    "skills/raven-release/SKILL.md": "d02d51a28c319d7ac6687ed7c4f0edaae7f68a9fb6b2a7bcb92c9f85363bd643",
+    "tools/ci/test_resource_footprint.py": "5050403ec0f59781ca37ab7acdf1c3330d3c75432464551ac3c0fcd600b4853d",
+    "tools/ci/test_validation.py": "912c205838af84d4206403bb385741380d95ed64d3fb72f027ccfb4fe1c7369c",
+    "tools/validation/check.py": "9a81358d9ad187bffbb5a925a27afabff3c6c5762ed848bddba76ffb95ab23c7",
+    "tools/validation/footprint.py": "9dd641d3d11d3b45252fc26193c680f00ed75a80bbead14400b737ca9d175458",
+    "tools/validation/python_qa.py": "5e96be940c41f10f8b64a76d56b5d2635e5a2368fe37ee2e89ae0b9b8cd9da97"
+  },
+  "full_local_gate": {
+    "command": "bash scripts/check-before-push.sh --release",
+    "exit_code": 0,
+    "validated_candidate_tree": "9479e8086500f5aa1ab4c035bdb4ac9c5f84ed6f",
+    "seconds": 1061.507,
+    "documentation": {
+      "local_links": 1454,
+      "bash_examples": 10
+    },
+    "stages": {
+      "Release helper tests": {
+        "seconds": 18.807,
+        "exit_code": 0
+      },
+      "Resource footprint": {
+        "seconds": 0.124,
+        "exit_code": 0
+      },
+      "Python native wheel": {
+        "seconds": 38.565,
+        "exit_code": 0
+      },
+      "Python native formatting": {
+        "seconds": 0.192,
+        "exit_code": 0
+      },
+      "Python installed imports": {
+        "seconds": 0.214,
+        "exit_code": 0
+      },
+      "Fixture hygiene": {
+        "seconds": 1.163,
+        "exit_code": 0
+      },
+      "Python native toolchain": {
+        "seconds": 0.109,
+        "exit_code": 0
+      },
+      "Python install wheel": {
+        "seconds": 1.513,
+        "exit_code": 0
+      },
+      "Rust disk guard": {
+        "seconds": 0.073,
+        "exit_code": 0
+      },
+      "Python native parity tests": {
+        "seconds": 3.225,
+        "exit_code": 0
+      },
+      "CLI JSON smoke": {
+        "seconds": 0.27,
+        "exit_code": 0
+      },
+      "Toolchain contracts": {
+        "seconds": 0.198,
+        "exit_code": 0
+      },
+      "Qt build": {
+        "seconds": 6.752,
+        "exit_code": 0
+      },
+      "ShellCheck entry points": {
+        "seconds": 0.575,
+        "exit_code": 0
+      },
+      "CLI version": {
+        "seconds": 0.184,
+        "exit_code": 0
+      },
+      "Codec performance smoke": {
+        "seconds": 3.132,
+        "exit_code": 0
+      },
+      "CI tooling tests": {
+        "seconds": 14.397,
+        "exit_code": 0
+      },
+      "Qt clippy": {
+        "seconds": 202.503,
+        "exit_code": 0
+      },
+      "Qt fmt": {
+        "seconds": 0.479,
+        "exit_code": 0
+      },
+      "Git helper tests": {
+        "seconds": 38.876,
+        "exit_code": 0
+      },
+      "Sphinx public API freshness": {
+        "seconds": 5.094,
+        "exit_code": 0
+      },
+      "Python Ruff": {
+        "seconds": 0.384,
+        "exit_code": 0
+      },
+      "Python native Clippy": {
+        "seconds": 20.674,
+        "exit_code": 0
+      },
+      "Codec golden evidence": {
+        "seconds": 0.055,
+        "exit_code": 0
+      },
+      "Version metadata": {
+        "seconds": 0.047,
+        "exit_code": 0
+      },
+      "Original ARC": {
+        "seconds": 3.228,
+        "exit_code": 0
+      },
+      "CLI help": {
+        "seconds": 0.238,
+        "exit_code": 0
+      },
+      "Release CLI build": {
+        "seconds": 34.545,
+        "exit_code": 0
+      },
+      "Workspace formatting": {
+        "seconds": 1.432,
+        "exit_code": 0
+      },
+      "Installer and SDK tests": {
+        "seconds": 48.204,
+        "exit_code": 0
+      },
+      "Python mypy": {
+        "seconds": 1.141,
+        "exit_code": 0
+      },
+      "Qt test": {
+        "seconds": 442.214,
+        "exit_code": 0
+      },
+      "Rust codec parity driver": {
+        "seconds": 16.92,
+        "exit_code": 0
+      },
+      "Python QA toolchain": {
+        "seconds": 0.332,
+        "exit_code": 0
+      },
+      "Workspace Rust tests": {
+        "seconds": 229.587,
+        "exit_code": 0
+      },
+      "Qt presentation and native": {
+        "seconds": 672.3,
+        "exit_code": 0
+      },
+      "Workspace Clippy": {
+        "seconds": 11.723,
+        "exit_code": 0
+      }
+    },
+    "suite_counts": {
+      "ci-tooling-tests": {
+        "unittest": 139,
+        "rust": 0,
+        "qml": 0
+      },
+      "fixture-hygiene": {
+        "unittest": 10,
+        "rust": 0,
+        "qml": 0
+      },
+      "release-helper-tests": {
+        "unittest": 66,
+        "rust": 0,
+        "qml": 0
+      },
+      "git-helper-tests": {
+        "unittest": 34,
+        "rust": 0,
+        "qml": 0
+      },
+      "installer-and-sdk-tests": {
+        "unittest": 98,
+        "rust": 0,
+        "qml": 0
+      },
+      "workspace-rust-tests": {
+        "unittest": 0,
+        "rust": 323,
+        "qml": 0
+      },
+      "qt-presentation-and-native": {
+        "unittest": 0,
+        "rust": 10,
+        "qml": 248
+      }
+    },
+    "cargo_build_jobs": 3,
+    "rerun_note": "An earlier CI tooling run missed a temporary diagnostic log. The unchanged focused test and the complete candidate gate both passed on rerun."
+  },
+  "verification": {
+    "commands": [
+      "local/python-qa/bin/python -B tools/development/arc.py --check-changes --base-ref HEAD",
+      "local/python-qa/bin/python -m unittest tools.ci.test_resource_footprint -v",
+      "local/python-qa/bin/python -m unittest discover -s tools/release -p test_packages.py",
+      "local/python-qa/bin/python -m ruff check --config pyproject.toml tools/validation/footprint.py tools/ci/test_resource_footprint.py",
+      "local/python-qa/bin/python -m mypy --config-file pyproject.toml tools/validation/footprint.py tools/ci/test_resource_footprint.py",
+      "Qt 6.8.3 QTextDocument::setMarkdown(MarkdownDialectGitHub) -> toHtml() for six new Markdown pages; inspect headings, tables and contents links",
+      "Validate canonical directories and both discovery links for three updated Agent Skills",
+      "Compare pre-ARC protected hashes and verify fourteen prior accepted receipts against the baseline Git objects",
+      "git diff --check; git check-ignore local/benchmarks/resource-footprint/samples.json"
+    ],
+    "focused_cases": 5,
+    "package_cases": 15,
+    "rendered_pages": 6,
+    "skill_paths": 9,
+    "prior_receipts_verified": 14,
+    "scope": "Ubuntu VM. Existing product tests retain their scope. A separate local checkout at the identical staged tree ran the full gate with normal host filesystem ownership. One pre-existing unrelated untracked prompt remained in the developer checkout."
+  },
+  "consulted_pde": {
+    "checkout_revision": "3d30337151bf7bde20a92f1e7ee9d6927407ba31",
+    "input_state": "local working tree, file identities in design.md"
+  },
+  "historical_measurements": {
+    "docs/development/features/pnm-codec/performance-validation.json": "1ea33a7b5f78c2cf558768363563cc0cc4e4e4bab01c4b03794a5f6e53313880",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f"
+  },
+  "classifications": {
+    "measured": "Validation results and elapsed gate time on this VM. No application footprint campaign.",
+    "calculated": "Zero changed product-source paths in the documented Git comparison.",
+    "estimated": "Validator cost scales with record and summary size.",
+    "open": "Absolute validator overhead and native workload budgets remain uncharacterized.",
+    "inapplicable": "New product-runtime and desktop footprint for this governance-only change."
+  }
+}

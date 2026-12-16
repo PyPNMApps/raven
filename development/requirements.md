@@ -874,3 +874,13 @@ Architecture: [ARCH-DIRECTION](architecture.md#arc-arch-direction)
 Tasks: [RAVEN-P3](checklist.md#arc-raven-p3), [RAVEN-P4](checklist.md#arc-raven-p4), [RAVEN-P7](checklist.md#arc-raven-p7)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
 Changes: 2026-12-06 — Add the user's mandatory ownership/timing refinement to the original ARC; retain all accepted milestones and existing compatibility contracts. 2026-12-06 — Begin Phase 7 after verified local predecessor 455317689d7150e857095062973d7a2f38bca7a6; preserve source-bound history, direction-specific ownership and external acceptance limits. 2026-12-06 — Verify final Phase 7 local helper commit 1715c6f4cee2f8d787ff4b19aa3a5283568b7bd6; all seven milestone SHAs are recoverable from the original checklist and Git history. No remote or release operation occurred.
+
+<a id="arc-req-footprint-01"></a>
+## REQ-FOOTPRINT-01 — Reproducible feature resource evidence
+
+Status: Active
+Contract: New and materially changed features MUST record applicability, accountable owner, comparison baseline, evidence classification, limitations and verification plan for source, dependencies, build and runtime costs. Owners MUST reconcile material changes, lifecycle cleanup, capacity, soak coverage and artifact identity at acceptance. Only approved canonical requirements may set or change limits. Missing mandatory candidate evidence blocks acceptance. Apply the process incrementally.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Tasks: [RESOURCE-FOOTPRINT-01](checklist.md#arc-resource-footprint-01)
+Feature documentation: [design](../docs/development/features/resource-footprint/design.md)
+Changes: 2026-12-16 — Adopt feature-level footprint management and retain existing package budgets.

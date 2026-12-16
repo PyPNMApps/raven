@@ -207,7 +207,7 @@ class ChangeSelectionTests(unittest.TestCase):
                 self.assertEqual(gate.main(), 0)
                 self.assertEqual(full.called, expected == 'full')
                 self.assertEqual([call.args[0] for call in stage.call_args_list],
-                                 ['Original ARC', 'Fixture hygiene'])
+                                 ['Original ARC', 'Resource footprint', 'Fixture hygiene'])
 
     def test_push_baseline_does_not_leak_into_disposable_git_tests(self):
         """Exercise gate tests under the actual exported push-helper setting."""

@@ -9,7 +9,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from common import MAX_PACKAGE_BYTES, release_version
+from common import MAX_PACKAGE_BYTES, ROOT, release_version
+from tools.validation.footprint import check_packages
 
 
 def verify(directory):
@@ -23,6 +24,7 @@ def verify(directory):
         raise ValueError('Downloaded artifact version differs from checkout')
     expected = {item['name']: item['bytes'] for item in manifest['artifacts']}
     actual = {}
+    digests = {}
     for line in (directory / 'SHA256SUMS').read_text(encoding='utf-8').splitlines():
         digest, name = line.split('  ', 1)
         if Path(name).name != name or name in actual:
@@ -34,8 +36,10 @@ def verify(directory):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f'Checksum mismatch: {name}')
         actual[name] = size
+        digests[name] = digest
     if not actual or actual != expected:
         raise ValueError('Artifact manifest/checksum set mismatch')
+    check_packages(ROOT, directory, manifest.get('system', ''), manifest.get('architecture', ''), digests)
     return manifest
 
 

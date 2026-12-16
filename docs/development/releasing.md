@@ -215,3 +215,5 @@ asset metadata and downloads the uploaded bytes before publishing automatically.
 See [release-page generation](../release/packaging.md#release-page) for a local
 preview command. Retrying a draft refreshes its instructions; the workflow
 refuses to edit a public release.
+
+For affected native targets, reconcile required [feature footprint observations](features/resource-footprint/design.md#candidate-evidence-and-review-responsibilities) with the exact verified packages. Retain the reviewed summary in the workflow artifact.

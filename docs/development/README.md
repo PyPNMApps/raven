@@ -78,3 +78,5 @@ records. Preserve old URLs/anchors when consolidating a guide.
 See the [platform and runtime lifecycle](features/platform-support/design.md) for supported environments, migration and validation.
 
 See the [toolchain inventory, version contracts and modernization review](features/toolchain-lifecycle/design.md) for Rust, Python, Qt and MERLIN. The [pre-v1 dependency review](features/dependency-version-alignment/design.md) records the wheel-builder upgrade and the MERLIN serializer constraint, with [validation commands](features/dependency-version-alignment/commands.md).
+
+[Feature footprint management](features/resource-footprint/design.md) explains how to plan measurements, compare resources and qualify a candidate.

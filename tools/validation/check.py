@@ -158,6 +158,7 @@ def main() -> int:
     print(f'Validation reports: {directory}', flush=True)
     try:
         run_stage('Original ARC', [sys.executable, 'tools/development/arc.py', '--check-changes'], ROOT, environment)
+        run_stage('Resource footprint', [sys.executable, '-m', 'tools.validation.footprint'], ROOT, environment)
         run_stage('Fixture hygiene', ['bash', 'scripts/sw-qa-hygiene.sh'], ROOT, environment)
         selection['documentation'] = check_documentation(ROOT, selection['changed'])
         if selection['route'] == 'full':

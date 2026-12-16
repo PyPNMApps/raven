@@ -196,3 +196,5 @@ Preserve verified in-app installation/restart and legacy paired-DEB support. Kee
 version header, with Windows Uninstall under Software.
 
 Before selecting platform dependencies, Python tools, CI targets or release baselines, consult the [RAVEN lifecycle policy](../../platform-support.json) and its [adoption and acceptance procedure](../../docs/development/features/platform-support/design.md). Record any change to supported versions in the original ARC and test package declarations against the policy.
+
+Reconcile required [resource evidence](../../docs/development/features/resource-footprint/design.md#candidate-evidence-and-review-responsibilities) per candidate package, native target and source revision. Require reviewed coverage or an explicitly approved canonical disposition. Retain original size limits and predecessor evidence.

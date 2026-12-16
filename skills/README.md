@@ -20,3 +20,5 @@ current task; a skill does not expand user authorization.
 | PNM analyses and engineering reports | [pnm-analysis-assistance](pnm-analysis-assistance/SKILL.md) |
 | Fixture and demo hygiene | [sw-qa-hygiene](sw-qa-hygiene/SKILL.md) |
 | Versions, releases and guarded publication | [raven-release](raven-release/SKILL.md) |
+
+For feature resource planning use the development skill and [footprint template](../docs/development/templates/arc-software-resource-footprint.md). The release skill covers candidate reconciliation.

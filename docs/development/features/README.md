@@ -22,3 +22,7 @@ architecture, requirements and checklist records remain the status authority.
   includes the pre-move inventory and compatibility/resource map.
 
 See the [platform and runtime lifecycle](platform-support/design.md) for supported environments, migration and validation.
+
+[Software and resource footprint](resource-footprint/design.md) includes the reusable template, compact record, worked examples and release evidence format.
+
+For footprint work, start with the [template](../templates/arc-software-resource-footprint.md) or the [compact adoption record](resource-footprint/footprint.md). Its [source comparison](resource-footprint/source-comparison.md) is reproducible from Git. Compare the [resident desktop](resource-footprint/examples/desktop.md) and [nonresident codec](resource-footprint/examples/codec.md) examples when choosing a measurement boundary.
