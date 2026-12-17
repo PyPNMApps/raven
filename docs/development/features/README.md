@@ -5,6 +5,10 @@
 These documents explain implementation ownership and decisions. Canonical
 architecture, requirements and checklist records remain the status authority.
 
+- [Incremental development and current handoff](incremental-development/design.md)
+  explains how to resume work. Use the [handoff template](../templates/checkpoint-handoff.md)
+  and review the [workflow footprint](incremental-development/footprint.md).
+
 - [Unified Python PNM API design and inventory](python-pnm-api/design.md)
 - [Public API documentation gap assessment and validation](python-pnm-api/public-api-review.md)
 - [Python/Rust measurement parity matrix](python-pnm-api/parity.md)

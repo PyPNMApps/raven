@@ -216,6 +216,54 @@ def evidence(root, record):
                 raise ValueError(f'{record.identifier}: stale evidence fingerprint: {name}')
 
 
+def validate_handoff(root: Path, feature: str, content: str, tasks: list[Record]) -> None:
+    """Check one enrolled feature's current checkpoint against the original task.
+
+    The feature path and Markdown come from the existing reciprocal link check.
+    Only tasks linking the handoff can own it. Reject contradictory recovery
+    metadata here. Git ancestry and actual authority still need local review.
+    """
+    sections = content.split('\n## Current handoff\n')
+    if len(sections) != 2:
+        raise ValueError(f'{feature}: expected exactly one current handoff')
+    entries = FIELD.findall(sections[1].split('\n## ', 1)[0])
+    fields = {key: value.strip() for key, value in entries}
+    if len(fields) != len(entries):
+        raise ValueError(f'{feature}: duplicate handoff field')
+    for key in ('Checkpoint', 'Scope', 'Baseline', 'Revision', 'State', 'Verified', 'Partial',
+                'Preserved', 'Validation', 'Blockers', 'Decisions', 'Next', 'Recovery', 'Commands'):
+        if not fields.get(key):
+            raise ValueError(f'{feature}: missing handoff {key}')
+    for key in ('Builds', 'Tests', 'Local commit', 'Push', 'Release'):
+        if fields.get(key) not in ('Allowed', 'Withheld', 'Consumed'):
+            raise ValueError(f'{feature}: ambiguous handoff permission for {key}')
+    if not re.fullmatch('[0-9a-f]{40}', fields['Baseline']):
+        raise ValueError(f'{feature}: handoff needs a full baseline SHA')
+    task = next((item for item in tasks if item.identifier == fields['Checkpoint']), None)
+    if task is None:
+        raise ValueError(f'{feature}: checkpoint must identify an enrolled task')
+    states = {
+        'Planned': ('Planned', 'Blocked'),
+        'In progress': ('Partially implemented', 'Implemented but unverified', 'Validated', 'Blocked'),
+        'Complete': ('Accepted',),
+        'Deferred': ('Deferred',),
+    }
+    if fields['State'] not in states.get(task.fields['Status'], ()):
+        raise ValueError(f'{feature}: checkpoint state contradicts ARC status')
+    if fields['State'] in ('Validated', 'Accepted'):
+        # Complete tasks already undergo the full evidence check in validate().
+        if fields['State'] == 'Validated':
+            evidence(root, task)
+        receipts = {resolve(root, task.path, target) for _, target in task.links('Evidence')}
+        links = LINK.findall(fields['Validation'])
+        receipt = resolve(root, feature, links[0][1]) if len(links) == 1 else None
+        if not receipt or receipt not in receipts or not receipt.endswith('.json'):
+            raise ValueError(f'{feature}: checkpoint validation must link the task receipt')
+        data = json.loads((root / receipt).read_text(encoding='utf-8'))
+        if not isinstance(data, dict) or data.get('baseline_commit') != fields['Baseline']:
+            raise ValueError(f'{feature}: checkpoint baseline differs from validation')
+
+
 def feature_documentation(root: Path, registry: dict[str, Record]) -> None:
     """Verify optional feature owners against original ARC, audience guides and index.
 
@@ -243,6 +291,10 @@ def feature_documentation(root: Path, registry: dict[str, Record]) -> None:
         for record in records_for_feature:
             if (record.path, record.anchor) not in destinations:
                 raise ValueError(f'{feature}: feature back-link missing for {record.identifier}')
+        enrolled = [item for item in records_for_feature if item.kind == 'task'
+                    and urlsplit(item.links('Feature documentation')[0][1]).fragment == 'current-handoff']
+        if enrolled:
+            validate_handoff(root, feature, content, enrolled)
         fields = dict(FIELD.findall(content))
         for field in ('Index', 'User documentation'):
             declared = fields.get(field, '')

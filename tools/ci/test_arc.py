@@ -90,6 +90,71 @@ class ArcTests(unittest.TestCase):
         (self.root / 'guide.md').write_text('[design](docs/feature.md)\n')
         return feature
 
+    def handoff(self) -> Path:
+        """Bind one feature to its completed task and baseline-bound receipt."""
+        feature = self.feature()
+        self.replace('development/checklist.md', 'feature.md)', 'feature.md#current-handoff)')
+        self.result['baseline_commit'] = 'a' * 40
+        self.evidence()
+        feature.write_text(feature.read_text() + """
+## Current handoff
+
+Checkpoint: TASK-1
+Scope: Fixture
+Baseline: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Revision: Introducing commit
+State: Accepted
+Verified: Fixture acceptance
+Partial: None
+Preserved: Introducing commit
+Validation: [receipt](../evidence.json)
+Blockers: None
+Decisions: None
+Next: Wait for a new authorized task
+Recovery: Inspect Git and verify the receipt
+Commands: Run the focused ARC tests
+Builds: Withheld
+Tests: Allowed
+Local commit: Consumed
+Push: Withheld
+Release: Withheld
+""")
+        return feature
+
+    def test_handoff_checks_current_owner_state_and_evidence(self) -> None:
+        """Require a single recoverable checkpoint without enrolling historical features."""
+        feature = self.handoff()
+        original = feature.read_text()
+        ARC.validate(self.root)
+        for before, after, expected in (
+                ('Checkpoint: TASK-1', '', 'missing handoff Checkpoint'),
+                ('Checkpoint: TASK-1', 'Checkpoint: REQ-1', 'enrolled task'),
+                ('Next: Wait', 'Later: Wait', 'missing handoff Next'),
+                ('Recovery: Inspect', 'Notes: Inspect', 'missing handoff Recovery'),
+                ('## Current handoff', '## Current handoff\n\n## Current handoff', 'exactly one'),
+                ('Tests: Allowed', 'Tests: Maybe', 'permission for Tests'),
+                ('Release: Withheld', 'Push: Allowed', 'duplicate handoff field'),
+                ('Local commit: Consumed', '', 'permission for Local commit'),
+                ('State: Accepted', 'State: Validated', 'contradicts ARC'),
+                ('../evidence.json', '../source.py', 'task receipt'),
+                ('a' * 40, 'b' * 40, 'baseline differs'),
+                ('a' * 40, 'abcdef', 'full baseline')):
+            with self.subTest(change=before):
+                feature.write_text(original.replace(before, after))
+                self.rejects(expected)
+
+    def test_unfinished_handoff_cannot_claim_acceptance_or_unverified_results(self) -> None:
+        """Require fresh evidence even for validated work awaiting acceptance."""
+        feature = self.handoff()
+        self.replace('development/checklist.md', 'Status: Complete', 'Status: In progress')
+        self.rejects('contradicts ARC')
+        feature.write_text(feature.read_text().replace('State: Accepted', 'State: Validated'))
+        ARC.validate(self.root)
+        (self.root / 'source.py').write_text('unverified change')
+        self.rejects('stale evidence')
+        self.replace('development/checklist.md', '[result](../evidence.json)', 'None')
+        self.rejects('requires evidence')
+
     def test_subordinate_feature_has_reciprocal_original_owners(self) -> None:
         """One feature owner links canonical IDs without becoming another ARC authority."""
         self.feature()

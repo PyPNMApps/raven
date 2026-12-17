@@ -884,3 +884,13 @@ Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [RESOURCE-FOOTPRINT-01](checklist.md#arc-resource-footprint-01)
 Feature documentation: [design](../docs/development/features/resource-footprint/design.md)
 Changes: 2026-12-16 — Adopt feature-level footprint management and retain existing package budgets.
+
+<a id="arc-req-arc-04"></a>
+## REQ-ARC-04 — Bounded development and recoverable handoff
+
+Status: Active
+Contract: Each active feature MUST bind one current handoff to its authorized, dependency-ready checkpoint. Verify Git, ownership, source and evidence freshness before resuming. Reuse valid findings and focused tests while preserving required full acceptance gates. Save reviewed work through an authorized local commit or a scoped, independently verifiable patch when needed. Require separate authority for scope expansion and external operations.
+Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
+Tasks: [DEV-WORKFLOW-01](checklist.md#arc-dev-workflow-01)
+Feature documentation: [workflow design](../docs/development/features/incremental-development/design.md)
+Changes: 2026-12-17 — Add interruption recovery and execution boundaries to the original governance contract.

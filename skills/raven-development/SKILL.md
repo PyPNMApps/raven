@@ -5,6 +5,13 @@ description: Maintain RAVEN's original Architecture–Requirements–Checklist g
 
 # RAVEN development references
 
+## Start or resume one checkpoint
+
+Apply [incremental development and recovery](references/incremental-development.md)
+for every active feature. Read its current handoff, verify Git and ARC, then
+work the next authorized step. Report Changed / Verified / Remaining.
+Preserve required full validation and separate publication authority.
+
 ## Mandatory original ARC
 
 Use the original [architecture](../../development/architecture.md),
