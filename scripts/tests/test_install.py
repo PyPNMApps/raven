@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 """Exercise installer control flow in an isolated checkout with fake host tools."""
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -131,7 +133,7 @@ class InstallerTests(unittest.TestCase):
         """Report the support decision before downloads, sudo or local writes."""
         script = self.project / "scripts/install-development.sh"
         baseline = script.read_text()
-        for version, state in (("22.04", "RETIRED"), ("28.04", "NOT_VALIDATED")):
+        for version, state in (("20.04", "RETIRED"), ("22.04", "RETIRED"), ("28.04", "NOT_VALIDATED")):
             with self.subTest(version=version):
                 script.write_text(baseline.replace("VERSION_ID=24.04", "VERSION_ID=" + version))
                 result = self.run_installer("--development")
@@ -140,6 +142,28 @@ class InstallerTests(unittest.TestCase):
                 self.assertIn("24.04", result.stderr)
                 self.assertFalse((self.project / "forbidden").exists())
                 self.assertFalse((self.project / "local").exists())
+
+    def test_jammy_development_packages(self) -> None:
+        """Exercise the older GTK package name in an isolated active review window."""
+        script = self.project / "scripts/install-development.sh"
+        script.write_text(script.read_text().replace("VERSION_ID=24.04", "VERSION_ID=22.04"))
+        approval = self.project / "home/.config/raven/development-host.json"
+        approval.parent.mkdir(parents=True)
+        entry = dict(project="raven", family="ubuntu", version="22.04", scope="development",
+                     approved_by="fixture", owner="fixture", justification="test",
+                     compatibility_obligations="test", validation="test", retirement_condition="test",
+                     effective="2020-01-01", review="2099-01-01", host="another machine")
+        approval.write_text(json.dumps(entry))
+        self.assertEqual(self.run_installer("--development", "--dry-run").returncode, 2)
+        entry["host"] = hashlib.sha256(b"raven:" + Path("/etc/machine-id").read_bytes().strip()).hexdigest()
+        approval.write_text(json.dumps(entry))
+        self.command("dpkg-query", "exit 1")
+        result = self.run_installer("--development", "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Pinned local Python QA ready: 1", result.stdout)
+        self.assertIn(" libgtk-3-0 ", result.stdout)
+        self.assertNotIn("libgtk-3-0t64", result.stdout)
+        self.assertFalse((self.project / "forbidden").exists())
 
     def test_unsupported_os(self) -> None:
         """Reject other Linux distributions before package installation."""

@@ -53,6 +53,12 @@ if [[ "$(uname -s)" != Linux || ! -r /etc/os-release ]]; then
 fi
 # shellcheck source=/dev/null
 source /etc/os-release
+# Prefer an existing supported interpreter when Jammy supplies Python 3.10.
+if [[ "${ID:-}" == ubuntu && "${VERSION_ID:-}" == 22.04 ]]; then
+  if [[ -x "${PROJECT_DIR}/local/python-qa/bin/python3" ]]; then
+    export PATH="${PROJECT_DIR}/local/python-qa/bin:${PATH}"
+  fi
+fi
 HOST_ARCH="$(uname -m)"
 if ! command -v python3 >/dev/null; then
   echo 'Install the Ubuntu python3 package before running the RAVEN installer.' >&2
@@ -71,12 +77,16 @@ unset RUSTUP_TOOLCHAIN
 export CARGO_HOME="${PROJECT_DIR}/local/cargo"
 export RUSTUP_HOME="${PROJECT_DIR}/local/rustup"
 export PATH="${CARGO_HOME}/bin:${PATH}"
+GTK_RUNTIME=libgtk-3-0t64
+if [[ "$VERSION_ID" == 22.04 ]]; then
+  GTK_RUNTIME=libgtk-3-0
+fi
 PACKAGES=(
   ca-certificates curl git build-essential pkg-config libdbus-1-dev libssl-dev lld ccache patchelf
   cmake libgl-dev libegl1 libopengl0 libxkbcommon-x11-0
   libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1
   libxcb-render-util0 libxcb-shape0 libxcb-randr0 libxcb-xfixes0
-  libxcb-sync1 libgtk-3-0t64 libb2-1
+  libxcb-sync1 "$GTK_RUNTIME" libb2-1
   wget file xz-utils unzip python3 python3-dev python3-venv python3-pil shellcheck xvfb xauth
 )
 MISSING_PACKAGES=()
@@ -96,8 +106,7 @@ printf 'Host: %s (%s)\n' "$PRETTY_NAME" "$HOST_ARCH"
 printf 'Missing apt packages: %s\n' "${MISSING_PACKAGES[*]:-none}"
 printf 'Local Rust %s ready: %s\n' "$RUST_VERSION" "$RUST_READY"
 PYTHON_QA_READY=0
-if [[ "$MODE" != dry-run ]] &&
-   python3 -B "${PROJECT_DIR}/tools/validation/python_qa.py" --check-tools >/dev/null 2>&1; then
+if PYTHONDONTWRITEBYTECODE=1 python3 -B "${PROJECT_DIR}/tools/validation/python_qa.py" --check-tools >/dev/null 2>&1; then
   PYTHON_QA_READY=1
 fi
 printf 'Pinned local Python QA ready: %s\n' "$PYTHON_QA_READY"

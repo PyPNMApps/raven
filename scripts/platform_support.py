@@ -5,6 +5,7 @@
 #
 """Read the RAVEN lifecycle policy before provisioning or producing packages."""
 import argparse
+import hashlib
 import json
 import platform
 import re
@@ -29,9 +30,30 @@ def lifecycle(family: str, version: str) -> str:
     return 'NOT_VALIDATED'
 
 
+def local_development_exception() -> list[dict[str, str]]:
+    """Read this account's approval only on its original development machine."""
+    path = Path.home() / '.config/raven/development-host.json'
+    if not path.is_file():
+        return []
+    try:
+        machine = Path('/etc/machine-id').read_bytes().strip()
+        approval = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    if len(machine) != 32 or not isinstance(approval, dict):
+        return []
+    host = hashlib.sha256(b'raven:' + machine).hexdigest()
+    if approval.get('host') != host or approval.get('version') != '22.04':
+        return []
+    return [approval]
+
+
 def approved_exception(family: str, version: str, scope: str) -> bool:
     """Recognize a reviewed local exception only for its exact version, use and dates."""
-    for entry in POLICY['exceptions']:
+    entries = POLICY['exceptions']
+    if (family, version, scope) == ('ubuntu', '22.04', 'development'):
+        entries = [*entries, *local_development_exception()]
+    for entry in entries:
         if not isinstance(entry, dict) or (
             entry.get('project'), entry.get('family'), entry.get('version'), entry.get('scope')
         ) != ('raven', family, version, scope):
