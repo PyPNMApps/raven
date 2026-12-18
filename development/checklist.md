@@ -902,8 +902,8 @@ Acceptance: Extend the existing development skill with progressive discovery, sc
 Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Requirements: [REQ-ARC-04](requirements.md#arc-req-arc-04)
 Depends on: [ARC-01](checklist.md#arc-arc-01), [RESOURCE-FOOTPRINT-01](checklist.md#arc-resource-footprint-01)
-Code: [development workflow](../skills/raven-development), [skill catalog](../skills/README.md), [feature index](../docs/development/features/README.md), [feature records](../docs/development/features/incremental-development), [handoff template](../docs/development/templates/checkpoint-handoff.md), [ARC validation](../tools/development/arc.py), [static scope](../tools/validation/python_qa.py)
+Code: [development workflow](../skills/raven-development), [skill catalog](../skills/README.md), [feature index](../docs/development/features/README.md), [feature records](../docs/development/features/incremental-development), [handoff template](../docs/development/templates/checkpoint-handoff.md), [ARC validation](../tools/development/arc.py), [static scope](../tools/validation/python_qa.py), [historical input index](../docs/history/README.md), [preserved workflow input](../docs/development/ai-prompt/0000-RAVEN-Credit-Efficient%20Incremental%20Development%20and%20Persistent%20Agent%20Handoff.md)
 Tests: [ARC regressions](../tools/ci/test_arc.py), [patch rehearsal](../tools/ci/test_checkpoint_recovery.py), [QA selection](../tools/ci/test_validation.py), [Git workflow](../tools/git/tests)
 Evidence: None
 Feature documentation: [checkpoint](../docs/development/features/incremental-development/design.md#current-handoff)
-Changes: 2026-12-17 — Enroll the workflow itself and preserve historical adoption and separate release authority.
+Changes: 2026-12-17 — Enroll the workflow itself and preserve historical adoption and separate release authority. 2026-12-17 — Repair original prompt navigation for migration publication; retain the unfinished feature acceptance state and rerun documentation/ARC gates.

@@ -893,4 +893,4 @@ Contract: Each active feature MUST bind one current handoff to its authorized, d
 Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [DEV-WORKFLOW-01](checklist.md#arc-dev-workflow-01)
 Feature documentation: [workflow design](../docs/development/features/incremental-development/design.md)
-Changes: 2026-12-17 — Add interruption recovery and execution boundaries to the original governance contract.
+Changes: 2026-12-17 — Add interruption recovery and execution boundaries to the original governance contract. 2026-12-17 — Keep the historical workflow request discoverable without treating it as active execution authority.

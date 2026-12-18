@@ -59,3 +59,9 @@ not public clickable evidence. The [ARC guide](../development/arc.md) defines
 freshness and preservation contracts.
 
 Older [rebranding URLs](../development/rebranding.md) remain compatibility links.
+
+## Original development requests
+
+The [incremental-development request](../development/ai-prompt/0000-RAVEN-Credit-Efficient%20Incremental%20Development%20and%20Persistent%20Agent%20Handoff.md)
+is preserved historical input. Use the [current feature design](../development/features/incremental-development/design.md)
+and original ARC for approved behavior and acceptance.
