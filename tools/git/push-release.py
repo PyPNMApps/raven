@@ -125,13 +125,19 @@ def release(part, existing_tag, dry_run, force=False):
         git('var', 'GIT_AUTHOR_IDENT')
         git('var', 'GIT_COMMITTER_IDENT')
         ensure_checkout(starting_commit)
+        governed = (ROOT / 'tools/development/arc.py').is_file()
+        if governed:
+            sys.path.insert(0, str(ROOT / 'tools/development'))
+            import arc
+            from candidate_evidence import prepare_evidence
+            # Never carry forward a receipt that was already stale before the bump.
+            arc.validate(ROOT)
         changes = ['VERSION', *synchronize(ROOT, version, write=True)]
         # Keep the original ARC current for the candidate; this records intent,
         # never accepts completion or changes the existing validation gates.
-        if (ROOT / 'tools/development/arc.py').is_file():
-            sys.path.insert(0, str(ROOT / 'tools/development'))
-            from arc import prepare_release
-            changes.extend(prepare_release(ROOT, version))
+        if governed:
+            changes.extend(arc.prepare_release(ROOT, version))
+            changes.extend(prepare_evidence(ROOT, starting_commit, version))
     else:
         changes = []
     expected_status = git('status', '--porcelain', '--untracked-files=all').stdout

@@ -316,7 +316,7 @@ State: Accepted
 Verified: Independent downstream and both upstream spacing comparisons, installed Python parity, Qt and CLI smoke.
 Partial: Native hosted and installed-package checks remain outside this development milestone.
 Preserved: Baseline commit and historical receipts remain available.
-Validation: Full Linux gate passed. See [source-bound evidence](v090/acceptance.json).
+Validation: Full Linux gate passed. See [source-bound evidence](../../release-validation/v0.9.0/merlin-v090-01.json).
 Blockers: None for local tests. Hosted and installed-package qualification remain separate.
 Decisions: Positive exponent spelling approved.
 Next: Use the verified local commit for stabilization. Qualify native packages separately before release.

@@ -6,6 +6,7 @@
 """Exercise release transactions against disposable local bare Git remotes."""
 import os
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -33,7 +34,7 @@ class ReleaseTests(unittest.TestCase):
         self.environment = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull,
                                 GIT_CONFIG_NOSYSTEM='1', RELEASE_TEST_TRACE=str(self.trace),
                                 RELEASE_TEST_MODE='pass')
-        for name in (*MANIFESTS, *LOCKS, 'tools/release/versions.py',
+        for name in (*MANIFESTS, *LOCKS, 'tools/release/versions.py', 'tools/release/candidate_evidence.py',
                      'tools/git/git-push.sh', 'tools/git/push-release.py'):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -104,6 +105,18 @@ esac
         self.assertIn('Nothing to release', result.stdout)
         self.assertEqual(self.trace.read_text(), '0.1.1\n')
 
+    def test_replay_refuses_dependency_edits(self):
+        """A metadata check must never approve unrelated changes in a bumped lock."""
+        sys.path.insert(0, str(ROOT / 'tools/development'))
+        self.addCleanup(sys.path.pop, 0)
+        from candidate_evidence import version_inputs
+
+        synchronize(self.root, '0.1.1', write=True)
+        lock = self.root / 'Cargo.lock'
+        lock.write_text(lock.read_text() + '# unrelated change\n')
+        with self.assertRaisesRegex(ValueError, 'Unexpected change'):
+            version_inputs(self.root, self.start, '0.1.1')
+
     def test_original_arc_candidate_notes_are_checked_and_committed(self):
         """Release intent updates all original records without certifying completion."""
         target = self.root / 'tools/development/arc.py'
@@ -143,6 +156,29 @@ Code: ''' + code + '''
 Changes: Initial fixture task.
 ''',
         }
+        records['requirements.md'] = records['requirements.md'].replace(
+            'Tasks: ', 'Tasks: [CODEC-01](checklist.md#arc-codec-01), ')
+        records['checklist.md'] += """
+<a id="arc-codec-01"></a>
+## CODEC-01 — Lock-bound acceptance
+
+Status: Complete
+Acceptance: Protect existing codec behavior.
+Architecture: [ARCH-DELIVERY](architecture.md#arc-arch-delivery)
+Requirements: [REQ-RELEASE-01](requirements.md#arc-req-release-01)
+Depends on: None
+Code: [root lock](../Cargo.lock), [wheel](../bindings/python/python/raven_pnm/license-provenance.json)
+Tests: [gate](../scripts/check-before-push.sh)
+Evidence: [prior](../prior.json)
+Changes: Accepted.
+"""
+        prior = json.dumps(dict(task='CODEC-01', passed=1, failed=0, executed=['fixture'],
+                                source_sha256={'Cargo.lock': hashlib.sha256((self.root / 'Cargo.lock').read_bytes()).hexdigest()}))
+        (self.root / 'prior.json').write_text(prior)
+        provenance = self.root / 'bindings/python/python/raven_pnm/license-provenance.json'
+        provenance.parent.mkdir(parents=True)
+        lock = self.root / 'bindings/python/Cargo.lock'
+        provenance.write_text(json.dumps(dict(native_lock_sha256=hashlib.sha256(lock.read_bytes()).hexdigest())))
         for name, content in records.items():
             (self.root / 'development' / name).write_text(prefix + content)
         check = self.root / 'scripts/check-before-push.sh'
@@ -153,6 +189,11 @@ Changes: Initial fixture task.
         result = self.run_helper('--tag-patch')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git('status', '--porcelain').stdout, '')
+        self.assertEqual((self.root / 'prior.json').read_text(), prior)
+        receipt = json.loads((self.root / 'docs/development/release-validation/v0.1.1/codec-01.json').read_bytes())
+        self.assertEqual(receipt['prior_evidence']['sha256'], hashlib.sha256(prior.encode()).hexdigest())
+        self.assertEqual(json.loads(provenance.read_bytes())['native_lock_sha256'],
+                         hashlib.sha256(lock.read_bytes()).hexdigest())
         for name in records:
             text = (self.root / 'development' / name).read_text()
             self.assertIn('Prepare candidate v0.1.1', text)

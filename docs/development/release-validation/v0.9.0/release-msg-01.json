@@ -1,0 +1,28 @@
+{
+  "task": "RELEASE-MSG-01",
+  "baseline_commit": "be4728b591498232ebaef3d7f9f5f43dce4db317",
+  "date": "2026-12-19",
+  "prior_evidence": {
+    "path": "docs/development/features/resource-footprint/validation/release-msg-01.json",
+    "sha256": "794ce4d7d723fd37daa6501edf189bb24a54d6e3284ce7d97e89803efd45e65a"
+  },
+  "tests": {
+    "passed": 60,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest tools.git.tests.test_release tools.ci.test_arc (exit 0). Disposable releases, lock-bound receipt preservation, wheel provenance and unrelated edit rejection."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "docs/development/arc-validation.json": "854752993052c5c9e1130b4468caefbc3a722571f4965cc436d53fb05a469daf",
+    "docs/development/documentation-validation.json": "d2139161c93fc64a068c76bce2031ee055a2ef5b0b6f411257f1d259bbbd1206",
+    "docs/development/releasing.md": "a8948e895c078ddfd13d6f2845f213b1947c68fa899e753681dd3eb714267674",
+    "docs/development/validation-performance-validation.json": "8708a385fae6ee8a4adcce7f65289839d19af7ad068a3529c1f3c396f381b71f",
+    "docs/release/versioning.md": "ddb1b5d28ada280fa109001b424cc6654195c414130a5b361185ff2a14d75719",
+    "skills/raven-release/SKILL.md": "d02d51a28c319d7ac6687ed7c4f0edaae7f68a9fb6b2a7bcb92c9f85363bd643",
+    "tools/git/push-release.py": "1cda46c8e00f1e6c7b930e86982d6474a0950d572717588deef3e795f662ca60",
+    "tools/git/tests/test_release.py": "6ef75aeecfe85fbf91faeae970f80973415817938827aaf39107f0e746297a19",
+    "tools/release/candidate_evidence.py": "40b3c5dabd4f4aa24ebfda19cb572b8763f589dd49bf550f20b74e079a22b663"
+  }
+}
