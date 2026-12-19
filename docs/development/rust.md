@@ -43,36 +43,118 @@ is pending.
 
 ## Use pnm from another crate
 
-For v0.8.7, select the Apache-2.0 `pnm` package from the RAVEN repository. The crates.io package with the same name has a different owner and purpose. Pin the peeled release commit and commit the consumer's Cargo.lock. A local path dependency on the same checkout's `crates/core` also works. Core has no optional Cargo features and does not require the viewer, Qt, Python or MERLIN. The v0.8.7 core inherits the workspace MSRV of Rust 1.100.1. The core pins serde 1.0.228 and serde_json 1.0.145. [Crate manifest](../../crates/core/Cargo.toml) · [Release tag](https://github.com/PyPNMApps/raven/releases/tag/v0.8.7)
+RAVEN's Apache-2.0 `pnm` crate owns offline DOCSIS PNM identification, file versions, metadata, field scaling, units, typed measurements, validation, binary decoding and reconstruction, and both JSON contracts. MERLIN can consume these measurements and export supported documents. MERLIN owns simulation settings, execution and results, OFDM/OFDMA signal processing, transmitter and receiver models, RF impairments and BCH/LDPC FEC. Encoding a PNM document never runs a PHY encoder.
+
+### Reproduce the independent check
+
+Use Rust 1.100.1 and a system linker. Create an external project with `cargo new --edition 2021 pnm-check` outside any workspace. Add this line under its existing `[dependencies]`. This is the 0.8.8 source baseline. Verify the full SHA before updating and commit the consumer's own Cargo.lock.
 
 ```toml
-[dependencies]
-pnm = { git = "https://github.com/PyPNMApps/raven.git", rev = "9e7ef0c5fa6abcd53da36173e3bc1a2ce9ff23fc" }
+pnm = { git = "https://github.com/PyPNMApps/raven.git", rev = "efb533c429d653f8aaca830b3f5c392eedba0224" }
 ```
 
-This consumer reads a small example file, asks the registry to dispatch on its wire identity and prints the original carrier frequencies and optional dB readings for downstream RxMER. Supply a path to the [public RxMER binary](../../tests/fixtures/pypnm/tests/files/rxmer.bin). The caller sets its I/O budget before allocation when accepting untrusted or large files; the [runnable parser examples](../../crates/core/examples/README.md) demonstrate bounded loading.
+For local verification use the absolute `file://` Git URL of a repository containing that commit, keeping `rev`. This was the tested transport. No registry release is verified here. Do not select a crate by name alone. For approved retained-source use, keep the pinned repository including workspace metadata, QAM resources and build scripts. Preserve [LICENSE](../../LICENSE), [NOTICE](../../NOTICE), third-party licenses and the acknowledgment “PyPNM - Proactive Network Maintenance Toolkit”.
+
+No Cargo features are required. The [manifest](../../crates/core/Cargo.toml) pins serde with derive, serde_json and tracing. Build-only delaunator helps generate embedded QAM data. After Cargo caches sources the check runs offline without Qt, Python, PyO3, AI services, desktop code, MERLIN or sibling checkouts. See the [resolved graph and costs](features/pnm-codec/footprint.md).
+
+Use the following as `src/main.rs` with the small trusted [downstream](../../tests/fixtures/pypnm/tests/files/rxmer.bin) and [upstream](../../tests/fixtures/synthetic/cmts-upstream-rxmer/golden.bin) files. From the consumer directory run `cargo generate-lockfile`, `cargo fetch --locked`, `cargo tree --frozen -e normal,build` and `cargo run --release --frozen -- rxmer.bin golden.bin`. For other inputs, bound reads before allocation as in the [parser examples](../../crates/core/examples/README.md). The assertions below are specific to these fixtures.
 
 ```rust
-use pnm::pnm::parser::{
-    parse_limits::ParseLimits,
-    pnm_file::{DecodedPnm, PnmFile},
+use pnm::{
+    diagnostic::ErrorCode,
+    pnm::{
+        codec::{CodecDocument, CodecLimits},
+        parser::{
+            parse_limits::ParseLimits,
+            pnm_file::{DecodedPnm, PnmFile},
+            pnm_header::HasPnmHeader,
+        },
+    },
 };
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let path = std::env::args_os().nth(1).ok_or("supply a capture path")?;
-    let bytes = std::fs::read(path)?;
-    let file = PnmFile::from_bytes(&bytes);
-    match file.decode(ParseLimits::default())? {
-        DecodedPnm::RxMer(rxmer) => {
-            for (hz, db) in rxmer.frequencies_hz()?.zip(rxmer.values_db()).take(5) {
-                println!("{hz} Hz: {db:?} dB");
+    let paths: Vec<_> = std::env::args_os().skip(1).collect();
+    assert_eq!(paths.len(), 2);
+    let parse = ParseLimits::default();
+    let codec = CodecLimits::default();
+    for (index, path) in paths.iter().enumerate() {
+        let bytes = std::fs::read(path)?;
+        let file = PnmFile::from_bytes(&bytes);
+        assert!(file.header().is_ok());
+        assert_eq!(file.bytes().as_ptr(), bytes.as_ptr());
+        let measurement = file.decode(parse)?;
+        match (index, &measurement) {
+            (0, DecodedPnm::RxMer(ds)) => {
+                assert_eq!(ds.frequencies_hz()?.next(), Some(640_000_000));
+                println!("640000000 Hz, {:?} dB", ds.values_db().next().unwrap());
             }
+            (1, DecodedPnm::CmtsUpstreamRxMer(us)) => {
+                assert_eq!(us.format_version().major, 2);
+                let sample = us.samples().nth(2).unwrap();
+                assert_eq!(sample.subcarrier_index, 18);
+                assert_eq!(sample.frequency_hz, 20_450_000);
+                assert_eq!(sample.rxmer_db, Some(23.75));
+                assert_eq!(us.samples().last().unwrap().rxmer_db, None);
+                println!("{} Hz, {:?} dB", sample.frequency_hz, sample.rxmer_db);
+            }
+            _ => panic!("expected downstream then upstream RxMER fixtures"),
         }
-        measurement => println!("{}", measurement.to_json(16 * 1024 * 1024)?),
+        let analysis = measurement.to_json(1 << 24)?;
+        assert!(CodecDocument::from_json(&analysis, codec).is_err());
+        let document = CodecDocument::from_bytes(&bytes, codec)?;
+        let json = document.to_json(codec)?;
+        let rebuilt = CodecDocument::from_json(&json, codec)?.to_bytes(codec)?;
+        assert_eq!(bytes, rebuilt);
+        assert_eq!(document, CodecDocument::from_bytes(&rebuilt, codec)?);
+        let second = PnmFile::from_bytes(&rebuilt).decode(parse)?;
+        assert_eq!(analysis, second.to_json(1 << 24)?);
+        assert_eq!(
+            file.decode(ParseLimits { max_samples: 1 })
+                .unwrap_err()
+                .code,
+            ErrorCode::LimitExceeded
+        );
+        assert_eq!(
+            PnmFile::from_bytes(&bytes[..3])
+                .decode(parse)
+                .unwrap_err()
+                .code,
+            ErrorCode::Truncated
+        );
+        let mut unknown = bytes.clone();
+        unknown[3] = 255;
+        assert_eq!(
+            PnmFile::from_bytes(&unknown)
+                .decode(parse)
+                .unwrap_err()
+                .code,
+            ErrorCode::UnsupportedType
+        );
+        assert!(CodecDocument::from_bytes(&unknown, codec).is_err());
     }
     Ok(())
 }
 ```
+
+### Typed coverage
+
+Each supported row maps to a [DecodedPnm variant](../../crates/core/src/pnm/parser/pnm_file.rs). All have typed binary decoding, analysis JSON output, lossless JSON v1 input/output, binary encoding and [installed Python parity](../../bindings/python/tests/test_codec.py) on the [golden set](../../tests/fixtures/codec/golden.json). See the [codec table](../reference/pnm-codec.md#supported-formats) for per-row specification references and raw fields, and [format notes](../reference/formats.md) for detailed interpretation. Round trips check fidelity. Independent parser tests check field meaning.
+
+| Wire identity | File version | Variant | Evidence and limits |
+| --- | --- | --- | --- |
+| PNN105 (0x504E4E69) | 2.x | CmtsUpstreamRxMer | Synthetic CCAP, vendor minor and opaque padding retained, raw PreEq |
+| PNN4 | 1.0 | RxMer | PyPNM, quarter dB, 255 unavailable |
+| PNN2 | 1.0 | ChannelEstimate | PyPNM, S2.13 complex pairs and exclusions |
+| PNN3 | 1.0 | ConstellationDisplay | PyPNM, S2.13 I/Q |
+| PNN5 | 1.0 | Histogram | PyPNM, separate dwell and hit lengths |
+| PNN6 | 1.0 | UpstreamPreEqualization | PyPNM, current S2.13 |
+| PNN7 | 1.0 | UpstreamPreEqualization | PyPNM, last update S1.14 |
+| PNN8 | 1.0 | FecSummary | PyPNM, interval timestamps, no header time |
+| PNN9 | 1.0 | SpectrumAnalysis | PyPNM, signed amplitudes and partial last segments |
+| PNN10 | 1.0 | ModulationProfile | PyPNM, additional synthetic Skip tests |
+| LLD01 | 1.0 | LatencyReport | Synthetic, reserved counters and label padding, no header time |
+
+PNN1 1.0 has header support only (`UnsupportedDecoder`). Legacy PNM105 has no verified layout (`UnsupportedLayout`). Neither has semantic codec parity or a reconstruction golden. Other recognized headers do not imply payload support. Unverified variants and real CMTS and latency device interoperability remain outside this acceptance.
 
 The file and decoded measurement borrow the input slice. Keep its owner alive for the full iteration. `file.bytes()` still returns the original input after a header error; `file.header()` reports that first diagnostic. `decode` returns a typed `DecodedPnm` or a `pnm::diagnostic::ParseError` with code, field and zero-based byte offset. Handle file I/O and bounded serialization failures separately. The default parser budget is 65,536 items; the caller supplies a separate JSON byte budget. Analysis JSON serves measurement consumers. Use the [owned lossless codec](../reference/pnm-codec.md#rust-api) when the original wire representation must be reconstructible.
 

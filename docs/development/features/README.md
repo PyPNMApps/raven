@@ -14,6 +14,7 @@ architecture, requirements and checklist records remain the status authority.
 - [Python/Rust measurement parity matrix](python-pnm-api/parity.md)
 
 - [PNM lossless codec design and baseline](pnm-codec/design.md)
+- [Independent Rust consumer footprint](pnm-codec/footprint.md)
 
 - [Direction workspaces and upstream development](direction-workspaces/design.md).
   [Cross-direction validation](direction-workspaces/validation-review.md) maps
