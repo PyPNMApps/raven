@@ -2,7 +2,11 @@
 
 [Developer guide](../../README.md) · [Delivery architecture](../../../../development/architecture.md#arc-arch-delivery) · [Platform requirement](../../../../development/requirements.md#arc-req-platforms-01) · [Toolchain checklist](../../../../development/checklist.md#arc-toolchain-01)
 
-## Compatibility review, 2026-12-08
+## Current decision, 2026-12-19
+
+The approved [MERLIN v0.9.0 integration](../direction-workspaces/design.md#merlin-v090) supersedes the serializer hold below. The core, CLI and binding now require serde_json 1.0.157. Positive exponents can include a plus sign. Compare parsed numbers for these values and review any byte-sensitive cache or signature before updating. The golden analysis and lossless JSON bytes remain unchanged.
+
+## Historical compatibility review, 2026-12-08
 
 The starting tree and index were clean at RAVEN 0.8.6, master `b73a2ba7d3a1b0b40084e65f56bb6646b3f9ff4d`. Local PDE was at `e833360da1ed5d0725002ee4b1fff2e1d09b1804`. Its working-tree toolchain policy had SHA-256 `a1ec45bc4c3a791e16798db8e65f14f13fdfe3501001a732e1d1e0499669f507` and its platform policy `071991840fdd3b24401184793bb321ac981809b48b2c4342cd0c4c740f19168c`. The [lifecycle review](../toolchain-lifecycle/design.md) describes the native owners and the separation of managed OS components from development tools.
 

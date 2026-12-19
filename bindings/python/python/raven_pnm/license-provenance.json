@@ -1,5 +1,5 @@
 {
-  "native_lock_sha256": "d3a79ff19ddfb9c48ca931712061c803ddc5a412a99af66f926cb7e1223ba097",
+  "native_lock_sha256": "a8abc7ff7c01cfc794fd215355e8e311e4da68164ff1db55453cd7930b79dbd2",
   "packages": [
     {
       "name": "delaunator",
@@ -145,15 +145,6 @@
       }
     },
     {
-      "name": "ryu",
-      "version": "1.0.23",
-      "license": "Apache-2.0 OR BSL-1.0",
-      "files": {
-        "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
-        "LICENSE-BOOST": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
-      }
-    },
-    {
       "name": "serde",
       "version": "1.0.228",
       "license": "MIT OR Apache-2.0",
@@ -182,7 +173,7 @@
     },
     {
       "name": "serde_json",
-      "version": "1.0.145",
+      "version": "1.0.157",
       "license": "MIT OR Apache-2.0",
       "files": {
         "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
@@ -248,7 +239,15 @@
         "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
         "LICENSE-UNICODE": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
       }
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "license": "MIT",
+      "files": {
+        "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
     }
   ],
-  "bundle_sha256": "ca5990825ce8c5f76b3b38006b823ef76fa9af8e54e5eef496e57aecbab5b68e"
+  "bundle_sha256": "d996ef39fbbb0578924fa4dac176718213aefb962ba6c72cb3554a02d4ddd465"
 }

@@ -19,6 +19,15 @@ from tools.validation.python_package import audit_wheel, build_wheel
 class PythonPackageTests(unittest.TestCase):
     """Archive audits reject desktop dependencies, missing native APIs and unsafe paths."""
 
+    def test_wheel_license_inventory_tracks_native_lock(self) -> None:
+        """Require a license review when the binding dependency graph changes."""
+        binding = Path(__file__).resolve().parents[2] / "bindings/python"
+        provenance = binding / "python/raven_pnm/license-provenance.json"
+        reviewed = json.loads(provenance.read_bytes())
+        # Git may check the lock out with CRLF on Windows.
+        lock = (binding / "Cargo.lock").read_text(encoding="utf-8").encode("utf-8")
+        self.assertEqual(hashlib.sha256(lock).hexdigest(), reviewed["native_lock_sha256"])
+
     def test_windows_checkout_preserves_reviewed_wheel_license_bytes(self) -> None:
         """Apply real Git checkout filters before checking the reviewed wheel license hash."""
         root = Path(__file__).resolve().parents[2]

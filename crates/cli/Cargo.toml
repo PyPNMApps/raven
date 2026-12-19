@@ -11,4 +11,4 @@ pnm = { path = "../core" }
 
 [dev-dependencies]
 pnm-fixtures = { path = "../../tests/fixtures" }
-serde_json = "=1.0.145"
+serde_json = "=1.0.157"

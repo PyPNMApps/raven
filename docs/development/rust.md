@@ -169,7 +169,7 @@ RUSTDOCFLAGS="-D rustdoc::broken_intra_doc_links" scripts/cargo-local.sh doc --l
 scripts/cargo-local.sh test --locked --doc -p pnm
 ```
 
-To inspect the separate application adapters as well, run `scripts/cargo-local.sh doc --locked --no-deps -p "pnm@$(cat VERSION)" -p viewer --features viewer/merlin-fec,viewer/merlin-iuc`. The version qualifier selects RAVEN’s core when MERLIN also brings in an older package named `pnm`.
+For application adapters run `scripts/cargo-local.sh doc --locked --no-deps -p viewer --features viewer/merlin-iuc`. Build core docs separately using `scripts/cargo-local.sh doc --locked --no-deps --manifest-path crates/core/Cargo.toml`. The [combined graph](features/direction-workspaces/design.md#merlin-v090) contains two source identities for pnm 0.8.8. A version alone is ambiguous. The external example above retains its earlier immutable baseline. Current builds use serde_json 1.0.157 and can emit explicit positive exponent signs.
 
 Open `target/doc/pnm/index.html` (under the configured target directory if overridden). Rustdoc includes signatures, traits, returned types and module paths from this build. Availability and intended consumer scope are maintained in the inventory. Pre-v1 callers should revalidate their fixtures when changing the pinned revision.
 

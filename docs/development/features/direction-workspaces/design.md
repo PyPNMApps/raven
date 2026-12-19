@@ -4,7 +4,7 @@ Index: [Feature index](../README.md)
 User documentation: [Direction workspaces](../../../ui/direction-workspaces.md)
 Architecture: [ARCH-DIRECTION](../../../../development/architecture.md#arc-arch-direction)
 Requirements: [REQ-DIRECTION-07](../../../../development/requirements.md#arc-req-direction-07), [REQ-DIRECTION-01](../../../../development/requirements.md#arc-req-direction-01), [REQ-DIRECTION-02](../../../../development/requirements.md#arc-req-direction-02), [REQ-DIRECTION-03](../../../../development/requirements.md#arc-req-direction-03), [REQ-DIRECTION-04](../../../../development/requirements.md#arc-req-direction-04), [REQ-DIRECTION-05](../../../../development/requirements.md#arc-req-direction-05), [REQ-DIRECTION-06](../../../../development/requirements.md#arc-req-direction-06)
-Tasks: [RAVEN-P7](../../../../development/checklist.md#arc-raven-p7), [RAVEN-P1](../../../../development/checklist.md#arc-raven-p1), [RAVEN-P2](../../../../development/checklist.md#arc-raven-p2), [RAVEN-P3](../../../../development/checklist.md#arc-raven-p3), [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4), [RAVEN-P5](../../../../development/checklist.md#arc-raven-p5), [RAVEN-P6](../../../../development/checklist.md#arc-raven-p6)
+Tasks: [MERLIN-V090-01](../../../../development/checklist.md#arc-merlin-v090-01), [RAVEN-P7](../../../../development/checklist.md#arc-raven-p7), [RAVEN-P1](../../../../development/checklist.md#arc-raven-p1), [RAVEN-P2](../../../../development/checklist.md#arc-raven-p2), [RAVEN-P3](../../../../development/checklist.md#arc-raven-p3), [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4), [RAVEN-P5](../../../../development/checklist.md#arc-raven-p5), [RAVEN-P6](../../../../development/checklist.md#arc-raven-p6)
 
 Original ARC owns all status and acceptance; this design is subordinate.
 
@@ -272,3 +272,58 @@ gets its modulation tooltip from the setup catalog using that row’s IUC ID.
 Shared column headings keep the counters aligned. The table grows to fit its
 rows and scrolls inside the dialog only if content exceeds the available height.
 The workspace chart retains its size. Missing native counters display a dash.
+
+## MERLIN v0.9.0
+
+The [release](https://github.com/mgarcia01752/merlin/releases/tag/v0.9.0) has annotated tag object `af2a67606a4ebfd523c64fa446e5ec3372502638` pointing to `9c97479672f5359fa4652335a2a6c4519fc39ba4`. The GitHub API and local objects agreed. Both [master](https://github.com/mgarcia01752/merlin/actions/runs/50543657597) and [release](https://github.com/mgarcia01752/merlin/actions/runs/50543657599) reported success at this commit. The downloaded SHA256SUMS and all six listed artifact digests matched release metadata. Only Rust source is consumed. No binary installation or independent rebuild of the publisher's artifacts was performed.
+
+### Dependency and ownership
+
+The [viewer](../../../../apps/viewer/Cargo.toml) retains the downstream facade and the same-revision geometry alias for PLC layout. Default viewer features are empty. IUC enables FEC and native-input, bringing upstream measurement admission and the upstream engine. Qt enables both and credential storage. Development setup fetches locked sources through [the existing helper](../../../../scripts/fetch-development-dependencies.sh). Offline simulation uses no MERLIN CLI.
+
+The [downstream adapter](../../../../apps/viewer/src/simulation/fec/mod.rs) supplies original bytes plus bounded parser JSON. The [upstream adapter](../../../../apps/viewer/src/simulation/iuc/mod.rs) supplies binary sources and explicit configuration, association and selection. Both compile without changes to numerical code. MERLIN added profile export and common type and admission exports. Spectrum types now come from its DSP crate. No consumed function required a signature change. The runtime provenance constant changed for both result paths. RAVEN owns PNM codecs, interpretation, association and display. MERLIN owns PHY execution, RF models, FEC and recovery.
+
+The former Git pnm 0.3.6 becomes Git pnm 0.8.8 alongside local pnm 0.8.8. They have distinct Rust identities. No nominal types cross this boundary. MERLIN's [retained provenance](https://github.com/mgarcia01752/merlin/blob/v0.9.0/third-party/raven/pnm/provenance.json) names RAVEN efb533c and its manifest adaptation. The retained and local core src Git trees both equal `1931c7264775b7b38881bf442df80054c5c75d61`. The release NOTICE still describes an older decoder. Preserve the upstream notice verbatim and use the actual manifest, source tree and component provenance for resolution. The core remains acyclic and independent. Select it by manifest path when both packages are active.
+
+Both proposed root and Qt resolutions initially failed on the exact 1.0.145 versus 1.0.157 requirement. OFDM, OFDMA, phy-api, pnm-input and retained core require the latter. An isolated candidate and then the approved production change aligned core, CLI and Python with one serializer. Keeping the previous version blocks resolution. Separate serializers would undermine canonical output. All 11 [goldens](../../../../tests/fixtures/codec/golden.json) gave identical analysis and codec CLI bytes. With the same PNN4 input and `--stdout --rxmer-bit-loading --margin-db 1e20`, the accepted spelling changes from `1e20` to `1e+20`. Parsed numbers agree. The user authorized this difference. No schema change or fixture regeneration.
+
+### Independent comparison
+
+Use [compare.rs](v090/compare.rs) as main.rs in a disposable external Rust 2021 project. Add the pinned viewer manifest's merlin dependency as mandatory with native-input and downstream, local core as pnm, serde 1.0.228 with derive, serde_json 1.0.157 and optional local viewer with merlin-iuc. Define feature `adapter = ["dep:viewer"]`. Copy the root lock and dev numerical profiles, resolve once offline after caching sources, then run from the RAVEN root using the external manifest first without viewer, then with `--features adapter`. Each run emits a downstream report and two upstream entries. Compare parsed documents exactly except downstream diagnostics.elapsed_ms and upstream performance.elapsed_ms. Compare provenance strings including original plan bytes. The first trial's sorted map reordered those bytes. The final probe uses the same typed envelope field order. No numerical tolerance was needed.
+
+Downstream uses the three PyPNM binaries, profile 0, DOCSIS 3.1, explicit supplied CE, 90,000 s profile tolerance, 1 ms observation, 300,000 ms limit, noise seed 41 and PRBS seed 32767. All 1,223,952 transmitted bits were compared and recovered across 86 clean words. The observation window covered 1,167,024 bits and 82 clean words at 1,167,024,000 bit/s. Both scopes had zero errors. Payload LDPC iteration sum was zero. NCP and PLC totals were 112 and 20.
+
+Upstream uses the [explicit setup](../../../../tests/fixtures/synthetic/upstream-iuc/setup.json) and upstream-foundation baseline RxMER and current bank at 25 kHz. For 50 kHz set WIDE_RXMER to MERLIN's examples/measurements/upstream/rxmer/full-width-iuc-performance/50khz/synthetic-cmts-rxmer.bin. Set WIDE to a temporary RAVEN setup document using configuration and association from the parsed contents.input.document of examples/workbench/upstream/full-width-iuc-performance/50khz/iuc-13.merlin.json at the pinned release. Set simulation.retained_points to RAVEN's 4096 limit from 12288 in both runs. No pre-EQ bank for that case. Both use the supplied seed 1, native synthetic IUC selection and configured grant budget. No scheduling or pilot data is inferred from RxMER.
+
+| kHz | IUC | Generated and compared bits | Errors | Clean / corrected / uncorrectable | Mean LDPC iterations | Reference recovered |
+|---|---|---|---|---|---|---|
+| 25 | 12 | 156504 | 0 | 11 / 0 / 0 | 0 | Yes |
+| 25 | 13 | 77496 | 0 | 7 / 0 / 0 | 0 | Yes |
+| 50 | 12 | 75392 | 2 | 4 / 0 / 2 | 100/6 | No |
+| 50 | 13 | 36768 | 0 | 4 / 0 / 0 | 0 | Yes |
+
+All completed with zero unverified bits. The nonzero BER was 2/75392. The IUC 12 decoder reached the 50-iteration limit on two words in that case. Unknown or cancelled comparisons must retain absent metrics. Existing tests separately cover equal payloads, rejected associations, runtime limits, MCE, notch and degraded conditions. MERLIN's [benchmark](https://github.com/mgarcia01752/merlin/tree/v0.9.0/docs/development/features/fec-benchmark) informs the comparison policy. Its archived revision and waterfall settings differ, so these results establish adapter parity only.
+
+The [pre-EQ handoff](https://github.com/mgarcia01752/merlin/blob/v0.9.0/docs/development/features/raven-upstream-rxmer/raven-codex-prompt.md#pre-eq-minor-versions) identifies an upstream compatibility reader. Existing CM-OSSI I27 tables 78/77 and I13 tables 111/110 evidence and local coverage establish PNN6/7 1.0 only. No independent basis was found for treating nonzero minors as opaque. RAVEN still rejects them before simulation, even where MERLIN alone may read them. Current S2.13 and last-update S1.14 remain distinct. No version expansion or new parser task.
+
+## Current handoff
+
+Checkpoint: MERLIN-V090-01
+Scope: REQ-MERLIN-DS-01, REQ-MERLIN-DS-03 and REQ-DIRECTION-04. One dependency adoption with shared serializer, native desktop, codec and binding checks.
+Baseline: 2e144403e3d52ef47550cef98c986b0f5dc035d8
+Revision: Resolve with `git log -1 --format=%H -- docs/development/features/direction-workspaces/design.md`.
+State: Accepted
+Verified: Independent downstream and both upstream spacing comparisons, installed Python parity, Qt and CLI smoke.
+Partial: Native hosted and installed-package checks remain outside this development milestone.
+Preserved: Baseline commit and historical receipts remain available.
+Validation: Full Linux gate passed. See [source-bound evidence](v090/acceptance.json).
+Blockers: None for local tests. Hosted and installed-package qualification remain separate.
+Decisions: Positive exponent spelling approved.
+Next: Use the verified local commit for stabilization. Qualify native packages separately before release.
+Recovery: Check Git status, baseline ancestry, both Git package pins and receipt fingerprints. Never regenerate fixtures to remove a difference.
+Commands: Run the matrix in the validation receipt, bash scripts/check-before-push.sh and the documented git-save helper.
+Builds: Allowed
+Tests: Allowed
+Local commit: Consumed
+Push: Withheld
+Release: Withheld

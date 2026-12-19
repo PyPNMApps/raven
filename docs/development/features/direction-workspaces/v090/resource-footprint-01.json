@@ -1,0 +1,40 @@
+{
+  "task": "RESOURCE-FOOTPRINT-01",
+  "date": "2026-12-19",
+  "baseline_commit": "2e144403e3d52ef47550cef98c986b0f5dc035d8",
+  "prior_evidence": {
+    "path": "docs/development/features/pnm-codec/rust/resource-footprint-01.json",
+    "sha256": "9793e6b822a95aac20d9caf4685764669bc5f017c7dc7b9470e634b9bb0b1cfc"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/README.md"
+  ],
+  "tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest tools.ci.test_documentation (exit 0). See acceptance.json for the shared version, feature, wheel, codec and native checks. Historical scope remains in prior_evidence."
+  ],
+  "source_sha256": {
+    "docs/development/README.md": "5e12c5f88254e285fefb42bee045438e152513df8915224162dcdc4b16de82fd",
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/resource-footprint/design.md": "049b8c9260eb1dde59c0d770ca2255e668509a27a216a7c05b9ec122a4dee45d",
+    "docs/development/features/resource-footprint/examples/codec.md": "b768ed412bcad0db2eb29fe69db11382c6373a8039d4ec2654e4f68144851405",
+    "docs/development/features/resource-footprint/examples/desktop.md": "9bd7fe62ffaf302692d77a5b5f054d17152c7c77cca32fed35275e1018566387",
+    "docs/development/features/resource-footprint/footprint.md": "1d30cff1280b5f8aefeb4824c86cd0bb77884dcddd6451c74521631081ff1440",
+    "docs/development/features/resource-footprint/source-comparison.md": "2e23914168abce8d169d7487dc593b8fa5d98b56fe1f22c378f19d63f1a8c67a",
+    "docs/development/releasing.md": "a8948e895c078ddfd13d6f2845f213b1947c68fa899e753681dd3eb714267674",
+    "docs/development/templates/arc-software-resource-footprint.md": "94afd3496dd60cdcb9ff60ebe1dc100051ded5e5a0b676ff7f8d54798b557b2f",
+    "scripts/release/verify.py": "d1c6cda48e5cbb90c58effe728aea593eb4df741a47e1c3a50f5a8751f447979",
+    "skills/README.md": "6d00953b58e6f8f7bbbf64fbf6926da4fcc50b55996869a2b863d90c983c15e9",
+    "skills/coding-style/SKILL.md": "c9ed73be759b7c841f302b30aaa8c03b1f19eec6e718ea197c36c3e7aaa6cc65",
+    "skills/raven-development/SKILL.md": "b9c1b269c6773aa0808afda976187f252dcd296d79ebd6ec89b7b60e2a6de4de",
+    "skills/raven-release/SKILL.md": "d02d51a28c319d7ac6687ed7c4f0edaae7f68a9fb6b2a7bcb92c9f85363bd643",
+    "tools/ci/test_resource_footprint.py": "5050403ec0f59781ca37ab7acdf1c3330d3c75432464551ac3c0fcd600b4853d",
+    "tools/ci/test_validation.py": "912c205838af84d4206403bb385741380d95ed64d3fb72f027ccfb4fe1c7369c",
+    "tools/validation/check.py": "9a81358d9ad187bffbb5a925a27afabff3c6c5762ed848bddba76ffb95ab23c7",
+    "tools/validation/footprint.py": "9dd641d3d11d3b45252fc26193c680f00ed75a80bbead14400b737ca9d175458",
+    "tools/validation/python_qa.py": "a72befe6b65f6f7d29955d352034a4a4762a3f9ab544392bd4a6856b5760f0e5"
+  }
+}
