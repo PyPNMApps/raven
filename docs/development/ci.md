@@ -301,6 +301,22 @@ will not include the new reporting behavior.
 
 ## Caching and runtime
 
+The [native cache recovery report](release-validation/intel-cache/README.md)
+supersedes the historical Homebrew setup below and the original provisioning
+description in the toolchain review. On Linux and both Macs, CI probes an
+existing ccache with C and C++ or checks a bounded, digest-pinned prebuilt
+[ccache release](https://github.com/ccache/ccache/releases/tag/v4.14.4).
+Only a successful probe permits cache restore. Only successful initialization
+after restore enables compiler wrappers, cache export and statistics.
+Setup failure leaves ordinary compilers selected. Windows keeps MSVC.
+Mandatory compilation, validation and package failures still stop the job.
+
+For non-publication qualification, manually run CI with both
+`run_native_checks` and `package_release` enabled. Wait for that run to finish
+before dispatching the same revision with `disable_ccache` enabled too.
+Inspect the selected paths in the logs. Runs on the same ref cancel earlier
+CI runs. These inputs neither create a tag nor invoke the publication workflow.
+
 Linux native jobs install LLVM's `lld` linker, which the pinned Qt build helper
 selects automatically when available. This addresses its missing-linker warning
 on Ubuntu 26.04 without overriding the system linker or relaxing build checks.
@@ -549,8 +565,8 @@ build. Keep all existing validation gates and CodeQL-before-native ordering.
 
 ### Mac compiler caching and overlapping installer tests
 
-Both Mac runners now use `ccache` for the C/C++ compilation invoked by CXX-Qt,
-as Linux already does. CI uses an available ccache executable or installs it
+Before the [Intel setup correction](#caching-and-runtime), both Mac runners used `ccache` for the C/C++ compilation invoked by CXX-Qt,
+as Linux did. CI used an available ccache executable or installed it
 through Homebrew with automatic formula updates disabled for that invocation.
 `CC` and `CXX` wrap the native compilers; content-based compiler validation and
 normal flag/source checking remain enabled. No sloppiness settings are used.
@@ -558,8 +574,7 @@ The repository-local cache is capped at 512 MB and travels in the existing
 bounded, architecture/compiler/image/Qt-matched native dependency artifact.
 Restore happens before statistics are reset; the final report measures only
 the current run. A first compatible cache must be seeded before cross-tag reuse.
-This is a hosted build prerequisite, not a new runtime or local development
-requirement, and it does not require installing anything on this VM.
+The former hosted prerequisite was removed after the v0.9.0 timeout.
 
 The separate Ubuntu baseline dependency path removes the wait for the slowest
 Mac/Windows build before starting DEB lifecycle checks. All checks still execute;

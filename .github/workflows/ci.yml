@@ -11,6 +11,14 @@ on:
         description: Run the preserved full native platform matrix
         type: boolean
         default: true
+      package_release:
+        description: Build and lifecycle-test all packages without publishing (requires native checks)
+        type: boolean
+        default: false
+      disable_ccache:
+        description: Exercise normal compilers without ccache
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       package_release:
@@ -171,6 +179,7 @@ jobs:
     needs: [quality]
     uses: ./.github/workflows/native-checks.yml
     with:
+      disable_ccache: ${{ inputs.disable_ccache == true }}
       runners: '["ubuntu-24.04"]'
       package_release: true
   native:
@@ -180,6 +189,7 @@ jobs:
     needs: [quality]
     uses: ./.github/workflows/native-checks.yml
     with:
+      disable_ccache: ${{ inputs.disable_ccache == true }}
       runners: ${{ inputs.package_release && '["ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]' || '["ubuntu-24.04", "ubuntu-26.04", "windows-2022", "macos-15", "macos-15-intel"]' }}
       package_release: ${{ inputs.package_release == true }}
   required:
@@ -212,7 +222,8 @@ jobs:
           else
             test "$PREFLIGHT_RESULT" = success
           fi
-          if [[ "$RUN_NATIVE" == true && "$PACKAGE_RELEASE" == true ]]; then
+          if [[ "$PACKAGE_RELEASE" == true ]]; then
+            test "$RUN_NATIVE" = true
             test "$BASELINE_RESULT" = success
           else
             test "$BASELINE_RESULT" = skipped

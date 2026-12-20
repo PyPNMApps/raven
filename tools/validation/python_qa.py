@@ -18,6 +18,7 @@ from tools.validation.execution import install_termination_handler, run_stage
 
 # One explicit scope for both tools; no generated files, copied fixtures or SDKs.
 SOURCES = (
+    'scripts/ci/compiler_cache.py', 'tools/ci/test_compiler_cache.py',
     'bindings/python/python', 'bindings/python/tests', 'tools/validation',
     'tools/ci/test_checkpoint_recovery.py', 'tools/ci/test_resource_footprint.py', 'docs/python-api/conf.py', 'tools/ci/test_sphinx_docs.py', 'tools/ci/test_toolchain.py', 'tools/ci/test_python_qa.py', 'tools/ci/test_python_package.py', 'tools/ci/test_codec_gate.py', 'tools/ci/test_directional_ownership.py', 'scripts/tests/test_install.py',
 )
@@ -64,7 +65,7 @@ def run_static(root: Path, environment: dict[str, str]) -> None:
     check_tools(root, environment)
     python = str(interpreter(root))
     run_stage('Python Ruff', [python, '-m', 'ruff', 'check', '--config', 'pyproject.toml', *SOURCES], root, environment)
-    run_stage('Python mypy', [python, '-m', 'mypy', '--config-file', 'pyproject.toml', *SOURCES], root, environment)
+    run_stage('Python mypy', [python, '-m', 'mypy', '--explicit-package-bases', '--config-file', 'pyproject.toml', *SOURCES], root, environment)
 
 
 def run_native(root: Path, environment: dict[str, str], *, pattern: str = 'test_*.py') -> None:

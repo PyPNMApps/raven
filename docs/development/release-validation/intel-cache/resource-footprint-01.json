@@ -1,0 +1,47 @@
+{
+  "task": "RESOURCE-FOOTPRINT-01",
+  "date": "2026-12-19",
+  "baseline_commit": "23caa1887649c00858323c9f0c841d4780530385",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/v090/resource-footprint-01.json",
+    "sha256": "5b3c3535fab3f609b39a1d9a3c9333291cb4871b230e66c8c447800594afccfb"
+  },
+  "changed_fingerprints": [
+    "docs/development/README.md",
+    "tools/validation/python_qa.py"
+  ],
+  "tests": {
+    "passed": 109,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest tools.ci.test_compiler_cache tools.ci.test_native_cache tools.ci.test_toolchain tools.ci.test_python_qa tools.ci.test_platform_support tools.ci.test_sphinx_docs tools.ci.test_codec_gate scripts.tests.test_install tools.release.test_targets tools.release.test_publish tools.release.test_packages",
+    "scripts/validation-python.sh tools/validation/python_qa.py --static",
+    "local/actionlint/actionlint",
+    "./install.sh --development --dry-run"
+  ],
+  "scope": "Shared local infrastructure revalidation. One suite across affected tasks. Earlier scientific and platform results remain in the prior evidence. Hosted qualification is pending.",
+  "source_sha256": {
+    "docs/development/README.md": "e3fb6c1391b51766b245412513651dd7f5598809e00ce25c9f84862b536acfc4",
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/resource-footprint/design.md": "049b8c9260eb1dde59c0d770ca2255e668509a27a216a7c05b9ec122a4dee45d",
+    "docs/development/features/resource-footprint/examples/codec.md": "b768ed412bcad0db2eb29fe69db11382c6373a8039d4ec2654e4f68144851405",
+    "docs/development/features/resource-footprint/examples/desktop.md": "9bd7fe62ffaf302692d77a5b5f054d17152c7c77cca32fed35275e1018566387",
+    "docs/development/features/resource-footprint/footprint.md": "1d30cff1280b5f8aefeb4824c86cd0bb77884dcddd6451c74521631081ff1440",
+    "docs/development/features/resource-footprint/source-comparison.md": "2e23914168abce8d169d7487dc593b8fa5d98b56fe1f22c378f19d63f1a8c67a",
+    "docs/development/releasing.md": "a8948e895c078ddfd13d6f2845f213b1947c68fa899e753681dd3eb714267674",
+    "docs/development/templates/arc-software-resource-footprint.md": "94afd3496dd60cdcb9ff60ebe1dc100051ded5e5a0b676ff7f8d54798b557b2f",
+    "scripts/release/verify.py": "d1c6cda48e5cbb90c58effe728aea593eb4df741a47e1c3a50f5a8751f447979",
+    "skills/README.md": "6d00953b58e6f8f7bbbf64fbf6926da4fcc50b55996869a2b863d90c983c15e9",
+    "skills/coding-style/SKILL.md": "c9ed73be759b7c841f302b30aaa8c03b1f19eec6e718ea197c36c3e7aaa6cc65",
+    "skills/raven-development/SKILL.md": "b9c1b269c6773aa0808afda976187f252dcd296d79ebd6ec89b7b60e2a6de4de",
+    "skills/raven-release/SKILL.md": "d02d51a28c319d7ac6687ed7c4f0edaae7f68a9fb6b2a7bcb92c9f85363bd643",
+    "tools/ci/test_resource_footprint.py": "5050403ec0f59781ca37ab7acdf1c3330d3c75432464551ac3c0fcd600b4853d",
+    "tools/ci/test_validation.py": "912c205838af84d4206403bb385741380d95ed64d3fb72f027ccfb4fe1c7369c",
+    "tools/validation/check.py": "9a81358d9ad187bffbb5a925a27afabff3c6c5762ed848bddba76ffb95ab23c7",
+    "tools/validation/footprint.py": "9dd641d3d11d3b45252fc26193c680f00ed75a80bbead14400b737ca9d175458",
+    "tools/validation/python_qa.py": "c4490ba10464635c30ec61308405bd49e2651481e821efa29e63df0d5c9d28c6",
+    "scripts/ci/compiler_cache.py": "7e29d52a8daeb47256b4b8b3c5571eeeb3183cc9da4f4b87f1ca77a749922bc1",
+    "tools/ci/test_compiler_cache.py": "c77f4b54d034601771847834ad3d35bb6ef0da3e7709464f20e7c59159121dce"
+  }
+}
