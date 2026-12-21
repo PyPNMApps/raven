@@ -355,7 +355,7 @@ State: Accepted
 Verified: Locked graphs, four simulation suites and six normalized comparisons.
 Partial: Hosted native execution and installed package qualification remain separate.
 Preserved: Earlier handoff, comparison source, scientific fixtures and receipts.
-Validation: [Local simulation evidence](v092/acceptance.json).
+Validation: [Local simulation evidence](../../release-validation/v1.0.0/merlin-v092-01.json).
 Blockers: No local integration blocker. Native release evidence remains pending.
 Decisions: Preserve application version and numerical behavior.
 Next: Qualify the codec and native packages separately.

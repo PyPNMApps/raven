@@ -1,0 +1,44 @@
+{
+  "task": "MERLIN-DS-ADAPT",
+  "date": "2026-12-20",
+  "release_candidate": "v1.0.0",
+  "baseline_commit": "c942d5530232efa7b47e8758844c407e87d793b0",
+  "release_parent": "2f84bb3de0abbdf6cc01ff840de8d0f3e178ae21",
+  "prior_evidence": {
+    "path": "docs/development/features/direction-workspaces/v092/merlin-ds-adapt.json",
+    "sha256": "dbabd9d16d1d1b80e3035ccff94ba0187dcc297bbe2d4ec21268708bbe21e2b3"
+  },
+  "changed_fingerprints": [
+    "Cargo.lock",
+    "apps/qt/Cargo.lock",
+    "apps/qt/Cargo.toml",
+    "apps/viewer/Cargo.toml"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "0ac9f23d663752b74b99f550626b456483241528cd0d3ef98b6cea86371a5169",
+    "LICENSES/merlin/NOTICE": "e3b7d726fbfb835e1c86a2901d856bb1d74049cedb039a4d748e8c309d7b7232",
+    "LICENSES/merlin/SOURCE.txt": "cf3889d9831566669f378d2506dfe78ef7603720891a74bb24d17e2a1cc69ed3",
+    "apps/qt/Cargo.lock": "af1ed108bc62e32f6066c78693fbfa991b653de95b0ca34be4a2175f9c67cbf0",
+    "apps/qt/Cargo.toml": "a6aea5dc1580cfe6185f45330cc91036e81cea5e0953ff41754e040f82aa844b",
+    "apps/viewer/Cargo.toml": "76405d60939e9d97daa3d8f59475168f247223a02f8937e2c3eb1c5a997f8fc2",
+    "apps/viewer/src/simulation/fec/mod.rs": "5b9c429228e71096a72eb287e1a0bcfbd423c68222b96e8f6934ec41cb51541c",
+    "apps/viewer/src/simulation/fec/results.rs": "858b8ce2f228163c0b46b70fc923f37648be2de5a573a4c1982b631c5f4cbab4",
+    "apps/viewer/src/simulation/fec/workspace.rs": "679e5367943627668aa21915a501dd91ba60d1713a188f6eedaaec6edd58f42d",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/fec_workspace.rs": "77ade224e1477aa0786874bc930014c9f480eef1d7e52500dcd051ae1476d3c0",
+    "docs/development/merlin-fec.md": "e430ddb49b7708699da163211cbcc1601713d1040a71152bb878987eb43c434d",
+    "docs/development/merlin-v0.6.0/README.md": "07b7b9fc5589800ccc9747b4bc946c1aa1db57decc2697225db0d16dfee4ae21",
+    "docs/development/merlin-v0.6.0/merlin-follow-up-prompt.md": "b28a754c7e190a15d595ac12becb48b4b20d1f69e3dc9bfde9efcd6ed9bf4390",
+    "docs/development/merlin-v0.6.0/outcomes.json": "c4c2ff09953ac2c79424972441b7bc4159026e95b8a6c5e7e3aa49a5a9eb9586",
+    "docs/development/ofdm-profile-performance.md": "4fc6247b8add2a38800f29795df100454875ef1145e1dcd0b2875b60fcbf8736",
+    "scripts/tests/test_update_merlin.py": "d9dffb963b240f4c28483597850c16861336f7a5a9feffdf5a803af74e7584a2",
+    "tools/development/update-merlin.py": "e1fbc576e3612964a0042e5a377a3e3fb5e44039fcea90759721518a6ebe5fb1"
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "executed": [
+    "Replayed versions.synchronize against release_parent and compared all candidate metadata bytes. Only version metadata and derived references are covered. Scientific and platform evidence remains in prior_evidence."
+  ]
+}

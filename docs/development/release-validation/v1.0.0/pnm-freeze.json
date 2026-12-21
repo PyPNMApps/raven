@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "package": "pnm",
+  "status": "Local candidate freeze. Hosted acceptance pending.",
+  "release_parent": "2f84bb3de0abbdf6cc01ff840de8d0f3e178ae21",
+  "core_git_tree": "c60673335b42ae34d780a2fb55fc9b245b366fbc",
+  "core_source_git_tree": "1931c7264775b7b38881bf442df80054c5c75d61",
+  "contract": "Preserve the public Rust codec, lossless JSON schema 1, separate analysis JSON, supported binary identities, wire fields, limits and errors. The only change inside crates/core is the package version.",
+  "downstream": "Use the exact qualified RAVEN Git revision for subsequent MERLIN integration. No MERLIN changes are part of this candidate.",
+  "merlin_revision": "6e725794e88fc99ad2f6e08e543365bffb67c58c",
+  "verification": "Compare git rev-parse HEAD:crates/core and HEAD:crates/core/src with the recorded trees. Check all golden binary and canonical JSON digests against the parent qualification record. Run both hosted installer modes and the standalone wheel workflow on the same candidate SHA.",
+  "source_sha256": {
+    "crates/core/Cargo.toml": "bac60014b2e3eb41a934fda4e35f2d863f054212ab76677aeaddee53301711ce",
+    "Cargo.toml": "b14ea9bbdfa238a3aae7b4e088c6f8c9a03022dedb877750184e04fe971753f8",
+    "Cargo.lock": "0ac9f23d663752b74b99f550626b456483241528cd0d3ef98b6cea86371a5169",
+    "rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "docs/reference/pnm-codec.md": "c52395588cb24703a3f5e402e95fe1ce8174b340f65e22a2e67aef2bcedaf063",
+    "docs/development/release-validation/qualification-2026-12-20/release-01.json": "409937d4494afb2aa02130a023b311d537ab8c1531019032957f6f456da8737a"
+  }
+}
