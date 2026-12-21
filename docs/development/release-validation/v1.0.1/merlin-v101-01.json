@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-21",
+  "release_parent": "467eb07405204f45a10c250162337ad592cdaca0",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_candidate": "v1.0.1",
+  "tests": {
+    "core": 144,
+    "viewer_simulation": 36,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/cargo-local.sh test --locked --manifest-path crates/core/Cargo.toml",
+    "scripts/cargo-local.sh test --locked -p viewer --features merlin-iuc --test fec_profile_batch --test fec_simulation --test fec_workspace --test iuc_simulation",
+    "Replay versions.synchronize on the production parent before changing MERLIN. Compare both locked graphs and reject unrelated resolution changes.",
+    "Direct and adapter comparison using the protocol in direction-workspaces/design.md for MERLIN v1.0.1."
+  ],
+  "task": "MERLIN-V101-01",
+  "merlin_revision": "617098ead192319ab4b5e618242aec9b19639225",
+  "retained_raven": "467eb07405204f45a10c250162337ad592cdaca0",
+  "core_src_tree": "1931c7264775b7b38881bf442df80054c5c75d61",
+  "comparison_sha256": [
+    [
+      "25",
+      "0",
+      "08219f8b80f6fa3c8cfd266975edd9ef1d5db5050e8aa03b99c56765576e6f1c"
+    ],
+    [
+      "25",
+      "1",
+      "a1da20bd0971d8e0fcf65ebc9796e007204b161c9fd14d9e2d4834621db14175"
+    ],
+    [
+      "25",
+      "2",
+      "e5623b2fd1475c8eb10b6919fe9b452254f2299e16ad25f332c6e2aa3fae6ebf"
+    ],
+    [
+      "50",
+      "0",
+      "08219f8b80f6fa3c8cfd266975edd9ef1d5db5050e8aa03b99c56765576e6f1c"
+    ],
+    [
+      "50",
+      "1",
+      "c2edfa064f44da4f2634b443640ad204affe5473f571c215a2c641e6f9086379"
+    ],
+    [
+      "50",
+      "2",
+      "21824b45917af8a69d02b69054a2d10645bdc6d0c170907a7dbcd50fdf329e02"
+    ]
+  ],
+  "source_sha256": {
+    "Cargo.lock": "aa66d6b03f759746eb9502a217ade0f87b647363751381d57436f3a1e8732aac",
+    "LICENSES/merlin/AFF3CT-LICENSE-MIT.txt": "9467d35542b4535b5536347c28f77d11e69e1151517c20168097112b052183cd",
+    "LICENSES/merlin/LICENSE": "0aa9437d384f76ed211727b2136f12ea78a657eda4b4661e6d3fac0ba2656597",
+    "LICENSES/merlin/NOTICE": "e3b7d726fbfb835e1c86a2901d856bb1d74049cedb039a4d748e8c309d7b7232",
+    "LICENSES/merlin/QAM-LICENSE.txt": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "LICENSES/merlin/QAM-NOTICE.txt": "067995de122a64cc41a5d561c3c79c1ba0b88f81e965506000d60d66ca3092a7",
+    "LICENSES/merlin/SOURCE.txt": "9f75084767f5f047d6eaefa42b4c05636aa3bf3ffd29d74dc044eb4511aed97e",
+    "VERSION": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+    "apps/qt/Cargo.lock": "5e000b1f8ebdb24a0e56df09cfc5ece203edfad7ece0499d12199148ff2451fb",
+    "apps/viewer/Cargo.toml": "3039cc7c3c2a966d4f98294480386daba182ef31da5ecd24772dea40f521bc10",
+    "apps/viewer/src/simulation/fec/mod.rs": "752e9234a4da4f1da18da614360d467d16a5eb9189c22ca97e911ee1e92ba7d4",
+    "apps/viewer/src/simulation/iuc/mod.rs": "10532be917bf719e69b998dea9a2ea245ec7a4c5d987fad8d86c58134d13b29f",
+    "apps/viewer/tests/fec_profile_batch.rs": "611dddf30a6aa08ecbdac42dfe8f01cc465445d71fa2c0a14039c23c7fafb9d7",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/fec_workspace.rs": "77ade224e1477aa0786874bc930014c9f480eef1d7e52500dcd051ae1476d3c0",
+    "apps/viewer/tests/iuc_simulation.rs": "25caed03787f9721952d77960a089710c881ad1a641f194ed37e2fc1f6c15948",
+    "bindings/python/Cargo.lock": "474b692a87f21e12557cb097b0610d5cb8a14dfa89c4c1629ce006e1c0989440",
+    "bindings/python/python/raven_pnm/license-provenance.json": "e3072356c082fe9e88e335bb5bdb88ab1bcfb98c136ffdae6fa240311ccba757",
+    "crates/core/Cargo.toml": "22f94c1182918e06b58937221f2723e2d8052dd307a48dd2201b84f7b9d3b024",
+    "docs/development/features/direction-workspaces/design.md": "b9ae38ce67e9a9b5db27796f6173614c6a210ea116d016b7e449ff82fe7ea94e",
+    "docs/development/features/direction-workspaces/upstream-api-review.md": "f4f147a47b90db4e379fe0c215b351ad4e1a9616b9b8524e704f3c78cc38f529",
+    "docs/development/features/direction-workspaces/v090/compare.rs": "94618d023cf0f7d0e490d9b1bb1646d9f83d5c5cf19cc78f461da0d2c5b21682",
+    "docs/development/features/toolchain-lifecycle/design.md": "6eddc952beca737ae9b949df157c9d72d52863950d71ba40c37b5dda2c8549bd",
+    "docs/development/merlin-fec.md": "cd8d3cdac507682f27dcefc0de0c94b588e6120ce001e6cce26ded13222c03c5",
+    "docs/development/ofdm-profile-performance.md": "4dd566fcbe0f7c14a745b9c4c22ef5da6944e67dafc5caa5680362a769b32e35",
+    "docs/development/release-validation/v1.0.0/pnm-freeze.json": "5a81b75eb0b034998b9e6da174237cde44e1e405ddddf349b6940fab4dc55659",
+    "docs/development/rust.md": "bdc686327e4effe28af342c2c8d66f7bedae35732173329c38c168de7200caaa",
+    "docs/reference/scientific-validation.md": "033d735efd685408065e4a0919f9a72782ea21adec1b4f674c7321199a9d9da4",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643"
+  },
+  "scope": "Local adapter and codec alignment only. All six normalized results matched both paths and the production baseline. Hosted package and wheel qualification remain separate."
+}

@@ -1,6 +1,6 @@
 [package]
 name = "viewer"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version.workspace = true
 license = "GPL-3.0-only"
@@ -12,9 +12,9 @@ merlin-fec = ["dep:merlin", "dep:merlin-geometry"]
 merlin-iuc = ["merlin-fec", "merlin/native-input"]
 
 [dependencies]
-merlin = { package = "merlin", git = "https://github.com/mgarcia01752/merlin.git", rev = "6e725794e88fc99ad2f6e08e543365bffb67c58c", default-features = false, features = ["downstream"], optional = true }
+merlin = { package = "merlin", git = "https://github.com/mgarcia01752/merlin.git", rev = "617098ead192319ab4b5e618242aec9b19639225", default-features = false, features = ["downstream"], optional = true }
 # Existing public layout owner, already consumed by the facade; PLC span only.
-merlin-geometry = { package = "docsis-ofdm-fec", git = "https://github.com/mgarcia01752/merlin.git", rev = "6e725794e88fc99ad2f6e08e543365bffb67c58c", default-features = false, optional = true }
+merlin-geometry = { package = "docsis-ofdm-fec", git = "https://github.com/mgarcia01752/merlin.git", rev = "617098ead192319ab4b5e618242aec9b19639225", default-features = false, optional = true }
 pnm = { path = "../../crates/core" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

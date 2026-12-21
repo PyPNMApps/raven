@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-21",
+  "release_parent": "467eb07405204f45a10c250162337ad592cdaca0",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_candidate": "v1.0.1",
+  "tests": {
+    "core": 144,
+    "viewer_simulation": 36,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/cargo-local.sh test --locked --manifest-path crates/core/Cargo.toml",
+    "scripts/cargo-local.sh test --locked -p viewer --features merlin-iuc --test fec_profile_batch --test fec_simulation --test fec_workspace --test iuc_simulation",
+    "Replay versions.synchronize on the production parent before changing MERLIN. Compare both locked graphs and reject unrelated resolution changes.",
+    "Direct and adapter comparison using the protocol in direction-workspaces/design.md for MERLIN v1.0.1."
+  ],
+  "task": "MERLIN-V092-01",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v1.0.0/merlin-v092-01.json",
+    "sha256": "08e25673737f2c91bcfc0d11a6d351b272aa8faba8566a9819c3bef2eadd8f47"
+  },
+  "changed_fingerprints": [
+    "Cargo.lock",
+    "LICENSES/merlin/SOURCE.txt",
+    "apps/qt/Cargo.lock",
+    "apps/viewer/Cargo.toml",
+    "apps/viewer/src/simulation/fec/mod.rs",
+    "docs/reference/scientific-validation.md"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "aa66d6b03f759746eb9502a217ade0f87b647363751381d57436f3a1e8732aac",
+    "LICENSES/merlin/AFF3CT-LICENSE-MIT.txt": "9467d35542b4535b5536347c28f77d11e69e1151517c20168097112b052183cd",
+    "LICENSES/merlin/LICENSE": "0aa9437d384f76ed211727b2136f12ea78a657eda4b4661e6d3fac0ba2656597",
+    "LICENSES/merlin/NOTICE": "e3b7d726fbfb835e1c86a2901d856bb1d74049cedb039a4d748e8c309d7b7232",
+    "LICENSES/merlin/QAM-LICENSE.txt": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "LICENSES/merlin/QAM-NOTICE.txt": "067995de122a64cc41a5d561c3c79c1ba0b88f81e965506000d60d66ca3092a7",
+    "LICENSES/merlin/SOURCE.txt": "9f75084767f5f047d6eaefa42b4c05636aa3bf3ffd29d74dc044eb4511aed97e",
+    "apps/qt/Cargo.lock": "5e000b1f8ebdb24a0e56df09cfc5ece203edfad7ece0499d12199148ff2451fb",
+    "apps/viewer/Cargo.toml": "3039cc7c3c2a966d4f98294480386daba182ef31da5ecd24772dea40f521bc10",
+    "apps/viewer/src/simulation/fec/mod.rs": "752e9234a4da4f1da18da614360d467d16a5eb9189c22ca97e911ee1e92ba7d4",
+    "apps/viewer/src/simulation/iuc/mod.rs": "10532be917bf719e69b998dea9a2ea245ec7a4c5d987fad8d86c58134d13b29f",
+    "apps/viewer/tests/fec_profile_batch.rs": "611dddf30a6aa08ecbdac42dfe8f01cc465445d71fa2c0a14039c23c7fafb9d7",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/fec_workspace.rs": "77ade224e1477aa0786874bc930014c9f480eef1d7e52500dcd051ae1476d3c0",
+    "apps/viewer/tests/iuc_simulation.rs": "25caed03787f9721952d77960a089710c881ad1a641f194ed37e2fc1f6c15948",
+    "docs/development/features/direction-workspaces/v090/compare.rs": "94618d023cf0f7d0e490d9b1bb1646d9f83d5c5cf19cc78f461da0d2c5b21682",
+    "docs/reference/scientific-validation.md": "033d735efd685408065e4a0919f9a72782ea21adec1b4f674c7321199a9d9da4"
+  },
+  "scope": "Shared core and simulation regression suites for the aligned release inputs. Prior evidence retains its original scope. No hosted results claimed."
+}

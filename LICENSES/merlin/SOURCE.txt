@@ -1,3 +1,10 @@
 https://github.com/mgarcia01752/merlin.git
-Tag: v0.9.2
-Commit: 6e725794e88fc99ad2f6e08e543365bffb67c58c
+Tag: v1.0.1
+Commit: 617098ead192319ab4b5e618242aec9b19639225
+
+RAVEN integration review, 2026-12-21
+The upstream NOTICE is reproduced verbatim. Its retained decoder paragraph
+names an older import. For this revision, crates/pnm-input/Cargo.toml and
+third-party/raven/pnm/provenance.json identify the Apache-2.0 RAVEN pnm
+1.0.0 source from https://github.com/PyPNMApps/raven at
+467eb07405204f45a10c250162337ad592cdaca0.

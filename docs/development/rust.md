@@ -47,10 +47,10 @@ RAVEN's Apache-2.0 `pnm` crate owns offline DOCSIS PNM identification, file vers
 
 ### Reproduce the independent check
 
-Use Rust 1.100.1 and a system linker. Create an external project with `cargo new --edition 2021 pnm-check` outside any workspace. Add this line under its existing `[dependencies]`. This pins the 0.9.0 source at the December 19 revision. The previous 0.8.8 example used `efb533c429d653f8aaca830b3f5c392eedba0224`. Verify the full SHA before updating and commit the consumer's own Cargo.lock.
+Use Rust 1.100.1 and a system linker. Create an external project with `cargo new --edition 2021 pnm-check` outside any workspace. Add this line under its existing `[dependencies]`. This pins the frozen 1.0.0 production baseline used by MERLIN v1.0.1. The December 19 example pinned `c942d5530232efa7b47e8758844c407e87d793b0`. The previous 0.8.8 example used `efb533c429d653f8aaca830b3f5c392eedba0224`. Verify the full SHA before updating and commit the consumer's own Cargo.lock.
 
 ```toml
-pnm = { git = "https://github.com/PyPNMApps/raven.git", rev = "c942d5530232efa7b47e8758844c407e87d793b0" }
+pnm = { git = "https://github.com/PyPNMApps/raven.git", rev = "467eb07405204f45a10c250162337ad592cdaca0" }
 ```
 
 For local verification use the absolute `file://` Git URL of a repository containing that commit, keeping `rev`. This was the tested transport. No registry release is verified here. Do not select a crate by name alone. For approved retained-source use, keep the pinned repository including workspace metadata, QAM resources and build scripts. Preserve [LICENSE](../../LICENSE), [NOTICE](../../NOTICE), third-party licenses and the acknowledgment “PyPNM - Proactive Network Maintenance Toolkit”.
@@ -169,7 +169,7 @@ RUSTDOCFLAGS="-D rustdoc::broken_intra_doc_links" scripts/cargo-local.sh doc --l
 scripts/cargo-local.sh test --locked --doc -p pnm
 ```
 
-For application adapters run `scripts/cargo-local.sh doc --locked --no-deps -p viewer --features viewer/merlin-iuc`. Build core docs separately using `scripts/cargo-local.sh doc --locked --no-deps --manifest-path crates/core/Cargo.toml`. The [combined graph](features/direction-workspaces/design.md#merlin-v090) contains the local pnm 0.9.0 and a transitive Git pnm 0.8.8. Select the core manifest explicitly. Current builds use serde_json 1.0.157 and can emit explicit positive exponent signs.
+For application adapters run `scripts/cargo-local.sh doc --locked --no-deps -p viewer --features viewer/merlin-iuc`. Build core docs separately using `scripts/cargo-local.sh doc --locked --no-deps --manifest-path crates/core/Cargo.toml`. The [combined graph](features/direction-workspaces/design.md#merlin-v101) contains the local pnm 1.0.1 and MERLIN’s retained Git pnm 1.0.0. Select the core manifest explicitly. Current builds use serde_json 1.0.157 and can emit explicit positive exponent signs.
 
 Open `target/doc/pnm/index.html` (under the configured target directory if overridden). Rustdoc includes signatures, traits, returned types and module paths from this build. Availability and intended consumer scope are maintained in the inventory. Pre-v1 callers should revalidate their fixtures when changing the pinned revision.
 

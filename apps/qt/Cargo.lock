@@ -725,8 +725,8 @@ dependencies = [
 
 [[package]]
 name = "docsis-ofdm-fec"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "delaunator",
  "fec-codec",
@@ -743,8 +743,8 @@ dependencies = [
 
 [[package]]
 name = "docsis-ofdma"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "delaunator",
  "fec-codec",
@@ -861,8 +861,8 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "fec-codec"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "ldpc-toolbox",
  "log",
@@ -1361,7 +1361,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "logging"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "tracing-subscriber",
 ]
@@ -1402,8 +1402,8 @@ dependencies = [
 
 [[package]]
 name = "merlin"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "docsis-ofdm-fec",
  "docsis-ofdma",
@@ -1414,16 +1414,16 @@ dependencies = [
 
 [[package]]
 name = "merlin-api"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "merlin-dsp"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "serde",
 ]
@@ -1651,8 +1651,8 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "pnm"
-version = "0.8.8"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.0"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "delaunator",
  "serde",
@@ -1662,7 +1662,7 @@ dependencies = [
 
 [[package]]
 name = "pnm"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "delaunator",
  "serde",
@@ -1672,18 +1672,18 @@ dependencies = [
 
 [[package]]
 name = "pnm-fixtures"
-version = "1.0.0"
+version = "1.0.1"
 
 [[package]]
 name = "pnm-input"
-version = "0.9.2"
-source = "git+https://github.com/mgarcia01752/merlin.git?rev=6e725794e88fc99ad2f6e08e543365bffb67c58c#6e725794e88fc99ad2f6e08e543365bffb67c58c"
+version = "1.0.1"
+source = "git+https://github.com/mgarcia01752/merlin.git?rev=617098ead192319ab4b5e618242aec9b19639225#617098ead192319ab4b5e618242aec9b19639225"
 dependencies = [
  "base64",
  "docsis-ofdm-fec",
  "docsis-ofdma",
  "merlin-api",
- "pnm 0.8.8",
+ "pnm 1.0.0",
  "rustix",
  "serde",
  "serde_json",
@@ -1861,7 +1861,7 @@ dependencies = [
 
 [[package]]
 name = "raven-desktop"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "cxx",
  "cxx-gen",
@@ -2561,14 +2561,14 @@ dependencies = [
 
 [[package]]
 name = "viewer"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64",
  "docsis-ofdm-fec",
  "flate2",
  "keyring",
  "merlin",
- "pnm 1.0.0",
+ "pnm 1.0.1",
  "pulldown-cmark",
  "ring",
  "serde",

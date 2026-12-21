@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-21",
+  "release_parent": "467eb07405204f45a10c250162337ad592cdaca0",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_candidate": "v1.0.1",
+  "tests": {
+    "core": 144,
+    "viewer_simulation": 36,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/cargo-local.sh test --locked --manifest-path crates/core/Cargo.toml",
+    "scripts/cargo-local.sh test --locked -p viewer --features merlin-iuc --test fec_profile_batch --test fec_simulation --test fec_workspace --test iuc_simulation",
+    "Replay versions.synchronize on the production parent before changing MERLIN. Compare both locked graphs and reject unrelated resolution changes.",
+    "Direct and adapter comparison using the protocol in direction-workspaces/design.md for MERLIN v1.0.1."
+  ],
+  "task": "MERLIN-V090-01",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v1.0.0/merlin-v090-01.json",
+    "sha256": "7dd86ba4fb3ff1128a88a62c02f3c48c9d0834d97cc6f99fbd5f3c5587952923"
+  },
+  "changed_fingerprints": [
+    "Cargo.lock",
+    "LICENSES/merlin/SOURCE.txt",
+    "apps/qt/Cargo.lock",
+    "apps/viewer/Cargo.toml",
+    "apps/viewer/src/simulation/fec/mod.rs",
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml",
+    "bindings/python/python/raven_pnm/license-provenance.json",
+    "crates/cli/Cargo.toml",
+    "crates/core/Cargo.toml",
+    "docs/development/features/direction-workspaces/design.md",
+    "docs/development/features/toolchain-lifecycle/design.md",
+    "docs/development/merlin-fec.md",
+    "docs/development/ofdm-profile-performance.md",
+    "docs/development/rust.md"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "aa66d6b03f759746eb9502a217ade0f87b647363751381d57436f3a1e8732aac",
+    "LICENSES/merlin/NOTICE": "e3b7d726fbfb835e1c86a2901d856bb1d74049cedb039a4d748e8c309d7b7232",
+    "LICENSES/merlin/SOURCE.txt": "9f75084767f5f047d6eaefa42b4c05636aa3bf3ffd29d74dc044eb4511aed97e",
+    "apps/qt/Cargo.lock": "5e000b1f8ebdb24a0e56df09cfc5ece203edfad7ece0499d12199148ff2451fb",
+    "apps/viewer/Cargo.toml": "3039cc7c3c2a966d4f98294480386daba182ef31da5ecd24772dea40f521bc10",
+    "apps/viewer/src/simulation/fec/mod.rs": "752e9234a4da4f1da18da614360d467d16a5eb9189c22ca97e911ee1e92ba7d4",
+    "apps/viewer/src/simulation/iuc/mod.rs": "10532be917bf719e69b998dea9a2ea245ec7a4c5d987fad8d86c58134d13b29f",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/iuc_simulation.rs": "25caed03787f9721952d77960a089710c881ad1a641f194ed37e2fc1f6c15948",
+    "bindings/python/Cargo.lock": "474b692a87f21e12557cb097b0610d5cb8a14dfa89c4c1629ce006e1c0989440",
+    "bindings/python/Cargo.toml": "a2d96284d97a1bd8d8015b387508cf8594d23c55d44b254fd47432c6dee210df",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "d996ef39fbbb0578924fa4dac176718213aefb962ba6c72cb3554a02d4ddd465",
+    "bindings/python/python/raven_pnm/license-provenance.json": "e3072356c082fe9e88e335bb5bdb88ab1bcfb98c136ffdae6fa240311ccba757",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/cli/Cargo.toml": "fe954b5d02de98f89378a2262b06026b339bd2fd9022bcb0f84c9bd6f5bf69e3",
+    "crates/core/Cargo.toml": "22f94c1182918e06b58937221f2723e2d8052dd307a48dd2201b84f7b9d3b024",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/dependency-version-alignment/design.md": "b2cdb4eda09262a25b71ec41db127b9d035d713d22fb15cafc142906c7989a10",
+    "docs/development/features/direction-workspaces/design.md": "b9ae38ce67e9a9b5db27796f6173614c6a210ea116d016b7e449ff82fe7ea94e",
+    "docs/development/features/direction-workspaces/footprint.md": "a2df36b16c379a08cbd3279ef09d0c39123dd643971948e4c0293db0f570b18e",
+    "docs/development/features/direction-workspaces/v090/compare.rs": "94618d023cf0f7d0e490d9b1bb1646d9f83d5c5cf19cc78f461da0d2c5b21682",
+    "docs/development/features/toolchain-lifecycle/design.md": "6eddc952beca737ae9b949df157c9d72d52863950d71ba40c37b5dda2c8549bd",
+    "docs/development/merlin-fec.md": "cd8d3cdac507682f27dcefc0de0c94b588e6120ce001e6cce26ded13222c03c5",
+    "docs/development/ofdm-profile-performance.md": "4dd566fcbe0f7c14a745b9c4c22ef5da6944e67dafc5caa5680362a769b32e35",
+    "docs/development/rust.md": "bdc686327e4effe28af342c2c8d66f7bedae35732173329c38c168de7200caaa",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be",
+    "tests/fixtures/synthetic/upstream-iuc/setup.json": "721825b926dcfc35f58c5090f96991fc0e0c279839b3e4439fd52d4b04d79afa",
+    "tools/ci/test_python_package.py": "af0fa8c87cd5f2ac25b814a76933409ac3a6b9e5437aa52ff8b40f0fc4cdbbac"
+  },
+  "scope": "Shared core and simulation regression suites for the aligned release inputs. Prior evidence retains its original scope. No hosted results claimed."
+}

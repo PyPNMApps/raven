@@ -39,8 +39,8 @@ manager is added by this adapter.
 
 ## Dependency and decoder boundary
 
-Enable Cargo feature `viewer/merlin-fec`. MERLIN v0.9.2 is pinned to commit
-`6e725794e88fc99ad2f6e08e543365bffb67c58c` in `apps/viewer/Cargo.toml`,
+Enable Cargo feature `viewer/merlin-fec`. MERLIN v1.0.1 is pinned to commit
+`617098ead192319ab4b5e618242aec9b19639225` in `apps/viewer/Cargo.toml`,
 `Cargo.lock` and `apps/qt/Cargo.lock`. RAVEN selects the public `merlin::downstream` facade with
 `default-features = false` and `features = ["downstream"]`. A single
 `merlin-geometry` alias, pinned to the identical commit, accesses the existing
@@ -59,13 +59,16 @@ RAVEN parses the existing captures with its own `pnm` core, then passes bounded
 core-parser JSON and the original binary bytes to MERLIN's `from_decoded` APIs.
 The desktop additionally enables `merlin-iuc`, which includes `merlin-fec` and
 `merlin/native-input`. MERLIN uses its own retained RAVEN source to admit upstream
-bytes with an explicit channel setup and association. See the [current acceptance](features/direction-workspaces/design.md#merlin-v090).
+bytes with an explicit channel setup and association. See the [current acceptance](features/direction-workspaces/design.md#merlin-v101).
 UI-derived chart/analysis JSON is deliberately excluded. The isolated geometry reference remains because the released facade does not
 expose the protected 6 MHz PLC neighborhood. Simulation/configuration/report calls
 use the new DS domain.
 See the [v0.6.0 dependency decision and evidence](merlin-v0.6.0/README.md).
 
-MERLIN's explicit producer allowlist currently names `pnm-decode` 0.3.6 and 0.8.8.
+MERLIN's [explicit producer contract](https://github.com/mgarcia01752/merlin/blob/617098ead192319ab4b5e618242aec9b19639225/crates/ofdm/src/scenario/pnm_json/contract.rs)
+accepts revision 1 and `pnm-decode` 1.0.0 only. Historical development
+versions have no production compatibility commitment. Keep the producer
+version separate from the wire format and lossless codec schema.
 The adapter uses the documented optional-contract structural import with `None`, and
 verifies current RAVEN parser outputs with integration tests. This is tested
 compatibility, not a frozen cross-version JSON guarantee. Dependency/parser
@@ -121,7 +124,7 @@ The native Qt integration provides capture selection, profile checkboxes,
 optional/ignored CH-EST, MCE, a cancellable worker and bounded result presentation.
 See the
 [workspace design](ofdm-profile-performance.md) and
-[current integration evidence](features/direction-workspaces/design.md#merlin-v090).
+[current integration evidence](features/direction-workspaces/design.md#merlin-v101).
 
 ## 192 MHz / 8 MHz notch demonstration
 
@@ -191,7 +194,7 @@ explicit tag:
 ```bash
 python3 tools/development/update-merlin.py --dry-run
 python3 tools/development/update-merlin.py
-python3 tools/development/update-merlin.py v0.9.2
+python3 tools/development/update-merlin.py v1.0.1
 scripts/cargo-local.sh test -p viewer --features merlin-fec --locked
 scripts/cargo-local.sh clippy -p viewer --all-targets --features merlin-fec --locked -- -D warnings
 ```

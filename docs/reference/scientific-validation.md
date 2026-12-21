@@ -99,7 +99,10 @@ assert sum(valid) / len(valid) == 21.875
 
 ## Simulation results and reproducibility
 
-RAVEN 0.9.0 with MERLIN 0.9.2, December 20 check. These are controlled
+RAVEN 1.0.1 and MERLIN 1.0.1 reproduced the table on December 21 against the
+[1.0.0 production baseline](../development/release-validation/qualification-2026-12-20/release-01.json).
+The [original December 20 check](../development/features/direction-workspaces/design.md#merlin-v092)
+used RAVEN 0.9.0 with MERLIN 0.9.2. These are controlled
 regressions. The [downstream](../ui/examples.md#ofdm-profile-performance)
 and [upstream](../ui/examples.md#ofdma-iuc-performance) demos teach the controls.
 Use the [comparison protocol](../development/features/direction-workspaces/design.md#independent-comparison)
@@ -130,7 +133,7 @@ scripts/cargo-local.sh test --locked --manifest-path crates/core/Cargo.toml
 scripts/cargo-local.sh test --locked -p viewer --features merlin-iuc --test fec_profile_batch --test fec_simulation --test fec_workspace --test iuc_simulation
 ```
 
-The [comparison record](../development/features/direction-workspaces/design.md#merlin-v092)
+The [comparison record](../development/features/direction-workspaces/design.md#merlin-v101)
 covers two runs of the same downstream case and four upstream entries. All
 six adapter results matched the direct calls and the earlier normalized
 digests after excluding elapsed time. Both paths use MERLIN. This checks
