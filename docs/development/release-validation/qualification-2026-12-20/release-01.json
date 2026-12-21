@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-20",
+  "baseline_commit": "fdef745768753f243f921071f4ca4e93569491b4",
+  "task": "RELEASE-01",
+  "status": "Development qualification only. No stable version or codec freeze approved.",
+  "version": "0.9.0",
+  "core_src_tree": "1931c7264775b7b38881bf442df80054c5c75d61",
+  "merlin": "6e725794e88fc99ad2f6e08e543365bffb67c58c",
+  "host": "Ubuntu 22.04 x86_64 supplemental development host",
+  "source_sha256": {
+    "VERSION": "9d8c94f1ad3ea96b1e2ac4914fda4cb93c76b4a3e0d8cc6dd8976d6c0b227d15",
+    "Cargo.lock": "976d4993b86d9c1a8da869ae26d67b8034dd6c20af8762f6df2aa4adc871c7c1",
+    "apps/qt/Cargo.lock": "6ec2d80db35421b0b761361a9d5bda870282a4a4dce1bf319f729aa5a9af2ac0",
+    "crates/core/Cargo.toml": "63be7892cc91f8959ac1a9b3c7eada3cdbd0f5e1ec2111c2519dcd228459aabd",
+    "apps/viewer/Cargo.toml": "99af6859dd390396b2a9e3553328d4974502bd0ffca05a214d8dc90d5c429ffb",
+    "apps/viewer/src/simulation/fec/mod.rs": "5b9c429228e71096a72eb287e1a0bcfbd423c68222b96e8f6934ec41cb51541c",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "docs/reference/scientific-validation.md": "3c0b442e13c023c03c863e5a9de658bb612888e095fad47cca853e739d581919",
+    "docs/development/features/direction-workspaces/v090/compare.rs": "94618d023cf0f7d0e490d9b1bb1646d9f83d5c5cf19cc78f461da0d2c5b21682"
+  },
+  "tests": {
+    "core": 144,
+    "viewer_simulation": 36,
+    "installed_python": 32,
+    "qml": 248,
+    "failed": 0
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release",
+    "bash scripts/sw-qa-hygiene.sh",
+    "scripts/cargo-local.sh test --locked --manifest-path crates/core/Cargo.toml",
+    "scripts/cargo-local.sh test --locked -p viewer --features merlin-iuc --test fec_profile_batch --test fec_simulation --test fec_workspace --test iuc_simulation",
+    "scripts/validation-python.sh -m tools.validation.codec_benchmark",
+    "bash scripts/generate-api-docs.sh --check"
+  ],
+  "scope": "Counts are individual suites. The full gate overlaps these suites. No performance baseline was established or promoted.",
+  "consumer": "Rust 1.100.1 Git consumer pinned to the baseline via file transport. Both RxMER examples passed. Normal dependency tree excludes viewer, Qt, Python and MERLIN.",
+  "codec": "SHA-256 of original and reconstructed bytes, canonical UTF-8 codec JSON and decoded analysis JSON without additional newlines. Rust inspect output agreed with installed Python codec text and encoded bytes. Two successive reconstructions and repeated serialization matched exactly.",
+  "fixtures": {
+    "PNN4": {
+      "binary_sha256": "864ba70b0361bd8b4912b55f55e8db72dd7b319b478ce1988103979e0b19c98e",
+      "codec_text_sha256": "9b50b91c2d8686fc202e88f20b630f56157aae862b1ae967292d30e230357429",
+      "analysis_text_sha256": "dffdeb629c2a21c7f987a1008fbca75605f4d93327389ee4d6cee47523ba918d"
+    },
+    "PNN2": {
+      "binary_sha256": "e06997c3fcc35456ebbec5d03933814f3aebb1e412afe68989850e8c506103e5",
+      "codec_text_sha256": "398fae7b8c4e662767e65def91dc13371533e57f3a77a202adedb0c6621bdb96",
+      "analysis_text_sha256": "3edb6d378a262d3961346ddbf06109022f265cb5fe68f2ba7c2c3b6f23a3a0d8"
+    },
+    "PNN3": {
+      "binary_sha256": "21b818b6a3f1c2604582672b93ab34356978983fafc84a998d344435f96c5d59",
+      "codec_text_sha256": "e3fcb9033fc9060c44123ef634d705864228160552075b5d4d5c32e638a98a84",
+      "analysis_text_sha256": "fa4c70ad5f89e5e503733fde7ec577074506c449a6925e374ae59ce77b6c17e6"
+    },
+    "PNN5": {
+      "binary_sha256": "6bc8fcf845655a8d1280214d000a52750c68132d582e3e95618affd3d97384de",
+      "codec_text_sha256": "24df7391b7d7a63c5ebc226da19bfa456415cee61c6cbd18648b89d1ae154ca9",
+      "analysis_text_sha256": "15140604cc69b770742dce364b3a520ab45272b8e3e819d3e155d8f41876bf20"
+    },
+    "PNN6": {
+      "binary_sha256": "179c15e74bb9565833c5182c2f9dc91da877f2da5313dc393b272cb02082f6d5",
+      "codec_text_sha256": "9e35bb15737bff344738c7faef06955ef446f84576f2d489f5389819ebd4a512",
+      "analysis_text_sha256": "3777072e3d72a8983c42215ef9448e0e8b2c72ec474c696853ecab744622cf6e"
+    },
+    "PNN7": {
+      "binary_sha256": "93861ed87b6b6a38354354704b87572fb0366f2b0f963eb11c266e9ff878bb28",
+      "codec_text_sha256": "6193b9ad2a08dc65526ce51509bfb7a06c7dfe1f57e6d177086bbd6d11d2d500",
+      "analysis_text_sha256": "8d9f02759a1348f7a9a99ee0af5090fada5838b8c4c1e09bd499b544064d02d1"
+    },
+    "PNN8": {
+      "binary_sha256": "26f5d3311a9b8f76eadf6787ccdf4722ec344dafcbb67d0d654b06f111ad6ee9",
+      "codec_text_sha256": "9f281563706b0a0b8d4b9515abdefff5b1f05efd8f02ddc28971085dbcf2978e",
+      "analysis_text_sha256": "2c2700a3bc7525ba9dff3e984334202b6a85f201b509658472d38d6a7947c7df"
+    },
+    "PNN9": {
+      "binary_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+      "codec_text_sha256": "daf021b28597a88eab39ed2bdffd27fa8ca24b0b37742bfa5c65940310badeb7",
+      "analysis_text_sha256": "168d35463c288cca15d654184b8533bbea06ab2612dad118e9f2366194fbc7c7"
+    },
+    "PNN10": {
+      "binary_sha256": "bfefd266de98685fe158630c5f98c4a7a57cb22feb55bcdd92012c06135c824a",
+      "codec_text_sha256": "3c1fe2072dee22553ae73ccca14906e1672fc8ef2dcfabd53f26055791249ba3",
+      "analysis_text_sha256": "974bb407bfe40637d0907b47ee50c378f6f37f1f92c8924246f973383747d67d"
+    },
+    "PNN105": {
+      "binary_sha256": "c800079a190cb318bdb2be7ad76dbe824720f7edcd23cb09c2442086358ee841",
+      "codec_text_sha256": "7cc777b5eb6a00f63b7b24c7e09102b14d1c6240a50e1403ce9fc2a1ede4f97b",
+      "analysis_text_sha256": "2ea395fa9718ebd55796b6a9d453c409cf312f1503da925d8dbfed527aa48f05"
+    },
+    "LLD01": {
+      "binary_sha256": "0bdd3995bca41d1215ea183cdf094c601281607a6bccec7cc694edb660766a2a",
+      "codec_text_sha256": "243115a1cb5897fca8f3782513526f98637055472b0ebd5087d5249407b83f8a",
+      "analysis_text_sha256": "6b4f7aa37a6d9affcc7a9483bc3d3c9e70ab6324dc3d60de37a60065a40a18a2"
+    }
+  },
+  "simulation": "Direct MERLIN API and viewer adapter JSON agreed after omitting elapsed_ms. All six digests matched the preceding comparison protocol. This establishes integration parity only.",
+  "comparison_sha256": [
+    [
+      "25",
+      "0",
+      "08219f8b80f6fa3c8cfd266975edd9ef1d5db5050e8aa03b99c56765576e6f1c"
+    ],
+    [
+      "25",
+      "1",
+      "a1da20bd0971d8e0fcf65ebc9796e007204b161c9fd14d9e2d4834621db14175"
+    ],
+    [
+      "25",
+      "2",
+      "e5623b2fd1475c8eb10b6919fe9b452254f2299e16ad25f332c6e2aa3fae6ebf"
+    ],
+    [
+      "50",
+      "0",
+      "08219f8b80f6fa3c8cfd266975edd9ef1d5db5050e8aa03b99c56765576e6f1c"
+    ],
+    [
+      "50",
+      "1",
+      "c2edfa064f44da4f2634b443640ad204affe5473f571c215a2c641e6f9086379"
+    ],
+    [
+      "50",
+      "2",
+      "21824b45917af8a69d02b69054a2d10645bdc6d0c170907a7dbcd50fdf329e02"
+    ]
+  ],
+  "references": "Core and viewer Rustdoc 0.9.0 with broken intra-doc links denied. Sphinx freshness passed for 11 pages and 30 exports. Both equations in the published scientific validation guide rendered at the baseline SHA in Chrome 159 at 768 and 1440 pixels with correct grouping, indices, fractions and exponent.",
+  "branch_ci": "https://github.com/PyPNMApps/raven/actions/runs/50706621191",
+  "branch_scope": "Code checks, CodeQL and desktop preflight passed. Native package jobs skipped. The upstream Markdown delimiter fix and ARC evidence are local changes after this run.",
+  "outstanding": [
+    "Reconcile five native builds, installers and installed lifecycle results including Intel macOS with cache enabled and disabled. Verify both Ubuntu jobs install the same DEBs.",
+    "Verify standalone native wheel results and interactive desktop acceptance.",
+    "Review exact package checksums, footprint evidence and size budgets. Repeat qualification against synchronized 1.0.0 metadata before any stable claim."
+  ]
+}
