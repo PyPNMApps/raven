@@ -3,8 +3,8 @@
 [Installation overview](README.md) · [Ubuntu](ubuntu.md) · [Windows](windows.md)
 
 **Under development.** Choose a release containing the matching Apple Silicon
-or Intel DMG. The release is published only after both native architecture jobs
-pass; older Ubuntu-only releases have no macOS installer. Signing is ad-hoc,
+or Intel DMG. Check that the matching image is listed in the checksum file.
+Partial builds and older Ubuntu-only releases may lack it. Signing is ad-hoc,
 not Apple notarization or a verified Developer ID.
 
 ## Install and launch

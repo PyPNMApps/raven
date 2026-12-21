@@ -2,13 +2,15 @@
 
 [Documentation index](../README.md) · [Developer guide](../development/README.md)
 
+**[Scientific validation and reproducible calculations](scientific-validation.md)**
+
 Use this section for contracts, units and mathematical interpretation. User
 controls live in the [measurement guides](../ui/measurements.md); current module
 ownership lives in the [developer guide](../development/README.md).
 
 ## File formats and decoding APIs
 
-- [Capability matrix and scientific scope](api-capabilities.md) · [External Rust integration and Rustdoc](../development/rust.md#use-pnm-from-another-crate) · [Wheel installation, Python examples and generated reference](../../bindings/python/README.md#install-a-v087-wheel)
+- [Capability matrix and scientific scope](api-capabilities.md) · [External Rust integration and Rustdoc](../development/rust.md#use-pnm-from-another-crate) · [Wheel installation, Python examples and generated reference](../../bindings/python/README.md#install-a-matching-wheel)
 - [Supported formats, JSON fields, limits and evidence](formats.md)
 - CMTS upstream OFDMA RxMER: [wire format](cmts-upstream-rxmer/format.md),
   [Rust API](cmts-upstream-rxmer/api.md), [validation and consumer contract](cmts-upstream-rxmer/validation.md)

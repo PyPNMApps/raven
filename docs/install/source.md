@@ -8,8 +8,9 @@ cargo build --release --locked -p pnm-decode
 
 This standard Cargo command selects only the CLI and its required Rust libraries.
 It does not build a UI or require Qt development packages.
-The same command applies to Linux, macOS and Windows; native Windows/macOS
-execution has not yet been validated for this project.
+The same command applies to Linux, macOS and Windows. Check the
+[platform validation record](../development/features/platform-support/design.md)
+and the selected release run for native test coverage.
 
 | Platform | Build output |
 | --- | --- |

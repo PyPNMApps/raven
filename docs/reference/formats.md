@@ -1,6 +1,6 @@
 # Format support and evidence
 
-The Rust core implements the following file-format version **1.0** decoders.
+The Rust core supports the following identities. File versions default to **1.0** in this table.
 The project remains in the dev phase. See the [desktop measurements](../ui/measurements.md)
 for the subset currently supported by the Qt viewer.
 
@@ -15,6 +15,7 @@ for the subset currently supported by the Qt viewer.
 | FEC summary (PNN8) | `cm_ds_ofdm_fec_summary` | PyPNM fixture; profile/interval counts |
 | Spectrum analysis (PNN9) | `cm_spectrum_analysis` | PyPNM fixture; signed hundredths dB; partial final segment |
 | Modulation profiles (PNN10) | `cm_ds_ofdm_modulation_profile` | PyPNM fixture; synthetic skip assignments |
+| CMTS upstream OFDMA RxMER (PNN105, 2.x) | [format](cmts-upstream-rxmer/format.md) | [Synthetic and boundary checks](cmts-upstream-rxmer/validation.md) |
 | Latency summary (LLD01) | `cm_latency_rpt` | **Synthetic tests only; real capture still needed** |
 | Symbol capture (PNN1) | `cm_symbol_capture` | **Header-only stub; semantic dispatch returns UnsupportedDecoder** |
 
@@ -29,7 +30,7 @@ All decoders reject truncated fields, inconsistent declared lengths and trailing
 bytes. Nested work/allocations count against `ParseLimits.max_samples` as well as
 wire bounds. Unknown identities, schemas and versions return structured errors;
 `PnmFile.bytes()` still exposes the original input after a decoding failure.
-Only minor version zero is enabled; this is an implementation support policy,
+For the 1.0 rows only minor version zero is enabled. PNN105 accepts major 2 and retains the minor. This is an implementation support policy,
 not a claim that vendor minor versions are invalid.
 
 Complete [CLI JSON examples](../cli/usage.md#json-examples-by-file-type) are

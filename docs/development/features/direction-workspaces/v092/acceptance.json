@@ -1,0 +1,67 @@
+{
+  "task": "MERLIN-V092-01",
+  "date": "2026-12-20",
+  "baseline_commit": "c942d5530232efa7b47e8758844c407e87d793b0",
+  "merlin": "6e725794e88fc99ad2f6e08e543365bffb67c58c",
+  "tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/cargo-local.sh tree --locked --all-features --manifest-path Cargo.toml",
+    "scripts/cargo-local.sh tree --locked --all-features --manifest-path apps/qt/Cargo.toml",
+    "scripts/cargo-local.sh test --locked -p viewer --features merlin-iuc --test fec_profile_batch --test fec_simulation --test fec_workspace --test iuc_simulation",
+    "v090/compare.rs direct and adapter at 25 and 50 kHz as described in design.md"
+  ],
+  "comparison_sha256": [
+    [
+      "25",
+      "0",
+      "08219f8b80f6fa3c8cfd266975edd9ef1d5db5050e8aa03b99c56765576e6f1c"
+    ],
+    [
+      "25",
+      "1",
+      "a1da20bd0971d8e0fcf65ebc9796e007204b161c9fd14d9e2d4834621db14175"
+    ],
+    [
+      "25",
+      "2",
+      "e5623b2fd1475c8eb10b6919fe9b452254f2299e16ad25f332c6e2aa3fae6ebf"
+    ],
+    [
+      "50",
+      "0",
+      "08219f8b80f6fa3c8cfd266975edd9ef1d5db5050e8aa03b99c56765576e6f1c"
+    ],
+    [
+      "50",
+      "1",
+      "c2edfa064f44da4f2634b443640ad204affe5473f571c215a2c641e6f9086379"
+    ],
+    [
+      "50",
+      "2",
+      "21824b45917af8a69d02b69054a2d10645bdc6d0c170907a7dbcd50fdf329e02"
+    ]
+  ],
+  "source_sha256": {
+    "Cargo.lock": "976d4993b86d9c1a8da869ae26d67b8034dd6c20af8762f6df2aa4adc871c7c1",
+    "LICENSES/merlin/AFF3CT-LICENSE-MIT.txt": "9467d35542b4535b5536347c28f77d11e69e1151517c20168097112b052183cd",
+    "LICENSES/merlin/LICENSE": "0aa9437d384f76ed211727b2136f12ea78a657eda4b4661e6d3fac0ba2656597",
+    "LICENSES/merlin/NOTICE": "e3b7d726fbfb835e1c86a2901d856bb1d74049cedb039a4d748e8c309d7b7232",
+    "LICENSES/merlin/QAM-LICENSE.txt": "507435d71ab5dacd16fd13e968649a1940b72b67faa6381124200ec5d0162ef3",
+    "LICENSES/merlin/QAM-NOTICE.txt": "067995de122a64cc41a5d561c3c79c1ba0b88f81e965506000d60d66ca3092a7",
+    "LICENSES/merlin/SOURCE.txt": "cf3889d9831566669f378d2506dfe78ef7603720891a74bb24d17e2a1cc69ed3",
+    "apps/qt/Cargo.lock": "6ec2d80db35421b0b761361a9d5bda870282a4a4dce1bf319f729aa5a9af2ac0",
+    "apps/viewer/Cargo.toml": "99af6859dd390396b2a9e3553328d4974502bd0ffca05a214d8dc90d5c429ffb",
+    "apps/viewer/src/simulation/fec/mod.rs": "5b9c429228e71096a72eb287e1a0bcfbd423c68222b96e8f6934ec41cb51541c",
+    "apps/viewer/src/simulation/iuc/mod.rs": "10532be917bf719e69b998dea9a2ea245ec7a4c5d987fad8d86c58134d13b29f",
+    "apps/viewer/tests/fec_profile_batch.rs": "611dddf30a6aa08ecbdac42dfe8f01cc465445d71fa2c0a14039c23c7fafb9d7",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/fec_workspace.rs": "77ade224e1477aa0786874bc930014c9f480eef1d7e52500dcd051ae1476d3c0",
+    "apps/viewer/tests/iuc_simulation.rs": "25caed03787f9721952d77960a089710c881ad1a641f194ed37e2fc1f6c15948",
+    "docs/development/features/direction-workspaces/v090/compare.rs": "94618d023cf0f7d0e490d9b1bb1646d9f83d5c5cf19cc78f461da0d2c5b21682",
+    "docs/reference/scientific-validation.md": "3c0b442e13c023c03c863e5a9de658bb612888e095fad47cca853e739d581919"
+  }
+}

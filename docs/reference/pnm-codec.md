@@ -128,7 +128,7 @@ retains its atomic no-replace behavior.
 
 ## Standalone wheels
 
-Install the independent `raven-pnm` wheel to use the codec from Python or via `raven-pnm-codec`. The [release-specific install guide](../../bindings/python/README.md#install-a-v087-wheel) lists the four v0.8.7 Actions artifacts, tested runtimes, and independent-venv commands. The [source build procedure](../../bindings/python/README.md#build-a-wheel-from-source) uses the locked builder. The wheel contains the compiled Rust binding, typing and license files. Download example captures separately. The [builder audit](../../tools/validation/python_package.py) checks ABI, contents, notices, paths and size; preserve the packaged license inventory when redistributing.
+Install the independent `raven-pnm` wheel to use the codec from Python or via `raven-pnm-codec`. The [installation guide](../../bindings/python/README.md#install-a-matching-wheel) explains platform selection and version verification. The [v0.8.7 artifact list](../../bindings/python/README.md#install-a-v087-wheel) is historical. The [source build procedure](../../bindings/python/README.md#build-a-wheel-from-source) uses the locked builder. The wheel contains the compiled Rust binding, typing and license files. Download example captures separately. The [builder audit](../../tools/validation/python_package.py) checks ABI, contents, notices, paths and size; preserve the packaged license inventory when redistributing.
 
 ## Errors, limits and ownership
 

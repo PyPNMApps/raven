@@ -8,8 +8,8 @@ This native Qt workspace uses RAVEN's capture parser and MERLIN's pinned public
 Rust API. Scientific calculations, preflight, PRBS generation, channel processing,
 equalization, and BCH/LDPC execution remain in Rust. Qt presents bounded DTOs.
 
-The current engine is MERLIN v0.9.0 at immutable commit
-`9c97479672f5359fa4652335a2a6c4519fc39ba4`, using `merlin::downstream` for downstream. The desktop also enables native upstream admission.
+The current engine is MERLIN v0.9.2 at immutable commit
+`6e725794e88fc99ad2f6e08e543365bffb67c58c`, using `merlin::downstream` for downstream. The desktop also enables native upstream admission.
 Only the existing public PLC-layout call uses an identical-revision alias to the
 same engine already in the facade dependency graph.
 [Scientific integration evidence](features/direction-workspaces/design.md#merlin-v090).

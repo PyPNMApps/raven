@@ -19,11 +19,17 @@
 [![Component licenses](https://img.shields.io/badge/license-Apache--2.0%20%2F%20GPL--3.0--only-blue)](LICENSE)
 [![AI Assistance](https://img.shields.io/badge/AI_Assistance-Optional-14b8a6)](docs/ui/ai-assistance.md)
 
-Tag releases require the full native matrix: Ubuntu DEBs, Windows MSI, and
-macOS Apple Silicon/Intel DMGs. [Installation by OS](docs/install/README.md).
+RAVEN is a DOCSIS RF engineering application for **existing PNM files**.
+Open captures offline, compare measurements on a common frequency grid,
+visualize impairments and export engineering evidence. RAVEN's Rust core
+owns PNM encoding, decoding and measurement analysis. Capture collection
+and synthetic measurement generation are outside the application.
+MERLIN runs local PHY simulations from selected measurements and settings.
 
-An offline desktop viewer for DOCSIS PNM capture files. Open a capture, explore
-its graph, and export decoded JSON. The native Qt interface uses a Rust backend.
+**[Scientific validation](docs/reference/scientific-validation.md)** ·
+[Worked captures](docs/ui/examples.md) ·
+[Engineering reports](docs/ui/engineering-reports.md) ·
+[Installation by OS](docs/install/README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/ui/images/home/direction-home-dark.png">
@@ -43,15 +49,16 @@ its graph, and export decoded JSON. The native Qt interface uses a Rust backend.
 
 ## Workspaces
 
-Use **Single Capture** to open individual files. The left navigation also offers
-RxMER, Spectrum Analyzer and DS Channel Estimation collections, US Pre-EQ comparison, and
-[**OFDM Profile Performance**](docs/ui/measurements/ofdm-profile-performance/README.md).
+Start with **Single Capture**. Open `files/demo/single/rxmer.bin` in the
+installed desktop, inspect the first active carrier at 640 MHz (42.75 dB)
+and compare the exported [decoded values](docs/cli/examples/rxmer.json).
+Compare compatible RxMER, Spectrum Analyzer and DS Channel Estimation
+collections or examine US Pre-EQ changes before modeling performance.
 
-For OFDM performance, select modulation-profile and RxMER captures, optionally
-add channel estimation, and check the profiles to test. The graph overlays RxMER
-and profile references; **FEC Performance** runs each checked profile and shows
-separate FEC, BER and LDPC results. All simulation runs locally in Rust using
-MERLIN. See the [demo walkthrough](docs/ui/examples.md#ofdm-profile-performance).
+| Engineering question | Inputs and interpretation | Walkthrough |
+| --- | --- | --- |
+| [Downstream OFDM Profile Performance](docs/ui/measurements/ofdm-profile-performance/README.md) | Overlay modulation profiles on RxMER. Optionally include channel estimation. Compare FEC, BER and LDPC results per selected profile. | [Run the downstream demo](docs/ui/examples.md#ofdm-profile-performance) |
+| [Upstream OFDMA IUC Performance](docs/ui/measurements/upstream-iuc-performance/README.md) | Pair setup JSON with CMTS RxMER and optional current Pre-EQ. Compare selected IUCs under configured grants or a fixed payload. | [Run the upstream demo](docs/ui/examples.md#ofdma-iuc-performance) |
 
 Native **Reports** provide Markdown, charts, tables and source evidence across
 PNM measurements and analyses, including a credential-free offline example gallery.
@@ -66,6 +73,12 @@ calculations. See the [AI Assistance guide](docs/ui/ai-assistance.md).
   <source media="(prefers-color-scheme: dark)" srcset="docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-light.png">
   <img alt="OFDM workspace with profile checkboxes, RxMER overlay and shaded PLC carriers" src="docs/ui/measurements/ofdm-profile-performance/images/direction-ofdm-dark.png" width="1000">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ui/measurements/upstream-iuc-performance/images/results-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/ui/measurements/upstream-iuc-performance/images/results-light.png">
+  <img alt="Upstream IUC simulation results by selected allocation" src="docs/ui/measurements/upstream-iuc-performance/images/results-light.png" width="1000">
 </picture>
 
 ## Supported views
@@ -90,7 +103,7 @@ double-click to reset; the I/Q dots and density view shows the full capture.
 
 Tag builds automatically publish [native packages](docs/release/packaging.md)
 after all required checks and uploaded-byte verification pass. Automatic tag
-delivery covers Ubuntu 24.04 and 26.04 x64, Windows x64 and both macOS architectures.
+delivery covers Ubuntu 24.04 and 26.04 x64 DEBs, Windows x64 MSI and both macOS DMGs.
 See [platform support and local validation](docs/development/features/platform-support/design.md) for the development baseline and test evidence.
 
 ## CLI and development
@@ -100,7 +113,7 @@ See [platform support and local validation](docs/development/features/platform-s
 - [Supported formats and limits](docs/reference/formats.md)
 - [Development setup](docs/install/development.md) · [Qt build and checks](docs/development/qt.md)
 - [Common commands: VM UI launch, cleanup, tests and Git](docs/development/common-command.md)
-- [Public capability matrix](docs/reference/api-capabilities.md) · [Python wheel installation and external example](bindings/python/README.md#install-a-v087-wheel)
+- [Public capability matrix](docs/reference/api-capabilities.md) · [Python wheel installation and external example](bindings/python/README.md#install-a-matching-wheel)
 - [Searchable Python API reference](docs/generated/python-api/index.html) · Open the HTML from a local checkout to use offline search.
 - [Rust APIs and examples](docs/development/rust.md)
 - [Developer guide](docs/development/README.md) · [Version bumps and releases](docs/development/releasing.md)

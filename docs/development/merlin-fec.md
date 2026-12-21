@@ -39,8 +39,8 @@ manager is added by this adapter.
 
 ## Dependency and decoder boundary
 
-Enable Cargo feature `viewer/merlin-fec`. MERLIN v0.9.0 is pinned to commit
-`9c97479672f5359fa4652335a2a6c4519fc39ba4` in `apps/viewer/Cargo.toml`,
+Enable Cargo feature `viewer/merlin-fec`. MERLIN v0.9.2 is pinned to commit
+`6e725794e88fc99ad2f6e08e543365bffb67c58c` in `apps/viewer/Cargo.toml`,
 `Cargo.lock` and `apps/qt/Cargo.lock`. RAVEN selects the public `merlin::downstream` facade with
 `default-features = false` and `features = ["downstream"]`. A single
 `merlin-geometry` alias, pinned to the identical commit, accesses the existing
@@ -191,7 +191,7 @@ explicit tag:
 ```bash
 python3 tools/development/update-merlin.py --dry-run
 python3 tools/development/update-merlin.py
-python3 tools/development/update-merlin.py v0.9.0
+python3 tools/development/update-merlin.py v0.9.2
 scripts/cargo-local.sh test -p viewer --features merlin-fec --locked
 scripts/cargo-local.sh clippy -p viewer --all-targets --features merlin-fec --locked -- -D warnings
 ```

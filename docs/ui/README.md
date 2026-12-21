@@ -8,6 +8,8 @@ are the initial location for capture, archive and folder selection under
 
 Use [OFDM Profile Performance](measurements/ofdm-profile-performance/README.md) in the
 left pane for profile/RxMER simulation with optional channel estimation and MCE.
+Use [OFDMA IUC Performance](measurements/upstream-iuc-performance/README.md)
+for upstream setup and CMTS RxMER with optional current Pre-EQ.
 
 Use [Settings → Charts…](settings.md) for global line thickness and trace colors.
 
@@ -190,6 +192,7 @@ if navigation is hidden.
 | Workspace | Start with | Purpose |
 | --- | --- | --- |
 | **Single Capture** | **Open** or one dropped PNM file | Inspect one capture and export decoded JSON |
+| [**OFDMA IUC Performance**](measurements/upstream-iuc-performance/README.md) | **Select inputs** | Compare IUC results for a common setup and probe |
 | [**OFDM Profile Performance**](measurements/ofdm-profile-performance/README.md) | **Select captures…** | Compare profile references with RxMER and simulate FEC/LDPC performance |
 | [**RxMER → Min-Avg-Max / Playback**](measurements/rxmer/README.md) | A capture folder or archive | Aggregate or play captures over time |
 | [**DS Channel Estimation → Multi Capture / Playback**](measurements/channel-estimation/collections.md) | A capture folder or archive | Complex-average estimates and derive mean group delay, or play individual captures in time order |
@@ -201,6 +204,20 @@ action returns to Single Capture after a successful decode. File drops follow th
 selected capture or collection workflow; OFDM inputs use the popup's separate
 **Browse…** buttons so each file has an explicit role. Spectrum collections group
 by MAC → capture settings → capture time.
+
+### OFDMA IUC Performance
+
+1. Open **Upstream → IUC Performance → Select inputs**. Load the setup JSON
+   and CMTS RxMER file. The probe alone cannot specify IUC assignments.
+2. Optionally load the current Pre-EQ bank. Last-update coefficients describe
+   a different measurement and cannot initialize the receiver.
+3. Choose advertised IUCs. Keep **Configured grants** to model the schedule
+   or select **Fixed payload** for equal offered data.
+4. Press **Continue**, then **Start**. Check compared bits alongside errors
+   before ranking IUCs. Record the bank selection and traffic settings.
+
+Follow the [bundled demo](examples.md#ofdma-iuc-performance) and
+[results guide](measurements/upstream-iuc-performance/README.md).
 
 ### OFDM Profile Performance
 

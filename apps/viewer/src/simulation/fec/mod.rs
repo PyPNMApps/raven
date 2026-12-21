@@ -16,7 +16,7 @@ use std::fmt;
 pub use merlin::downstream as engine;
 
 /// Exact upstream revision used by the optional dependency and compatibility tests.
-pub const MERLIN_REVISION: &str = "9c97479672f5359fa4652335a2a6c4519fc39ba4";
+pub const MERLIN_REVISION: &str = "6e725794e88fc99ad2f6e08e543365bffb67c58c";
 
 /// Keep parser diagnostics and MERLIN's structured errors distinguishable.
 #[derive(Debug)]

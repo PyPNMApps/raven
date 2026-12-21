@@ -1,0 +1,55 @@
+{
+  "task": "CODEC-GATES-01",
+  "date": "2026-12-20",
+  "baseline_commit": "c942d5530232efa7b47e8758844c407e87d793b0",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/intel-cache/codec-gates-01.json",
+    "sha256": "bfaf5bc55a805b4366e220a13f4e0bcf0c0974641c6b73304f9d96e645faabb2"
+  },
+  "changed_fingerprints": [
+    "docs/reference/pnm-codec.md"
+  ],
+  "tests": {
+    "passed": 152,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest discover -s tools/ci -p 'test_*.py'"
+  ],
+  "scope": "Shared documentation and CI regression run for the changed inputs. Prior acceptance results remain in the linked evidence. Simulation comparisons are in acceptance.json. No new hosted qualification.",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "e21ccba1724bc924eeffdb483a2a7d8932dfae95da5a077b50f50a1df27ad3b9",
+    "AGENTS.md": "4f6c619754cf33d9e231273e6864e2e1fa9a55b62088501c7bd30cf719ddc0ab",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/cli/tests/codec_cli.rs": "148baf6003a7314d636715fd1b78372f163eff4a6e5c4c25249841b1b6d58743",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "docs/development/features/pnm-codec/design.md": "ff8cb225be4aec1d4d010ddd68aa26926df62cd0e5be3d5a86886cafea4b79dd",
+    "docs/reference/pnm-codec.md": "c52395588cb24703a3f5e402e95fe1ce8174b340f65e22a2e67aef2bcedaf063",
+    "platform-support.json": "9a657e21ffa9aaaf3369f7626a9e40adcb10fafbee8170a2a1069c89b3d7dc97",
+    "scripts/check-before-push.sh": "627a3003170e750514a7373c7d307aae591fcb5f90b1847957befb0e1e9f5333",
+    "scripts/install-development.sh": "ed44e4488ec1d015910330bdba0bf92c010847ad409433b14657699e1b9ee05a",
+    "scripts/platform_support.py": "3010cec6faabd9c7777e685d44da12fe1832aea08269b1bd3b418b5798d6fdc7",
+    "scripts/tests/test_install.py": "0d819beb0220212db2b33cfbcddd9d23e5d34630e2c258930b272ae6c0c6477e",
+    "scripts/validation-python.sh": "aba162ca4fbcb328b9f1871539c8fc68bdc62e735f28fb9ba61e1b970458a446",
+    "skills/coding-style/SKILL.md": "c9ed73be759b7c841f302b30aaa8c03b1f19eec6e718ea197c36c3e7aaa6cc65",
+    "skills/pnm-testing/SKILL.md": "6539dc38885574de3637682c34ae52e02f7c16a48a6e5591957e3330f0ece07f",
+    "skills/raven-development/SKILL.md": "b9c1b269c6773aa0808afda976187f252dcd296d79ebd6ec89b7b60e2a6de4de",
+    "skills/raven-development/references/third-party-integration.md": "73edeb151a52e16f3e93706a1b894ef520be0d187718352dd6b9aacc7d13462b",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tools/ci/test_codec_gate.py": "79c826626e94d06b1035de929c488ecd24ee58c985cc28539132ccc0323cd1ef",
+    "tools/ci/test_platform_support.py": "adb6fc591e3d35f06855fc829c52c15e2fe05ece5d1b58752748a8c058b32069",
+    "tools/ci/test_python_qa.py": "2fab78c574188229b5f4ea4775f40df828483a8dbf080d65b690bbcb58831604",
+    "tools/ci/test_sphinx_docs.py": "c3074ee11841086cc82d18706ab8ab9997415a13d78e422ae0185047d7f2663a",
+    "tools/ci/test_toolchain.py": "ad1a6992919e1e695e97d79cbbe25ce9452cbf5e012f00fc4825810f2e43ae6e",
+    "tools/ci/test_validation.py": "912c205838af84d4206403bb385741380d95ed64d3fb72f027ccfb4fe1c7369c",
+    "tools/git/git-push.sh": "be3f4af694155625ecc946148891612903924f56c7f18974c05e346d1df562f4",
+    "tools/git/git-save.sh": "bf510caccae54c8242e588b03879195f6c91b25ec5d8ae6144fa9c86f2225c6f",
+    "tools/validation/check.py": "9a81358d9ad187bffbb5a925a27afabff3c6c5762ed848bddba76ffb95ab23c7",
+    "tools/validation/codec.py": "f6742bc9945d6e2e3594a0eea9d641f8a2f67823c9689e0f3069c31c368c4a34",
+    "tools/validation/codeql.py": "9f2f59bb7d8e220ba2e9ea9b4e4fc5db9ee36862d4915bc1b3fe8fd141a752ee",
+    "tools/validation/python_package.py": "b628ad2411e6aa12a99d71871d1cc4196763c4345c54f5284a126595fe8e78a8",
+    "tools/validation/python_qa.py": "c4490ba10464635c30ec61308405bd49e2651481e821efa29e63df0d5c9d28c6",
+    "scripts/ci/compiler_cache.py": "7e29d52a8daeb47256b4b8b3c5571eeeb3183cc9da4f4b87f1ca77a749922bc1",
+    "tools/ci/test_compiler_cache.py": "c77f4b54d034601771847834ad3d35bb6ef0da3e7709464f20e7c59159121dce"
+  }
+}

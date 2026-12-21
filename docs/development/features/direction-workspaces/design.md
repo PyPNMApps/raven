@@ -4,7 +4,7 @@ Index: [Feature index](../README.md)
 User documentation: [Direction workspaces](../../../ui/direction-workspaces.md)
 Architecture: [ARCH-DIRECTION](../../../../development/architecture.md#arc-arch-direction)
 Requirements: [REQ-DIRECTION-07](../../../../development/requirements.md#arc-req-direction-07), [REQ-DIRECTION-01](../../../../development/requirements.md#arc-req-direction-01), [REQ-DIRECTION-02](../../../../development/requirements.md#arc-req-direction-02), [REQ-DIRECTION-03](../../../../development/requirements.md#arc-req-direction-03), [REQ-DIRECTION-04](../../../../development/requirements.md#arc-req-direction-04), [REQ-DIRECTION-05](../../../../development/requirements.md#arc-req-direction-05), [REQ-DIRECTION-06](../../../../development/requirements.md#arc-req-direction-06)
-Tasks: [MERLIN-V090-01](../../../../development/checklist.md#arc-merlin-v090-01), [RAVEN-P7](../../../../development/checklist.md#arc-raven-p7), [RAVEN-P1](../../../../development/checklist.md#arc-raven-p1), [RAVEN-P2](../../../../development/checklist.md#arc-raven-p2), [RAVEN-P3](../../../../development/checklist.md#arc-raven-p3), [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4), [RAVEN-P5](../../../../development/checklist.md#arc-raven-p5), [RAVEN-P6](../../../../development/checklist.md#arc-raven-p6)
+Tasks: [MERLIN-V092-01](../../../../development/checklist.md#arc-merlin-v092-01), [MERLIN-V090-01](../../../../development/checklist.md#arc-merlin-v090-01), [RAVEN-P7](../../../../development/checklist.md#arc-raven-p7), [RAVEN-P1](../../../../development/checklist.md#arc-raven-p1), [RAVEN-P2](../../../../development/checklist.md#arc-raven-p2), [RAVEN-P3](../../../../development/checklist.md#arc-raven-p3), [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4), [RAVEN-P5](../../../../development/checklist.md#arc-raven-p5), [RAVEN-P6](../../../../development/checklist.md#arc-raven-p6)
 
 Original ARC owns all status and acceptance; this design is subordinate.
 
@@ -306,7 +306,7 @@ All completed with zero unverified bits. The nonzero BER was 2/75392. The IUC 12
 
 The [pre-EQ handoff](https://github.com/mgarcia01752/merlin/blob/v0.9.0/docs/development/features/raven-upstream-rxmer/raven-codex-prompt.md#pre-eq-minor-versions) identifies an upstream compatibility reader. Existing CM-OSSI I27 tables 78/77 and I13 tables 111/110 evidence and local coverage establish PNN6/7 1.0 only. No independent basis was found for treating nonzero minors as opaque. RAVEN still rejects them before simulation, even where MERLIN alone may read them. Current S2.13 and last-update S1.14 remain distinct. No version expansion or new parser task.
 
-## Current handoff
+## Previous handoff for MERLIN v0.9.0
 
 Checkpoint: MERLIN-V090-01
 Scope: REQ-MERLIN-DS-01, REQ-MERLIN-DS-03 and REQ-DIRECTION-04. One dependency adoption with shared serializer, native desktop, codec and binding checks.
@@ -322,6 +322,45 @@ Decisions: Positive exponent spelling approved.
 Next: Use the verified local commit for stabilization. Qualify native packages separately before release.
 Recovery: Check Git status, baseline ancestry, both Git package pins and receipt fingerprints. Never regenerate fixtures to remove a difference.
 Commands: Run the matrix in the validation receipt, bash scripts/check-before-push.sh and the documented git-save helper.
+Builds: Allowed
+Tests: Allowed
+Local commit: Consumed
+Push: Withheld
+Release: Withheld
+
+## MERLIN v0.9.2
+
+The verified tag object `ed3c9f2844305baaffd722c04909db5d588040fc` peels to
+`6e725794e88fc99ad2f6e08e543365bffb67c58c`. Both viewer dependencies,
+root and Qt resolutions, runtime provenance and the notice source now
+identify that revision. The five retained legal files are unchanged.
+RAVEN remains 0.9.0. Its local core and MERLIN's Git pnm 0.8.8 stay separate.
+
+Repeat the [independent comparison](#independent-comparison) with the new
+revision for the facade and both 50 kHz example sources. Use the same
+configuration and association overrides. For each JSON line omit only
+`elapsed_ms`, serialize with Python `json.dumps(result, sort_keys=True, separators=(',', ':'))`
+and hash the UTF-8 bytes with SHA-256. The order per spacing is downstream,
+IUC 12, IUC 13. All six adapter documents matched the direct calls and the
+[previous digests](v090/acceptance.json). The [worked results](../../../reference/scientific-validation.md)
+describe scope and limitations.
+
+## Current handoff
+
+Checkpoint: MERLIN-V092-01
+Scope: REQ-MERLIN-DS-01, REQ-MERLIN-DS-03 and REQ-DIRECTION-04. Local MERLIN v0.9.2 adoption.
+Baseline: c942d5530232efa7b47e8758844c407e87d793b0
+Revision: Resolve with `git log -1 --format=%H -- docs/development/features/direction-workspaces/design.md`.
+State: Accepted
+Verified: Locked graphs, four simulation suites and six normalized comparisons.
+Partial: Hosted native execution and installed package qualification remain separate.
+Preserved: Earlier handoff, comparison source, scientific fixtures and receipts.
+Validation: [Local simulation evidence](v092/acceptance.json).
+Blockers: No local integration blocker. Native release evidence remains pending.
+Decisions: Preserve application version and numerical behavior.
+Next: Qualify the codec and native packages separately.
+Recovery: Compare the two lockfiles, runtime identity and recorded inputs with the baseline before repeating validation.
+Commands: Use the comparison protocol above and the commands in the receipt.
 Builds: Allowed
 Tests: Allowed
 Local commit: Consumed

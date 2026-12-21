@@ -1,6 +1,6 @@
 # Which RAVEN interface provides this operation?
 
-Use this inventory for **v0.8.7**. For an independent application start with the [Rust consumer guide](../development/rust.md#use-pnm-from-another-crate) or [Python wheel and integration guide](../../bindings/python/README.md#install-a-v087-wheel). The [typed catalog](../development/features/python-pnm-api/parity.md) maps each binary identity to its concrete parser and Python result.
+Use this inventory for the [checkout version](../../VERSION). For an independent application start with the [Rust consumer guide](../development/rust.md#use-pnm-from-another-crate) or [Python wheel and integration guide](../../bindings/python/README.md#install-a-matching-wheel). The [typed catalog](../development/features/python-pnm-api/parity.md) maps each binary identity to its concrete parser and Python result.
 
 **A** = available and documented for this surface. **G** = available but inadequately documented. **L** = available through another application layer only (named in the row or notes). **I** = internal implementation only. **—** = unavailable on this surface. **?** = unverified. The CLI column covers shipped commands, including the separate wheel command where indicated. Cargo examples are developer programs.
 

@@ -26,3 +26,12 @@ Example: `fec_summary.bin` (five profiles, 600 intervals each).
   <img alt="FEC Summary interval codewords with profile selection and error counts" src="images/fec-summary-dark.png" width="1000">
 </picture>
 
+## Check a window with a gap
+
+In the [decoded example](../../../cli/examples/fec-summary.json), the first
+record for profile 255 contains 44,444 total codewords. To illustrate a gap,
+suppose the next available record two collection periods later contains
+40,000. The window then covers 84,444 observed words across two records.
+Leave the intervening interval unknown. A rate covering all three periods
+would need additional evidence. Keep this measured total separate from
+[simulated profile outcomes](../../../reference/scientific-validation.md).

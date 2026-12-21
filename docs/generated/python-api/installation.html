@@ -44,6 +44,14 @@ first-party compiler minimum and selected toolchain.
 The <a class="reference external" href="../../../bindings/python/README.md">wheel installation guide</a>
 identifies actual release artifacts, their retention, source-build
 prerequisites and platform coverage. Pin the wheel and retain its checksum.</p>
+<p>In the environment that will process the capture, verify the installed
+distribution and compare it with the intended checkout before analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">raven_pnm</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">version</span><span class="p">(</span><span class="s2">"raven-pnm"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">raven_pnm</span><span class="o">.</span><span class="n">supported_formats</span><span class="p">()))</span>
+</pre></div>
+</div>
 <p>Downloaded repositories can browse this site offline by opening
 <code class="docutils literal notranslate"><span class="pre">docs/generated/python-api/index.html</span></code>. GitHub’s repository viewer displays
 the HTML source. Keep the checkout layout to follow links to the Markdown guides.</p>

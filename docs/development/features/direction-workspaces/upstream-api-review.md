@@ -3,6 +3,8 @@
 [Direction design](design.md) owns this review; original
 [RAVEN-P4](../../../../development/checklist.md#arc-raven-p4) owns acceptance.
 
+For the current dependency and regression results see the [v0.9.2 comparison](design.md#merlin-v092). The instructions below preserve the original API review.
+
 ## Reviewed revision
 
 Use the already-approved MERLIN v0.6.0 revision

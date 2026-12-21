@@ -14,3 +14,11 @@ Example: `histogram.bin`.
 </picture>
 
 
+## Check the full range
+
+In the [decoded example](../../../cli/examples/histogram.json), 1,024 hit-count
+bytes represent 256 four-byte bins. Selecting indices 0 through 255 includes
+3,103,784,960 hits. Verify by summing `hit_count_values` once. The separate
+dwell value of 16,777,216 and symmetry field of 2 are metadata for this
+comparison. Neither is an extra bin. A taller summed bar can simply cover
+more indices. Converting index to voltage requires a calibration.

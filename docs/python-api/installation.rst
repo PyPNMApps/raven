@@ -11,6 +11,16 @@ The `wheel installation guide <../../../bindings/python/README.md>`_
 identifies actual release artifacts, their retention, source-build
 prerequisites and platform coverage. Pin the wheel and retain its checksum.
 
+In the environment that will process the capture, verify the installed
+distribution and compare it with the intended checkout before analysis.
+
+.. code-block:: python
+
+   from importlib.metadata import version
+   import raven_pnm
+
+   print(version("raven-pnm"), len(raven_pnm.supported_formats()))
+
 Downloaded repositories can browse this site offline by opening
 ``docs/generated/python-api/index.html``. GitHub's repository viewer displays
 the HTML source. Keep the checkout layout to follow links to the Markdown guides.

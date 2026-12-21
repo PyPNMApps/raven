@@ -4,7 +4,8 @@ RAVEN is **under development**. Open the
 [GitHub Releases page](https://github.com/PyPNMApps/raven/releases)
 and choose a published release with installer assets. Each release page has
 version-specific downloads, installation/removal commands and checksums.
-Tag CI publishes automatically after testing and uploaded-byte verification. If no
+Verify the downloaded file against its listed SHA-256 before installing.
+A tag or workflow run alone does not establish a complete release. If no
 published installer is available, use the [source build](source.md) for the CLI
 or the [Qt development setup](../development/qt.md) for the desktop.
 

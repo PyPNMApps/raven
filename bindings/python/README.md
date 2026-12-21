@@ -5,7 +5,27 @@ RAVEN's Rust core. CPython 3.12, 3.13 or 3.14 is required. The existing PyO3/mat
 package depends on `crates/core`, never Qt or the viewer. Desktop installers do
 not contain Python. The release-specific artifact table below identifies the wheels available to independent applications.
 
+## Install a matching wheel
+
+Check the [source version](../../VERSION) and the wheel producer's revision.
+Use standard CPython 3.12–3.14 in a virtual environment. Obtain a verified
+wheel for your platform or [build it locally](#build-a-wheel-from-source).
+Desktop downloads do not imply wheel availability. With one unpacked wheel
+in the current directory and the environment activated, run
+
+```bash
+python -m pip install --no-index --no-deps --find-links . raven-pnm
+python -I -c 'from importlib.metadata import version; import raven_pnm; print(version("raven-pnm"))'
+```
+
+Check the printed version against the intended build before decoding files.
+Record the wheel SHA-256 alongside results.
+
 ## Install a v0.8.7 wheel
+
+**Historical installation record.** The artifact names and commands in this
+section apply only to that release.
+
 
 Use standard CPython 3.12, 3.13 or 3.14 with a matching CPU and platform. The distribution is `raven-pnm`; import `raven_pnm`. A compatible prebuilt wheel contains the native extension, typed Python code and notices. At runtime it needs neither a RAVEN checkout nor a compiler, maturin, Qt, desktop installation, PNM equipment or a provider account.
 
@@ -40,7 +60,7 @@ For reproducible deployment retain the exact wheel with its tag, build/run ident
 
 ## Build a wheel from source
 
-Use the [development installation](../../docs/install/development.md) when building locally. Building the RAVEN wheel from source requires Rust 1.100.1, the selected compiler. The v0.8.7 binding uses PyO3 0.30.1 with `abi3-py312` and maturin 1.16.0. Use the tag's checkout and its locks, the supported CPython/venv and native build prerequisites. The Linux wheel producer requires Ubuntu 24.04 x64. From that checkout with its development environment loaded:
+Use the [development installation](../../docs/install/development.md) when building locally. Building the RAVEN wheel from source requires Rust 1.100.1, the selected compiler. The current binding uses PyO3 0.30.1 with `abi3-py312` and maturin 1.16.0. Use the tag's checkout and its locks, the supported CPython/venv and native build prerequisites. The Linux wheel producer requires Ubuntu 24.04 x64. From that checkout with its development environment loaded:
 
 ```bash
 python3.12 tools/validation/python_qa.py --setup
@@ -288,4 +308,4 @@ limits, error behavior and [CLI/wheel installation](../../docs/reference/pnm-cod
 are maintained in the codec guide; [technical ownership](../../docs/development/features/pnm-codec/design.md)
 remains subordinate to original ARC.
 
-See [wheel installation](#install-a-v087-wheel) for tested platform artifacts and [source builds](#build-a-wheel-from-source) for the pinned builder. The wheel installs `raven-pnm-codec`; `python -m raven_pnm.codec_cli` is equivalent.
+See [wheel installation](#install-a-matching-wheel) for tested platform artifacts and [source builds](#build-a-wheel-from-source) for the pinned builder. The wheel installs `raven-pnm-codec`; `python -m raven_pnm.codec_cli` is equivalent.

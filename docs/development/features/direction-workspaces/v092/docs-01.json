@@ -1,0 +1,99 @@
+{
+  "task": "DOCS-01",
+  "date": "2026-12-20",
+  "baseline_commit": "c942d5530232efa7b47e8758844c407e87d793b0",
+  "preservation": {
+    "assessment": "RAVEN-v1-readiness-2026-12-19",
+    "inventory_revision": "23caa1887649c00858323c9f0c841d4780530385",
+    "paths_retained": 2052,
+    "visual_sha256_matches": 134,
+    "golden_sha256_matches": 11,
+    "unchanged_mermaid_blocks": 12,
+    "renderer": "Mermaid 11.17.2, all 12 rendered to SVG",
+    "decision": "Keep the linked historical prompts and all evidence in place. Recover the earlier files directly from the inventory revision."
+  },
+  "preview": {
+    "method": "Full scientific validation Markdown via Marked 15 with math fences passed to the GitHub math-renderer component in an offline browser preview. MathJax version unavailable. No publication.",
+    "inspection": "Carrier index and BER equations at 768 and 1440 pixels. Indices, grouping, delta, fraction and negative exponent visible without clipping, literal TeX or MathML errors.",
+    "results": {
+      "browser": "159.0.8154.112",
+      "renderer": {
+        "published_version": null,
+        "scripts": [
+          "https://github.githubassets.com/assets/code-view-504b90a515ae2273.js"
+        ]
+      },
+      "pages": {
+        "science": {
+          "display": 2,
+          "inline": 0,
+          "renders": [
+            {
+              "width": 1440,
+              "i": 0,
+              "tex": "f_k = f_0 + (i + k)\\,\\Delta f",
+              "nodes": 17,
+              "fits": true,
+              "articleWidth": 1010
+            },
+            {
+              "width": 1440,
+              "i": 1,
+              "tex": "\\mathrm{BER} = \\frac{2}{75392} \\approx 2.6528 \\times 10^{-5}",
+              "nodes": 14,
+              "fits": true,
+              "articleWidth": 1010
+            },
+            {
+              "width": 768,
+              "i": 0,
+              "tex": "f_k = f_0 + (i + k)\\,\\Delta f",
+              "nodes": 17,
+              "fits": true,
+              "articleWidth": 712
+            },
+            {
+              "width": 768,
+              "i": 1,
+              "tex": "\\mathrm{BER} = \\frac{2}{75392} \\approx 2.6528 \\times 10^{-5}",
+              "nodes": 14,
+              "fits": true,
+              "articleWidth": 712
+            }
+          ]
+        }
+      }
+    }
+  },
+  "numerical_checks": [
+    "PNN4 position 356 at 640 MHz, 42.75 dB",
+    "PNN2 first signed big-endian pair (-1774, -9561) scaled by 8192",
+    "PNN105 mean 21.875 dB over four valid positions, fifth unavailable",
+    "IUC 12 at 50 kHz, 2/75392 compared bits, BER about 0.000026528"
+  ],
+  "tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "executed": [
+    "Python 3 fixture assertions in docs/reference/scientific-validation.md",
+    "External Rust consumer from docs/development/rust.md using file Git transport at the baseline and both RxMER fixtures"
+  ],
+  "references": "Rustdoc core and viewer 0.9.0 with broken links denied. Sphinx verified 11 pages and 30 exports. Installed raven-pnm 0.9.0.",
+  "limits": "Hosted page inspection after publication and native release qualification remain pending.",
+  "source_sha256": {
+    "README.md": "c5f0154cbb7416f292e7be8127348faa5a6aaf947bb8a7aec0b7d52e7fa4dbe8",
+    "docs/reference/scientific-validation.md": "3c0b442e13c023c03c863e5a9de658bb612888e095fad47cca853e739d581919",
+    "docs/README.md": "c31032f2e0386db76b4cc7e5dd49da6863eeaa4a5e14b4e6cb2071be1863362a",
+    "docs/ui/README.md": "89266c770c19d09313a4a57566c01fa6c6025b07ee9ccda475e1fe65d14b2055",
+    "docs/reference/formats.md": "6f06d34b648c43b5dd54af8fa2e26300a7519c1890fd2cb69e6b18698a1ea23a",
+    "docs/development/rust.md": "e1cefe06244b16ac9632c5c7a7ee53ebb6ba3f1b4a5af3401d03f8c51dececa0",
+    "docs/python-api/index.rst": "cef3cd2a444b354cb4a4905e49601a51a1afbf7b6b1b4fb8f5d4247542969995",
+    "docs/python-api/installation.rst": "8d12c248ef22a0d4831386196aaa7cab34176aba373924227ecf807a2986de59",
+    "docs/generated/python-api/index.html": "0ae98c093c9570298f8a8b9170719c51720f9085555ff5bdb49a2116303ec2ab",
+    "docs/generated/python-api/installation.html": "a0b9426e9aa5e37c43e9fed877ff1dbf64a09a428d81b906b1c680d8a880e1d1",
+    "docs/generated/python-api/searchindex.js": "bbd4939cc6c54d9c52bb8628abe8f2e58a8e01b39a666ede3ff4d8eac46dd95c",
+    "bindings/python/README.md": "981ee78034087684af6f19a1c6a952a19c52e7387d0fa739bd213a53af96d973",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643"
+  }
+}

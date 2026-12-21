@@ -1,6 +1,11 @@
 # RAVEN documentation
 
-Choose the documentation for your task. RAVEN remains under development below
+Start with a [captured file](ui/examples.md#single-captures), inspect its
+[measurement plots](ui/measurements.md) and compare the [CLI output](cli/examples/README.md).
+Use [scientific validation](reference/scientific-validation.md) to check the
+calculation before reporting a measured value or simulation.
+
+RAVEN remains under development below
 1.0.0; the [maturity policy](release/maturity.md) is separate from publication.
 See the [Releases page](https://github.com/PyPNMApps/raven/releases) for actual
 downloads and [CI scope](development/ci.md) for configured validation.
@@ -14,6 +19,7 @@ downloads and [CI scope](development/ci.md) for configured validation.
 | Find a measurement or screenshot | [Measurement guides](ui/measurements.md) |
 | Try bundled files | [Examples and demo folders](ui/examples.md) |
 | Run OFDM Profile Performance | [Workspace walkthrough](ui/measurements/ofdm-profile-performance/README.md) |
+| Run OFDMA IUC Performance | [Workspace walkthrough](ui/measurements/upstream-iuc-performance/README.md) |
 | Read local reports or use optional AI | [Engineering reports](ui/engineering-reports.md), [AI Assistance](ui/ai-assistance.md) |
 | Decode files without the UI | [CLI guide](cli/usage.md), [CLI source build](install/source.md), [manual](../crates/cli/man/pnm-decode.1) |
 
@@ -22,7 +28,7 @@ downloads and [CI scope](development/ci.md) for configured validation.
 The [technical reference index](reference/README.md) separates binary/JSON
 contracts, Rust/Python decoding APIs, mathematical interpretation and examples.
 
-- [Public API availability by surface](reference/api-capabilities.md) · [Use the Rust crate](development/rust.md#use-pnm-from-another-crate) · [Install and use the Python wheel](../bindings/python/README.md#install-a-v087-wheel)
+- [Public API availability by surface](reference/api-capabilities.md) · [Use the Rust crate](development/rust.md#use-pnm-from-another-crate) · [Install and use the Python wheel](../bindings/python/README.md#install-a-matching-wheel)
 - [Searchable Python API reference](generated/python-api/index.html) · Open the HTML from a local checkout to use offline search.
 - [Supported formats, limits and evidence](reference/formats.md)
 - [Complete CLI JSON and synthetic HEX examples](cli/examples/README.md)
