@@ -10,9 +10,10 @@
   </picture>
 </p>
 
-[![Under development](https://img.shields.io/badge/status-under%20development-orange)](docs/release/maturity.md)
 [![CI](https://github.com/PyPNMApps/raven/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/PyPNMApps/raven/actions/workflows/ci.yml)
 [![Native releases](https://github.com/PyPNMApps/raven/actions/workflows/release.yml/badge.svg)](https://github.com/PyPNMApps/raven/actions/workflows/release.yml)
+[![Python API — CPython 3.12, 3.13 and 3.14](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20%7C%203.14-3776AB?logo=python&logoColor=white)](bindings/python/README.md#install-a-matching-wheel)
+[![Rust minimum supported version 1.100.1](https://img.shields.io/badge/Rust%20MSRV-1.100.1-CE422B?logo=rust&logoColor=white)](docs/development/rust.md#use-pnm-from-another-crate)
 [![Ubuntu matrix](https://img.shields.io/badge/Ubuntu-24.04%20%7C%2026.04-E95420?logo=ubuntu)](docs/development/ci.md)
 [![Windows matrix](https://img.shields.io/badge/Windows-x64%20MSI-0078D4)](docs/development/ci.md)
 [![macOS matrix](https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel%20DMG-555555?logo=apple)](docs/development/ci.md)
