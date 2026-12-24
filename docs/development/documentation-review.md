@@ -224,3 +224,33 @@ reduce this to 1,068,556 bytes. Every recovered receipt matched its Git
 blob and ignored working copy byte for byte. ARC validation ran on an
 isolated copy without local evidence. These checks preserve earlier test
 claims and do not change their acceptance status.
+
+## Retired artwork
+
+On December 24 the following unused files moved from the working tree
+to ignored `local/evidence/superseded/9a6e3a5153b6059c325e3688de888aae4ad32098/` with their original relative paths.
+The [original inventory](documentation-validation.json) retains the
+SHA-256 values in `protected_assets_sha256`. Each copy matched its
+inventory entry and the corresponding Git blob at `9a6e3a5153b6059c325e3688de888aae4ad32098`.
+The active light and dark guides, Qt resources and installer inputs
+remain in Git. This disposition supersedes the earlier keep-in-place
+decision only for the paths below.
+
+| Original path | Reason |
+| --- | --- |
+| `docs/images/raven-logo-light-white.png` | Unused white alternate. The light-blue and dark Qt banners remain. |
+| `docs/images/raven-favicon-light.ico` | Exact duplicate of packaging/windows/raven.ico. |
+| `docs/ui/images/home/home-light.png` | Earlier view superseded by direction-home-light.png. |
+| `docs/ui/images/about/about-light.png` | Earlier view superseded by about-merlin-light.png. |
+| `docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-light.png` | Earlier view superseded by ofdm-profile-fec-light.png. |
+| `docs/images/raven-favicon-dark.ico` | Exact duplicate of packaging/windows/raven.ico. |
+| `docs/ui/images/home/home-dark.png` | Earlier view superseded by direction-home-dark.png. |
+| `docs/ui/images/about/about-dark.png` | Earlier view superseded by about-merlin-dark.png. |
+| `docs/ui/measurements/ofdm-profile-performance/images/ofdm-profile-dark.png` | Earlier view superseded by ofdm-profile-fec-dark.png. |
+
+With the original commit available, run
+`git show 9a6e3a5153b6059c325e3688de888aae4ad32098:ORIGINAL_PATH`
+from the checkout root, substituting a path from the table. Redirect to
+a fresh file under `local/` and verify its SHA-256 against the inventory.
+Recovery of retired artwork requires that Git history or a saved local
+copy. Building and reading the current guides require neither.
