@@ -328,6 +328,40 @@ def canonical_texts(root):
     return texts
 
 
+def _archived_evidence(root: Path, registry: dict[str, Record]) -> None:
+    """Keep superseded records recoverable without admitting them as current evidence."""
+    batches = {}
+    current = []
+    for task in registry.values():
+        if 'Archived evidence' in task.fields:
+            entries = task.links('Archived evidence')
+            if not entries or task.kind != 'task':
+                raise ValueError(f'{task.identifier}: invalid archived evidence')
+            for label, link in entries:
+                path = resolve(root, task.path, link)
+                if (not path or not re.fullmatch(r'[1-9][0-9]* records?', label)
+                        or task.identifier in batches.setdefault(path, {})):
+                    raise ValueError(f'{task.identifier}: invalid archive link')
+                batches[path][task.identifier] = int(label.split()[0])
+    if not batches:
+        return
+
+    # The standalone release fixture has no history batches or history module.
+    if __package__:
+        from . import evidence_history
+    else:
+        import evidence_history
+    for task in registry.values():
+        if task.kind == 'task':
+            for _, target in task.links('Evidence') + task.links('Historical evidence'):
+                path = resolve(root, task.path, target)
+                if path in batches:
+                    raise ValueError('History batches cannot replace task receipts')
+                if path and path.endswith('.json'):
+                    current.append(path)
+    evidence_history.validate(root, batches, current)
+
+
 def validate(root, baseline=None, changed=()):
     """Validate one checkout's canonical ARC and optional Git change baseline.
 
@@ -339,6 +373,7 @@ def validate(root, baseline=None, changed=()):
     texts = canonical_texts(root)
     registry, active = records(texts)
     feature_documentation(root, registry)
+    _archived_evidence(root, registry)
     relations, used_anchors = {}, set()
     for identifier, record in registry.items():
         anchor = (record.path, record.anchor)
@@ -433,6 +468,8 @@ def validate(root, baseline=None, changed=()):
             current = registry[identifier]
             if current.kind != previous.kind or current.anchor != previous.anchor:
                 raise ValueError(f'{identifier}: original kind/anchor changed')
+            if not set(previous.links('Archived evidence')).issubset(current.links('Archived evidence')):
+                raise ValueError(f'{identifier}: preserve archived evidence links')
             before, after = previous.fields['Changes'], current.fields['Changes']
             if (current.body != previous.body or current.header != previous.header) and (after == before or not after.startswith(before)):
                 raise ValueError(f'{identifier}: append what changed and why to Changes')

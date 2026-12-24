@@ -599,10 +599,10 @@ Changes: 2026-12-02 — Enroll the existing requirement in the original baseline
 ## REQ-ARC-03 — Append-preserving changes
 
 Status: Active
-Contract: ARC IDs and historical content MUST NOT silently disappear. Compatible changes MUST append reasons; incompatible changes MUST preserve the original record with Deprecated, Superseded or Removed status and replacement/disposition. Git baselines MUST detect deletions.
+Contract: ARC IDs and historical content MUST NOT silently disappear. Compatible changes MUST append reasons; incompatible changes MUST preserve the original record with Deprecated, Superseded or Removed status and replacement/disposition. Git baselines MUST detect deletions. Consolidated historical evidence MUST retain task identity, original bytes, labels and paths in a verifiable tracked batch, independent of local output.
 Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [ARC-01](checklist.md#arc-arc-01)
-Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation.
+Changes: 2026-12-02 — Enroll the existing requirement in the original baseline without claiming additional implementation or validation. 2026-12-24 — Verify recoverable historical batches separately from current task acceptance.
 
 <a id="arc-req-arc-history-01"></a>
 ## REQ-ARC-HISTORY-01 — Honest historical enrollment

@@ -142,3 +142,38 @@ orphan active requirements, stale/failed/missing evidence, deprecation/removal,
 explicit supersession, history deletions, change reasons and dependency cycles.
 The [governance validation record](arc-validation.json) distinguishes this local
 tooling work from scientific, Qt, packaging and hosted-platform acceptance.
+
+## Historical evidence storage
+
+Keep the current successful receipt in each completed task's Evidence
+field. The validator still reads that standalone file and checks its
+source and test fingerprints against this checkout. Keep superseded
+receipts with independent guide links, code references or fingerprint
+consumers at their original locations.
+
+A task's Archived evidence links identify immutable batches of older
+receipts and the number belonging to that task. Each batch is a JSON
+document named for the SHA-256 of its LF bytes. It stores the original
+repository path, checklist label, digest and ordered record. The
+source_sha256 array indexes shared path and digest pairs in the sources
+table. Expand those indices before interpreting the receipt. Original
+Git bytes use UTF-8, two-space indentation and one trailing newline.
+The validator checks each reconstruction, task membership, counts and
+references to archived predecessors. Historical hashes describe the
+original sources. They confer no new acceptance.
+
+Use the [history reader](../../tools/development/evidence_history.py) with
+the linked batch as its argument to list original paths. Add
+`--show ORIGINAL_PATH` to print one verified receipt. Redirect output to
+a new file under `local/evidence/superseded/` for comparison. This works
+in a shallow checkout without network access. With history available,
+compare against `git show REVISION:ORIGINAL_PATH` before the move.
+
+For a reviewed migration, prepare a local JSON object mapping each
+historical path to its task and original link label as a two-element
+array. Run the reader with `--pack MANIFEST` into a new local file.
+Review the contents, compare every reconstruction with Git and record
+its checksum before replacing the corresponding Historical evidence
+links with a counted link in Archived evidence. Add new batches separately.
+Keep every old batch link and append the reason to each affected task.
+See the [storage policy](documentation.md#store-development-output).
