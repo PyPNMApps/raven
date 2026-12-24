@@ -6,7 +6,15 @@ import unittest
 from pathlib import Path
 
 from raven_pnm import ParseFailure, SpectrumAnalysis
-from raven_pnm.sid import BinUse, Config, Status, analyze
+from raven_pnm.sid import (
+    Band,
+    BinUse,
+    Config,
+    Context,
+    Status,
+    analyze,
+    analyze_evidence,
+)
 
 FILES = Path(__file__).resolve().parents[3] / 'tests/fixtures/pypnm/tests/files'
 
@@ -50,3 +58,20 @@ class SidTests(unittest.TestCase):
             analyze(capture, selection=[])
         with self.assertRaisesRegex(ValueError, 'InvalidConfiguration'):
             analyze(capture, config=Config(min_change_db=float('nan')))
+
+    def test_expanded_native(self) -> None:
+        """Check nested bytes, original membership, unavailable inputs and bad context."""
+        capture = SpectrumAnalysis.from_file(FILES / 'spectrum_analyzer.bin')
+        context = Context(bands=(Band(0, 2000000000, 'sample'),))
+        report = analyze_evidence(capture, context=context)
+        self.assertEqual(report.schema_version, '2.0')
+        self.assertEqual(report.baseline.to_json(), analyze(capture).to_json())
+        self.assertEqual(report.to_json(), analyze_evidence(capture, context=context).to_json())
+        self.assertEqual(len(report.findings), len(json.loads(report.to_json())['findings']))
+        for finding in report.findings:
+            self.assertEqual(finding.overlapping_bands, ('sample',))
+            self.assertEqual(finding.bin_count, sum(r.last_bin - r.first_bin + 1 for r in finding.ranges))
+        masked = analyze_evidence(capture, selection=[BinUse.UNKNOWN] * len(capture.bins))
+        self.assertEqual(masked.status, Status.INSUFFICIENT_EVIDENCE)
+        with self.assertRaisesRegex(ValueError, 'InvalidConfiguration'):
+            analyze_evidence(capture, context=Context(carriers_hz=(0,)))

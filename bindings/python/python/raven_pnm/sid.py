@@ -8,7 +8,7 @@ Candidates do not establish a physical diagnosis or calibrated confidence.
 """
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from enum import IntEnum, StrEnum
 
 from .spectrum import SpectrumAnalysis
@@ -130,6 +130,11 @@ def analyze(capture: SpectrumAnalysis, *, selection: Sequence[BinUse] | None = N
     sample when context is known. Invalid settings, masks and incompatible
     references raise ValueError. Insufficient evidence is a report status.
     """
+    return _report(_native_json(capture, selection, reference, config, None))
+
+
+def _native_json(capture: SpectrumAnalysis, selection: Sequence[BinUse] | None,
+                 reference: SpectrumAnalysis | None, config: Config, context: str | None) -> str:
     if not isinstance(capture, SpectrumAnalysis) or (reference is not None and not isinstance(reference, SpectrumAnalysis)):
         raise TypeError('SID requires SpectrumAnalysis inputs')
     mask = None
@@ -141,8 +146,11 @@ def analyze(capture: SpectrumAnalysis, *, selection: Sequence[BinUse] | None = N
         mask = bytes(selection)
     if type(config.span_hz) is not int or not 0 < config.span_hz <= 0xffffffff:
         raise ValueError('InvalidConfiguration')
-    text = capture._native.sid_json(config.span_hz, config.min_change_db, config.expected_slope_db_per_mhz,
-                                    mask, reference._native if reference is not None else None)
+    return capture._native.sid_json(config.span_hz, config.min_change_db, config.expected_slope_db_per_mhz,
+                                    mask, reference._native if reference is not None else None, context)
+
+
+def _report(text: str) -> Report:
     data = json.loads(text)
     source = data['source']
     source['mac_address'] = tuple(source['mac_address'])
@@ -154,3 +162,95 @@ def analyze(capture: SpectrumAnalysis, *, selection: Sequence[BinUse] | None = N
     return Report(data['schema_version'], data['algorithm'], data['maturity'], Status(data['status']),
                   Source(**source), Config(**data['config']), tuple(BinRange(**r) for r in data['analyzed_ranges']),
                   candidates, data['unique_affected_bins'], tuple(data['limitations']), text)
+
+
+@dataclass(frozen=True)
+class Band:
+    """Caller-supplied inclusive allocation in Hz."""
+
+    start_hz: int
+    stop_hz: int
+    name: str
+
+
+@dataclass(frozen=True)
+class Context:
+    """Optional allocations, tone frequencies and expected right-minus-left step."""
+
+    bands: tuple[Band, ...] = ()
+    carriers_hz: tuple[int, ...] = ()
+    expected_step_db: float | None = None
+
+
+@dataclass(frozen=True)
+class Transition:
+    """One sampled boundary. The true skirt may be unresolved."""
+
+    midpoint_hz: float
+    width_hz: float
+    slope_db_per_mhz: float
+
+
+@dataclass(frozen=True)
+class Finding:
+    """Experimental spectral evidence with original indices and interpretation limits."""
+
+    shape: str
+    ranges: tuple[BinRange, ...]
+    bin_count: int
+    center_hz: float | None
+    width_hz: float
+    change_db: float
+    depth_db: float | None
+    slope_db_per_mhz: float | None
+    periods_hz: tuple[float, ...]
+    threshold_db: float
+    method: str
+    alternatives: str
+    limitation: str
+    corroboration: str
+    overlapping_bands: tuple[str, ...]
+    transitions: tuple[Transition, ...]
+
+
+@dataclass(frozen=True)
+class Evidence:
+    """Expanded experimental report including the original SID result."""
+
+    schema_version: str
+    algorithm: str
+    maturity: str
+    context: Context
+    baseline: Report
+    findings: tuple[Finding, ...]
+    unique_affected_bins: int
+    status: Status
+    _json: str = field(repr=False)
+
+    def to_json(self) -> str:
+        """Return the unchanged schema 2 Rust serialization."""
+        return self._json
+
+
+def analyze_evidence(capture: SpectrumAnalysis, *, selection: Sequence[BinUse] | None = None,
+                     reference: SpectrumAnalysis | None = None, config: Config = Config(),
+                     context: Context = Context()) -> Evidence:
+    """Run the same native analysis with experimental spectral interpretations.
+
+    Mask, pairing and configuration have the same meaning as in analyze.
+    Malformed context raises ValueError. Leave context empty for exploratory
+    analysis. A frequency match alone cannot identify the physical source.
+    """
+    text = _native_json(capture, selection, reference, config, json.dumps(asdict(context), allow_nan=False))
+    data = json.loads(text)
+    # Preserve the nested native JSON bytes including exponent spelling.
+    start = text.index('"baseline":') + len('"baseline":')
+    _, end = json.JSONDecoder().raw_decode(text, start)
+    for item in data['findings']:
+        item['ranges'] = tuple(BinRange(**r) for r in item['ranges'])
+        item['periods_hz'] = tuple(item['periods_hz'])
+        item['overlapping_bands'] = tuple(item['overlapping_bands'])
+        item['transitions'] = tuple(Transition(**edge) for edge in item['transitions'])
+    return Evidence(data['schema_version'], data['algorithm'], data['maturity'], context, _report(text[start:end]),
+                    tuple(Finding(**item) for item in data['findings']), data['unique_affected_bins'],
+                    Status(data['status']), text)

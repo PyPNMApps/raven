@@ -467,11 +467,13 @@ v1 reports intact. No additional runtime dependencies or worker pools.
 
 - `3229e3478d76311d767377f6c232b1c973799acb` — Feature: Match experimental spectral products
 
+- `b7dd23f7a2a69b2eee6dae8e903d6925a48cd2c3` — Feature: Resolve sampled filter and level boundaries
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: F. Distinguish sampled filter responses from supplied adjacent level expectations.
-Baseline: 3229e3478d76311d767377f6c232b1c973799acb
+Scope: G. Expose versioned Rust evidence through the installed native Python module.
+Baseline: b7dd23f7a2a69b2eee6dae8e903d6925a48cd2c3
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.

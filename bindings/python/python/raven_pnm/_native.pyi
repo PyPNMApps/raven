@@ -65,7 +65,8 @@ class NativePnmFile:
 class NativeMeasurement:
     """Immutable native projection with shared source bytes and bounded record pages."""
     def sid_json(self, span_hz: int, min_change_db: float, expected_slope: float,
-                 mask: bytes | None = None, reference: NativeMeasurement | None = None) -> str:
+                 mask: bytes | None = None, reference: NativeMeasurement | None = None,
+                 context_json: str | None = None) -> str:
         """Return the unchanged Rust experimental FBC analysis JSON."""
         ...
     def family(self) -> str:

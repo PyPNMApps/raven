@@ -75,3 +75,39 @@ Experimental candidates are not verified physical fault diagnoses.
 
 .. autoclass:: raven_pnm.sid.BinRange
    :members:
+
+Experimental evidence (schema 2.0)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use an independently verified tone list where available. Omit it to
+request exploratory peak matching. Supply expected_step_db only for
+an isolated pair of occupied channels. The original report remains
+available as baseline with its own status and bin count.
+
+.. code-block:: python
+
+   from raven_pnm import SpectrumAnalysis
+   from raven_pnm.sid import Context, analyze_evidence
+
+   capture = SpectrumAnalysis.from_file("polynomial.bin")
+   evidence = analyze_evidence(capture, context=Context(carriers_hz=(64000000, 72000000)))
+   for finding in evidence.findings:
+       print(finding.shape, finding.ranges, finding.change_db, finding.limitation)
+   analysis_json = evidence.to_json()
+
+.. autofunction:: raven_pnm.sid.analyze_evidence
+
+.. autoclass:: raven_pnm.sid.Context
+   :members:
+
+.. autoclass:: raven_pnm.sid.Band
+   :members:
+
+.. autoclass:: raven_pnm.sid.Evidence
+   :members:
+
+.. autoclass:: raven_pnm.sid.Finding
+   :members:
+
+.. autoclass:: raven_pnm.sid.Transition
+   :members:

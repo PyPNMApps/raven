@@ -248,11 +248,13 @@ impl NativeMeasurement {
     /// * `span_hz`, `min_change_db`, `expected_slope` - Typed analysis configuration.
     /// * `mask` - Optional byte per original bin, validated against the Rust domain.
     /// * `reference` - Caller-confirmed compatible decoded spectrum.
+    /// * `context_json` - Optional engineering context selects schema 2.
     /// # Returns
     /// The exact UTF-8 Rust report, independent of the codec JSON.
     /// # Errors
     /// Rejects bad masks, incompatible inputs, invalid settings and oversized reports.
-    #[pyo3(signature = (span_hz, min_change_db, expected_slope, mask=None, reference=None))]
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (span_hz, min_change_db, expected_slope, mask=None, reference=None, context_json=None))]
     fn sid_json(
         &self,
         py: Python<'_>,
@@ -261,10 +263,11 @@ impl NativeMeasurement {
         expected_slope: f64,
         mask: Option<&Bound<'_, PyBytes>>,
         reference: Option<&NativeMeasurement>,
+        context_json: Option<&str>,
     ) -> PyResult<String> {
         use pnm::pnm::{
             analysis::downstream::{
-                impairments::{analyze, Config},
+                impairments::{analyze, evidence, Config},
                 sid::BinUse,
             },
             parser::cm_spectrum_analysis::CmSpectrumAnalysis,
@@ -298,6 +301,21 @@ impl NativeMeasurement {
             expected_slope_db_per_mhz: expected_slope,
         };
         let json = py.detach(|| {
+            if let Some(text) = context_json {
+                let context =
+                    serde_json::from_str(text).map_err(|e| PyValueError::new_err(e.to_string()))?;
+                return evidence::analyze(
+                    &source,
+                    selection.as_deref(),
+                    paired.as_ref(),
+                    config,
+                    context,
+                    &std::sync::atomic::AtomicBool::new(false),
+                )
+                .map_err(|e| PyValueError::new_err(format!("{e:?}")))?
+                .to_json()
+                .map_err(|e| PyValueError::new_err(e.to_string()));
+            }
             let report = analyze(&source, selection.as_deref(), paired.as_ref(), config)
                 .map_err(|e| PyValueError::new_err(format!("{e:?}")))?;
             report
