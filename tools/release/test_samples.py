@@ -90,9 +90,23 @@ class InstallerSampleTests(unittest.TestCase):
         """Check all registered sources without opening or generating a ZIP."""
         with patch.object(zipfile, 'ZipFile', side_effect=AssertionError('Unexpected ZIP access')):
             datasets = samples.check_sources()
-        self.assertEqual(len(datasets), 7)
+        self.assertEqual(len(datasets), 8)
+        sid = next(item for item in datasets if item['output'] == 'spectrum/sid')
+        self.assertFalse(sid['archive'])
+        paths = {item['path'] for item in sid['files']}
+        binaries = {name for name in paths if name.endswith('.bin')}
+        self.assertEqual(len(binaries), 21)
+        for name in binaries:
+            truth = Path(name).with_suffix('.truth.json')
+            self.assertIn(str(truth), paths)
+            plan = json.loads((samples.DEMO_ROOT / sid['source'] / truth).read_text(encoding='utf-8'))
+            self.assertTrue(plan['synthetic'])
+            self.assertEqual(plan['name'], Path(name).stem)
+            self.assertEqual(plan['generator_revision'], 1)
+            if plan['reference']:
+                self.assertIn(plan['reference'], binaries)
         self.assertEqual(sum(len([item for item in entry['files'] if item['path'].endswith('.bin')])
-                             for entry in datasets), 458)
+                             for entry in datasets), 479)
 
     def test_generated_zips_repeat_and_installed_resources_match(self):
         """Bundle deterministic ZIPs and verify deployed bytes on each OS layout."""

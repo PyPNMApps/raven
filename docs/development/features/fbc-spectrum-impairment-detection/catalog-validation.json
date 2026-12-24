@@ -1,0 +1,35 @@
+{
+  "task": "SID-07",
+  "date": "2026-12-23",
+  "baseline_commit": "a06d3b0e784fdcee4795980a048beace4bf97766",
+  "scope": "Characterize revision 1 on the development catalog. No field accuracy or resource acceptance claim.",
+  "tests": {
+    "qml": 249,
+    "qt_native": 11,
+    "docs_platform_and_ownership": 22,
+    "installer": 11,
+    "corpus": 5,
+    "automatic_hits": 15,
+    "automatic_extra": 3,
+    "automatic_misses": 2,
+    "context_hits": 17,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest tools.ci.test_documentation tools.ci.test_platform_support tools.ci.test_directional_ownership tools.ci.test_sphinx_docs",
+    "scripts/validation-python.sh -m unittest tools.release.test_samples",
+    "scripts/generate-api-docs.sh --check",
+    "scripts/qt-desktop.sh check",
+    "scripts/cargo-local.sh test --locked -p pnm --example generate_sid",
+    "Apply the declared protocol in docs/reference/fbc-validation.md to generated revision 1 truth and both Rust-backed modes."
+  ],
+  "source_sha256": {
+    "crates/core/examples/generate_sid/tests.rs": "4dcccb641bdf5d3b5d1b02aa9257d397ff6a3fc80de1646188e5177eab6bf879",
+    "crates/core/src/pnm/analysis/downstream/impairments/detect.rs": "5c4b726f0bf80d16a6036015a63c7df08704a0797e6c3eaf92d660cf4980ec62",
+    "crates/core/src/pnm/analysis/downstream/impairments/mod.rs": "b2f7d1fb3c166b471b6548858820f1f4a48e6c1ccbe75977a367102eb221b72d",
+    "crates/core/src/pnm/analysis/downstream/impairments/periodic.rs": "67871ce8a0506b4e7db63360435838f998614146ec08c4820b9932cb80e3210f",
+    "crates/core/src/pnm/analysis/downstream/impairments/report.rs": "ed0264e8fcc0eaf610f6379fb26c64b5ac3433b216f837b354ffbf7c90530ca6",
+    "docs/reference/fbc-validation.md": "3c79ea78a16ed8c51db7b714be194b64f76dd193dea7545c8eae8e124b4c09b0",
+    "tests/fixtures/demos/installer-demos.json": "f4a5d20d9b184c0b69caf7bbe3c53a2fdadb888d4d01fe1ef34c516369f60fd4"
+  }
+}

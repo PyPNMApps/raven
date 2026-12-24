@@ -2,7 +2,8 @@
 
 [Spectrum Analyzer](../ui/measurements/spectrum-analyzer/README.md) ·
 [Power calculations](spectrum-power.md) ·
-[Scientific validation plan](../development/features/fbc-spectrum-impairment-detection/design.md)
+[Synthetic results and demo gallery](fbc-validation.md) ·
+[Engineering design](../development/features/fbc-spectrum-impairment-detection/design.md)
 
 **Experimental.** RAVEN looks for shapes in a PNN9 full-band capture (FBC).
 A finding describes a measured change over a set of original bins. It cannot

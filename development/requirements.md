@@ -953,7 +953,7 @@ Contract: Generate seeded, versioned, openable spectra through supported PNM enc
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-06](checklist.md#arc-sid-06), [SID-DEMO](checklist.md#arc-sid-demo)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance.
 
 <a id="arc-req-sid-07"></a>
 ## REQ-SID-07 — Scientific validation and resource acceptance
@@ -963,7 +963,7 @@ Contract: Measure classification and localization against independent truth with
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-07](checklist.md#arc-sid-07)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance.
 
 <a id="arc-req-sid-py"></a>
 ## REQ-SID-PY — Experimental Python access to Rust SID

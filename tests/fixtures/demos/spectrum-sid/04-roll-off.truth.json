@@ -1,0 +1,34 @@
+{
+  "generator_revision": 1,
+  "synthetic": true,
+  "measurement": "PNN9",
+  "seed": 240404,
+  "baseline_dbmv": -22.0,
+  "start_center_hz": 300012500,
+  "stop_center_hz": 402387500,
+  "bin_count": 4096,
+  "spacing_hz": 25000,
+  "rbw_hz": 27500.0,
+  "window_code": 1,
+  "segment_span_hz": 6400000,
+  "capture_time": 5071269,
+  "name": "04-roll-off",
+  "bins_per_segment": 256,
+  "noise_peak_db": 0.15,
+  "injections": [
+    {
+      "label": "roll-off",
+      "profile": "ramp",
+      "first_bin": 3000,
+      "last_bin": 4095,
+      "first_center_hz": 375012500,
+      "last_center_hz": 402387500,
+      "delta_db": -17.0,
+      "period_hz": null,
+      "slope_db_per_mhz": -0.6210045662100456
+    }
+  ],
+  "context": [],
+  "interpretation": "High-frequency edge",
+  "reference": null
+}

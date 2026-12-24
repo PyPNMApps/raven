@@ -1,0 +1,56 @@
+{
+  "generator_revision": 1,
+  "synthetic": true,
+  "measurement": "PNN9",
+  "seed": 240404,
+  "baseline_dbmv": -22.0,
+  "start_center_hz": 300012500,
+  "stop_center_hz": 402387500,
+  "bin_count": 4096,
+  "spacing_hz": 25000,
+  "rbw_hz": 27500.0,
+  "window_code": 1,
+  "segment_span_hz": 6400000,
+  "capture_time": 5071269,
+  "name": "18-channel-plan",
+  "bins_per_segment": 256,
+  "noise_peak_db": 0.15,
+  "injections": [],
+  "context": [
+    {
+      "label": "SC-QAM",
+      "profile": "step",
+      "first_bin": 0,
+      "last_bin": 959,
+      "first_center_hz": 300012500,
+      "last_center_hz": 323987500,
+      "delta_db": -3.0,
+      "period_hz": null,
+      "slope_db_per_mhz": null
+    },
+    {
+      "label": "OFDM",
+      "profile": "step",
+      "first_bin": 960,
+      "last_bin": 3071,
+      "first_center_hz": 324012500,
+      "last_center_hz": 376787500,
+      "delta_db": 2.0,
+      "period_hz": null,
+      "slope_db_per_mhz": null
+    },
+    {
+      "label": "exclusion",
+      "profile": "step",
+      "first_bin": 1900,
+      "last_bin": 1980,
+      "first_center_hz": 347512500,
+      "last_center_hz": 349512500,
+      "delta_db": -48.0,
+      "period_hz": null,
+      "slope_db_per_mhz": null
+    }
+  ],
+  "interpretation": "Expected channel levels, OFDM boundaries and exclusion",
+  "reference": null
+}

@@ -1,0 +1,36 @@
+{
+  "task": "SID-05",
+  "date": "2026-12-23",
+  "baseline_commit": "a06d3b0e784fdcee4795980a048beace4bf97766",
+  "scope": "Recheck applicable Linux desktop, installer demo, documentation and platform contracts for the SID catalog.",
+  "tests": {
+    "qml": 249,
+    "qt_native": 11,
+    "docs_platform_and_ownership": 22,
+    "installer": 11,
+    "corpus": 5,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest tools.ci.test_documentation tools.ci.test_platform_support tools.ci.test_directional_ownership tools.ci.test_sphinx_docs",
+    "scripts/validation-python.sh -m unittest tools.release.test_samples",
+    "scripts/generate-api-docs.sh --check",
+    "scripts/qt-desktop.sh check",
+    "scripts/cargo-local.sh test --locked -p pnm --example generate_sid"
+  ],
+  "source_sha256": {
+    "apps/qt/build.rs": "20135d6c5f0ca4c3474fdf621d731fd41b735854019e9ee5cd11bf6b20f51ec2",
+    "apps/qt/qml/Main.qml": "497967a13719e9ad6ebe6663261665f31aa074cd55827e69ba0ff56a066790de",
+    "apps/qt/qml/common/charts/MeasurementChart.qml": "31f8cd3885729ca6bb240eca4239d3f611c72e18b40cf65eb389c50962f023d6",
+    "apps/qt/qml/spectrum/SidPanel.qml": "6f85a38067b18b143920d1e2ce8a2891939162049884f09001d010e3365f10c2",
+    "apps/qt/src/backend.rs": "5e0dcf3141cf587614bf9c0df2801910c752b0199d4b7e94e18e8d27d4616bdf",
+    "apps/qt/src/backend/reports.rs": "00850518bb2df58c194c850fcc6982753fd86f89aa0cee72de38572110082d95",
+    "apps/qt/src/backend/sid.rs": "070d341514b2732796f474bbbc5f783fcb577bebd04c97ab72a0afd8e9cd14e3",
+    "apps/qt/src/backend/spectrum.rs": "4eee7afad28d306e88e1f9a2e8d17d8a672640f1a007c737956617f889cf2415",
+    "apps/qt/tests/tst_spectrum.qml": "e2c8cdf93b34ef93a8435362e93326d1d27bd9fc4b1057a22fc97fa8a2dcc4aa",
+    "apps/viewer/src/capture/file.rs": "9cdf54c19b4f9f907ead2af99c82f7f953935fb9478acb8f644706027996d590",
+    "apps/viewer/src/measurements/spectrum_analysis/mod.rs": "1286b0488104f5b1efb9422058593986d83a643a4324d1ee5340f296864e389a",
+    "apps/viewer/src/reports/adapter.rs": "27cc96b4fa949d9e1c0ab04a55d08c3e6a326eb1cc4b8bd78e09554130583943",
+    "apps/viewer/tests/sid.rs": "ca72f3d554193f39e90c91c0b7b36f26538d1fd451efebd3979ae0af29f3fab3"
+  }
+}

@@ -28,7 +28,8 @@ ColumnLayout {
         selected: i === selected
     })).filter(band => !isolated || band.selected)
     readonly property string summary: ({
-        completed: (report.candidates || []).length + " candidates",
+        completed: report.candidates && report.candidates.length === 1 ? "1 candidate"
+                     : (report.candidates || []).length + " candidates",
         truncated: "Partial results",
         no_candidates: "No candidates",
         insufficient_evidence: "Insufficient evidence",

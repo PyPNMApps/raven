@@ -63,6 +63,8 @@ RenderTestCase {
         }
         const region = {first_bin: 1, last_bin: 2, first_center_hz: 101000000, last_center_hz: 102000000}
         const candidate = {shape: "tilt", change_db: 4, method: "robust_trend", ranges: [region]}
+        sid.report = {status: "completed", candidates: [candidate]}
+        compare(sid.summary, "1 candidate")
         const before = JSON.stringify(chart.viewport)
         sid.report = {status: "completed", source: {bin_count: 4}, candidates: [candidate, candidate]}
         compare(sid.rows.length, 2)

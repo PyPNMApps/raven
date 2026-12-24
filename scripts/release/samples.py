@@ -189,7 +189,7 @@ def bundle(destination):
             '- ofdm-profile-performance/: matching profile, RxMER and optional channel estimation; use OFDM Profile Performance.\n'
             '- ofdma-iuc-performance/: setup, CMTS RxMER and optional current Pre-EQ; use Upstream IUC Performance.\n'
             '- rxmer/: ZIP collections for Min-Avg-Max and Playback.\n'
-            '- spectrum/: explicitly synthetic standard PNN9 temporal demo.\n'
+            '- spectrum/: synthetic PNN9 temporal demo and experimental sid/ single captures.\n'
             '- channel-estimation/: real sanitized multi-capture channel estimates.\n'
             '- us-pre-eq/comparison/: original.bin and last-update.bin; use Compare.\n\n'
             'All captures are sanitized before ZIP generation. Distinct modems use '

@@ -316,6 +316,82 @@ The report includes original center frequencies even when display bins
 are decimated. Rapid native replacement under sustained load and human
 review remain open.
 
+## Evaluation protocol
+
+Use the fixed revision 1 development catalog. It has already been used in
+development and is unsuitable for estimating generalization. Score each of
+the twelve shape labels once per capture. Expect a single compound label
+for the two periodic components in case 13. Treat context-only controls
+as negative. Require matching class and overlapping inclusive support for
+a localized hit. Count unmatched predictions and missing labels separately.
+Report intersection over union and signed center and width errors without
+pass thresholds. Compare magnitude only for like quantities. Threshold
+crossings and the full injection support describe different widths.
+Withhold acceptance limits until independent labeled evidence is available.
+
+## Linux validation and resource footprint
+
+The [catalog results](../../../reference/fbc-validation.md) distinguish
+automatic analysis from a supplied plan and references. See the
+[packaged demo](../../../../tests/fixtures/demos/spectrum-sid/README.md)
+for input parameters and automatic output. The normal file picker opened
+all 21 bundled files. In the native mixed example, selecting the suckout,
+isolating and zooming it, then saving SID JSON gave the same 1,686 bytes
+as the default Rust example, excluding its terminal newline. Each of 37
+inputs was opened in both themes. Presentation checks compared the count
+or status against Rust. This is separate from human visual acceptance.
+
+**Build.** The comparison starts at `8a222875f4c45d3a946e0169ffcdf210516e0832`.
+Build its Git archive and the SID checkout offline with the same locked
+Linux x86-64 dev profile, debug information disabled, Rust 1.100.1 and
+Qt 6.8.3. The desktop ELF grew from 51,897,760 to 52,389,928 bytes
+(+492,168 bytes, about 0.95%). Paths differ between checkouts. No lockfile
+or runtime dependency changes. The new expanded demo occupies 191,447
+bytes including 168,755 bytes of binary captures. The source diff across
+Rust, Python and QML adds 3,135 lines and removes 11. Of the additions,
+724 are in test files, 702 in remaining examples and 1,709 in other files
+including embedded tests and build wiring. This count excludes Markdown,
+images, JSON, type stubs and generated API pages.
+
+**Runtime.** The installed Linux Python wheel read case 16 in memory
+for each corpus. Compare `SpectrumAnalysis.from_bytes(raw)` alone to that
+same operation plus `analyze(source).to_json()` and exact equality with
+the first result. Warm up ten times per mode, then time 200 repetitions
+with the monotonic clock. P95 is the 190th sorted elapsed time. CPU is
+process time divided by repetitions. These measurements include binding
+and serialization costs. They do not isolate the Rust kernel.
+
+| Input and operation | Median ms | P95 ms | Mean CPU ms |
+|---|---:|---:|---:|
+| 4,096 bins, decode | 0.0171 | 0.0175 | 0.0181 |
+| 4,096 bins, decode and SID | 1.3534 | 1.8737 | 1.4551 |
+| 20,736 bins, decode | 0.0699 | 0.1007 | 0.0788 |
+| 20,736 bins, decode and SID | 7.1143 | 10.0717 | 7.3683 |
+
+**Memory and lifecycle.** Linux process high-water RSS reached 24,356
+KiB for the full wheel run. Qt RSS sampled after each of 37 opens in
+two fresh software-rendered sessions peaked at 237,716 KiB. This includes
+the app, Qt, file chooser and accessibility support. These are whole
+process observations, without an isolated attribution to SID. The worker
+shares the capture. Preparation retains an integer center, a double level,
+one eligibility value and an optional double mean per bin. Assuming 4, 8,
+1 and 16 bytes respectively, these four payloads total about 601,344
+bytes at 20,736 bins. A reference adds 165,888 bytes of levels. Additional
+masks, temporary fits, vector capacity, the retained result, serialized
+JSON and QML objects increase this estimate. There is one active worker
+and at most one pending setting. Cancellation discards superseded results.
+The observed RSS cannot establish freedom from leaks. Allocation tracing,
+drained-state comparisons, long-run stress, maximum-load behavior, native
+macOS and Windows runs and release-size measurements remain open.
+
+**Classification limits.** Revision 1 uses robust regression, level steps,
+residual support and periodic fitting. K-means and DBSCAN partition values
+or neighborhoods but need independent evidence tying partitions to plant
+conditions. KDE modes can reflect the channel plan. Isolation scores alone
+cannot identify a fault. No trained or unsupervised model was selected.
+Independent labeled comparisons and automated corroboration with complex
+channel estimates remain open. There is no field or release acceptance.
+
 ## Checkpoint commits
 
 For each independently accepted checkpoint, review the complete diff, ARC,
@@ -336,20 +412,22 @@ handoff. Keep pushes, tags and releases separate.
 
 - `3d3c20fd3df303fefb0034954240c41201a3777f` — Feature: Expose experimental FBC analysis in Python
 
+- `a06d3b0e784fdcee4795980a048beace4bf97766` — Feature: Show experimental SID in Spectrum Analyzer
+
 ## Current handoff
 
-Checkpoint: SID-05
-Scope: Automatic experimental desktop analysis, overlays and reports.
-Baseline: 3d3c20fd3df303fefb0034954240c41201a3777f
+Checkpoint: SID-DEMO
+Scope: Linux demo packaging, native captures, scientific and resource characterization.
+Baseline: a06d3b0e784fdcee4795980a048beace4bf97766
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
-Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The local review page is `local/fbc-review/RAVEN-SID-review.html`.
+Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
 Partial: User review pending for each synthetic input. Desktop and scientific acceptance remain open. Installed Python parity passed for all 37 examples.
 Preserved: Original ARC records, PNM codec and JSON, measured bins, historical examples and scientific evidence.
-Validation: [Desktop integration](desktop-validation.json) and [installed wheel parity](wheel-validation.json).
+Validation: [Linux demos](demo-validation.json), [catalog](catalog-validation.json), [desktop](sid-demo-sid-05.json) and [wheel](wheel-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
 Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
-Next: Package and review the demonstration captures. Independent field accuracy remains unknown.
+Next: Collect per-capture review and independent labels. Exercise rapid native replacement, resource stress and other supported platforms.
 Recovery: Recheck Git changes, the source digest, prior receipts and task dependencies before resuming.
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed

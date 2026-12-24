@@ -1,0 +1,40 @@
+{
+  "task": "DOCS-02",
+  "date": "2026-12-23",
+  "baseline_commit": "a06d3b0e784fdcee4795980a048beace4bf97766",
+  "scope": "Recheck applicable Linux desktop, installer demo, documentation and platform contracts for the SID catalog.",
+  "tests": {
+    "qml": 249,
+    "qt_native": 11,
+    "docs_platform_and_ownership": 22,
+    "installer": 11,
+    "corpus": 5,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/validation-python.sh -m unittest tools.ci.test_documentation tools.ci.test_platform_support tools.ci.test_directional_ownership tools.ci.test_sphinx_docs",
+    "scripts/validation-python.sh -m unittest tools.release.test_samples",
+    "scripts/generate-api-docs.sh --check",
+    "scripts/qt-desktop.sh check",
+    "scripts/cargo-local.sh test --locked -p pnm --example generate_sid"
+  ],
+  "source_sha256": {
+    "README.md": "c39c575ba550cfdee1be51adaac7c610136dcdd5a807d0e6d22d42ba7ac74b0e",
+    "apps/viewer/src/measurements/spectrum_analysis/collection/session.rs": "d9db3d6c13d437628d7a41b47919a775093056bef97b5515d555f509c4ccce36",
+    "bindings/python/README.md": "981ee78034087684af6f19a1c6a952a19c52e7387d0fa739bd213a53af96d973",
+    "bindings/python/examples/inspect_capture.py": "29807c762b6c909c2f5847dd72a636ca5e097f18dee247e08e5d46177aea2bb2",
+    "bindings/python/tests/test_public_guide.py": "2bf62076cb69378737d080257c39cd2a4ad71be0602f55ec9ffa80a465d1cb79",
+    "crates/core/src/lib.rs": "6f3dbf95dbfa5e02dde29824812e5d434332f70fa2a233d00e2fe93d959c19de",
+    "docs/README.md": "c31032f2e0386db76b4cc7e5dd49da6863eeaa4a5e14b4e6cb2071be1863362a",
+    "docs/development/README.md": "e3fb6c1391b51766b245412513651dd7f5598809e00ce25c9f84862b536acfc4",
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/python-pnm-api/design.md": "4db38db293f4d68b7644a7b21a23ff7641df88655fb7292e21a468189f42aabf",
+    "docs/development/features/python-pnm-api/public-api-review.md": "45abc923829d7714315f069f08a810e9eca22c44cbc6d79e34896750bc5eded0",
+    "docs/development/rust.md": "bdc686327e4effe28af342c2c8d66f7bedae35732173329c38c168de7200caaa",
+    "docs/reference/README.md": "cd5386dac32b8cff945780d1527cb90e03925a91bcd7e18e58322412d74a857a",
+    "docs/reference/api-capabilities.md": "fc81ead2c38db4a14af020ea14199a22ff4266566ac2ed5d3d1d3736b5be6018",
+    "docs/reference/pnm-codec.md": "c52395588cb24703a3f5e402e95fe1ce8174b340f65e22a2e67aef2bcedaf063",
+    "scripts/ci/compiler_cache.py": "7e29d52a8daeb47256b4b8b3c5571eeeb3183cc9da4f4b87f1ca77a749922bc1",
+    "tools/ci/test_compiler_cache.py": "c77f4b54d034601771847834ad3d35bb6ef0da3e7709464f20e7c59159121dce"
+  }
+}

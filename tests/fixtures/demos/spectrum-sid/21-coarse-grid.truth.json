@@ -1,0 +1,22 @@
+{
+  "generator_revision": 1,
+  "synthetic": true,
+  "measurement": "PNN9",
+  "seed": 240404,
+  "baseline_dbmv": -22.0,
+  "start_center_hz": 300025000,
+  "stop_center_hz": 402375000,
+  "bin_count": 2048,
+  "spacing_hz": 50000,
+  "rbw_hz": 55000.0,
+  "window_code": 1,
+  "segment_span_hz": 6400000,
+  "capture_time": 5071269,
+  "name": "21-coarse-grid",
+  "bins_per_segment": 128,
+  "noise_peak_db": 0.15,
+  "injections": [],
+  "context": [],
+  "interpretation": "Half the number of bins and twice the RBW",
+  "reference": null
+}
