@@ -9,6 +9,7 @@
 //! results are exploratory and direction is unverified. References must be
 //! explicitly paired by the caller. No time-based matching is inferred.
 mod detect;
+pub mod evidence;
 mod periodic;
 mod report;
 use super::sid::{prepare, BinUse, PreparationError};

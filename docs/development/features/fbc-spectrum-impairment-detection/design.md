@@ -459,11 +459,13 @@ v1 reports intact. No additional runtime dependencies or worker pools.
 
 - `77692bc841c98789ae5e236de19339673be57d0c` — Documentation: Map experimental FBC evidence
 
+- `5905d0b055ef45b96d9486d252db92934dbfadc4` — Feature: Generate split experimental FBC cases
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: B. Build independent development, withheld and measured FBC injection plans.
-Baseline: 77692bc841c98789ae5e236de19339673be57d0c
+Scope: C. Measure varying ripple amplitude and period on contiguous original-bin runs.
+Baseline: 5905d0b055ef45b96d9486d252db92934dbfadc4
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
