@@ -923,7 +923,7 @@ Contract: Implement justified statistical or unsupervised methods in Rust. Recor
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-03](checklist.md#arc-sid-03)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Compare the frozen detector with a deterministic two-means baseline on new fractional-grid unit vectors.
 
 <a id="arc-req-sid-04"></a>
 ## REQ-SID-04 — Independent Rust API and analysis JSON

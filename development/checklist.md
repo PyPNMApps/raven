@@ -1008,10 +1008,10 @@ Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Requirements: [REQ-SID-03](requirements.md#arc-req-sid-03)
 Depends on: [SID-02](checklist.md#arc-sid-02)
 Code: [Rust detection](../crates/core/src/pnm/analysis/downstream), [design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Tests: [detector vectors](../crates/core/tests/test_sid_detection.rs), [corpus](../crates/core/examples/generate_sid)
-Evidence: None
-Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open.
+Tests: [detector vectors](../crates/core/tests/test_sid_detection.rs), [corpus](../crates/core/examples/generate_sid), [independent comparison](../crates/core/tests/test_sid_comparison.rs)
+Evidence: [independent-intervals](../docs/development/features/fbc-spectrum-impairment-detection/independent-intervals.json)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md#current-handoff)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Compare the frozen detector with a deterministic two-means baseline on new fractional-grid unit vectors. 2026-12-23 — Evaluate frozen SID filter-like support against deterministic two-means on 24 new numerical pairs. No independent field labels.
 
 <a id="arc-sid-04"></a>
 ## SID-04 — Independent Rust API and analysis JSON
@@ -1081,8 +1081,8 @@ Depends on: [SID-05](checklist.md#arc-sid-05), [SID-06](checklist.md#arc-sid-06)
 Code: [installer demos](../tests/fixtures/demos), [sample bundler](../scripts/release/samples.py), [entry](../README.md), [design](../docs/development/features/fbc-spectrum-impairment-detection), [spectrum guide](../docs/ui/measurements/spectrum-analyzer), [reference](../docs/reference)
 Tests: [packaging](../tools/release/test_samples.py)
 Evidence: [demo-validation](../docs/development/features/fbc-spectrum-impairment-detection/demo-validation.json)
-Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md#current-handoff)
-Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance. 2026-12-23 — Compare 21 bundled examples and 16 measured-background examples with Rust through the Linux file picker in both themes. Human review remains open. 2026-12-23 — Link the experimental overview to the public entry point.
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance. 2026-12-23 — Compare 21 bundled examples and 16 measured-background examples with Rust through the Linux file picker in both themes. Human review remains open. 2026-12-23 — Link the experimental overview to the public entry point. 2026-12-23 — Retain the packaged demonstration evidence and pass the handoff to statistical evaluation.
 
 <a id="arc-sid-py"></a>
 ## SID-PY — Experimental Python bindings and cross-language parity

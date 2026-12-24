@@ -1,0 +1,26 @@
+{
+  "task": "SID-03",
+  "date": "2026-12-23",
+  "baseline_commit": "297d84d241b1bc95e70c0a4c234a2344fa028586",
+  "scope": "Evaluate frozen SID filter-like support against deterministic two-means on 24 new numerical pairs. No independent field labels.",
+  "tests": {
+    "numerical_inputs": 48,
+    "positive_bins": 1956,
+    "negative_bins": 34908,
+    "sid_errors": 0,
+    "two_means_errors": 0,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/cargo-local.sh test --locked -p pnm --test test_sid_comparison -- --nocapture",
+    "scripts/cargo-local.sh clippy --locked -p pnm --test test_sid_comparison -- -D warnings"
+  ],
+  "source_sha256": {
+    "crates/core/src/pnm/analysis/downstream/impairments/detect.rs": "5c4b726f0bf80d16a6036015a63c7df08704a0797e6c3eaf92d660cf4980ec62",
+    "crates/core/src/pnm/analysis/downstream/impairments/mod.rs": "b2f7d1fb3c166b471b6548858820f1f4a48e6c1ccbe75977a367102eb221b72d",
+    "crates/core/src/pnm/analysis/downstream/impairments/periodic.rs": "67871ce8a0506b4e7db63360435838f998614146ec08c4820b9932cb80e3210f",
+    "crates/core/src/pnm/analysis/downstream/impairments/report.rs": "ed0264e8fcc0eaf610f6379fb26c64b5ac3433b216f837b354ffbf7c90530ca6",
+    "crates/core/src/pnm/analysis/downstream/sid.rs": "7b5da1839f70def08ec539efa1ec56d927c37585ef0e40e61c2207df29f317c1",
+    "crates/core/tests/test_sid_comparison.rs": "277b036f2798e9c8678c13af457a8513dc12361478bf690ab1d0e9bd929deb48"
+  }
+}

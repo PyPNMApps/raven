@@ -347,7 +347,7 @@ Linux x86-64 dev profile, debug information disabled, Rust 1.100.1 and
 Qt 6.8.3. The desktop ELF grew from 51,897,760 to 52,389,928 bytes
 (+492,168 bytes, about 0.95%). Paths differ between checkouts. No lockfile
 or runtime dependency changes. The new expanded demo occupies 191,447
-bytes including 168,755 bytes of binary captures. The source diff across
+bytes including 168,755 bytes of binary captures. Through `297d84d`, the source diff across
 Rust, Python and QML adds 3,135 lines and removes 11. Of the additions,
 724 are in test files, 702 in remaining examples and 1,709 in other files
 including embedded tests and build wiring. This count excludes Markdown,
@@ -392,6 +392,40 @@ cannot identify a fault. No trained or unsupervised model was selected.
 Independent labeled comparisons and automated corroboration with complex
 channel estimates remain open. There is no field or release acceptance.
 
+## Separate statistical comparison protocol
+
+Freeze production code at `297d84d`. Test 24 separately seeded noise
+patterns, each with one negative control and one rectangular attenuation.
+Use 768 original bins at the sanitized source spacing, seeds 1–24,
+alternating ±0.20 and ±1.20 dB discrete uniform noise, attenuation of 5,
+9 or 15 dB, and varying location and width. No training or parameter
+adjustment. These are in-memory numerical checks, separate from the 21
+openable application demos. Use a deterministic one-dimensional two-means
+comparator on the same observed dBmV samples. Initialize to the two extremes,
+limit to 32 updates and abstain for a constant vector, empty cluster or
+separation below 3 dB. No seed or feature scaling is needed for clustering.
+
+Score bin membership in the lower cluster versus the union of SID
+filter-like ranges. Count true and false positives, misses and true
+negatives against the independent interval. A larger level deficit is
+stronger evidence of a low bin. It does not identify a cause. Require
+exact edges for low-noise plateaus because each adjacent change is
+bounded by 0.40 dB and true edges are at least 4.60 dB. Report
+high-noise errors without retrofitting a tolerance. Retain both controls
+and positives in the denominator. This test cannot compare behavior
+across the other eleven labels.
+
+The [comparison test](../../../../crates/core/tests/test_sid_comparison.rs)
+and [source-bound result](independent-intervals.json) cover 36,864 bin
+decisions per method. Both recovered the 1,056 positive and 17,376
+negative bins at lower noise, and the 900 positive and 17,532 negative
+bins at higher noise. Neither method made a bin error in this narrowly
+defined trial. Adjacent bins are correlated. These counts are not
+independent field trials. Two-means did not improve localization here,
+so the comparator stays in tests. SID retains its explicit edge,
+continuity, mask and reference rules. The comparison does not validate
+the other classes or justify fitting a general clustering model.
+
 ## Checkpoint commits
 
 For each independently accepted checkpoint, review the complete diff, ARC,
@@ -414,17 +448,19 @@ handoff. Keep pushes, tags and releases separate.
 
 - `a06d3b0e784fdcee4795980a048beace4bf97766` — Feature: Show experimental SID in Spectrum Analyzer
 
+- `297d84d241b1bc95e70c0a4c234a2344fa028586` — Feature: Bundle experimental FBC spectrum demos
+
 ## Current handoff
 
-Checkpoint: SID-DEMO
-Scope: Linux demo packaging, native captures, scientific and resource characterization.
-Baseline: a06d3b0e784fdcee4795980a048beace4bf97766
+Checkpoint: SID-03
+Scope: Compare frozen statistical detection and a test-only clustering baseline.
+Baseline: 297d84d241b1bc95e70c0a4c234a2344fa028586
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
 Partial: User review pending for each synthetic input. Desktop and scientific acceptance remain open. Installed Python parity passed for all 37 examples.
 Preserved: Original ARC records, PNM codec and JSON, measured bins, historical examples and scientific evidence.
-Validation: [Linux demos](demo-validation.json), [catalog](catalog-validation.json), [desktop](sid-demo-sid-05.json) and [wheel](wheel-validation.json).
+Validation: [New interval pairs](independent-intervals.json), [Linux demos](demo-validation.json), [catalog](catalog-validation.json), [desktop](sid-demo-sid-05.json) and [wheel](wheel-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
 Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
 Next: Collect per-capture review and independent labels. Exercise rapid native replacement, resource stress and other supported platforms.
