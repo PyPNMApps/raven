@@ -1,0 +1,2839 @@
+{
+  "task": "SID-08",
+  "date": "2026-12-24",
+  "baseline_commit": "68a5f89b0672e3852411141c334c1da6ba2d2de9",
+  "scope": "Linux experimental observations only. Independent field and human acceptance remain open.",
+  "source_sha256": {
+    "apps/qt/qml/spectrum/SidPanel.qml": "87162a0a6bada2a2fafec0e747b9bf4cb97a403300547667938c9e66de5c8ac9",
+    "apps/qt/src/backend/sid.rs": "6ddf85aa4eb7bed8479dc80f748d6904cb8406088ec0be9e09e3d51678b7df83",
+    "apps/qt/tests/tst_spectrum.qml": "99f69aef8f89bcd3fddfd2109f1113eb083da173bdcf719d2731e3442d8886f5",
+    "apps/viewer/src/measurements/spectrum_analysis/mod.rs": "c91068c65d5b5249f933c4aeaa99dddfd2a25d20e8ce6d7a1cfed9ae73993c82",
+    "apps/viewer/src/reports/adapter.rs": "bc0d402cc889fa73bd3a30a5547f7034a67fe8a1581a068a05a320349cd3fc5b",
+    "apps/viewer/tests/sid.rs": "6efb9839fd298bf33f845f2428b0c40df379205a553638b0942f0dae31dd6b89",
+    "bindings/python/python/raven_pnm/_native.pyi": "9bcfa9fe6ceb8f65d7dd062ac538037edf4f0b418a2998938c40f9b18b46bcca",
+    "bindings/python/python/raven_pnm/sid.py": "624fce324f7fcd540f9a490cfbd13d0fecb12bf536f2450ce3bfb1476c47dbe4",
+    "bindings/python/src/generic.rs": "36281171b4848cd63886aeae32ee33b4e1bc3bb24be553f9c9a4f0e7b060f34d",
+    "bindings/python/tests/test_sid.py": "a29f16e41fe8f3cfe5ac69a0220f5550b759e4ef05161acdaea3061ec86aae3d",
+    "crates/core/examples/generate_sid/expansion.rs": "d30a1c488b8815ff8d10b14981ed3d08532560dcf5109154163e3af11ea3d1d5",
+    "crates/core/examples/generate_sid/main.rs": "b6abcb06b2277bbc7b499de83a6825689c571e94ac2efdf6f5bd20fce5f69211",
+    "crates/core/examples/sid_evidence.rs": "d74a632043ae47b85adfb161948dc5fb9fc7b75255c7d1f210d787d887094268",
+    "crates/core/src/pnm/analysis/downstream/impairments/evidence/edges.rs": "38b492e7211e7653b29a30270fd05f2e915d0ce3f76027f3ad9bd3814fa5e6cd",
+    "crates/core/src/pnm/analysis/downstream/impairments/evidence/energy.rs": "06278bf102b54c3d6523cac7921a17c35ed4486828bb4d5ed9b661f62515761f",
+    "crates/core/src/pnm/analysis/downstream/impairments/evidence/mod.rs": "a26c64e4fb2458d731a0e038d67df8486806705234608d13ecd23dabd39e7612",
+    "crates/core/src/pnm/analysis/downstream/impairments/evidence/products.rs": "96781bf7bd89d605be7bae164b1baf7dcd112322d3b1eb4b2b601c91f1e996c7",
+    "crates/core/src/pnm/analysis/downstream/impairments/mod.rs": "f3650fe17b3f3484e29eb166179c3dcb6f077f8167aa163435d9b9f98a074848",
+    "crates/core/tests/test_sid_evidence.rs": "f01ce3066caad554c8de4abbe93f626964c43ee27b757a2e7084e5ad7fc39322",
+    "tests/fixtures/demos/installer-demos.json": "40f0be6b1bd3a159c96e00d284b74ae1400b0e9f63f02f863dcd67d30bb0518d",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/adjacent.bin": "44ae875d831172d7f5c6887eff1d52d0ad009974903ee2d6c321d0566813afc8",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/adjacent.truth.json": "e51cf8eaca2e8c895be953b8f3f68774fbfe689340fc83311cfc49f47272fd6b",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/aligned.bin": "6f5abae47319e042fb88f0d8f5848286a33b972c78ca9de0292f71c3ca366028",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/aligned.truth.json": "12079479a600dda9f7e16c0c53f03ae1b6139a1be7e80aea436b73279e89aef9",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/chirp.bin": "61bd4642aecdc31140ef9bc16d77e5c3ae8c19eafef984369b4d89fdae76cec3",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/chirp.truth.json": "bb3ed8dc4e4f9129daee8a93d895392db0aed814b611b945d043d7709516e5b6",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/clean.bin": "cbb68b64ced7d4a2aff12c5e53faa0ae9f2823b09e1d3776742cb27c839217f5",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/clean.truth.json": "fdd6d120f414b5d84a7e8ee598677f05b99f4a11c7035c87c6aaec36142a8650",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/docsis31.bin": "b6a1128c042b7de44dbccf2966beb4293a1047deccbe4ecfd048cdb3e6f4e550",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/docsis31.truth.json": "327d7594a18a6a8a3b78823d33af04da3aca803a37ff8cdd0b393c6cbfbb40d9",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/docsis40.bin": "c861ca60b00b27ce8d3e8327af5b00e14e85e4b78eb029c3087a2425c393dfcf",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/docsis40.truth.json": "978da48503a5df0e84f61b2c9d305abcafb2b1ccee2878acdb9de4b0b20db5c0",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/envelope.bin": "936b90ef3bd0c407a949cc75ef024b158e6d9ac62c929d8e55055f8fcf2d9792",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/envelope.truth.json": "18f09dd6b31401643aad46d7363f7e9b7a10ab7dc184077c5f1825d957600d51",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/excess.bin": "5be41f1c5929fe0296514900bd32f10c4e40566826de567510b25b4a1b59759e",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/excess.truth.json": "aa51ff118ef1c35592c23e6c48787e79a5d14dddac93b57987f2bd731e460035",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/floor.bin": "09f91ba34c224f483e71eec3dcc51ab605c80f18db412c5dfc9790169fc7147a",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/floor.truth.json": "129186f602c8818c77fefd06930cf9d73d0772e926c15987d0b3b7987b3d7e66",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/gain.bin": "dc0944c2f02eac6c944ae8cee543eb3c60de47d4f8f4907696d55c721dd778a4",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/gain.truth.json": "af0846f07a836d6ce5ab43453963b500b31d298bfd64e5fe4120738886f0d124",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/gap.bin": "603c90645de89761e87be087068b4b2bf6a741dbde27b1fddb07d046f9788023",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/gap.truth.json": "efcde43d8bdac1d34f9d21418b7c3a0d7faf2d2ea11e08ac9a92afa0c4fc96d4",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/high.bin": "baa79ffc2a24136d73499c3f7d17abd69ab873e36079fa7625aa511e0c927030",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/high.truth.json": "094da0c39f84ee26037e80fa016509db3c2e9d253d4864cc20bcfcc97bccd7a4",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/linear.bin": "ab26054466ca10d02c9c37219049744894424c046fd2784bdf3613701af92f36",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/linear.truth.json": "61262864d82921ecd4aac92a364196ea5dcf445d02104d3881541dfec18053d7",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/low.bin": "fb0eb1a57aaa5457c3559d77857b6096036e04681149b2144682aeafab5d7f7e",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/low.truth.json": "2757fcd92cd1c845fb5b0d059d7e28308797c0958ee889578f8fc51037e71e1c",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/mild.bin": "9918b7eb26e18a1da05c9057d1e42c0be7d25c4e1ecc4650e3ef9c57e08fbd1d",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/mild.truth.json": "7af7cddb542e0c746a00e2185541f17ce663dcbbcb47ce8080231edb48648369",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/mixed.bin": "fc6fc41414479db59161a7d84cb6f2a6096066b51ac359f7c049930ed3ad80f3",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/mixed.truth.json": "97527767dafb592a63ef46e397c25d2e85edaaac3cc04a9fb34d1b0cce518a32",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/multiple.bin": "3ca27abf3d3463333791a652ad866e8321b5c2ed8113e5eabcebf286b53b4a72",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/multiple.truth.json": "3f58d9b5ceba139eb44c22ebafeb338f558b73dbec56034bdf03075268049064",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/partial.bin": "09c9c0af197389aa2457322c804b59d8bb5448e4fe82bde0007a1e53c053433a",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/partial.truth.json": "9910687d4fbdf401ef163c8b6cba55689ca8006cee542da507267e5090c0fd06",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/pass.bin": "c54bfaf510f68d3eefe548377fbd51a47b3c34ff0964e0af955954e5b124a849",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/pass.truth.json": "e3388e27c072374fad2852c3a14cd16cddf0c97d9853c6fe8e418d451c8d5e90",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/planned.bin": "5bb9f3ca6ec480bb8c6dff11a06fdea2b2badc9d9aaba79cc6f373bfe7bcc3fd",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/planned.truth.json": "2afa54c0abad59506a27f0ac322893a968ea84357a658b647198108cb1aa89dc",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/polynomial.bin": "449e5e04407555f31b02ea216b408e96899b0027f3050ae7728f9794199f48cc",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/polynomial.truth.json": "73e8819ea806ef0fe175c1e18a2a10d01ac412766f8ae4d8a2b6717c4909c357",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/slope.bin": "4efb4a153f875ac184099df0218c22a305741f6ec8225aa49e37919a92882b5b",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/slope.truth.json": "86a9e208f5f31c93a8defd454789d341c87bf1abdf90d7e2adf573203eec469e",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/stop.bin": "5bb9f3ca6ec480bb8c6dff11a06fdea2b2badc9d9aaba79cc6f373bfe7bcc3fd",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/stop.truth.json": "0ae9ff55fcee8d9451a99ddcbf0ebe9ee6da74d582fa298f9e8bb867c9201df6",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/thermal.bin": "15ce63c31be48514872bbfb3551d6cbae2de4feb1f2001c5d97cf99ecea5515a",
+    "tests/fixtures/demos/spectrum-sid/expansion/dev/thermal.truth.json": "4e387c48e1664d0968aa7af55c64efeb6c3a12b855c51b7c5ce92e0c2723049b",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/chirp.bin": "86ba929f4bfaa854c1612dbc168ac92542d0de4d4a42eb96d00435ece3c552bd",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/chirp.truth.json": "5ae794ec3dea867988cfb3786ecf93ef50c6da4630b387b5dc8ff0e71cc6299e",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/clean.bin": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/clean.truth.json": "fefb7ced8abff9ea78ffb8680de0c3bae982217aa6e1ad85ac51285ec6ef05eb",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/envelope.bin": "0d4719204904038f17c27336d454f3b076bf8e3fec72626920072e3aa86dddbb",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/envelope.truth.json": "29789e281db68f45450a0fdcfb51a5c307f2d678e3d43d68813f0f26b8a0d8ce",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/excess.bin": "4b63951770bdcdb1aaaf565a0b0ec6fc87685ea2485eff4aa38e3f995521736a",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/excess.truth.json": "6622282182e103cdbd6af59a934a67725d848b6cbd8e913713c43e67ca1b3f3b",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/floor.bin": "02efed960b17b6d08ee64bbfa5af9d80cb5951422e0c267cacb2ad6d588eae80",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/floor.truth.json": "dfa663c3b35dcc37d4bfa7055f94258ff0069f9c7647afa3578e884784d3ad31",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/mixed.bin": "1ee9b6b8b62b860dbc1e2aa6fd0b67a2a43b70430e49109da5d1d0c2abc8bbae",
+    "tests/fixtures/demos/spectrum-sid/expansion/measured/mixed.truth.json": "1a4d057e5cbe21aa1154a8cd05c4381eb2bfab7c62b757898d522e524f24047c",
+    "tools/release/test_samples.py": "01a83e4e73f7fba12afe866d6054f6ff2f21f5cba8164132d364756ed44b13d2",
+    "bindings/python/examples/score_sid.py": "c9c6c10148f6848d360841bc729f350f9f38038d41d4b4b52d179e592d74ac4e",
+    "docs/development/features/fbc-spectrum-impairment-detection/expansion.md": "c584438d989b9b9a4c9ca633d661e526279afe366aefd7ef1b9d72e58e94a479"
+  },
+  "executed": [
+    "bash scripts/check-before-push.sh --release",
+    "scripts/cargo-local.sh doc --locked -p pnm --no-deps",
+    "local/python-qa/bin/python -I bindings/python/examples/score_sid.py local/exp/run"
+  ],
+  "tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "captures": [
+    {
+      "case": "dev/adjacent",
+      "capture_sha256": "44ae875d831172d7f5c6887eff1d52d0ad009974903ee2d6c321d0566813afc8",
+      "truth_sha256": "e51cf8eaca2e8c895be953b8f3f68774fbfe689340fc83311cfc49f47272fd6b",
+      "context_sha256": "aff5f351549e7962acc8df6cb5c3279058a3775a338f050cf7ed06f4cf1981e6",
+      "automatic_sha256": "79fad354fbff7509d44e29646cea5170ead1b5da60ada9d913d5db72a8108e90"
+    },
+    {
+      "case": "dev/aligned",
+      "capture_sha256": "6f5abae47319e042fb88f0d8f5848286a33b972c78ca9de0292f71c3ca366028",
+      "truth_sha256": "12079479a600dda9f7e16c0c53f03ae1b6139a1be7e80aea436b73279e89aef9",
+      "context_sha256": "fc89fc124563b3904ed7e177ba1657ee00cca6e4689197d139b57968f1bbbc5c",
+      "automatic_sha256": "244c3b7cfd9caf6c751a93ac5daae82e35d75470c2da7c175ac4be8478b52224"
+    },
+    {
+      "case": "dev/chirp",
+      "capture_sha256": "61bd4642aecdc31140ef9bc16d77e5c3ae8c19eafef984369b4d89fdae76cec3",
+      "truth_sha256": "bb3ed8dc4e4f9129daee8a93d895392db0aed814b611b945d043d7709516e5b6",
+      "context_sha256": "1ceb59489299975649cc0dfb239fbd1d1ba9ce8e1ccfeedc6849be612b136095",
+      "automatic_sha256": "1ceb59489299975649cc0dfb239fbd1d1ba9ce8e1ccfeedc6849be612b136095"
+    },
+    {
+      "case": "dev/clean",
+      "capture_sha256": "cbb68b64ced7d4a2aff12c5e53faa0ae9f2823b09e1d3776742cb27c839217f5",
+      "truth_sha256": "fdd6d120f414b5d84a7e8ee598677f05b99f4a11c7035c87c6aaec36142a8650",
+      "context_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714",
+      "automatic_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714"
+    },
+    {
+      "case": "dev/docsis31",
+      "capture_sha256": "b6a1128c042b7de44dbccf2966beb4293a1047deccbe4ecfd048cdb3e6f4e550",
+      "truth_sha256": "327d7594a18a6a8a3b78823d33af04da3aca803a37ff8cdd0b393c6cbfbb40d9",
+      "context_sha256": "c5d4c67986f0bad3ba17c3683100dbfabb7f474fb60a70e8c8dbfbc3313f047e",
+      "automatic_sha256": "c5d4c67986f0bad3ba17c3683100dbfabb7f474fb60a70e8c8dbfbc3313f047e"
+    },
+    {
+      "case": "dev/docsis40",
+      "capture_sha256": "c861ca60b00b27ce8d3e8327af5b00e14e85e4b78eb029c3087a2425c393dfcf",
+      "truth_sha256": "978da48503a5df0e84f61b2c9d305abcafb2b1ccee2878acdb9de4b0b20db5c0",
+      "context_sha256": "f2aa8db880415f8c613aee6d83c8e1428f349edfd76d4ea6f2a52491a7d2fd38",
+      "automatic_sha256": "f2aa8db880415f8c613aee6d83c8e1428f349edfd76d4ea6f2a52491a7d2fd38"
+    },
+    {
+      "case": "dev/envelope",
+      "capture_sha256": "936b90ef3bd0c407a949cc75ef024b158e6d9ac62c929d8e55055f8fcf2d9792",
+      "truth_sha256": "18f09dd6b31401643aad46d7363f7e9b7a10ab7dc184077c5f1825d957600d51",
+      "context_sha256": "7a9cb3d15a7a78ccff8ab0835bc7b634a4a421901bac91bb1e4de272f5f325df",
+      "automatic_sha256": "7a9cb3d15a7a78ccff8ab0835bc7b634a4a421901bac91bb1e4de272f5f325df"
+    },
+    {
+      "case": "dev/excess",
+      "capture_sha256": "5be41f1c5929fe0296514900bd32f10c4e40566826de567510b25b4a1b59759e",
+      "truth_sha256": "aa51ff118ef1c35592c23e6c48787e79a5d14dddac93b57987f2bd731e460035",
+      "context_sha256": "9a90ce9bff987591582eb884d7fc9c773b4b521549e8e3377b60e7083107ac40",
+      "automatic_sha256": "9a90ce9bff987591582eb884d7fc9c773b4b521549e8e3377b60e7083107ac40"
+    },
+    {
+      "case": "dev/floor",
+      "capture_sha256": "09f91ba34c224f483e71eec3dcc51ab605c80f18db412c5dfc9790169fc7147a",
+      "truth_sha256": "129186f602c8818c77fefd06930cf9d73d0772e926c15987d0b3b7987b3d7e66",
+      "context_sha256": "dff2a249e09d7c2cc49bf4c07659eaf4b58f4d23bab8addf12996569926a996b",
+      "automatic_sha256": "60a6f3c613249e2b176c0828d3f3d74cff525b58243d00ae2f286491abb385e9"
+    },
+    {
+      "case": "dev/gain",
+      "capture_sha256": "dc0944c2f02eac6c944ae8cee543eb3c60de47d4f8f4907696d55c721dd778a4",
+      "truth_sha256": "af0846f07a836d6ce5ab43453963b500b31d298bfd64e5fe4120738886f0d124",
+      "context_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714",
+      "automatic_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714"
+    },
+    {
+      "case": "dev/gap",
+      "capture_sha256": "603c90645de89761e87be087068b4b2bf6a741dbde27b1fddb07d046f9788023",
+      "truth_sha256": "efcde43d8bdac1d34f9d21418b7c3a0d7faf2d2ea11e08ac9a92afa0c4fc96d4",
+      "context_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714",
+      "automatic_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714"
+    },
+    {
+      "case": "dev/high",
+      "capture_sha256": "baa79ffc2a24136d73499c3f7d17abd69ab873e36079fa7625aa511e0c927030",
+      "truth_sha256": "094da0c39f84ee26037e80fa016509db3c2e9d253d4864cc20bcfcc97bccd7a4",
+      "context_sha256": "abeb4abdf00a4624f8a924b74ee2849a93d42d5123b2b45af40f8ebe07303e27",
+      "automatic_sha256": "abeb4abdf00a4624f8a924b74ee2849a93d42d5123b2b45af40f8ebe07303e27"
+    },
+    {
+      "case": "dev/linear",
+      "capture_sha256": "ab26054466ca10d02c9c37219049744894424c046fd2784bdf3613701af92f36",
+      "truth_sha256": "61262864d82921ecd4aac92a364196ea5dcf445d02104d3881541dfec18053d7",
+      "context_sha256": "1930f983528ef5f5caa0b953fa3df43e994da0d12f78a73d97f835e2e86627ec",
+      "automatic_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714"
+    },
+    {
+      "case": "dev/low",
+      "capture_sha256": "fb0eb1a57aaa5457c3559d77857b6096036e04681149b2144682aeafab5d7f7e",
+      "truth_sha256": "2757fcd92cd1c845fb5b0d059d7e28308797c0958ee889578f8fc51037e71e1c",
+      "context_sha256": "72ef2c81a3a265beb770df2a26cd0a2297a1735bd61c09b85dfbc274dd2f67eb",
+      "automatic_sha256": "72ef2c81a3a265beb770df2a26cd0a2297a1735bd61c09b85dfbc274dd2f67eb"
+    },
+    {
+      "case": "dev/mild",
+      "capture_sha256": "9918b7eb26e18a1da05c9057d1e42c0be7d25c4e1ecc4650e3ef9c57e08fbd1d",
+      "truth_sha256": "7af7cddb542e0c746a00e2185541f17ce663dcbbcb47ce8080231edb48648369",
+      "context_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714",
+      "automatic_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714"
+    },
+    {
+      "case": "dev/mixed",
+      "capture_sha256": "fc6fc41414479db59161a7d84cb6f2a6096066b51ac359f7c049930ed3ad80f3",
+      "truth_sha256": "97527767dafb592a63ef46e397c25d2e85edaaac3cc04a9fb34d1b0cce518a32",
+      "context_sha256": "e61d380da57e991011c394798627478670dc337ad46398f77de9e3f873b148fe",
+      "automatic_sha256": "e61d380da57e991011c394798627478670dc337ad46398f77de9e3f873b148fe"
+    },
+    {
+      "case": "dev/multiple",
+      "capture_sha256": "3ca27abf3d3463333791a652ad866e8321b5c2ed8113e5eabcebf286b53b4a72",
+      "truth_sha256": "3f58d9b5ceba139eb44c22ebafeb338f558b73dbec56034bdf03075268049064",
+      "context_sha256": "f46465c879055cd07676bbf09a889391a53088c5ead461d65eb8ae022b18e35c",
+      "automatic_sha256": "f46465c879055cd07676bbf09a889391a53088c5ead461d65eb8ae022b18e35c"
+    },
+    {
+      "case": "dev/partial",
+      "capture_sha256": "09c9c0af197389aa2457322c804b59d8bb5448e4fe82bde0007a1e53c053433a",
+      "truth_sha256": "9910687d4fbdf401ef163c8b6cba55689ca8006cee542da507267e5090c0fd06",
+      "context_sha256": "ab75600c29e804657f9a4cb9b0b4e757a9e986088af715ea467e65d93efd2e78",
+      "automatic_sha256": "ab75600c29e804657f9a4cb9b0b4e757a9e986088af715ea467e65d93efd2e78"
+    },
+    {
+      "case": "dev/pass",
+      "capture_sha256": "c54bfaf510f68d3eefe548377fbd51a47b3c34ff0964e0af955954e5b124a849",
+      "truth_sha256": "e3388e27c072374fad2852c3a14cd16cddf0c97d9853c6fe8e418d451c8d5e90",
+      "context_sha256": "c023229657916242d834164802824c4386ab410dd982c397a28d777201af2cba",
+      "automatic_sha256": "c023229657916242d834164802824c4386ab410dd982c397a28d777201af2cba"
+    },
+    {
+      "case": "dev/planned",
+      "capture_sha256": "5bb9f3ca6ec480bb8c6dff11a06fdea2b2badc9d9aaba79cc6f373bfe7bcc3fd",
+      "truth_sha256": "2afa54c0abad59506a27f0ac322893a968ea84357a658b647198108cb1aa89dc",
+      "context_sha256": "8b296a9a33dfa98b4da2968ad746831a8403fcf0cc13504357d3c3bd81614710",
+      "automatic_sha256": "8b296a9a33dfa98b4da2968ad746831a8403fcf0cc13504357d3c3bd81614710"
+    },
+    {
+      "case": "dev/polynomial",
+      "capture_sha256": "449e5e04407555f31b02ea216b408e96899b0027f3050ae7728f9794199f48cc",
+      "truth_sha256": "73e8819ea806ef0fe175c1e18a2a10d01ac412766f8ae4d8a2b6717c4909c357",
+      "context_sha256": "dae5217bfd653964c2a821108646cc176b2589bd45f96341874a3f710d9830e4",
+      "automatic_sha256": "64612db6462a31b7d6be9aeb4bfb31b47b38056e5b631d44c07866eaf12b1600"
+    },
+    {
+      "case": "dev/slope",
+      "capture_sha256": "4efb4a153f875ac184099df0218c22a305741f6ec8225aa49e37919a92882b5b",
+      "truth_sha256": "86a9e208f5f31c93a8defd454789d341c87bf1abdf90d7e2adf573203eec469e",
+      "context_sha256": "50c02ea140c48846de6c6429c4d5ff817792b9a17bc0260c0cb26258e2280cdc",
+      "automatic_sha256": "50c02ea140c48846de6c6429c4d5ff817792b9a17bc0260c0cb26258e2280cdc"
+    },
+    {
+      "case": "dev/stop",
+      "capture_sha256": "5bb9f3ca6ec480bb8c6dff11a06fdea2b2badc9d9aaba79cc6f373bfe7bcc3fd",
+      "truth_sha256": "0ae9ff55fcee8d9451a99ddcbf0ebe9ee6da74d582fa298f9e8bb867c9201df6",
+      "context_sha256": "8b296a9a33dfa98b4da2968ad746831a8403fcf0cc13504357d3c3bd81614710",
+      "automatic_sha256": "8b296a9a33dfa98b4da2968ad746831a8403fcf0cc13504357d3c3bd81614710"
+    },
+    {
+      "case": "dev/thermal",
+      "capture_sha256": "15ce63c31be48514872bbfb3551d6cbae2de4feb1f2001c5d97cf99ecea5515a",
+      "truth_sha256": "4e387c48e1664d0968aa7af55c64efeb6c3a12b855c51b7c5ce92e0c2723049b",
+      "context_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714",
+      "automatic_sha256": "d5a2d3bbd252869d6cfd6968d959237ed01f63bd098e9f5b2434a67acf27e714"
+    },
+    {
+      "case": "held/adjacent",
+      "capture_sha256": "85220d4403b05bbfb620892c3ee882a5b0a6e5297c9bf902b72aa41d7061b500",
+      "truth_sha256": "9fd7d5790fc2daa8f8f0fc93aa0e6e318655ac61728e395b838151b68bcbfd72",
+      "context_sha256": "c3d3deda9dacdfed0a05e090c1aa14d389550ea4589abfdab422e4a28bb82965",
+      "automatic_sha256": "7e15a7a0c89c2638712a3c0fc13a3abc71e5a8a7bd6f0d25cdf8dc1c60af7bcc"
+    },
+    {
+      "case": "held/aligned",
+      "capture_sha256": "62ca2e78b13e3131057b2b05eb4c6cb4cae363c8062a6887ada6ce099fb33111",
+      "truth_sha256": "b4392eb6fd5ccf08038cd5917e072d7e35dcd9f39733f4067c0596d1f5ae3886",
+      "context_sha256": "53b08b98afa47d60bb28ad631bd0e0b047764edaa70f6a33c3cd050057ce461b",
+      "automatic_sha256": "1345d881263f7f58f4d91378e265c76a059d0b52a74b4e516fa8794301d7f15f"
+    },
+    {
+      "case": "held/chirp",
+      "capture_sha256": "362b94e592f5ec2c045bd3b3fb14a0aa12c8417ba574c4d5d5529841a6ae4d2a",
+      "truth_sha256": "a0de9da4a5720c75a399db411eb60e102b0ff2efc6724e0472cdc8dbb2249918",
+      "context_sha256": "c316e31f5e21aca9c9105d053fcd9d3220e04942f3e317e24a2b332b233b2ac8",
+      "automatic_sha256": "c316e31f5e21aca9c9105d053fcd9d3220e04942f3e317e24a2b332b233b2ac8"
+    },
+    {
+      "case": "held/clean",
+      "capture_sha256": "9dcdf1d4cd76735fcfc7ff5e328ca8e263f228b4a31737ed7ff672c2c094d9fe",
+      "truth_sha256": "2d1b466a7ed1a61d43d4af645cd492b749f5b17d49a2c4e0c4044d36740a2ed7",
+      "context_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92",
+      "automatic_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92"
+    },
+    {
+      "case": "held/docsis31",
+      "capture_sha256": "4ab88eec0146fea8f2744095152aa56be1b412b87c79d1d71ce934e64d52bbeb",
+      "truth_sha256": "218f1b87ee158a2d2f070650b817f2c54dfb9b5b53bdf151c39ee31a13bb5343",
+      "context_sha256": "729805880adf2535c859087e7c2b45de5a10c2ddd5a8c37464f330a2db6e405b",
+      "automatic_sha256": "729805880adf2535c859087e7c2b45de5a10c2ddd5a8c37464f330a2db6e405b"
+    },
+    {
+      "case": "held/docsis40",
+      "capture_sha256": "c86ca9ae28e382b97190fb5c39fe26dc44e61993bcc435efc37562c94b38b229",
+      "truth_sha256": "20a162d910d2ed03c46b2a122904ab7110c96ffba5b36ff55a16e25d5d0ca2df",
+      "context_sha256": "15aa6e37a2c2e17a4566b182b8c0d4889098c7743750b26f1a4642cf316ce05d",
+      "automatic_sha256": "15aa6e37a2c2e17a4566b182b8c0d4889098c7743750b26f1a4642cf316ce05d"
+    },
+    {
+      "case": "held/envelope",
+      "capture_sha256": "53867c39d422e5575c2cb1159da0d35140c9fea26920d71049a3219e62ba68f4",
+      "truth_sha256": "d5b7b3feeb5f221f3511d66521994c976cd72a691dae66bca7e950d460e3ff13",
+      "context_sha256": "b90ac1024e7431d371a5b9b77436a2cbe3241f1a4f6d4b0614fcdc4a5595e0fb",
+      "automatic_sha256": "b90ac1024e7431d371a5b9b77436a2cbe3241f1a4f6d4b0614fcdc4a5595e0fb"
+    },
+    {
+      "case": "held/excess",
+      "capture_sha256": "0fcd08dce91c567f33fb33af95646684b10150ccfb1d0b6628215e5d227df149",
+      "truth_sha256": "55039e9a73e9bd5f65a31b9da9e61844ac3c5f5d6989b2f1c0e6b87fa0e40648",
+      "context_sha256": "a9163ef6bd8e5c55d99878e4ff221bcb2369e7a573ee9ccf3cf2dd8cf97ae30a",
+      "automatic_sha256": "a9163ef6bd8e5c55d99878e4ff221bcb2369e7a573ee9ccf3cf2dd8cf97ae30a"
+    },
+    {
+      "case": "held/floor",
+      "capture_sha256": "0212514e3bd635ae7090ce6b95f863e20eae56833a667e5dc5b83529786128f8",
+      "truth_sha256": "12e2a4c698693c6de949b2291f1ddd274336818fd4a5a5c5b68267447ff0b188",
+      "context_sha256": "7fe0fd9ddee2b3958d360234e6fac58ff65de9b143cdd415ea9dffbdb59b1035",
+      "automatic_sha256": "2b95565bef9068a24c5e5e9b627b617d85c689ab7ba273aedd5bc560a06d2cb4"
+    },
+    {
+      "case": "held/gain",
+      "capture_sha256": "c390f8ab15854eb379db7244b109fd093b5aab5c2ac0db26a8dfadd832ed3b4b",
+      "truth_sha256": "d53e8c57e74df7804271a8efe8a987930fd9f20f55b3a77d58879a2dc74633c4",
+      "context_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92",
+      "automatic_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92"
+    },
+    {
+      "case": "held/gap",
+      "capture_sha256": "a7447aabff812eb8edb2ef00f178e9c32cfaea100b9cc37170637e32193e74e5",
+      "truth_sha256": "a84d5d31f7e31d6ea10b22c888b06995574ca597746b3e1021b6c9eefed2e719",
+      "context_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92",
+      "automatic_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92"
+    },
+    {
+      "case": "held/high",
+      "capture_sha256": "d043a011a45cad31a61f5c3bc9d5e70c330a37f99b43760ea25113bc99b344e4",
+      "truth_sha256": "ba0bdc75cec09a564a65a41c19bafb9c0f23e92928800bc946b0e5254e89bafe",
+      "context_sha256": "13664083024cf914f250461baa66bec258cf90918c5d9379232e5d099ecf3edb",
+      "automatic_sha256": "13664083024cf914f250461baa66bec258cf90918c5d9379232e5d099ecf3edb"
+    },
+    {
+      "case": "held/linear",
+      "capture_sha256": "022f3d0a85f00d642b9785e499f5a5059e1465ca3c925b6110396dc914330f92",
+      "truth_sha256": "cb0e7b0d9cb704304549956546732f906bd2ec5a0df72d864639184c3f7c536b",
+      "context_sha256": "d3542d9ad3b918810a4072f0078c666df7dc26b39ab1e755e639131b145bd78f",
+      "automatic_sha256": "ceeecf398a442fe04ab31994bc90eb77b67fadb6ac2c3bab921dfe2e42f62d65"
+    },
+    {
+      "case": "held/low",
+      "capture_sha256": "a0b9cd170bcdbb516223e81ca231cfd97c3683e005f4eb80db32ccebffce4cb0",
+      "truth_sha256": "faa348f1804017316c7aeecdba77e42641735b9cb9673e8c1bd6eaccb84276ca",
+      "context_sha256": "6ebb26b7aca11d9d41a1bb955dd2b3237b68ed12df387f83b15c08b788c10006",
+      "automatic_sha256": "6ebb26b7aca11d9d41a1bb955dd2b3237b68ed12df387f83b15c08b788c10006"
+    },
+    {
+      "case": "held/mild",
+      "capture_sha256": "996e53d9e9e848c2845dab002db6c875c2e1985976e84e2a6ada7fcbab99291d",
+      "truth_sha256": "c251221f5cd3936f686c0567139f0aa57d1a2cf885f0e33994dbf8f5db5ff631",
+      "context_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92",
+      "automatic_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92"
+    },
+    {
+      "case": "held/mixed",
+      "capture_sha256": "3d4aa9358672775eb417545e83ce514ef5603e70ad622c1ca29ea3d9b622bb7d",
+      "truth_sha256": "8f02d9c45e3a06bac047451002224ff30b45080e8cff923d3705b4f5405e5700",
+      "context_sha256": "060b1295dd082c4f0a071803da2c50188fd7d2d61439b3e6482f227a964b537d",
+      "automatic_sha256": "060b1295dd082c4f0a071803da2c50188fd7d2d61439b3e6482f227a964b537d"
+    },
+    {
+      "case": "held/multiple",
+      "capture_sha256": "614c0f0ec0b9da6cf78133f75b0036a68ae4181ab32ffc0cceb30e58b93becb7",
+      "truth_sha256": "80e1b6a2ef4103f99988f251c077e5bf6ca7bed51de5bf6d613c76af903159a8",
+      "context_sha256": "505583a0f442354d98e2bbf6eeb9d5fb5aca517f9fafeea8d0f706d3dc9b3c45",
+      "automatic_sha256": "505583a0f442354d98e2bbf6eeb9d5fb5aca517f9fafeea8d0f706d3dc9b3c45"
+    },
+    {
+      "case": "held/partial",
+      "capture_sha256": "88b9978ee8146fbe0d00c2c69d7cf7ef26b0960b141d7a96ea4c2b1f2d9970a0",
+      "truth_sha256": "756dd8f074b936ab362041b24ed00ce783582f755ff3878ed9d018f5d5a88633",
+      "context_sha256": "f2a6748b21b3e2ba56ae07659999d7c37e047cd6e612894b8df37347f3a393c9",
+      "automatic_sha256": "f2a6748b21b3e2ba56ae07659999d7c37e047cd6e612894b8df37347f3a393c9"
+    },
+    {
+      "case": "held/pass",
+      "capture_sha256": "3422821de23558f1dd170bd92140464255fae1e60f621c023f83ca7c5714bb06",
+      "truth_sha256": "ee2d0ccce235353595acf246c657a92b3a0d725701d2fb65a8082d45e51adf3d",
+      "context_sha256": "699808a4e54c3159374f2c919961efbbfc35632a0617e4cf80e192c1a867319a",
+      "automatic_sha256": "699808a4e54c3159374f2c919961efbbfc35632a0617e4cf80e192c1a867319a"
+    },
+    {
+      "case": "held/planned",
+      "capture_sha256": "f00dcf32946da5f52adec402e34ea3354c3cb6f91053e0e98bfc30f4b00c44f7",
+      "truth_sha256": "981b4c3659622b93c95c9858ec181ef8dd4840a284cec113e557d0b5a8ba5611",
+      "context_sha256": "2376ca1c2195f411b969a52ce340fee9cc6630d159b78fc06f068ee54f5beabb",
+      "automatic_sha256": "2376ca1c2195f411b969a52ce340fee9cc6630d159b78fc06f068ee54f5beabb"
+    },
+    {
+      "case": "held/polynomial",
+      "capture_sha256": "2d09d0cc6d967b87bd7c2af93b21179cda5934220d67dd08ddc64c379e491250",
+      "truth_sha256": "1d9c0e420dddde2cf041e98aad155962fd5fadb05c0eb14913ccc176333bf703",
+      "context_sha256": "b7ad7f05756240c915d5e7729f0e1449d253fd84d69153792f53ee7ada9cd31f",
+      "automatic_sha256": "3105b4e2151e0b151e6fb76ee6b34e484a2fe8d745a1671dffa35627814e9365"
+    },
+    {
+      "case": "held/slope",
+      "capture_sha256": "060dd0d1d7b0e4572fe9e5e490cc34dbf993441c9691beec498c020945e7e545",
+      "truth_sha256": "fd09b17bc7f713ffeac45e7bfd6604d07fb2a0a2bf72897a0fcd6f97ee2296a0",
+      "context_sha256": "1f7803284a55434d6b37ddcac410d09c9cd707d3631b23602fa2f27a9c43d393",
+      "automatic_sha256": "1f7803284a55434d6b37ddcac410d09c9cd707d3631b23602fa2f27a9c43d393"
+    },
+    {
+      "case": "held/stop",
+      "capture_sha256": "f00dcf32946da5f52adec402e34ea3354c3cb6f91053e0e98bfc30f4b00c44f7",
+      "truth_sha256": "882740782ae727b28eaf4258f1169ab49cbda83ff29ca3d7c1a816f409e9c7ef",
+      "context_sha256": "2376ca1c2195f411b969a52ce340fee9cc6630d159b78fc06f068ee54f5beabb",
+      "automatic_sha256": "2376ca1c2195f411b969a52ce340fee9cc6630d159b78fc06f068ee54f5beabb"
+    },
+    {
+      "case": "held/thermal",
+      "capture_sha256": "7dbc97b3376b010cd1b3dad7f6c28b25a2d23e6be1c6e57987bfa1dd23f2449e",
+      "truth_sha256": "b59644c7f483bff9940f28da6bb5cf0df47d4982a3c004dbb904f4ef301720e5",
+      "context_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92",
+      "automatic_sha256": "eee8ba6d230e0a91ef21837fdffb8e8c68c174b5440ae4b1ef3fcf9ea94c4f92"
+    },
+    {
+      "case": "measured/chirp",
+      "capture_sha256": "86ba929f4bfaa854c1612dbc168ac92542d0de4d4a42eb96d00435ece3c552bd",
+      "truth_sha256": "5ae794ec3dea867988cfb3786ecf93ef50c6da4630b387b5dc8ff0e71cc6299e",
+      "context_sha256": "d79a978e31faa58ba34f366e8ba3acd64a6449bbee7be2c877b7888b782b0474",
+      "automatic_sha256": "d79a978e31faa58ba34f366e8ba3acd64a6449bbee7be2c877b7888b782b0474"
+    },
+    {
+      "case": "measured/clean",
+      "capture_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+      "truth_sha256": "fefb7ced8abff9ea78ffb8680de0c3bae982217aa6e1ad85ac51285ec6ef05eb",
+      "context_sha256": "2d5e6e14621a8e6e4f32a934fabdc513ce8355c23148e4c10f5cca0e2f28edfb",
+      "automatic_sha256": "2d5e6e14621a8e6e4f32a934fabdc513ce8355c23148e4c10f5cca0e2f28edfb"
+    },
+    {
+      "case": "measured/envelope",
+      "capture_sha256": "0d4719204904038f17c27336d454f3b076bf8e3fec72626920072e3aa86dddbb",
+      "truth_sha256": "29789e281db68f45450a0fdcfb51a5c307f2d678e3d43d68813f0f26b8a0d8ce",
+      "context_sha256": "c0fb25709ebfe706fb74fddad36a3ecbe4b3f85b6a683742c22f48dbf246d590",
+      "automatic_sha256": "c0fb25709ebfe706fb74fddad36a3ecbe4b3f85b6a683742c22f48dbf246d590"
+    },
+    {
+      "case": "measured/excess",
+      "capture_sha256": "4b63951770bdcdb1aaaf565a0b0ec6fc87685ea2485eff4aa38e3f995521736a",
+      "truth_sha256": "6622282182e103cdbd6af59a934a67725d848b6cbd8e913713c43e67ca1b3f3b",
+      "context_sha256": "1d98e53cd5013109b52ca981d3565bd3ceef8bdf6d22c4a3d56471f53495a0ce",
+      "automatic_sha256": "1d98e53cd5013109b52ca981d3565bd3ceef8bdf6d22c4a3d56471f53495a0ce"
+    },
+    {
+      "case": "measured/floor",
+      "capture_sha256": "02efed960b17b6d08ee64bbfa5af9d80cb5951422e0c267cacb2ad6d588eae80",
+      "truth_sha256": "dfa663c3b35dcc37d4bfa7055f94258ff0069f9c7647afa3578e884784d3ad31",
+      "context_sha256": "c2d21db231f533b79f5e7f3a16e79f6760060d62e013420c5dcb8cd49e60a001",
+      "automatic_sha256": "6b2284ec45d9d0f19dea93b920ce041a00345be7374ed35226dc4de4080bc8f2"
+    },
+    {
+      "case": "measured/mixed",
+      "capture_sha256": "1ee9b6b8b62b860dbc1e2aa6fd0b67a2a43b70430e49109da5d1d0c2abc8bbae",
+      "truth_sha256": "1a4d057e5cbe21aa1154a8cd05c4381eb2bfab7c62b757898d522e524f24047c",
+      "context_sha256": "caf6a2892f96142cfb49017e8aae96e7b5835ee01aff04421981c02dd640a689",
+      "automatic_sha256": "caf6a2892f96142cfb49017e8aae96e7b5835ee01aff04421981c02dd640a689"
+    }
+  ],
+  "scores": {
+    "dev-context": {
+      "controls": 12,
+      "any_alarm": 4,
+      "new_alarm": 1,
+      "classes": {
+        "irregular_wave": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "excess_band": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.3241666666666691
+        },
+        "floor_rise": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "product": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "low_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "high_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_stop": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "fpr": 0.043478260869565216,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "level_mismatch": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        }
+      },
+      "cases": [
+        {
+          "name": "adjacent",
+          "control": false,
+          "findings": 1,
+          "new": 1,
+          "unique": 512,
+          "labels": {
+            "level_mismatch": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "aligned",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "chirp",
+          "control": false,
+          "findings": 71,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "clean",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "docsis31",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "docsis40",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "envelope",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "excess",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 48,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.010000000000005116
+            }
+          }
+        },
+        {
+          "name": "floor",
+          "control": false,
+          "findings": 1,
+          "new": 1,
+          "unique": 512,
+          "labels": {
+            "floor_rise": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "gain",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "gap",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "high",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "high_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "linear",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "low",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 256,
+          "labels": {
+            "low_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "mild",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "mixed",
+          "control": false,
+          "findings": 56,
+          "new": 2,
+          "unique": 1024,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            },
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.9450000000000003
+            }
+          }
+        },
+        {
+          "name": "multiple",
+          "control": false,
+          "findings": 4,
+          "new": 2,
+          "unique": 80,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.017500000000001847
+            }
+          }
+        },
+        {
+          "name": "partial",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "pass",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "band_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "planned",
+          "control": true,
+          "findings": 2,
+          "new": 1,
+          "unique": 512,
+          "labels": {
+            "band_stop": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "polynomial",
+          "control": false,
+          "findings": 9,
+          "new": 9,
+          "unique": 9,
+          "labels": {
+            "product": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "slope",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 1024,
+          "labels": {}
+        },
+        {
+          "name": "stop",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 512,
+          "labels": {
+            "band_stop": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "thermal",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        }
+      ]
+    },
+    "dev-automatic": {
+      "controls": 12,
+      "any_alarm": 5,
+      "new_alarm": 1,
+      "classes": {
+        "irregular_wave": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "excess_band": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.3241666666666691
+        },
+        "floor_rise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "product": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "low_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "high_pass": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "fpr": 0.043478260869565216,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_stop": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "fpr": 0.043478260869565216,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "level_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        }
+      },
+      "cases": [
+        {
+          "name": "adjacent",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "high_pass": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            },
+            "level_mismatch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "aligned",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 512,
+          "labels": {}
+        },
+        {
+          "name": "chirp",
+          "control": false,
+          "findings": 71,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "clean",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "docsis31",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "docsis40",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "envelope",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "excess",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 48,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.010000000000005116
+            }
+          }
+        },
+        {
+          "name": "floor",
+          "control": false,
+          "findings": 1,
+          "new": 0,
+          "unique": 512,
+          "labels": {
+            "floor_rise": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "gain",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "gap",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "high",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "high_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "linear",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "low",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 256,
+          "labels": {
+            "low_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "mild",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "mixed",
+          "control": false,
+          "findings": 56,
+          "new": 2,
+          "unique": 1024,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            },
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.9450000000000003
+            }
+          }
+        },
+        {
+          "name": "multiple",
+          "control": false,
+          "findings": 4,
+          "new": 2,
+          "unique": 80,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.017500000000001847
+            }
+          }
+        },
+        {
+          "name": "partial",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "pass",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1024,
+          "labels": {
+            "band_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "planned",
+          "control": true,
+          "findings": 2,
+          "new": 1,
+          "unique": 512,
+          "labels": {
+            "band_stop": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "polynomial",
+          "control": false,
+          "findings": 9,
+          "new": 9,
+          "unique": 9,
+          "labels": {
+            "product": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "slope",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 1024,
+          "labels": {}
+        },
+        {
+          "name": "stop",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 512,
+          "labels": {
+            "band_stop": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "thermal",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        }
+      ]
+    },
+    "held-context": {
+      "controls": 12,
+      "any_alarm": 4,
+      "new_alarm": 1,
+      "classes": {
+        "irregular_wave": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "excess_band": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.6900000000000007
+        },
+        "floor_rise": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "product": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "low_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "high_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_stop": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "fpr": 0.043478260869565216,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "level_mismatch": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        }
+      },
+      "cases": [
+        {
+          "name": "adjacent",
+          "control": false,
+          "findings": 1,
+          "new": 1,
+          "unique": 768,
+          "labels": {
+            "level_mismatch": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "aligned",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "chirp",
+          "control": false,
+          "findings": 105,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "clean",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "docsis31",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "docsis40",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "envelope",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "excess",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 93,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.004999999999999005
+            }
+          }
+        },
+        {
+          "name": "floor",
+          "control": false,
+          "findings": 1,
+          "new": 1,
+          "unique": 690,
+          "labels": {
+            "floor_rise": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "gain",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "gap",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "high",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "high_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "linear",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "low",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 425,
+          "labels": {
+            "low_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "mild",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "mixed",
+          "control": false,
+          "findings": 90,
+          "new": 2,
+          "unique": 1536,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            },
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 2.0550000000000033
+            }
+          }
+        },
+        {
+          "name": "multiple",
+          "control": false,
+          "findings": 4,
+          "new": 2,
+          "unique": 125,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.009999999999999787
+            }
+          }
+        },
+        {
+          "name": "partial",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "pass",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "band_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "planned",
+          "control": true,
+          "findings": 2,
+          "new": 1,
+          "unique": 690,
+          "labels": {
+            "band_stop": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "polynomial",
+          "control": false,
+          "findings": 9,
+          "new": 9,
+          "unique": 9,
+          "labels": {
+            "product": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "slope",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 1536,
+          "labels": {}
+        },
+        {
+          "name": "stop",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 690,
+          "labels": {
+            "band_stop": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "thermal",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        }
+      ]
+    },
+    "held-automatic": {
+      "controls": 12,
+      "any_alarm": 5,
+      "new_alarm": 1,
+      "classes": {
+        "irregular_wave": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "excess_band": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.6900000000000007
+        },
+        "floor_rise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "product": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": null
+        },
+        "low_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "high_pass": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "fpr": 0.043478260869565216,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_pass": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "band_stop": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "fpr": 0.043478260869565216,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "level_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        }
+      },
+      "cases": [
+        {
+          "name": "adjacent",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "high_pass": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            },
+            "level_mismatch": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "aligned",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "chirp",
+          "control": false,
+          "findings": 105,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "clean",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "docsis31",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "docsis40",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 768,
+          "labels": {}
+        },
+        {
+          "name": "envelope",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "excess",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 93,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.004999999999999005
+            }
+          }
+        },
+        {
+          "name": "floor",
+          "control": false,
+          "findings": 1,
+          "new": 0,
+          "unique": 690,
+          "labels": {
+            "floor_rise": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "gain",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "gap",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "high",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "high_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "linear",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "low",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 425,
+          "labels": {
+            "low_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "mild",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "mixed",
+          "control": false,
+          "findings": 90,
+          "new": 2,
+          "unique": 1536,
+          "labels": {
+            "irregular_wave": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            },
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 2.0550000000000033
+            }
+          }
+        },
+        {
+          "name": "multiple",
+          "control": false,
+          "findings": 4,
+          "new": 2,
+          "unique": 125,
+          "labels": {
+            "excess_band": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.009999999999999787
+            }
+          }
+        },
+        {
+          "name": "partial",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        },
+        {
+          "name": "pass",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 1536,
+          "labels": {
+            "band_pass": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "planned",
+          "control": true,
+          "findings": 2,
+          "new": 1,
+          "unique": 690,
+          "labels": {
+            "band_stop": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "polynomial",
+          "control": false,
+          "findings": 9,
+          "new": 9,
+          "unique": 9,
+          "labels": {
+            "product": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0
+            }
+          }
+        },
+        {
+          "name": "slope",
+          "control": true,
+          "findings": 1,
+          "new": 0,
+          "unique": 1536,
+          "labels": {}
+        },
+        {
+          "name": "stop",
+          "control": false,
+          "findings": 2,
+          "new": 1,
+          "unique": 690,
+          "labels": {
+            "band_stop": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "thermal",
+          "control": true,
+          "findings": 0,
+          "new": 0,
+          "unique": 0,
+          "labels": {}
+        }
+      ]
+    },
+    "measured-context": {
+      "controls": 1,
+      "any_alarm": 1,
+      "new_alarm": 1,
+      "classes": {
+        "irregular_wave": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "excess_band": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "fpr": 1.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "floor_rise": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "iou": 1.0,
+          "center_hz": 0.0,
+          "width_hz": 0.0,
+          "db": 0.0
+        },
+        "product": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "low_pass": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "high_pass": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "band_pass": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "band_stop": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "level_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        }
+      },
+      "cases": [
+        {
+          "name": "chirp",
+          "control": false,
+          "findings": 27,
+          "new": 9,
+          "unique": 18991,
+          "labels": {
+            "irregular_wave": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            },
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "clean",
+          "control": true,
+          "findings": 22,
+          "new": 9,
+          "unique": 18851,
+          "labels": {
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "envelope",
+          "control": false,
+          "findings": 29,
+          "new": 7,
+          "unique": 18957,
+          "labels": {
+            "irregular_wave": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            },
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "excess",
+          "control": false,
+          "findings": 23,
+          "new": 9,
+          "unique": 18851,
+          "labels": {
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "floor",
+          "control": false,
+          "findings": 11,
+          "new": 10,
+          "unique": 1690,
+          "labels": {
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            },
+            "floor_rise": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "negative": 0,
+              "false_alarm": 0,
+              "iou": 1.0,
+              "center_hz": 0.0,
+              "width_hz": 0.0,
+              "db": 0.0
+            }
+          }
+        },
+        {
+          "name": "mixed",
+          "control": false,
+          "findings": 28,
+          "new": 9,
+          "unique": 18991,
+          "labels": {
+            "irregular_wave": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            },
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        }
+      ]
+    },
+    "measured-automatic": {
+      "controls": 1,
+      "any_alarm": 1,
+      "new_alarm": 1,
+      "classes": {
+        "irregular_wave": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "excess_band": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "fpr": 1.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "floor_rise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "product": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "low_pass": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "high_pass": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "band_pass": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "band_stop": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        },
+        "level_mismatch": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "iou": null,
+          "center_hz": null,
+          "width_hz": null,
+          "db": null
+        }
+      },
+      "cases": [
+        {
+          "name": "chirp",
+          "control": false,
+          "findings": 27,
+          "new": 9,
+          "unique": 18991,
+          "labels": {
+            "irregular_wave": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            },
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "clean",
+          "control": true,
+          "findings": 22,
+          "new": 9,
+          "unique": 18851,
+          "labels": {
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "envelope",
+          "control": false,
+          "findings": 29,
+          "new": 7,
+          "unique": 18957,
+          "labels": {
+            "irregular_wave": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            },
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            }
+          }
+        },
+        {
+          "name": "excess",
+          "control": false,
+          "findings": 23,
+          "new": 9,
+          "unique": 18851,
+          "labels": {
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "floor",
+          "control": false,
+          "findings": 26,
+          "new": 9,
+          "unique": 18851,
+          "labels": {
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "negative": 1,
+              "false_alarm": 1
+            },
+            "floor_rise": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        },
+        {
+          "name": "mixed",
+          "control": false,
+          "findings": 28,
+          "new": 9,
+          "unique": 18991,
+          "labels": {
+            "irregular_wave": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            },
+            "excess_band": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1,
+              "negative": 0,
+              "false_alarm": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "case_encoding": "Omitted per-case labels are true negatives. Capture-level controls include any original or expanded finding."
+}

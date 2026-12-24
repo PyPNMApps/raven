@@ -471,20 +471,22 @@ v1 reports intact. No additional runtime dependencies or worker pools.
 
 - `2d5ef648612394037c7aa203884e7a153aafee7f` — Feature: Expose experimental SID evidence in Python
 
+- `68a5f89b0672e3852411141c334c1da6ba2d2de9` — Feature: Present experimental evidence in Spectrum Analyzer
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: H. Use the existing Qt SID worker, report path and demo catalog for schema 2.
-Baseline: 2d5ef648612394037c7aa203884e7a153aafee7f
+Scope: I. Evaluate frozen detectors on independent splits, verify original bytes and record resource costs.
+Baseline: 68a5f89b0672e3852411141c334c1da6ba2d2de9
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
-Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
-Partial: User review pending for each synthetic input. Desktop and scientific acceptance remain open. Installed Python parity passed for all 37 examples.
+Verified: Revision 2 passed Linux validation, 54 contextual parity comparisons and 108 native imports. See the [split results](expansion.md#frozen-results). Revision 1 follows. Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
+Partial: Revision 2 human review is available at `local/exp/RAVEN-FBC-review.html`. Background wave and excess targets were missed. User review pending for each synthetic input. Desktop and scientific acceptance remain open. Installed Python parity passed for all 37 examples.
 Preserved: Original ARC records, PNM codec and JSON, measured bins, historical examples and scientific evidence.
 Validation: [New interval pairs](independent-intervals.json), [Linux demos](demo-validation.json), [catalog](catalog-validation.json), [desktop](sid-demo-sid-05.json) and [wheel](wheel-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
 Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
-Next: Follow the expansion protocol. Preserve human and field acceptance as open.
+Next: Review native cases and obtain independently labelled measurements before assessing field accuracy. Do not tune on the frozen evaluation set.
 Recovery: Recheck Git changes, the source digest, prior receipts and task dependencies before resuming.
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed

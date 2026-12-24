@@ -9,6 +9,8 @@ PNM files.
 
 **Experimental FBC impairment analysis** · [Theory of operation, equations and worked examples](../../../reference/fbc-impairments.md) · [Demo catalog and validation](../../../reference/fbc-validation.md) · [Engineering design](../../../development/features/fbc-spectrum-impairment-detection/design.md)
 
+[Schema 2 experimental examples and native screenshots](../../../reference/fbc-evidence.md) · [Classification matrix, methods and split scores](../../../development/features/fbc-spectrum-impairment-detection/expansion.md)
+
 Amplitude in dBmV against frequency in MHz. The RBW chip shows resolution
 bandwidth calculated in Rust from the capture fields.
 
