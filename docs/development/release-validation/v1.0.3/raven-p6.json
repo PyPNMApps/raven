@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P6",
+  "date": "2026-12-24",
+  "release_candidate": "v1.0.3",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_parent": "487249b7044da2e7d2567029a40fe58f3a6b3912",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v1.0.2/raven-p6.json",
+    "sha256": "eca09651f5b59215bd0314ed7489061d59f83d938e20248e490819c81607f7cd"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/direction-workspaces/completeness-review.md": "741652c1c6af0321f87f7b26b945382d526685132e2d9b7b7e22a665f13939c4",
+    "docs/development/features/direction-workspaces/design.md": "11df27ae91f8823a849a67fe5204ed46fdc7d98ccb2d11a80b8e86546cd1653e"
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "executed": [
+    "Replayed versions.synchronize against release_parent and compared all candidate metadata bytes. Only version metadata and derived references are covered. Scientific and platform evidence remains in prior_evidence."
+  ]
+}

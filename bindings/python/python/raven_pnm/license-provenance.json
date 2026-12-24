@@ -1,5 +1,5 @@
 {
-  "native_lock_sha256": "cf26012b01f30e160c65a10c1e15e51a098332394d541d3cbbdfe40c42167796",
+  "native_lock_sha256": "1541ff79f76b37e495d53647aec14f039bc2b0edd96865884dab527648800711",
   "packages": [
     {
       "name": "delaunator",

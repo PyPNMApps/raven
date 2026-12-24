@@ -1,0 +1,62 @@
+{
+  "task": "MERLIN-V090-01",
+  "date": "2026-12-24",
+  "release_candidate": "v1.0.3",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_parent": "487249b7044da2e7d2567029a40fe58f3a6b3912",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v1.0.2/merlin-v090-01.json",
+    "sha256": "5c1afb324373985c949a9fcf6d17e0cd975baa4c992fd5eebe1b0ca3bcba4d83"
+  },
+  "changed_fingerprints": [
+    "Cargo.lock",
+    "apps/qt/Cargo.lock",
+    "apps/viewer/Cargo.toml",
+    "bindings/python/Cargo.lock",
+    "bindings/python/Cargo.toml",
+    "bindings/python/python/raven_pnm/license-provenance.json",
+    "crates/cli/Cargo.toml",
+    "crates/core/Cargo.toml",
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "41df400017a90334c15fe901ba1adb07fc0e7c8b6df8985d1b67401cb3b137ec",
+    "LICENSES/merlin/NOTICE": "e3b7d726fbfb835e1c86a2901d856bb1d74049cedb039a4d748e8c309d7b7232",
+    "LICENSES/merlin/SOURCE.txt": "9f75084767f5f047d6eaefa42b4c05636aa3bf3ffd29d74dc044eb4511aed97e",
+    "apps/qt/Cargo.lock": "0739dca028b9e52fae302901b2f48127625d8f60afe15d84e56f57c48f02a920",
+    "apps/viewer/Cargo.toml": "5dd31bc9f6c2d59a2b1d452c6f49245b7e21fbdacd799e298743f019d006e740",
+    "apps/viewer/src/simulation/fec/mod.rs": "752e9234a4da4f1da18da614360d467d16a5eb9189c22ca97e911ee1e92ba7d4",
+    "apps/viewer/src/simulation/iuc/mod.rs": "10532be917bf719e69b998dea9a2ea245ec7a4c5d987fad8d86c58134d13b29f",
+    "apps/viewer/tests/fec_simulation.rs": "567e3ebdc570a71e1b1ea5a49c28d33b6be19e955f472f999c88b626151c22ce",
+    "apps/viewer/tests/iuc_simulation.rs": "25caed03787f9721952d77960a089710c881ad1a641f194ed37e2fc1f6c15948",
+    "bindings/python/Cargo.lock": "1541ff79f76b37e495d53647aec14f039bc2b0edd96865884dab527648800711",
+    "bindings/python/Cargo.toml": "b485dd2eb298a3e274edf18c16fc15e768d08e2a0978ee45016d948c58c75a3d",
+    "bindings/python/python/raven_pnm/THIRD_PARTY_LICENSES.txt": "d996ef39fbbb0578924fa4dac176718213aefb962ba6c72cb3554a02d4ddd465",
+    "bindings/python/python/raven_pnm/license-provenance.json": "e6ca37870e260ec6fda367f070daf4431bc98302db0cc31a52db1c41ce9a3e7d",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/cli/Cargo.toml": "c730f0563c6cc74457dcaae38fb34ee54ed995d690675de23db373143c595470",
+    "crates/core/Cargo.toml": "3e3b6bfa633f95d6160cb39a483a07caaa872534a48b32ea16d2e75be31ccce6",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/dependency-version-alignment/design.md": "b2cdb4eda09262a25b71ec41db127b9d035d713d22fb15cafc142906c7989a10",
+    "docs/development/features/direction-workspaces/design.md": "11df27ae91f8823a849a67fe5204ed46fdc7d98ccb2d11a80b8e86546cd1653e",
+    "docs/development/features/direction-workspaces/footprint.md": "a2df36b16c379a08cbd3279ef09d0c39123dd643971948e4c0293db0f570b18e",
+    "docs/development/features/direction-workspaces/v090/compare.rs": "94618d023cf0f7d0e490d9b1bb1646d9f83d5c5cf19cc78f461da0d2c5b21682",
+    "docs/development/features/toolchain-lifecycle/design.md": "6eddc952beca737ae9b949df157c9d72d52863950d71ba40c37b5dda2c8549bd",
+    "docs/development/merlin-fec.md": "cd8d3cdac507682f27dcefc0de0c94b588e6120ce001e6cce26ded13222c03c5",
+    "docs/development/ofdm-profile-performance.md": "4dd566fcbe0f7c14a745b9c4c22ef5da6944e67dafc5caa5680362a769b32e35",
+    "docs/development/rust.md": "bdc686327e4effe28af342c2c8d66f7bedae35732173329c38c168de7200caaa",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643",
+    "tests/fixtures/synthetic/upstream-foundation/pre-eq-a-current.bin": "dc1fc18de2fe28e2632c04e4bccf4341b8e6049b96480b2bac4a9983712dab24",
+    "tests/fixtures/synthetic/upstream-foundation/rxmer-baseline.bin": "cb8c740e2a71691c7c70d9705ce17c04bdde6c06d8523ae1f84fca3ab9c795be",
+    "tests/fixtures/synthetic/upstream-iuc/setup.json": "721825b926dcfc35f58c5090f96991fc0e0c279839b3e4439fd52d4b04d79afa",
+    "tools/ci/test_python_package.py": "af0fa8c87cd5f2ac25b814a76933409ac3a6b9e5437aa52ff8b40f0fc4cdbbac"
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "executed": [
+    "Replayed versions.synchronize against release_parent and compared all candidate metadata bytes. Only version metadata and derived references are covered. Scientific and platform evidence remains in prior_evidence."
+  ]
+}

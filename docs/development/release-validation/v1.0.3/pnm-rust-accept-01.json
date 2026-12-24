@@ -1,0 +1,68 @@
+{
+  "task": "PNM-RUST-ACCEPT-01",
+  "date": "2026-12-24",
+  "release_candidate": "v1.0.3",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_parent": "487249b7044da2e7d2567029a40fe58f3a6b3912",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v1.0.2/pnm-rust-accept-01.json",
+    "sha256": "d78b89fdd5c9a0226b6b17ee55d201152c5ddc215148ce48476d24922cb750af"
+  },
+  "changed_fingerprints": [
+    "Cargo.lock",
+    "crates/core/Cargo.toml"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "41df400017a90334c15fe901ba1adb07fc0e7c8b6df8985d1b67401cb3b137ec",
+    "bindings/python/tests/test_codec.py": "c560be3c9feda25ad3d60c1930aa2b39d6eca321bcb88efbafbf9b489ff57607",
+    "crates/core/Cargo.toml": "3e3b6bfa633f95d6160cb39a483a07caaa872534a48b32ea16d2e75be31ccce6",
+    "crates/core/build.rs": "08c2ecce3b5270c9c169776bb72518b5c8129782884b396d893d515ceadcbae2",
+    "crates/core/src/lib.rs": "6f3dbf95dbfa5e02dde29824812e5d434332f70fa2a233d00e2fe93d959c19de",
+    "crates/core/src/pnm/codec/mod.rs": "0c1d4b0d62df8212ccf4f7a83136d36b17aeec3892f2054492dd5476cff2872f",
+    "crates/core/src/pnm/parser/pnm_file.rs": "c46a3f088352b56703ff5647ced5140f57d12c00cc421bec3fa2909d28c4b994",
+    "crates/core/tests/test_analysis_ownership.rs": "f071f61c116278ceb54e36ab641a3bd3852f9438d4c40961f1932505b0f2f4f4",
+    "crates/core/tests/test_bit_loading.rs": "a9d46a63eb332213692b92c1fae51392063f7f65bd73ffc4ee3cba5879816ff4",
+    "crates/core/tests/test_channel_estimation_aggregate.rs": "11224cad92e0c787d6e907f5b01605ad412a200e884b3b837babf94fafa841b3",
+    "crates/core/tests/test_channel_response.rs": "9edcfefa82dc51175d0df2ce9941e0898adbe7334b67d4a6c18732edbec6d0b9",
+    "crates/core/tests/test_cm_ds_const_disp_meas.rs": "dc0bd2e393089c4be5448c8432db3b3c06f2e962a33eceaa58d3ffccff7cef9a",
+    "crates/core/tests/test_cm_ds_hist.rs": "a40fd37952eca4545d9c9c9dccf2e1c81a5d84a9b81b74065a4baa46bc9fe890",
+    "crates/core/tests/test_cm_ds_ofdm_chan_estimate_coef.rs": "4f2c056a1c8e5c435ccfe7fa5d9c13b9aa94cc1a3caaecf5d706dcfd7bae11dc",
+    "crates/core/tests/test_cm_ds_ofdm_fec_summary.rs": "69d433e068647d6811ebd71eebc432ae764f76ff93d9e70f5745226b35f861d1",
+    "crates/core/tests/test_cm_ds_ofdm_modulation_profile.rs": "08474f033bbb22e79db570c45b9ceed45e9ed1de4ae0e9d6caa2c7f8238b0659",
+    "crates/core/tests/test_cm_ds_ofdm_rx_mer.rs": "c3966c71871cc4fa1298da2741bb396c59721976a23df148c228bac0f69cca4e",
+    "crates/core/tests/test_cm_latency_rpt.rs": "1ebf309d4ff3dae5dca6226996fc69b31582e946873cfe059bd5a6e6f5228ed9",
+    "crates/core/tests/test_cm_spectrum_analysis.rs": "422682f0488dff11053852457e440ef6860789beda00400ce965718bbbf58774",
+    "crates/core/tests/test_cm_symbol_capture.rs": "21e7f93cee95452b06c975c54f9e76d596f18d42d917267f33f614f98bc92d53",
+    "crates/core/tests/test_cm_us_ofdma_pre_eq.rs": "b36e9c8342439abc41d75e6cbf0fd80255d0373ce3b857ca32745de8993ccf92",
+    "crates/core/tests/test_cmts_rxmer_aggregate.rs": "599373dd6fd18b49616547a0cdbf5f1d295f3b039211e65c51bc0b477067f70a",
+    "crates/core/tests/test_cmts_us_ofdma_rxmer.rs": "dbc3725c474fa902f0b67e998bba5cd5df7c702dc087b57f79bff9cf413b44a9",
+    "crates/core/tests/test_constellation_mer.rs": "4797eeae3727805bb2883598133d9eb3bb303ef01fffc4b84164331e7605e467",
+    "crates/core/tests/test_decision_boundary.rs": "c8d7f10df3fa689f757c921f38632f714a244ab135ef3265d6323a7a39112384",
+    "crates/core/tests/test_fixed_point_decoder.rs": "c91b8b49a8bfbf6740199d8829c40082556d822d02b9613198026703e6fa4978",
+    "crates/core/tests/test_moving_average.rs": "729f39ed581727c2d2f874628cbb9386fec9acb5ebd13ee0c484efb2bd1a7231",
+    "crates/core/tests/test_ofdm.rs": "cd27d640628bc16c2894617b1b542d1ba1e381420fa4158b66d865fd760b9714",
+    "crates/core/tests/test_pnm_codec.rs": "f6b26acd6afe8a9cff44fa5215b21e670522086b8e9efa8fecb3547a6d9588c9",
+    "crates/core/tests/test_pnm_file.rs": "2c3e88d01271a36f29e8ebb1eab2008571377cf53d0f4faa2464668fce498f29",
+    "crates/core/tests/test_pre_eq_comparison.rs": "497906fd891800d7e244424a29ef4a5cd0e60d000dea35e9138d631f5bd684fd",
+    "crates/core/tests/test_pre_equalization_math.rs": "36953f34700d20748af0c64580db9e0aa008220244b07c9b64f355b6ebe66315",
+    "crates/core/tests/test_qam.rs": "9d673b6285dba4bede5fb3901f4d652f486921b20bf3f04113b5863a21cf3f84",
+    "crates/core/tests/test_rxmer_aggregate.rs": "f662a067efaedabfafa70d720a59a3f6c8e247510bb96a82395042f26f091b8f",
+    "crates/core/tests/test_rxmer_analysis.rs": "d78e13f7da857f00a3c6587d96166aca416ab0b3690fe84dcf36a705effd27d1",
+    "crates/core/tests/test_shannon.rs": "687fcbef866b73166e997f1930f94ab86747ea801c479d4c2c7fb5539c1e759a",
+    "crates/core/tests/test_spectrum_aggregate.rs": "9cb82342e78d1c6c121521cb9d1b4f6b5bfe3071f87ab269d48ca53e12012dae",
+    "crates/core/tests/test_spectrum_bandwidth.rs": "b0d1039b0f700ba21f8b62d619dc587167e40d7ed11aaa77854b6da2a1f44ef8",
+    "crates/core/tests/test_spectrum_power.rs": "24d185e672cdf9a87d8f9f1aeb919cc954771252066a23acf4d9651b6f08124b",
+    "crates/core/tests/test_upstream_foundation.rs": "183b37b6c3cac094e2a90d5681e827612af47233ace76014a711be8540745f6c",
+    "crates/core/tests/test_upstream_pre_equalization_analysis.rs": "9ef7b83403c292fb5d372de9452f053c459f562f4a199d248e101bd1d373cc44",
+    "docs/development/features/pnm-codec/footprint.md": "e7d5cec124261078d9abb60aea2e98c7406066a207238fc64478879835a3308d",
+    "docs/development/rust.md": "bdc686327e4effe28af342c2c8d66f7bedae35732173329c38c168de7200caaa",
+    "tests/fixtures/codec/golden.json": "e11b0e61e933aae2ef243d9635bb56fa9ddc750a4b2d333b63f120d143e55643"
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "executed": [
+    "Replayed versions.synchronize against release_parent and compared all candidate metadata bytes. Only version metadata and derived references are covered. Scientific and platform evidence remains in prior_evidence."
+  ]
+}
