@@ -36,6 +36,29 @@ or matching JSON body is insufficient reason to delete a record with a different
 task identity. Keep private working evidence explicitly local and unavailable
 in clones; do not make it a live public documentation link.
 
+## Store development output
+
+Before saving a file, check whether someone starting with a clean checkout
+needs it to read a guide, reproduce a result or verify acceptance. Keep those
+inputs in Git. Put working copies in the ignored checkout workspace.
+
+| Output | Location |
+| --- | --- |
+| Test logs and run reports | `local/validation/` |
+| Draft evidence and intermediate comparisons | `local/evidence/intermediate/` |
+| Extracted copies of superseded records | `local/evidence/superseded/` |
+| Private references and experiments | `local/research/` |
+| Benchmark traces, host details and repeated samples | `local/benchmarks/` |
+| Working captures of the UI and review checklists | `local/screenshots/` and `local/reviews/` |
+
+Keep established tool-specific directories under `local/` where already in
+use. Publish selected screenshots, examples, scientific outcomes and
+reproduction instructions with their guides. Keep the checked Sphinx site
+and schemas at their existing paths. Never make a local copy the only record
+of an accepted check. Current ARC receipts must resolve in a fresh clone.
+Archive superseded receipts only after verifying their original bytes and
+all consumers. A signed-off result retains its original scope and limitations.
+
 ## Make small, justified moves
 
 Inspect content and inbound Markdown, HTML, code, skill and ARC references first.
