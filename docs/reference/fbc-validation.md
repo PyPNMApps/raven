@@ -2,6 +2,8 @@
 
 [Theory and equations](fbc-impairments.md) · [Spectrum Analyzer controls](../ui/measurements/spectrum-analyzer/README.md) · [Capture catalog and parameters](../../tests/fixtures/demos/spectrum-sid/README.md)
 
+[Expanded experimental classification, native gallery and paired examples](fbc-evidence.md)
+
 **Start with 16-mixed.bin.** Open the file from the installed
 `files/demo/spectrum/sid` directory or the source catalog. The automatic
 run finds a tilt, a periodic ripple and a local depression. Select the

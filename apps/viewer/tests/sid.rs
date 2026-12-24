@@ -63,3 +63,26 @@ fn invalid_settings_cancellation_and_unrelated_sources_preserve_capture() {
         .is_err());
     assert!(source.chart_range(0, 100).is_ok());
 }
+
+#[test]
+fn expanded_report_includes_both_attenuated_ranges() {
+    let source = capture("../../../demos/spectrum-sid/expansion/dev/pass.bin");
+    let sid = source
+        .analyze_sid_evidence(3., &AtomicBool::new(false))
+        .unwrap();
+    let data: serde_json::Value = serde_json::from_str(sid.json()).unwrap();
+    assert_eq!(data["schema_version"], "2.0");
+    let report = from_capture_with_sid(&source, 7, Some(&sid)).unwrap();
+    let rows = report["blocks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|b| b["id"] == "sid-regions-0")
+        .unwrap()["rows"]
+        .as_array()
+        .unwrap();
+    assert_eq!(rows.iter().filter(|r| r[0] == "BandPass").count(), 2);
+    assert!(source
+        .analyze_sid_evidence(3., &AtomicBool::new(true))
+        .is_err());
+}

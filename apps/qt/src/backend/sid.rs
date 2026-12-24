@@ -69,7 +69,7 @@ impl bridge::ViewerBackend {
         let spawned = std::thread::Builder::new()
             .name("qt-fbc-sid".into())
             .spawn(move || {
-                let result = capture.analyze_sid(minimum, &flag);
+                let result = capture.analyze_sid_evidence(minimum, &flag);
                 let _queued = thread.queue(move |mut backend| {
                     backend.as_mut().rust_mut().sid.active = None;
                     let pending = backend.as_mut().rust_mut().sid.pending.take();

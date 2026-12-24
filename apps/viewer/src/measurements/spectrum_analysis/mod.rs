@@ -137,7 +137,14 @@ use std::{path::Path, sync::atomic::AtomicBool};
 pub struct SidAnalysis {
     pub(crate) source_digest: String,
     pub(crate) report: impairments::Report,
+    pub(crate) expanded: Option<Expanded>,
+
     json: String,
+}
+pub(crate) struct Expanded {
+    pub findings: Vec<impairments::evidence::Finding>,
+    pub status: impairments::Status,
+    pub unique: usize,
 }
 impl SidAnalysis {
     /// Borrows the original Rust analysis serialization.
@@ -172,6 +179,31 @@ impl Capture {
         minimum: f64,
         cancel: &AtomicBool,
     ) -> Result<SidAnalysis, Diagnostic> {
+        self.sid_analysis(minimum, cancel, false)
+    }
+
+    /// Runs exploratory experimental evidence for the Spectrum Analyzer.
+    /// # Arguments
+    /// * `minimum` - Minimum change in dB.
+    /// * `cancel` - Worker cancellation signal.
+    /// # Returns
+    /// Typed evidence with its exact schema 2 serialization.
+    /// # Errors
+    /// Unsupported input, invalid settings, cancellation or serialization failure.
+    pub fn analyze_sid_evidence(
+        &self,
+        minimum: f64,
+        cancel: &AtomicBool,
+    ) -> Result<SidAnalysis, Diagnostic> {
+        self.sid_analysis(minimum, cancel, true)
+    }
+
+    fn sid_analysis(
+        &self,
+        minimum: f64,
+        cancel: &AtomicBool,
+        expanded: bool,
+    ) -> Result<SidAnalysis, Diagnostic> {
         let DecodedPnm::SpectrumAnalysis(source) = self.decoded()? else {
             return Err(Diagnostic::new(
                 "SidUnsupported",
@@ -182,12 +214,38 @@ impl Capture {
             min_change_db: minimum,
             ..Default::default()
         };
-        let report = impairments::analyze_cancelable(&source, None, None, config, cancel)
+        let (report, expanded, json) = if expanded {
+            let result = impairments::evidence::analyze(
+                &source,
+                None,
+                None,
+                config,
+                Default::default(),
+                cancel,
+            )
             .map_err(|error| Diagnostic::new("SidAnalysis", format!("{error:?}")))?;
-        let json = report
-            .to_json()
-            .map_err(|error| Diagnostic::new("SidJson", error))?;
+            let json = result
+                .to_json()
+                .map_err(|error| Diagnostic::new("SidJson", error))?;
+            (
+                result.baseline,
+                Some(Expanded {
+                    findings: result.findings,
+                    unique: result.unique_affected_bins,
+                    status: result.status,
+                }),
+                json,
+            )
+        } else {
+            let report = impairments::analyze_cancelable(&source, None, None, config, cancel)
+                .map_err(|error| Diagnostic::new("SidAnalysis", format!("{error:?}")))?;
+            let json = report
+                .to_json()
+                .map_err(|error| Diagnostic::new("SidJson", error))?;
+            (report, None, json)
+        };
         Ok(SidAnalysis {
+            expanded,
             report,
             json,
             source_digest: crate::ai::protocol::digest(self.original_source().1),

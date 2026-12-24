@@ -1,0 +1,23 @@
+{
+  "generator_revision": 2,
+  "synthetic": true,
+  "split": "dev",
+  "name": "linear",
+  "source_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+  "seed": 8743,
+  "bin_count": 1024,
+  "spacing_hz": 250000.0,
+  "first_hz": 25000000,
+  "window_code": 1,
+  "rbw_hz": 250000.0,
+  "model": "4096 rectangular samples, Fs=1024000000 Hz, 0.4 mV peak per cosine, quadratic and cubic coefficients (0.0, 0.0), -70 dBmV floor",
+  "ambiguity": "Injection truth only. Magnitude alone cannot identify equipment, water, service or distortion source.",
+  "injections": [],
+  "controls": [],
+  "carriers_hz": [
+    64000000,
+    72000000
+  ],
+  "expected_step_db": null,
+  "reference": null
+}

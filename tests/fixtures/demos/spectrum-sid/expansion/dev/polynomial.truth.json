@@ -1,0 +1,96 @@
+{
+  "generator_revision": 2,
+  "synthetic": true,
+  "split": "dev",
+  "name": "polynomial",
+  "source_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+  "seed": 8743,
+  "bin_count": 1024,
+  "spacing_hz": 250000.0,
+  "first_hz": 25000000,
+  "window_code": 1,
+  "rbw_hz": 250000.0,
+  "model": "4096 rectangular samples, Fs=1024000000 Hz, 0.4 mV peak per cosine, quadratic and cubic coefficients (0.4, 0.2), -70 dBmV floor",
+  "ambiguity": "Injection truth only. Magnitude alone cannot identify equipment, water, service or distortion source.",
+  "injections": [
+    {
+      "observable": "product",
+      "first_bin": 412,
+      "last_bin": 412,
+      "first_center_hz": 128000000,
+      "last_center_hz": 128000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 476,
+      "last_bin": 476,
+      "first_center_hz": 144000000,
+      "last_center_hz": 144000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 668,
+      "last_bin": 668,
+      "first_center_hz": 192000000,
+      "last_center_hz": 192000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 764,
+      "last_bin": 764,
+      "first_center_hz": 216000000,
+      "last_center_hz": 216000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 444,
+      "last_bin": 444,
+      "first_center_hz": 136000000,
+      "last_center_hz": 136000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 700,
+      "last_bin": 700,
+      "first_center_hz": 200000000,
+      "last_center_hz": 200000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 732,
+      "last_bin": 732,
+      "first_center_hz": 208000000,
+      "last_center_hz": 208000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 124,
+      "last_bin": 124,
+      "first_center_hz": 56000000,
+      "last_center_hz": 56000000,
+      "change_db": null
+    },
+    {
+      "observable": "product",
+      "first_bin": 220,
+      "last_bin": 220,
+      "first_center_hz": 80000000,
+      "last_center_hz": 80000000,
+      "change_db": null
+    }
+  ],
+  "controls": [],
+  "carriers_hz": [
+    64000000,
+    72000000
+  ],
+  "expected_step_db": null,
+  "reference": null
+}

@@ -2644,6 +2644,306 @@
           "path": "README.md",
           "size_bytes": 5019,
           "sha256": "ad98f40ba5ebea31efdf6b99b088e2345b8d95241e62830b8b2bdbdfee7f8ffa"
+        },
+        {
+          "path": "expansion/dev/adjacent.bin",
+          "size_bytes": 2087,
+          "sha256": "44ae875d831172d7f5c6887eff1d52d0ad009974903ee2d6c321d0566813afc8"
+        },
+        {
+          "path": "expansion/dev/adjacent.truth.json",
+          "size_bytes": 1003,
+          "sha256": "e51cf8eaca2e8c895be953b8f3f68774fbfe689340fc83311cfc49f47272fd6b"
+        },
+        {
+          "path": "expansion/dev/aligned.bin",
+          "size_bytes": 2087,
+          "sha256": "6f5abae47319e042fb88f0d8f5848286a33b972c78ca9de0292f71c3ca366028"
+        },
+        {
+          "path": "expansion/dev/aligned.truth.json",
+          "size_bytes": 999,
+          "sha256": "12079479a600dda9f7e16c0c53f03ae1b6139a1be7e80aea436b73279e89aef9"
+        },
+        {
+          "path": "expansion/dev/chirp.bin",
+          "size_bytes": 2087,
+          "sha256": "61bd4642aecdc31140ef9bc16d77e5c3ae8c19eafef984369b4d89fdae76cec3"
+        },
+        {
+          "path": "expansion/dev/chirp.truth.json",
+          "size_bytes": 998,
+          "sha256": "bb3ed8dc4e4f9129daee8a93d895392db0aed814b611b945d043d7709516e5b6"
+        },
+        {
+          "path": "expansion/dev/clean.bin",
+          "size_bytes": 2087,
+          "sha256": "cbb68b64ced7d4a2aff12c5e53faa0ae9f2823b09e1d3776742cb27c839217f5"
+        },
+        {
+          "path": "expansion/dev/clean.truth.json",
+          "size_bytes": 805,
+          "sha256": "fdd6d120f414b5d84a7e8ee598677f05b99f4a11c7035c87c6aaec36142a8650"
+        },
+        {
+          "path": "expansion/dev/docsis31.bin",
+          "size_bytes": 2087,
+          "sha256": "b6a1128c042b7de44dbccf2966beb4293a1047deccbe4ecfd048cdb3e6f4e550"
+        },
+        {
+          "path": "expansion/dev/docsis31.truth.json",
+          "size_bytes": 1192,
+          "sha256": "327d7594a18a6a8a3b78823d33af04da3aca803a37ff8cdd0b393c6cbfbb40d9"
+        },
+        {
+          "path": "expansion/dev/docsis40.bin",
+          "size_bytes": 2087,
+          "sha256": "c861ca60b00b27ce8d3e8327af5b00e14e85e4b78eb029c3087a2425c393dfcf"
+        },
+        {
+          "path": "expansion/dev/docsis40.truth.json",
+          "size_bytes": 1197,
+          "sha256": "978da48503a5df0e84f61b2c9d305abcafb2b1ccee2878acdb9de4b0b20db5c0"
+        },
+        {
+          "path": "expansion/dev/envelope.bin",
+          "size_bytes": 2087,
+          "sha256": "936b90ef3bd0c407a949cc75ef024b158e6d9ac62c929d8e55055f8fcf2d9792"
+        },
+        {
+          "path": "expansion/dev/envelope.truth.json",
+          "size_bytes": 1001,
+          "sha256": "18f09dd6b31401643aad46d7363f7e9b7a10ab7dc184077c5f1825d957600d51"
+        },
+        {
+          "path": "expansion/dev/excess.bin",
+          "size_bytes": 2087,
+          "sha256": "5be41f1c5929fe0296514900bd32f10c4e40566826de567510b25b4a1b59759e"
+        },
+        {
+          "path": "expansion/dev/excess.truth.json",
+          "size_bytes": 996,
+          "sha256": "aa51ff118ef1c35592c23e6c48787e79a5d14dddac93b57987f2bd731e460035"
+        },
+        {
+          "path": "expansion/dev/floor.bin",
+          "size_bytes": 2087,
+          "sha256": "09f91ba34c224f483e71eec3dcc51ab605c80f18db412c5dfc9790169fc7147a"
+        },
+        {
+          "path": "expansion/dev/floor.truth.json",
+          "size_bytes": 1001,
+          "sha256": "129186f602c8818c77fefd06930cf9d73d0772e926c15987d0b3b7987b3d7e66"
+        },
+        {
+          "path": "expansion/dev/gain.bin",
+          "size_bytes": 2087,
+          "sha256": "dc0944c2f02eac6c944ae8cee543eb3c60de47d4f8f4907696d55c721dd778a4"
+        },
+        {
+          "path": "expansion/dev/gain.truth.json",
+          "size_bytes": 994,
+          "sha256": "af0846f07a836d6ce5ab43453963b500b31d298bfd64e5fe4120738886f0d124"
+        },
+        {
+          "path": "expansion/dev/gap.bin",
+          "size_bytes": 2087,
+          "sha256": "603c90645de89761e87be087068b4b2bf6a741dbde27b1fddb07d046f9788023"
+        },
+        {
+          "path": "expansion/dev/gap.truth.json",
+          "size_bytes": 995,
+          "sha256": "efcde43d8bdac1d34f9d21418b7c3a0d7faf2d2ea11e08ac9a92afa0c4fc96d4"
+        },
+        {
+          "path": "expansion/dev/high.bin",
+          "size_bytes": 2087,
+          "sha256": "baa79ffc2a24136d73499c3f7d17abd69ab873e36079fa7625aa511e0c927030"
+        },
+        {
+          "path": "expansion/dev/high.truth.json",
+          "size_bytes": 991,
+          "sha256": "094da0c39f84ee26037e80fa016509db3c2e9d253d4864cc20bcfcc97bccd7a4"
+        },
+        {
+          "path": "expansion/dev/linear.bin",
+          "size_bytes": 2087,
+          "sha256": "ab26054466ca10d02c9c37219049744894424c046fd2784bdf3613701af92f36"
+        },
+        {
+          "path": "expansion/dev/linear.truth.json",
+          "size_bytes": 704,
+          "sha256": "61262864d82921ecd4aac92a364196ea5dcf445d02104d3881541dfec18053d7"
+        },
+        {
+          "path": "expansion/dev/low.bin",
+          "size_bytes": 2087,
+          "sha256": "fb0eb1a57aaa5457c3559d77857b6096036e04681149b2144682aeafab5d7f7e"
+        },
+        {
+          "path": "expansion/dev/low.truth.json",
+          "size_bytes": 994,
+          "sha256": "2757fcd92cd1c845fb5b0d059d7e28308797c0958ee889578f8fc51037e71e1c"
+        },
+        {
+          "path": "expansion/dev/mild.bin",
+          "size_bytes": 2087,
+          "sha256": "9918b7eb26e18a1da05c9057d1e42c0be7d25c4e1ecc4650e3ef9c57e08fbd1d"
+        },
+        {
+          "path": "expansion/dev/mild.truth.json",
+          "size_bytes": 995,
+          "sha256": "7af7cddb542e0c746a00e2185541f17ce663dcbbcb47ce8080231edb48648369"
+        },
+        {
+          "path": "expansion/dev/mixed.bin",
+          "size_bytes": 2087,
+          "sha256": "fc6fc41414479db59161a7d84cb6f2a6096066b51ac359f7c049930ed3ad80f3"
+        },
+        {
+          "path": "expansion/dev/mixed.truth.json",
+          "size_bytes": 1186,
+          "sha256": "97527767dafb592a63ef46e397c25d2e85edaaac3cc04a9fb34d1b0cce518a32"
+        },
+        {
+          "path": "expansion/dev/multiple.bin",
+          "size_bytes": 2087,
+          "sha256": "3ca27abf3d3463333791a652ad866e8321b5c2ed8113e5eabcebf286b53b4a72"
+        },
+        {
+          "path": "expansion/dev/multiple.truth.json",
+          "size_bytes": 1187,
+          "sha256": "3f58d9b5ceba139eb44c22ebafeb338f558b73dbec56034bdf03075268049064"
+        },
+        {
+          "path": "expansion/dev/partial.bin",
+          "size_bytes": 2013,
+          "sha256": "09c9c0af197389aa2457322c804b59d8bb5448e4fe82bde0007a1e53c053433a"
+        },
+        {
+          "path": "expansion/dev/partial.truth.json",
+          "size_bytes": 806,
+          "sha256": "9910687d4fbdf401ef163c8b6cba55689ca8006cee542da507267e5090c0fd06"
+        },
+        {
+          "path": "expansion/dev/pass.bin",
+          "size_bytes": 2087,
+          "sha256": "c54bfaf510f68d3eefe548377fbd51a47b3c34ff0964e0af955954e5b124a849"
+        },
+        {
+          "path": "expansion/dev/pass.truth.json",
+          "size_bytes": 1181,
+          "sha256": "e3388e27c072374fad2852c3a14cd16cddf0c97d9853c6fe8e418d451c8d5e90"
+        },
+        {
+          "path": "expansion/dev/planned.bin",
+          "size_bytes": 2087,
+          "sha256": "5bb9f3ca6ec480bb8c6dff11a06fdea2b2badc9d9aaba79cc6f373bfe7bcc3fd"
+        },
+        {
+          "path": "expansion/dev/planned.truth.json",
+          "size_bytes": 1007,
+          "sha256": "2afa54c0abad59506a27f0ac322893a968ea84357a658b647198108cb1aa89dc"
+        },
+        {
+          "path": "expansion/dev/polynomial.bin",
+          "size_bytes": 2087,
+          "sha256": "449e5e04407555f31b02ea216b408e96899b0027f3050ae7728f9794199f48cc"
+        },
+        {
+          "path": "expansion/dev/polynomial.truth.json",
+          "size_bytes": 2380,
+          "sha256": "73e8819ea806ef0fe175c1e18a2a10d01ac412766f8ae4d8a2b6717c4909c357"
+        },
+        {
+          "path": "expansion/dev/slope.bin",
+          "size_bytes": 2087,
+          "sha256": "4efb4a153f875ac184099df0218c22a305741f6ec8225aa49e37919a92882b5b"
+        },
+        {
+          "path": "expansion/dev/slope.truth.json",
+          "size_bytes": 997,
+          "sha256": "86a9e208f5f31c93a8defd454789d341c87bf1abdf90d7e2adf573203eec469e"
+        },
+        {
+          "path": "expansion/dev/stop.bin",
+          "size_bytes": 2087,
+          "sha256": "5bb9f3ca6ec480bb8c6dff11a06fdea2b2badc9d9aaba79cc6f373bfe7bcc3fd"
+        },
+        {
+          "path": "expansion/dev/stop.truth.json",
+          "size_bytes": 994,
+          "sha256": "0ae9ff55fcee8d9451a99ddcbf0ebe9ee6da74d582fa298f9e8bb867c9201df6"
+        },
+        {
+          "path": "expansion/dev/thermal.bin",
+          "size_bytes": 2087,
+          "sha256": "15ce63c31be48514872bbfb3551d6cbae2de4feb1f2001c5d97cf99ecea5515a"
+        },
+        {
+          "path": "expansion/dev/thermal.truth.json",
+          "size_bytes": 806,
+          "sha256": "4e387c48e1664d0968aa7af55c64efeb6c3a12b855c51b7c5ce92e0c2723049b"
+        },
+        {
+          "path": "expansion/measured/chirp.bin",
+          "size_bytes": 41511,
+          "sha256": "86ba929f4bfaa854c1612dbc168ac92542d0de4d4a42eb96d00435ece3c552bd"
+        },
+        {
+          "path": "expansion/measured/chirp.truth.json",
+          "size_bytes": 1013,
+          "sha256": "5ae794ec3dea867988cfb3786ecf93ef50c6da4630b387b5dc8ff0e71cc6299e"
+        },
+        {
+          "path": "expansion/measured/clean.bin",
+          "size_bytes": 41511,
+          "sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4"
+        },
+        {
+          "path": "expansion/measured/clean.truth.json",
+          "size_bytes": 815,
+          "sha256": "fefb7ced8abff9ea78ffb8680de0c3bae982217aa6e1ad85ac51285ec6ef05eb"
+        },
+        {
+          "path": "expansion/measured/envelope.bin",
+          "size_bytes": 41511,
+          "sha256": "0d4719204904038f17c27336d454f3b076bf8e3fec72626920072e3aa86dddbb"
+        },
+        {
+          "path": "expansion/measured/envelope.truth.json",
+          "size_bytes": 1016,
+          "sha256": "29789e281db68f45450a0fdcfb51a5c307f2d678e3d43d68813f0f26b8a0d8ce"
+        },
+        {
+          "path": "expansion/measured/excess.bin",
+          "size_bytes": 41511,
+          "sha256": "4b63951770bdcdb1aaaf565a0b0ec6fc87685ea2485eff4aa38e3f995521736a"
+        },
+        {
+          "path": "expansion/measured/excess.truth.json",
+          "size_bytes": 1007,
+          "sha256": "6622282182e103cdbd6af59a934a67725d848b6cbd8e913713c43e67ca1b3f3b"
+        },
+        {
+          "path": "expansion/measured/floor.bin",
+          "size_bytes": 41511,
+          "sha256": "02efed960b17b6d08ee64bbfa5af9d80cb5951422e0c267cacb2ad6d588eae80"
+        },
+        {
+          "path": "expansion/measured/floor.truth.json",
+          "size_bytes": 1013,
+          "sha256": "dfa663c3b35dcc37d4bfa7055f94258ff0069f9c7647afa3578e884784d3ad31"
+        },
+        {
+          "path": "expansion/measured/mixed.bin",
+          "size_bytes": 41511,
+          "sha256": "1ee9b6b8b62b860dbc1e2aa6fd0b67a2a43b70430e49109da5d1d0c2abc8bbae"
+        },
+        {
+          "path": "expansion/measured/mixed.truth.json",
+          "size_bytes": 1202,
+          "sha256": "1a4d057e5cbe21aa1154a8cd05c4381eb2bfab7c62b757898d522e524f24047c"
         }
       ]
     }

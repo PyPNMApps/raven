@@ -95,18 +95,18 @@ class InstallerSampleTests(unittest.TestCase):
         self.assertFalse(sid['archive'])
         paths = {item['path'] for item in sid['files']}
         binaries = {name for name in paths if name.endswith('.bin')}
-        self.assertEqual(len(binaries), 21)
+        self.assertEqual(len(binaries), 51)
         for name in binaries:
             truth = Path(name).with_suffix('.truth.json')
             self.assertIn(str(truth), paths)
             plan = json.loads((samples.DEMO_ROOT / sid['source'] / truth).read_text(encoding='utf-8'))
             self.assertTrue(plan['synthetic'])
             self.assertEqual(plan['name'], Path(name).stem)
-            self.assertEqual(plan['generator_revision'], 1)
+            self.assertEqual(plan['generator_revision'], 2 if name.startswith('expansion/') else 1)
             if plan['reference']:
-                self.assertIn(plan['reference'], binaries)
+                self.assertIn((Path(name).parent / plan['reference']).as_posix(), binaries)
         self.assertEqual(sum(len([item for item in entry['files'] if item['path'].endswith('.bin')])
-                             for entry in datasets), 479)
+                             for entry in datasets), 509)
 
     def test_generated_zips_repeat_and_installed_resources_match(self):
         """Bundle deterministic ZIPs and verify deployed bytes on each OS layout."""

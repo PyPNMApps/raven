@@ -469,11 +469,13 @@ v1 reports intact. No additional runtime dependencies or worker pools.
 
 - `b7dd23f7a2a69b2eee6dae8e903d6925a48cd2c3` — Feature: Resolve sampled filter and level boundaries
 
+- `2d5ef648612394037c7aa203884e7a153aafee7f` — Feature: Expose experimental SID evidence in Python
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: G. Expose versioned Rust evidence through the installed native Python module.
-Baseline: b7dd23f7a2a69b2eee6dae8e903d6925a48cd2c3
+Scope: H. Use the existing Qt SID worker, report path and demo catalog for schema 2.
+Baseline: 2d5ef648612394037c7aa203884e7a153aafee7f
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.

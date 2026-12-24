@@ -506,23 +506,62 @@ pub fn from_iuc_results(
 
 fn append_sid(context: &mut Context, blocks: &mut Vec<Block>, sid: &SidAnalysis, generation: u64) {
     let report = &sid.report;
+    let (status, count, unique) = sid.expanded.as_ref().map_or(
+        (
+            report.status,
+            report.candidates.len(),
+            report.unique_affected_bins,
+        ),
+        |e| (e.status, e.findings.len(), e.unique),
+    );
     blocks.push(markdown("sid-summary", &format!(
         "## Experimental spectrum analysis\n{:?} · {} candidates · {} unique bins · {:.2} dB minimum change · {} Hz span. Original zero-based bins are inclusive. The downstream plan is unverified. Candidates describe shapes only. Absolute changes require a compatible reference.",
-        report.status, report.candidates.len(), report.unique_affected_bins, report.config.min_change_db, report.config.span_hz)));
+        status, count, unique, report.config.min_change_db, report.config.span_hz)));
     let mut rows = Vec::new();
-    for candidate in &report.candidates {
-        for range in &candidate.ranges {
-            rows.push(vec![
-                Some(format!("{:?}", candidate.shape)),
-                Some(range.first_center_hz.to_string()),
-                Some(range.last_center_hz.to_string()),
-                Some(range.first_bin.to_string()),
-                Some(range.last_bin.to_string()),
-                Some(format!("{:.4}", candidate.change_db)),
-                candidate.slope_db_per_mhz.map(|v| format!("{v:.6}")),
-                Some(format!("{:?}", candidate.method)),
-                Some("Candidate".into()),
-            ]);
+    if let Some(e) = &sid.expanded {
+        for f in &e.findings {
+            for r in &f.ranges {
+                rows.push(vec![
+                    Some(match f.shape {
+ pnm::pnm::analysis::downstream::impairments::evidence::Label::Original(s)=>format!("{s:?}"),
+ pnm::pnm::analysis::downstream::impairments::evidence::Label::Additional(s)=>format!("{s:?}"),
+ }),
+                    Some(r.first_center_hz.to_string()),
+                    Some(r.last_center_hz.to_string()),
+                    Some(r.first_bin.to_string()),
+                    Some(r.last_bin.to_string()),
+                    Some(format!("{:.4}", f.change_db)),
+                    f.slope_db_per_mhz.map(|v| format!("{v:.6}")),
+                    Some(f.method.clone()),
+                    Some(format!(
+                        "{}. {}. {}.",
+                        f.alternatives, f.limitation, f.corroboration
+                    )),
+                ]);
+            }
+        }
+        if rows.len() > 128 {
+            rows.truncate(128);
+            blocks.push(markdown(
+                "sid-limit",
+                "Showing the first 128 ranges. See SID JSON for the complete result.",
+            ));
+        }
+    } else {
+        for candidate in &report.candidates {
+            for range in &candidate.ranges {
+                rows.push(vec![
+                    Some(format!("{:?}", candidate.shape)),
+                    Some(range.first_center_hz.to_string()),
+                    Some(range.last_center_hz.to_string()),
+                    Some(range.first_bin.to_string()),
+                    Some(range.last_bin.to_string()),
+                    Some(format!("{:.4}", candidate.change_db)),
+                    candidate.slope_db_per_mhz.map(|v| format!("{v:.6}")),
+                    Some(format!("{:?}", candidate.method)),
+                    Some("Candidate".into()),
+                ]);
+            }
         }
     }
     for (index, chunk) in rows.chunks(64).enumerate() {

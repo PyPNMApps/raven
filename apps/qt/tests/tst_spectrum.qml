@@ -65,6 +65,13 @@ RenderTestCase {
         const candidate = {shape: "tilt", change_db: 4, method: "robust_trend", ranges: [region]}
         sid.report = {status: "completed", candidates: [candidate]}
         compare(sid.summary, "1 candidate")
+        const expanded = {shape: "irregular_wave", ranges: [region], method: "segmented_fit", change_db: 4}
+        sid.report = {status: "completed", baseline: {source: {bin_count: 4}}, findings: [candidate, expanded]}
+        compare(sid.current.shape, "irregular_wave")
+        compare(sid.bands.length, 2)
+        sid.selected = 0
+        sid.zoomSelected()
+        compare(sid.binCount, 4)
         const before = JSON.stringify(chart.viewport)
         sid.report = {status: "completed", source: {bin_count: 4}, candidates: [candidate, candidate]}
         compare(sid.rows.length, 2)

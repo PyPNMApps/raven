@@ -1,0 +1,29 @@
+{
+  "generator_revision": 2,
+  "synthetic": true,
+  "split": "measured",
+  "name": "envelope",
+  "source_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+  "seed": 8743,
+  "bin_count": 20736,
+  "spacing_hz": 29296.875,
+  "first_hz": 296264648,
+  "window_code": 1,
+  "rbw_hz": 32226.5625,
+  "model": "Add dB over listed support. Normalized x=i/N, 20 cycles. Chirp phase in turns C(x+0.7x²), 3.5 dB peak and -6x dB slope. Envelope 1.5+4x dB. Slope control 8x dB. Synthetic baseline -55 dBmV with LCG noise ±0.06 dB. Measured split retains original background.",
+  "ambiguity": "Injection truth only. Magnitude alone cannot identify equipment, water, service or distortion source.",
+  "injections": [
+    {
+      "observable": "irregular_wave",
+      "first_bin": 5500,
+      "last_bin": 17799,
+      "first_center_hz": 457397460,
+      "last_center_hz": 817719726,
+      "change_db": null
+    }
+  ],
+  "controls": [],
+  "carriers_hz": [],
+  "expected_step_db": null,
+  "reference": null
+}

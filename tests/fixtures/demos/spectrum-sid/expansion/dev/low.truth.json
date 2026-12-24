@@ -1,0 +1,29 @@
+{
+  "generator_revision": 2,
+  "synthetic": true,
+  "split": "dev",
+  "name": "low",
+  "source_sha256": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4",
+  "seed": 8743,
+  "bin_count": 1024,
+  "spacing_hz": 250000.0,
+  "first_hz": 25000000,
+  "window_code": 1,
+  "rbw_hz": 250000.0,
+  "model": "Add dB over listed support. Normalized x=i/N, 20 cycles. Chirp phase in turns C(x+0.7x²), 3.5 dB peak and -6x dB slope. Envelope 1.5+4x dB. Slope control 8x dB. Synthetic baseline -55 dBmV with LCG noise ±0.06 dB. Measured split retains original background.",
+  "ambiguity": "Injection truth only. Magnitude alone cannot identify equipment, water, service or distortion source.",
+  "injections": [
+    {
+      "observable": "low_pass",
+      "first_bin": 768,
+      "last_bin": 1023,
+      "first_center_hz": 217000000,
+      "last_center_hz": 280750000,
+      "change_db": -16.0
+    }
+  ],
+  "controls": [],
+  "carriers_hz": [],
+  "expected_step_db": null,
+  "reference": null
+}

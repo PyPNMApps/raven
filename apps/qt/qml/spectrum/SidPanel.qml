@@ -16,11 +16,21 @@ ColumnLayout {
     property bool showBands: true
     property bool showTable: true
     readonly property bool running: ["running", "pending"].includes(report.status)
+    readonly property var original: report.baseline || report
+    readonly property var findings: report.findings || report.candidates || []
+    readonly property var current: rows.length ? rows[Math.max(0, Math.min(selected, rows.length - 1))].candidate : null
     readonly property var rows: {
         const result = []
-        for (const candidate of report.candidates || [])
+        for (const candidate of findings)
             for (const range of candidate.ranges)
                 result.push({candidate, range})
+        // Put the new interpretations first while retaining all baseline rows.
+        if (report.findings) {
+            const expanded = ["irregular_wave", "excess_band", "floor_rise", "product",
+                              "low_pass", "high_pass", "band_pass", "band_stop", "level_mismatch"]
+            result.sort((a,b) => Number(expanded.includes(b.candidate.shape))
+                               - Number(expanded.includes(a.candidate.shape)))
+        }
         return result
     }
     readonly property var bands: !showBands ? [] : rows.map((row, i) => ({
@@ -28,8 +38,8 @@ ColumnLayout {
         selected: i === selected
     })).filter(band => !isolated || band.selected)
     readonly property string summary: ({
-        completed: report.candidates && report.candidates.length === 1 ? "1 candidate"
-                     : (report.candidates || []).length + " candidates",
+        completed: findings.length === 1 ? "1 candidate"
+                     : findings.length + " candidates",
         truncated: "Partial results",
         no_candidates: "No candidates",
         insufficient_evidence: "Insufficient evidence",
@@ -46,14 +56,15 @@ ColumnLayout {
     onReportChanged: {
         selected = -1
         isolated = false
-        if (report.config) minimum.text = String(report.config.min_change_db)
+        const source = report.baseline || report
+        if (source.config) minimum.text = String(source.config.min_change_db)
     }
     function zoomSelected() {
         if (selected < 0) return
         const r = rows[selected].range
         const pad = Math.max(2, Math.ceil((r.last_bin - r.first_bin + 1) * 0.1))
         const start = Math.max(0, r.first_bin - pad)
-        zoom(start, Math.min(report.source.bin_count, r.last_bin + 1 + pad) - start)
+        zoom(start, Math.min(original.source.bin_count, r.last_bin + 1 + pad) - start)
     }
 
     GridLayout {
@@ -117,7 +128,7 @@ ColumnLayout {
         ThemeButton {
             theme: panel.theme
             text: "SID JSON"
-            enabled: !!panel.report.config
+            enabled: !!panel.original.config
             onClicked: panel.save()
         }
     }
@@ -174,6 +185,27 @@ ColumnLayout {
             }
             Accessible.name: c.shape + " bins " + r.first_bin + " to " + r.last_bin
             onClicked: { panel.selected = index; panel.showBands = true }
+        }
+    }
+    Label {
+        Layout.fillWidth: true
+        visible: results.visible && !!panel.current && !!panel.current.limitation
+        color: panel.theme.text
+        textFormat: Text.PlainText
+        font.pixelSize: 12
+        wrapMode: Text.WordWrap
+        text: {
+            const c = panel.current
+            if (!c || !c.limitation) return ""
+            const metrics = [(c.width_hz / 1e6).toFixed(3) + " MHz wide"]
+            if (c.depth_db !== null) metrics.push(c.depth_db.toFixed(2) + " dB deep")
+            if (c.slope_db_per_mhz !== null) metrics.push(c.slope_db_per_mhz.toFixed(3) + " dB/MHz")
+            if (c.periods_hz.length)
+                metrics.push("Periods " + c.periods_hz.map(v => (v/1e6).toFixed(2)).join(", ") + " MHz")
+            if (c.transitions.length)
+                metrics.push("Edges " + c.transitions.map(v => (v.midpoint_hz/1e6).toFixed(3)).join(", ") + " MHz")
+            return c.shape.replace(/_/g, " ") + " · " + metrics.join(" · ") + " · Possible " + c.alternatives
+                   + "\n" + c.limitation + ". " + c.corroboration + "."
         }
     }
 }
