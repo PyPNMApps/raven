@@ -198,3 +198,29 @@ review; its actual full SHA/message are verified from Git and reported in the
 handoff, avoiding a self-referential hash inside this committed receipt.
 No push, tag, merge, publication, provider call or system provisioning occurred.
 The original ARC remains authoritative. Remaining debt is listed above.
+
+## December 24 evidence consolidation
+
+The earlier inventory above describes its original revision. For this move,
+the source revision is `74911e67cab7d5125b883bdb5c1faefb2cb12f84`.
+Keep active acceptance files, scientific baselines, public samples and
+receipts referenced independently by guides, tests or fingerprints at
+their original locations. The table covers only superseded records for
+31 checklist tasks. Each batch contains its full path map, original labels
+and hashes. Use the [history reader](arc.md#historical-evidence-storage)
+to recover a receipt by its original path without the local workspace.
+
+| Historical scope | Records | Bytes |
+| --- | ---: | ---: |
+| [Desktop phases 1–3](evidence-history/146d6133a498657106bba39f99cc3e764a96931670a58b1f8def3b6bb8b20f92.json) | 86 | 168,698 |
+| [Python and documentation](evidence-history/428dc98c2432efe9bff166f645d340c9c3e8ff861f6d0b73c6cd053c16529ee2.json) | 68 | 168,478 |
+| [Desktop phases 4–6](evidence-history/5baf76cc06273265c7a534d40095281fcfa9e9da825e7b7ce39ae5bac0dbb9c8.json) | 90 | 172,699 |
+| [Measurement presentation](evidence-history/7147290e4de58114be77e6901890b78172ca7bf616db114747fe71782468cd5a.json) | 38 | 122,744 |
+| [Governance and tooling](evidence-history/f56160ff1b18267b480378ee001d1137b58bd4da331da6afd20dad07f3295945.json) | 112 | 214,425 |
+| [Codec, PNM and simulation](evidence-history/fb351bbdd4d7776c52ef38be3d3db2ddcaac4e77f1f2d07d6c3b5634272a5faa.json) | 117 | 221,512 |
+
+The 511 originals occupied 3,459,753 bytes. Shared fingerprint tables
+reduce this to 1,068,556 bytes. Every recovered receipt matched its Git
+blob and ignored working copy byte for byte. ARC validation ran on an
+isolated copy without local evidence. These checks preserve earlier test
+claims and do not change their acceptance status.
