@@ -993,11 +993,11 @@ Acceptance: Compare slopes, edges, extrema, depths, periodicities, frequency bou
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Requirements: [REQ-SID-02](requirements.md#arc-req-sid-02)
 Depends on: [SID-01](checklist.md#arc-sid-01)
-Code: [Rust detection](../crates/core/src/pnm/analysis/downstream), [design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Code: [Rust detection](../crates/core/src/pnm/analysis/downstream), [design](../docs/development/features/fbc-spectrum-impairment-detection/design.md), [Spectrum Analyzer](../docs/ui/measurements/spectrum-analyzer), [theory](../docs/reference/fbc-impairments.md)
 Tests: [detector vectors](../crates/core/tests/test_sid_detection.rs), [corpus](../crates/core/examples/generate_sid)
 Evidence: [detector-validation](../docs/development/features/fbc-spectrum-impairment-detection/detector-validation.json)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md#current-handoff)
-Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Check analytical localization and controlled cases. No independent field validation.
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Check analytical localization and controlled cases. No independent field validation. 2026-12-23 — Document the experimental SID equations, decision rules, reproducible examples and limits.
 
 <a id="arc-sid-03"></a>
 ## SID-03 — Explainable statistical classification

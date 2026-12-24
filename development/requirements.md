@@ -913,7 +913,7 @@ Contract: Detect the supported spectral shapes on measured regions with explicit
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-02](checklist.md#arc-sid-02)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Document the experimental SID equations, decision rules, reproducible examples and limits.
 
 <a id="arc-req-sid-03"></a>
 ## REQ-SID-03 — Explainable statistical classification

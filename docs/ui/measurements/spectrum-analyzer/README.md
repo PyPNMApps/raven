@@ -7,6 +7,8 @@
 in the left navigation pane. The main **Single Capture** workspace opens individual
 PNM files.
 
+**Experimental FBC impairment analysis** · [Theory of operation, equations and worked examples](../../../reference/fbc-impairments.md) · [Engineering design](../../../development/features/fbc-spectrum-impairment-detection/design.md)
+
 Amplitude in dBmV against frequency in MHz. The RBW chip shows resolution
 bandwidth calculated in Rust from the capture fields.
 
@@ -65,5 +67,3 @@ Example: `spectrum_analyzer.bin`.
 </picture>
 
 </details>
-
-**Experimental** — The [FBC impairment detection design](../../../development/features/fbc-spectrum-impairment-detection/design.md) describes planned analysis. The current viewer does not classify impairments automatically.

@@ -247,6 +247,9 @@ compatibility checks. No classification or field accuracy is implied.
 
 ## Experimental candidate analysis
 
+The [theory of operation](../../../reference/fbc-impairments.md) traces each
+reported quantity to the acquisition grid and the actual Rust decision rules.
+
 Run `scripts/cargo-local.sh run -p pnm --locked --example sid_report -- PATH [REFERENCE]`
 with one PNN9 file and an optional caller-confirmed reference. The
 [Rust example](../../../../crates/core/examples/sid_report.rs) uses the
@@ -290,12 +293,17 @@ The [preparation recheck](detector-preparation.json) and
 
 For each independently accepted checkpoint, review the complete diff, ARC,
 fixture provenance and validation results. Check the save helper’s staging
-scope for unrelated edits and private inputs. Provide the user with a separate
+scope for unrelated edits and private inputs. Prepare a separate
 `tools/git/git-save.sh --commit-msg` command naming the checkpoint, changes
-and checks run. The user runs it unless they explicitly request execution.
+and checks run. Run the helper locally for each verified checkpoint under the current user authorization.
 After each save, verify the full SHA, exact message and changed paths with
 `git log -1 --format=fuller --name-status` and record the result in the next
 handoff. Keep pushes, tags and releases separate.
+
+### Verified local history
+
+- `bb1e1a748c6c0c9f4b2c14edcb8820c620039970` — Feature: Establish experimental FBC SID foundation
+- `fc1f408dd06609e8dc84f355186dff52e291eb2e` — Feature: Detect experimental FBC spectrum candidates
 
 ## Current handoff
 
@@ -315,6 +323,6 @@ Recovery: Recheck Git changes, the source digest, prior receipts and task depend
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed
 Tests: Allowed
-Local commit: Withheld
+Local commit: Allowed
 Push: Withheld
 Release: Withheld
