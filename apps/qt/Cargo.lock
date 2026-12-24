@@ -1361,7 +1361,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "logging"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "tracing-subscriber",
 ]
@@ -1662,7 +1662,7 @@ dependencies = [
 
 [[package]]
 name = "pnm"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "delaunator",
  "serde",
@@ -1672,7 +1672,7 @@ dependencies = [
 
 [[package]]
 name = "pnm-fixtures"
-version = "1.0.3"
+version = "1.0.4"
 
 [[package]]
 name = "pnm-input"
@@ -1861,7 +1861,7 @@ dependencies = [
 
 [[package]]
 name = "raven-desktop"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "cxx",
  "cxx-gen",
@@ -2561,14 +2561,14 @@ dependencies = [
 
 [[package]]
 name = "viewer"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "base64",
  "docsis-ofdm-fec",
  "flate2",
  "keyring",
  "merlin",
- "pnm 1.0.3",
+ "pnm 1.0.4",
  "pulldown-cmark",
  "ring",
  "serde",

@@ -1,0 +1,26 @@
+{
+  "task": "RAVEN-P5",
+  "date": "2026-12-24",
+  "release_candidate": "v1.0.4",
+  "baseline_commit": "467eb07405204f45a10c250162337ad592cdaca0",
+  "release_parent": "eebe75930d0a0daf991c795bf8de0b74c7d52f4c",
+  "prior_evidence": {
+    "path": "docs/development/release-validation/v1.0.3/raven-p5.json",
+    "sha256": "9abf751d3562d9da2d7cf8de3a90666af6ddf2ad4821975fdf68f84317609650"
+  },
+  "changed_fingerprints": [
+    "docs/development/features/direction-workspaces/design.md"
+  ],
+  "source_sha256": {
+    "docs/development/features/README.md": "cd4806f6187f6629b26077e218f563490f5ae3038d2ec307a5e45b36a4423281",
+    "docs/development/features/direction-workspaces/design.md": "1cfe9c871f017a7c7ec49d1a3f26b8df4ec2574321a0ddf243ff37b780f830b8",
+    "docs/development/features/direction-workspaces/validation-review.md": "05b6840de791be11f9d26478a319feb92ae132aebf440f76311dd57432798912"
+  },
+  "tests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "executed": [
+    "Replayed versions.synchronize against release_parent and compared all candidate metadata bytes. Only version metadata and derived references are covered. Scientific and platform evidence remains in prior_evidence."
+  ]
+}
