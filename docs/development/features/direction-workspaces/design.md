@@ -404,7 +404,7 @@ State: Accepted
 Verified: Locked graphs, four simulation suites and six normalized comparisons.
 Partial: Hosted native execution and installed package qualification remain separate.
 Preserved: Earlier handoff, comparison source, scientific fixtures and receipts.
-Validation: [Local simulation evidence](../../release-validation/v1.0.1/merlin-v101-01.json).
+Validation: [Local simulation evidence](../../release-validation/v1.0.2/merlin-v101-01.json).
 Blockers: No local integration blocker. Native release evidence remains pending.
 Decisions: Align RAVEN and MERLIN at 1.0.1 and retain the 1.0.0 codec contract.
 Next: Qualify native installers and standalone wheels on the candidate revision.
