@@ -15,6 +15,8 @@ ColumnLayout {
     property bool showPrimaryTrace: true
     onShowPrimaryTraceChanged: plot.requestPaint()
     property var extraSeries: []
+    property var sidBands: []
+    onSidBandsChanged: plot.requestPaint()
     property var shadedBands: []
     onExtraSeriesChanged: plot.requestPaint()
     onShadedBandsChanged: plot.requestPaint()
@@ -207,6 +209,26 @@ ColumnLayout {
             const firstHz = points.length ? points[0].frequency_hz : 0
             const lastHz = points.length ? points[points.length - 1].frequency_hz : firstHz
             context.font = chart.theme.axisFont
+            // Align to measured centers, independent of decimation and averaging.
+            if (lastHz > firstHz) {
+                context.save()
+                context.beginPath()
+                context.rect(leftMargin, topMargin, plotWidth, plotHeight)
+                context.clip()
+                for (const selected of [false, true]) {
+                    for (const band of chart.sidBands) {
+                        if (band.selected !== selected || band.last < firstHz || band.first > lastHz) continue
+                        const x = leftMargin + (band.first - firstHz) / (lastHz - firstHz) * plotWidth
+                        const span = Math.max(2, (band.last - band.first) / (lastHz - firstHz) * plotWidth)
+                        context.fillStyle = chart.theme.accent
+                        context.globalAlpha = selected ? 0.23 : 0.075
+                        context.fillRect(x, topMargin, span, plotHeight)
+                        context.globalAlpha = selected ? 1 : 0.45
+                        context.fillRect(x, topMargin, span, selected ? 5 : 2)
+                    }
+                }
+                context.restore()
+            }
             for (const band of chart.shadedBands) {
                 if (lastHz <= firstHz) continue
                 const first = Math.max(firstHz, band.first_hz)

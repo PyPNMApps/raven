@@ -128,3 +128,69 @@ pub(crate) fn window_average_view(
 pub mod range;
 
 pub mod collection;
+
+use crate::capture::Capture;
+use pnm::pnm::{analysis::downstream::impairments, parser::pnm_file::DecodedPnm};
+use std::{path::Path, sync::atomic::AtomicBool};
+
+/// Immutable experimental result shared by the chart, report and export.
+pub struct SidAnalysis {
+    pub(crate) source_digest: String,
+    pub(crate) report: impairments::Report,
+    json: String,
+}
+impl SidAnalysis {
+    /// Borrows the original Rust analysis serialization.
+    /// # Returns
+    /// Experimental report, independent of the measurement JSON.
+    pub fn json(&self) -> &str {
+        &self.json
+    }
+
+    /// Saves the unmodified analysis serialization.
+    /// # Arguments
+    /// * `path` - New local file.
+    /// # Returns
+    /// Success after syncing the complete report.
+    /// # Errors
+    /// Existing destination or write failure.
+    pub fn write_new(&self, path: &Path) -> Result<(), Diagnostic> {
+        Capture::write_export_new(path, &self.json)
+    }
+}
+impl Capture {
+    /// Runs exploratory SID without assuming a known channel plan or paired reference.
+    /// # Arguments
+    /// * `minimum` - Minimum change in dB.
+    /// * `cancel` - Worker cancellation signal.
+    /// # Returns
+    /// Typed experimental report and its exact JSON.
+    /// # Errors
+    /// Invalid measurement or settings, cancellation or serialization failure.
+    pub fn analyze_sid(
+        &self,
+        minimum: f64,
+        cancel: &AtomicBool,
+    ) -> Result<SidAnalysis, Diagnostic> {
+        let DecodedPnm::SpectrumAnalysis(source) = self.decoded()? else {
+            return Err(Diagnostic::new(
+                "SidUnsupported",
+                "SID requires a spectrum capture.",
+            ));
+        };
+        let config = impairments::Config {
+            min_change_db: minimum,
+            ..Default::default()
+        };
+        let report = impairments::analyze_cancelable(&source, None, None, config, cancel)
+            .map_err(|error| Diagnostic::new("SidAnalysis", format!("{error:?}")))?;
+        let json = report
+            .to_json()
+            .map_err(|error| Diagnostic::new("SidJson", error))?;
+        Ok(SidAnalysis {
+            report,
+            json,
+            source_digest: crate::ai::protocol::digest(self.original_source().1),
+        })
+    }
+}

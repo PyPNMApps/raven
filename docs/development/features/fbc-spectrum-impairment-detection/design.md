@@ -300,6 +300,22 @@ The measured background also produces unverified candidates before injection.
 The [preparation recheck](detector-preparation.json) and
 [directional recheck](detector-direction.json) preserve previous receipts.
 
+## Desktop implementation
+
+[Session](../../../../apps/qt/src/backend/sid.rs) maintains one worker per
+viewer. A new request signals cancellation and replaces any pending minimum
+change setting. The queued callback either starts the latest request or
+publishes the uncanceled result. Closing a source or destroying the session
+invalidates outstanding work. The worker shares immutable capture bytes.
+[Reporting](../../../../apps/viewer/src/reports/adapter.rs) checks a source
+digest and resolves derived tables separately from measured metadata.
+[SID JSON](../../../../apps/viewer/src/measurements/spectrum_analysis/mod.rs)
+uses the same exclusive file creation as raw JSON. Status and selection
+remain local to the [spectrum panel](../../../../apps/qt/qml/spectrum/SidPanel.qml).
+The report includes original center frequencies even when display bins
+are decimated. Rapid native replacement under sustained load and human
+review remain open.
+
 ## Checkpoint commits
 
 For each independently accepted checkpoint, review the complete diff, ARC,
@@ -318,20 +334,22 @@ handoff. Keep pushes, tags and releases separate.
 
 - `51bcae46945b32cbede0425f48f474faef35c28d` — Documentation: Explain experimental FBC analysis
 
+- `3d3c20fd3df303fefb0034954240c41201a3777f` — Feature: Expose experimental FBC analysis in Python
+
 ## Current handoff
 
-Checkpoint: SID-PY
-Scope: Checkpoint D. Python wheel parity and experimental API documentation.
-Baseline: 51bcae46945b32cbede0425f48f474faef35c28d
+Checkpoint: SID-05
+Scope: Automatic experimental desktop analysis, overlays and reports.
+Baseline: 3d3c20fd3df303fefb0034954240c41201a3777f
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
-State: Validated
+State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The local review page is `local/fbc-review/RAVEN-SID-review.html`.
-Partial: User review pending for each synthetic input. Detector overlays, invalid-bin tests, additional window coverage, classification, Python parity and scientific acceptance remain open.
+Partial: User review pending for each synthetic input. Desktop and scientific acceptance remain open. Installed Python parity passed for all 37 examples.
 Preserved: Original ARC records, PNM codec and JSON, measured bins, historical examples and scientific evidence.
-Validation: [Installed wheel parity](wheel-validation.json).
+Validation: [Desktop integration](desktop-validation.json) and [installed wheel parity](wheel-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
 Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
-Next: Connect the automatic desktop worker. Independent field accuracy remains unknown.
+Next: Package and review the demonstration captures. Independent field accuracy remains unknown.
 Recovery: Recheck Git changes, the source digest, prior receipts and task dependencies before resuming.
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed

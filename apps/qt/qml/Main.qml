@@ -232,6 +232,14 @@ ApplicationWindow {
     FileDialog { id:channelEstimationSaveDialog; title:"Export multi channel estimation"; fileMode:FileDialog.SaveFile; nameFilters:["JSON files (*.json)"]; defaultSuffix:"json"; onAccepted:channelEstimationBackend.export_json(selectedFile) }
     FolderDialog {id:spectrumFolderDialog;title:"Choose standard spectrum capture folder";currentFolder:window.initialCaptureFolder;onAccepted:spectrumBackend.import_collection(selectedFolder)}
     FileDialog {id:spectrumArchiveDialog;title:"Open standard spectrum capture archive";currentFolder:window.initialCaptureFolder;nameFilters:["Capture archives (*.zip *.tar *.tar.gz *.tgz)","All files (*)"];onAccepted:spectrumBackend.import_collection(selectedFile)}
+    FileDialog {
+        id: sidSaveDialog
+        title: "Export experimental spectrum candidates"
+        fileMode: FileDialog.SaveFile
+        nameFilters: ["JSON files (*.json)"]
+        defaultSuffix: "json"
+        onAccepted: backend.export_sid(selectedFile)
+    }
     FileDialog {id:spectrumSaveDialog;title:"Export full-resolution spectrum analysis";fileMode:FileDialog.SaveFile;nameFilters:["JSON files (*.json)"];defaultSuffix:"json";onAccepted:spectrumBackend.export_json(selectedFile)}
     FileDialog {id:preEqOriginalDialog;title:"Open original US Pre-EQ capture";fileMode:FileDialog.OpenFile;nameFilters:["PNM captures (*)"];currentFolder:window.initialCaptureFolder;onAccepted:comparisonBackend.open_pre_eq_original(selectedFile)}
     FileErrorDialog { id: fileError; theme: appTheme }
@@ -815,6 +823,25 @@ ApplicationWindow {
                             Layout.fillWidth: true
                             onAverageRequested: windowPoints => backend.apply_spectrum_average(windowPoints)
                         }
+                        SidPanel {
+                            id: sidPanel
+                            visible: spectrumControls.visible
+                            Layout.fillWidth: true
+                            enabled: !window.blocked
+                            theme: appTheme
+                            report: JSON.parse(backend.sid_json)
+                            onAnalyze: minimum => backend.run_sid(minimum)
+                            onCancel: backend.cancel_sid()
+                            onSave: sidSaveDialog.open()
+                            onZoom: (start, count) => {
+                                if (spectrumTools.workspace.active > 0) {
+                                    window.saveSpectrumPresentation()
+                                    backend.select_spectrum_tab(0)
+                                    window.restoreSpectrumPresentation()
+                                }
+                                backend.show_range(start, count)
+                            }
+                        }
                         ConstellationChart {
                             visible: window.viewport.constellation !== undefined
                             theme: appTheme
@@ -852,6 +879,7 @@ ApplicationWindow {
                             onRangeRequested: (start, count) => backend.show_range(start, count)
                         }
                         MeasurementChart {
+                            sidBands: sidPanel.visible ? sidPanel.bands : []
                             spectrumEnabled: window.metadata.spectrum_analysis !== undefined
                             onFrequencyRequested: spectrumTools.openFrequency()
                             onPowerRequested: (first, last) => backend.calculate_spectrum_power(first, last)

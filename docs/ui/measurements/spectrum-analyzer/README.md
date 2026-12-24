@@ -67,3 +67,30 @@ Example: `spectrum_analyzer.bin`.
 </picture>
 
 </details>
+
+## Experimental spectrum impairment detection
+
+Open one PNN9 capture. The Spectrum Analyzer draws the original trace and
+runs SID in the background on the full capture, even when a frequency tab
+or window average is active. **Cancel** stops an analysis. Enter a minimum
+change in dB and press **Rerun** to test another setting. The initial value
+is 3 dB. Periodic fits use their own amplitude threshold as explained in the
+[analysis equations](../../../reference/fbc-impairments.md).
+
+Use **Bands** and **Table** independently. Select a row to highlight it.
+**Isolate** hides other candidates and **Show all** restores them. **Zoom**
+returns to the full spectrum tab and includes a little surrounding context.
+The first and last bins are inclusive and start at zero. Frequencies refer
+to their centers. Overlapping candidates can describe the same bins.
+
+After analysis, **SID JSON** saves the complete experimental report to a new
+file. The ordinary capture export still contains the original measurement.
+Open the single-capture engineering report after the run to inspect derived
+evidence alongside measured metadata. An analysis failure leaves the chart
+available. A result with insufficient evidence cannot establish a clean plant.
+
+The automatic run assumes zero expected slope and has no confirmed channel
+plan or reference. A planned transition can look like a fault. Uniform loss
+and floor changes need a compatible reference in Rust or Python. Check
+acquisition settings, downstream allocation and independent measurements
+before attributing a candidate to a physical cause.

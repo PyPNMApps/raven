@@ -22,6 +22,11 @@ struct BandTab {
     view: MeasurementView,
     power: Value,
 }
+impl Workspace {
+    pub(super) fn supports_sid(&self) -> bool {
+        !self.tabs.is_empty()
+    }
+}
 impl bridge::ViewerBackend {
     /// Starts a fresh spectrum workspace after a successful capture load.
     /// # Returns

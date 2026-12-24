@@ -157,6 +157,7 @@ fn main() {
                 "qml/upstream/pre-eq/PreEqComparisonView.qml",
                 "qml/common/charts/MeasurementChart.qml",
                 "qml/spectrum/SpectrumControls.qml",
+                "qml/spectrum/SidPanel.qml",
                 "qml/spectrum/SpectrumCollectionView.qml",
                 "qml/downstream/channel-estimation/ChannelEstimationCollectionView.qml",
                 "qml/downstream/channel-estimation/ChannelEstimationCollectionSmoke.qml",

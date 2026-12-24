@@ -6,6 +6,7 @@ import QtQuick
 import QtTest
 import "helpers"
 import "../qml"
+import "../qml/spectrum" as Spectrum
 
 RenderTestCase {
     id: testCase
@@ -42,6 +43,46 @@ RenderTestCase {
         axisLabel: "Amplitude"
         unit: "dBmV"
         showSpectrumAverage: controls.showAverage
+    }
+    Spectrum.SidPanel {
+        id: sid
+        width: 880
+        visible: false
+        theme: appearance
+        property int startBin: -1
+        property int binCount: -1
+        onZoom: (start, count) => { startBin = start; binCount = count }
+    }
+    function test_sid_states_overlap_and_zoom() {
+        for (const state of ["pending", "running", "failed", "canceled", "unsupported",
+                             "no_candidates", "insufficient_evidence", "truncated"]) {
+            sid.report = {status: state}
+            compare(sid.running, state === "pending" || state === "running")
+            compare(sid.bands.length, 0)
+            verify(sid.summary.length > 0)
+        }
+        const region = {first_bin: 1, last_bin: 2, first_center_hz: 101000000, last_center_hz: 102000000}
+        const candidate = {shape: "tilt", change_db: 4, method: "robust_trend", ranges: [region]}
+        const before = JSON.stringify(chart.viewport)
+        sid.report = {status: "completed", source: {bin_count: 4}, candidates: [candidate, candidate]}
+        compare(sid.rows.length, 2)
+        sid.selected = 1
+        compare(sid.bands.length, 2)
+        verify(sid.bands[1].selected)
+        sid.isolated = true
+        compare(sid.bands.length, 1)
+        chart.sidBands = sid.bands
+        sid.zoomSelected()
+        compare(sid.startBin, 0)
+        compare(sid.binCount, 4)
+        sid.showBands = false
+        compare(sid.bands.length, 0)
+        compare(JSON.stringify(chart.viewport), before)
+        sid.report = {status: "running"}
+        compare(sid.selected, -1)
+        verify(!sid.isolated)
+        chart.sidBands = []
+        sid.showBands = true
     }
     function init() {
         controls.sampleCount = 4

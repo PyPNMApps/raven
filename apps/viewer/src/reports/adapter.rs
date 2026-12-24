@@ -10,6 +10,7 @@ use super::{
     schema::{Block, ChartType, Report, Source},
     validate, ReportResult,
 };
+use crate::measurements::spectrum_analysis::SidAnalysis;
 use crate::{ai::evidence::Evidence, Capture};
 use serde_json::{json, Value};
 
@@ -83,7 +84,15 @@ pub fn from_snapshot(
     snapshot: &Value,
     classification: Classification,
 ) -> ReportResult<Value> {
-    build_snapshot(title, owner, generation, snapshot, classification, None)
+    build_snapshot(
+        title,
+        owner,
+        generation,
+        snapshot,
+        classification,
+        None,
+        None,
+    )
 }
 fn build_snapshot(
     title: &str,
@@ -92,11 +101,17 @@ fn build_snapshot(
     snapshot: &Value,
     classification: Classification,
     chart: Option<Chart>,
+    sid: Option<&SidAnalysis>,
 ) -> ReportResult<Value> {
+    let mut identity = snapshot.to_string();
+    if let Some(sid) = sid {
+        identity.push_str(&sid.source_digest);
+        identity.push_str(sid.json());
+    }
     let mut context = Context::new(
         &format!(
             "{owner}-{}",
-            crate::ai::protocol::digest(snapshot.to_string().as_bytes())
+            crate::ai::protocol::digest(identity.as_bytes())
         ),
         generation,
         classification.clone(),
@@ -153,6 +168,9 @@ fn build_snapshot(
             },
         );
     }
+    if let Some(sid) = sid {
+        append_sid(&mut context, &mut blocks, sid, generation);
+    }
     let mut result = validate(&definition(title, &context, blocks), &context)?;
     result["prepared_question"] = json!(format!("Review the supplied {title} results in plain language. Separate observations from hypotheses, preserve all original units/scopes and explain unavailable evidence. Do not calculate new values or infer a physical cause without evidence."));
     Ok(result)
@@ -165,6 +183,30 @@ fn build_snapshot(
 /// # Errors
 /// Propagates existing measurement parsing, metadata and report validation failures.
 pub fn from_capture(capture: &Capture, generation: u64) -> ReportResult<Value> {
+    from_capture_with_sid(capture, generation, None)
+}
+/// Includes experimental evidence from the active spectrum worker.
+/// # Arguments
+/// * `capture` - Original capture.
+/// * `generation` - Current workspace revision.
+/// * `sid` - Completed analysis for this generation only.
+/// # Returns
+/// Validated report with separately classified derived tables.
+/// # Errors
+/// Invalid capture or presentation budget exceeded.
+pub fn from_capture_with_sid(
+    capture: &Capture,
+    generation: u64,
+    sid: Option<&SidAnalysis>,
+) -> ReportResult<Value> {
+    if sid.is_some_and(|s| {
+        s.source_digest != crate::ai::protocol::digest(capture.original_source().1)
+    }) {
+        return Err(failure(
+            "SidSource",
+            "Analysis belongs to a different capture.",
+        ));
+    }
     let metadata = capture.chart_metadata()?;
     let snapshot = serde_json::to_value(&metadata)
         .map_err(|_| failure("ReportSnapshot", "Could not format local capture metadata."))?;
@@ -184,6 +226,7 @@ pub fn from_capture(capture: &Capture, generation: u64) -> ReportResult<Value> {
         &snapshot,
         Classification::Measured,
         chart,
+        sid.filter(|_| metadata.spectrum_analysis.is_some()),
     )?;
     if metadata.title == "Upstream OFDMA RxMER — CMTS" {
         report["prepared_question_id"] = json!("cmts-upstream-rxmer");
@@ -337,6 +380,7 @@ pub fn from_cmts_rxmer_collection(
         &snapshot,
         Classification::Derived,
         Some(chart),
+        None,
     )?;
     report["prepared_question_id"] = json!("cmts-upstream-rxmer-collection");
     report["prepared_question_version"] = json!("1.0");
@@ -458,4 +502,56 @@ pub fn from_iuc_results(
     report["prepared_question_version"] = json!("1.0");
     report["prepared_question"]=json!("Review the supplied independent upstream IUC simulation outcomes. MERLIN owns all scientific calculations. Preserve each IUC's configuration, input RxMER/provenance, optional current Pre-EQ and explicit association assumptions. Distinguish configured probe MER from actual matched payload MER. Explain BER only over compared meaningful source bits and LDPC counters only over completed decoder decisions. Missing/unstarted outcomes are not zero errors. Do not pool cases or invent BCH counters, measured IUC assignments, PLC locations, universal thresholds or a physical fault cause. These are simulation outcomes, not modem counters. No live provider request is enabled by this local report.");
     Ok(report)
+}
+
+fn append_sid(context: &mut Context, blocks: &mut Vec<Block>, sid: &SidAnalysis, generation: u64) {
+    let report = &sid.report;
+    blocks.push(markdown("sid-summary", &format!(
+        "## Experimental spectrum analysis\n{:?} · {} candidates · {} unique bins · {:.2} dB minimum change · {} Hz span. Original zero-based bins are inclusive. The downstream plan is unverified. Candidates describe shapes only. Absolute changes require a compatible reference.",
+        report.status, report.candidates.len(), report.unique_affected_bins, report.config.min_change_db, report.config.span_hz)));
+    let mut rows = Vec::new();
+    for candidate in &report.candidates {
+        for range in &candidate.ranges {
+            rows.push(vec![
+                Some(format!("{:?}", candidate.shape)),
+                Some(range.first_center_hz.to_string()),
+                Some(range.last_center_hz.to_string()),
+                Some(range.first_bin.to_string()),
+                Some(range.last_bin.to_string()),
+                Some(format!("{:.4}", candidate.change_db)),
+                candidate.slope_db_per_mhz.map(|v| format!("{v:.6}")),
+                Some(format!("{:?}", candidate.method)),
+                Some("Candidate".into()),
+            ]);
+        }
+    }
+    for (index, chunk) in rows.chunks(64).enumerate() {
+        let id = format!("sid-regions-{index}");
+        context.tables.insert(
+            id.clone(),
+            Table {
+                columns: [
+                    "Shape",
+                    "Start Hz",
+                    "End Hz",
+                    "First bin",
+                    "Last bin",
+                    "Change dB",
+                    "dB/MHz",
+                    "Method",
+                    "Evidence",
+                ]
+                .map(String::from)
+                .to_vec(),
+                rows: chunk.to_vec(),
+                classification: Classification::Derived,
+                generation,
+            },
+        );
+        blocks.push(Block::Table {
+            id: id.clone(),
+            dataset_id: id,
+            title: "Experimental spectrum candidates".into(),
+        });
+    }
 }

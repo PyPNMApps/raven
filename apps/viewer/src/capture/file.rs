@@ -113,7 +113,18 @@ impl Capture {
     /// Reports serialization, existing destination and I/O failures. A partial
     /// file created by this operation is removed after a write failure.
     pub fn write_json_new(&self, path: &Path) -> Result<(), Diagnostic> {
-        let json = self.json()?;
+        Self::write_export_new(path, &self.json()?)
+    }
+
+    /// Writes already serialized analysis or measurement JSON with exclusive creation.
+    /// # Arguments
+    /// * `path` - New destination.
+    /// * `json` - Complete Rust serialization.
+    /// # Returns
+    /// Success once all bytes are synced.
+    /// # Errors
+    /// Existing file or I/O failure.
+    pub(crate) fn write_export_new(path: &Path, json: &str) -> Result<(), Diagnostic> {
         let mut output = std::fs::OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -149,7 +160,6 @@ impl Capture {
     /// Borrows the source identity and unchanged bytes for internal adapters.
     /// # Returns
     /// Display filename and bytes with this capture's lifetime; no I/O or copy.
-    #[cfg(feature = "merlin-fec")]
     pub(crate) fn original_source(&self) -> (&str, &[u8]) {
         (&self.filename, &self.bytes)
     }

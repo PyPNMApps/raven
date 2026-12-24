@@ -27,7 +27,11 @@ impl bridge::ViewerBackend {
                     )
                 })
                 .and_then(|capture| {
-                    viewer::reports::adapter::from_capture(capture, state.report_generation)
+                    viewer::reports::adapter::from_capture_with_sid(
+                        capture,
+                        state.report_generation,
+                        state.sid.result.as_deref(),
+                    )
                 }),
             "rxmer-collection" | "rxmer-playback" => viewer::reports::adapter::from_snapshot(
                 "RxMER collection / time series",

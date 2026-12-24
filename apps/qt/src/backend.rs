@@ -8,6 +8,7 @@ mod pre_equalization;
 mod reports;
 mod rxmer;
 mod rxmer_collection;
+mod sid;
 mod spectrum;
 
 #[cxx_qt::bridge]
@@ -38,6 +39,7 @@ mod bridge {
         #[qproperty(QString, rxmer_analysis_error)]
         #[qproperty(bool, rxmer_analysis_busy)]
         #[qproperty(QString, spectrum_workspace_json)]
+        #[qproperty(QString, sid_json)]
         #[qproperty(bool, pre_eq_current)]
         #[qproperty(bool, pre_eq_busy)]
         #[qproperty(QString, pre_eq_attachment_json)]
@@ -115,6 +117,15 @@ mod bridge {
         /// `url` is the selected destination; existing files are rejected.
         #[qinvokable]
         fn export_json(self: Pin<&mut ViewerBackend>, url: &QUrl);
+        /// Recompute exploratory candidates on the original bins.
+        #[qinvokable]
+        fn run_sid(self: Pin<&mut ViewerBackend>, minimum: f64);
+        /// Cancel the current exploratory analysis.
+        #[qinvokable]
+        fn cancel_sid(self: Pin<&mut ViewerBackend>);
+        /// Save an independent experimental report.
+        #[qinvokable]
+        fn export_sid(self: Pin<&mut ViewerBackend>, url: &QUrl);
 
         /// Fetches a bounded overview or exact detail for the requested range.
         /// Out-of-range requests leave the previous viewport intact.
@@ -258,6 +269,8 @@ pub struct ViewerBackendRust {
     navigation_json: QString,
     capture_revision: u32,
     viewport_json: QString,
+    sid_json: QString,
+    sid: sid::Session,
     spectrum_workspace_json: QString,
     spectrum_workspace: spectrum::Workspace,
     rxmer: rxmer::State,
@@ -308,6 +321,8 @@ impl Default for ViewerBackendRust {
             viewport_json: QString::from("{\"start\":0,\"total\":0,\"points\":[]}"),
             status: QString::from("Ready to open a local capture"),
             error_message: QString::default(),
+            sid_json: QString::from("{}"),
+            sid: sid::Session::default(),
             spectrum_workspace_json: QString::from("{}"),
             spectrum_workspace: spectrum::Workspace::default(),
             rxmer: rxmer::State::default(),
@@ -470,6 +485,7 @@ impl bridge::ViewerBackend {
                     backend.as_mut().set_busy(false);
                     match result {
                         Ok(loaded) => {
+                            backend.as_mut().clear_sid();
                             backend.as_mut().cancel_rxmer_analysis();
                             backend.as_mut().remove_pre_eq_update();
                             backend
@@ -486,6 +502,7 @@ impl bridge::ViewerBackend {
                                 .as_mut()
                                 .set_viewport_json(QString::from(&loaded.viewport));
                             backend.as_mut().reset_spectrum_workspace();
+                            backend.as_mut().run_sid(3.0);
                             backend.as_mut().set_loaded(true);
                             backend
                                 .as_mut()
@@ -513,6 +530,13 @@ impl bridge::ViewerBackend {
     /// Immediately starts one export worker. Busy/no-capture calls do nothing;
     /// failures update the visible diagnostic without discarding the capture.
     pub fn export_json(mut self: Pin<&mut Self>, url: &QUrl) {
+        self.as_mut().export_capture(url, None);
+    }
+    fn export_capture(
+        mut self: Pin<&mut Self>,
+        url: &QUrl,
+        sid: Option<Arc<viewer::measurements::spectrum_analysis::SidAnalysis>>,
+    ) {
         if *self.busy() {
             return;
         }
@@ -534,7 +558,10 @@ impl bridge::ViewerBackend {
         let spawn = std::thread::Builder::new()
             .name("qt-export-json".into())
             .spawn(move || {
-                let result = capture.write_json_new(&path);
+                let result = match sid {
+                    Some(report) => report.write_new(&path),
+                    None => capture.write_json_new(&path),
+                };
                 let _queued = qt_thread.queue(move |mut backend| {
                     backend.as_mut().set_busy(false);
                     match result {
@@ -898,6 +925,7 @@ impl bridge::ViewerBackend {
         self.as_mut().cancel_rxmer_analysis();
         self.as_mut().remove_pre_eq_update();
         self.as_mut().set_pre_eq_current(false);
+        self.as_mut().clear_sid();
         self.as_mut().rust_mut().spectrum_workspace = spectrum::Workspace::default();
         self.as_mut()
             .set_spectrum_workspace_json(QString::from("{}"));

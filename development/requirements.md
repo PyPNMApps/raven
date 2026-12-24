@@ -943,7 +943,7 @@ Contract: Render the source first and start analysis automatically off the UI th
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-05](checklist.md#arc-sid-05)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Connect the original spectrum to asynchronous experimental SID, chart overlays, engineering reports and separate JSON export.
 
 <a id="arc-req-sid-06"></a>
 ## REQ-SID-06 — Independent synthetic corpus and demonstrations
