@@ -134,3 +134,40 @@ fn paired_rise_preserves_bins_and_optional_allocation() {
     assert_eq!(count(&run(&fixture([-2900; 256])), Signature::FloorRise), 0);
     assert_eq!(count(&result(&bytes, ctx), Signature::FloorRise), 0);
 }
+#[test]
+fn disjoint_stop_regions_and_planned_step() {
+    let mut v = [-3500; 256];
+    v[64..192].fill(-2300);
+    let r = result(&fixture(v), Context::default());
+    let f = r
+        .findings
+        .iter()
+        .find(|f| f.shape == Label::Additional(Signature::BandPass))
+        .unwrap();
+    assert_eq!(
+        (f.bin_count, f.ranges.len(), f.transitions.len()),
+        (128, 2, 2)
+    );
+    assert!(f.center_hz.is_none());
+    assert_eq!(f.depth_db, Some(12.));
+    assert!(f.transitions[0].slope_db_per_mhz > 0.);
+    let plan = Context {
+        expected_step_db: Some(4.),
+        ..Context::default()
+    };
+    v[64..].fill(-3100);
+    assert_eq!(
+        count(&result(&fixture(v), plan.clone()), Signature::LevelMismatch),
+        0
+    );
+    v[64..].fill(-2500);
+    let r = result(&fixture(v), plan);
+    assert_eq!(
+        r.findings
+            .iter()
+            .find(|f| f.shape == Label::Additional(Signature::LevelMismatch))
+            .unwrap()
+            .change_db,
+        6.
+    );
+}

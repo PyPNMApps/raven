@@ -97,3 +97,22 @@ neighbors. With no tone list infer two isolated peaks only when both
 exceed the third by that threshold. Inference is circular evidence.
 Products report prominence, not input power or distortion ratio. Leakage,
 broadening, coincident carriers and unknown drive prevent causal inference.
+
+For one or two abrupt jumps above threshold require stable plateaus
+(all samples within half threshold of the median, at least eight bins
+and four RBWs). Compare adjacent medians or the center to the mean of
+matching outer levels. Report attenuated bins at 9 to under 24 dB
+(and at least the configured threshold). The complement within the
+run is the pass region. The midpoint between neighboring centers,
+one sample interval and signed finite difference in dB/MHz describe
+the sampled edge. True skirt width below RBW remains unresolved.
+Smooth skirts remain provisional roll observations. A planned notch
+is spectrally identical to the injected stop response.
+
+Supply expected_step_db only for an isolated pair of occupied plateaus,
+right minus left. A single boundary then uses measured minus expected
+change and the configured threshold. The expanded view replaces generic
+adjacency in that mode. Without a plan a step remains provisional.
+For paired rises the slope uses last minus first quarter medians divided
+by the distance between those quarters in MHz. Broadband growth without
+known occupancy and input level cannot identify clipping, CPD, CSO or CTB.

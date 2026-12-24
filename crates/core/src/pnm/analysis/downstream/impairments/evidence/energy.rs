@@ -73,13 +73,18 @@ pub(super) fn measure(
             i += 1
         }
         if a >= 4 * guard && n - i >= 4 * guard && i - a >= 8 * guard {
-            out.add(
+            let q = (i - a) / 4;
+            let slope = (median(&delta[i - q..i]) - median(&delta[a..a + q])) * 1e6
+                / ((i - a - q) as f64 * out.baseline.source.spacing_hz);
+            if let Some(f) = out.add(
                 Label::Additional(Signature::FloorRise),
                 bins(a, i),
                 median(&delta[a..i]) - shoulder,
                 t,
                 "paired_reference".into(),
-            );
+            ) {
+                f.slope_db_per_mhz = Some(slope);
+            }
         }
     }
 }

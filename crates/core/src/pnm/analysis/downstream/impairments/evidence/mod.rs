@@ -4,7 +4,9 @@
  */
 //! Experimental evidence for SID. The embedded v1 analysis remains authoritative.
 use super::*;
+mod edges;
 mod energy;
+pub use edges::Transition;
 mod products;
 use serde::{Deserialize, Serialize};
 
@@ -66,6 +68,7 @@ pub struct Finding {
     pub limitation: &'static str,
     pub corroboration: &'static str,
     pub overlapping_bands: Vec<String>,
+    pub transitions: Vec<Transition>,
 }
 /// Experimental schema 2.0. Baseline has its own version, status and count.
 #[derive(Debug, Serialize)]
@@ -88,6 +91,11 @@ impl Evidence {
     pub fn to_json(&self) -> serde_json::Result<String> {
         if self.findings.iter().any(|f| {
             !f.change_db.is_finite()
+                || f.transitions.iter().any(|x| {
+                    !x.midpoint_hz.is_finite()
+                        || !x.width_hz.is_finite()
+                        || !x.slope_db_per_mhz.is_finite()
+                })
                 || !f.width_hz.is_finite()
                 || !f.threshold_db.is_finite()
                 || f.periods_hz
@@ -144,7 +152,8 @@ impl Evidence {
             center_hz,
             width_hz: count as f64 * self.baseline.source.spacing_hz,
             change_db: change,
-            depth_db: (change < 0.).then_some(-change),
+            depth_db: (change < 0. && shape != Label::Additional(Signature::LevelMismatch))
+                .then_some(-change),
             slope_db_per_mhz: None,
             periods_hz: vec![],
             threshold_db: threshold,
@@ -153,6 +162,7 @@ impl Evidence {
             limitation,
             corroboration,
             overlapping_bands,
+            transitions: vec![],
         });
         self.findings.last_mut()
     }
@@ -250,6 +260,9 @@ pub fn analyze(
         unique_affected_bins: 0,
     };
     for c in out.baseline.candidates.clone() {
+        if c.shape == Shape::Adjacency && out.context.expected_step_db.is_some() {
+            continue;
+        }
         if let Some(f) = out.add(
             Label::Original(c.shape),
             c.ranges,
@@ -273,6 +286,7 @@ pub fn analyze(
             let data = &values[slice.clone()];
             waves(&mut out, range, data, cancel)?;
             products::measure(&mut out, range, &hz, data);
+            edges::measure(&mut out, range, &hz, data);
             energy::measure(
                 &mut out,
                 range,
@@ -281,6 +295,9 @@ pub fn analyze(
                 other.as_ref().map(|v| &v[slice]),
             );
         }
+    }
+    if out.findings.is_empty() && out.status == Status::Completed {
+        out.status = Status::NoCandidates;
     }
     out.finish();
     Ok(out)
