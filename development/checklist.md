@@ -816,10 +816,10 @@ Requirements: [REQ-DIRECTION-07](requirements.md#arc-req-direction-07)
 Depends on: [RAVEN-P6](checklist.md#arc-raven-p6)
 Code: [core analysis](../crates/core/src/pnm/analysis), [viewer](../apps/viewer/src), [Qt](../apps/qt), [bindings](../bindings/python), [documentation](../docs)
 Tests: [core](../crates/core/tests), [viewer](../apps/viewer/tests), [Qt](../apps/qt/tests), [Python](../bindings/python/tests), [QA](../tools/ci)
-Historical evidence: [current local acceptance](../docs/development/features/direction-workspaces/phase7-validation.json), [README-only freshness](../docs/development/features/direction-workspaces/branding-raven-p7-freshness.json), [IUC display regression](../docs/development/features/direction-workspaces/iuc-display-raven-p7-validation.json), [IUC drop validation](../docs/development/features/direction-workspaces/iuc-drop-raven-p7-validation.json), [IUC traffic and build identity](../docs/development/features/direction-workspaces/iuc-traffic-raven-p7-validation.json), [IUC run controls](../docs/development/features/direction-workspaces/iuc-controls-raven-p7-validation.json), [IUC modulation and FEC popup](../docs/development/features/direction-workspaces/iuc-fec-popup-raven-p7-validation.json), [IUC FEC comparison](../docs/development/features/direction-workspaces/iuc-fec-table-raven-p7-validation.json), [IUC toolbar and dropdown validation](../docs/development/features/direction-workspaces/iuc-toolbar-raven-p7-validation.json), [RAVEN attribution regression](../docs/development/raven-attribution/raven-p7.json), [Math documentation regression](../docs/development/math-validation/raven-p7.json), [Platform policy revalidation](../docs/development/features/platform-support/revalidation/raven-p7.json), [responsive IUC header checks](../docs/development/features/direction-workspaces/iuc-responsive-header-raven-p7.json), [Windows QML preflight validation](../docs/development/ci-preflight-validation/windows-iuc/raven-p7.json), [Toolchain lifecycle revalidation](../docs/development/features/toolchain-lifecycle/revalidation/raven-p7.json), [IUC layout validation](../docs/development/release-validation/v0.8.4/iuc-layout/raven-p7.json), [dependency alignment revalidation](../docs/development/features/dependency-version-alignment/revalidation/raven-p7.json), [External API documentation regression](../docs/development/features/python-pnm-api/external-validation/raven-p7.json), [Sphinx documentation regression](../docs/development/features/python-pnm-api/sphinx-validation/raven-p7.json), [Rust baseline revalidation](../docs/development/features/toolchain-lifecycle/msrv-validation/raven-p7.json), [OFDM input drop regression](../docs/development/features/direction-workspaces/ofdm-input-drop/raven-p7.json), [Resource governance integration](../docs/development/features/resource-footprint/validation/raven-p7.json), [Workflow integration](../docs/development/features/incremental-development/validation/raven-p7.json), [Rust guide verification](../docs/development/features/pnm-codec/rust/raven-p7.json), [MERLIN integration checks](../docs/development/features/direction-workspaces/v090/raven-p7.json), [Candidate v0.9.0](../docs/development/release-validation/v0.9.0/raven-p7.json), [Optional cache revalidation](../docs/development/release-validation/intel-cache/raven-p7.json), [Documentation and integration revalidation](../docs/development/features/direction-workspaces/v092/raven-p7.json), [Candidate v1.0.0](../docs/development/release-validation/v1.0.0/raven-p7.json)
-Evidence: [Candidate v1.0.1](../docs/development/release-validation/v1.0.1/raven-p7.json)
+Historical evidence: [current local acceptance](../docs/development/features/direction-workspaces/phase7-validation.json), [README-only freshness](../docs/development/features/direction-workspaces/branding-raven-p7-freshness.json), [IUC display regression](../docs/development/features/direction-workspaces/iuc-display-raven-p7-validation.json), [IUC drop validation](../docs/development/features/direction-workspaces/iuc-drop-raven-p7-validation.json), [IUC traffic and build identity](../docs/development/features/direction-workspaces/iuc-traffic-raven-p7-validation.json), [IUC run controls](../docs/development/features/direction-workspaces/iuc-controls-raven-p7-validation.json), [IUC modulation and FEC popup](../docs/development/features/direction-workspaces/iuc-fec-popup-raven-p7-validation.json), [IUC FEC comparison](../docs/development/features/direction-workspaces/iuc-fec-table-raven-p7-validation.json), [IUC toolbar and dropdown validation](../docs/development/features/direction-workspaces/iuc-toolbar-raven-p7-validation.json), [RAVEN attribution regression](../docs/development/raven-attribution/raven-p7.json), [Math documentation regression](../docs/development/math-validation/raven-p7.json), [Platform policy revalidation](../docs/development/features/platform-support/revalidation/raven-p7.json), [responsive IUC header checks](../docs/development/features/direction-workspaces/iuc-responsive-header-raven-p7.json), [Windows QML preflight validation](../docs/development/ci-preflight-validation/windows-iuc/raven-p7.json), [Toolchain lifecycle revalidation](../docs/development/features/toolchain-lifecycle/revalidation/raven-p7.json), [IUC layout validation](../docs/development/release-validation/v0.8.4/iuc-layout/raven-p7.json), [dependency alignment revalidation](../docs/development/features/dependency-version-alignment/revalidation/raven-p7.json), [External API documentation regression](../docs/development/features/python-pnm-api/external-validation/raven-p7.json), [Sphinx documentation regression](../docs/development/features/python-pnm-api/sphinx-validation/raven-p7.json), [Rust baseline revalidation](../docs/development/features/toolchain-lifecycle/msrv-validation/raven-p7.json), [OFDM input drop regression](../docs/development/features/direction-workspaces/ofdm-input-drop/raven-p7.json), [Resource governance integration](../docs/development/features/resource-footprint/validation/raven-p7.json), [Workflow integration](../docs/development/features/incremental-development/validation/raven-p7.json), [Rust guide verification](../docs/development/features/pnm-codec/rust/raven-p7.json), [MERLIN integration checks](../docs/development/features/direction-workspaces/v090/raven-p7.json), [Candidate v0.9.0](../docs/development/release-validation/v0.9.0/raven-p7.json), [Optional cache revalidation](../docs/development/release-validation/intel-cache/raven-p7.json), [Documentation and integration revalidation](../docs/development/features/direction-workspaces/v092/raven-p7.json), [Candidate v1.0.0](../docs/development/release-validation/v1.0.0/raven-p7.json), [Candidate v1.0.1](../docs/development/release-validation/v1.0.1/raven-p7.json)
+Evidence: [SID downstream module regression](../docs/development/features/fbc-spectrum-impairment-detection/direction-regression.json)
 Feature documentation: [design](../docs/development/features/direction-workspaces/design.md)
-Changes: 2026-12-06 — Register the user's seventh migration milestone after Phase 6, separate from Phase 3 new-code ownership establishment. 2026-12-06 — Begin Phase 7 after verified local predecessor 455317689d7150e857095062973d7a2f38bca7a6; preserve source-bound history, direction-specific ownership and external acceptance limits. 2026-12-06 — Accept the Phase 7 directional/shared physical-owner migration after full current-source QA, public Rust/QML compatibility, unchanged native scientific exports, skill discovery and protected-history checks. Preserve original acceptance records and remaining native/platform/real-source limitations; verify the mandatory local helper commit. 2026-12-06 — Verify final Phase 7 local helper commit 1715c6f4cee2f8d787ff4b19aa3a5283568b7bd6; all seven milestone SHAs are recoverable from the original checklist and Git history. No remote or release operation occurred. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Revalidate README-only freshness with unchanged accepted runtime/source and 36 documentation/ARC cases. Retain the verified local milestone and immutable historical evidence; original branding follow-up remains uncommitted. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Revalidate current sources with the full local gate, admitted IUC chart and receiver tests, native screenshots and unchanged per-carrier simulation results. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Verify source-aware IUC drops, atomic compatibility checks and native dialog delivery. Revalidate shared owners with the full gate and retain the earlier evidence. 2026-12-06 — Accept the per-IUC traffic and About identity regression with source-bound local evidence. 2026-12-06 — Accept the IUC run controls and lifecycle regression with source-bound local evidence. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Accept the IUC modulation labels, FEC popup and regression with source-bound local evidence. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Accept the simultaneous IUC comparison and per-chip modulation tooltips with source-bound local evidence. 2026-12-06 — Revalidate the shared dropdown used by the directional workspaces. 2026-12-07 — Refresh source-bound evidence for the RAVEN attribution and naming changes after local validation. 2026-12-07 — Revalidate the equation documentation changes and preserve prior evidence. 2026-12-07 — Revalidate the platform policy and affected integration paths and preserve prior evidence. 2026-12-07 — Revalidate the directional workspace documentation and responsive IUC header. 2026-12-07 — Revalidate the Windows QML preflight, its guidance and IUC layout evidence. 2026-12-07 — Revalidate changed toolchain integration inputs and retain prior acceptance. 2026-12-07 — Revalidate narrow-window IUC actions and preserve the earlier record. 2026-12-08 — Revalidate the affected dependency inputs; preserve the prior acceptance. 2026-12-08 — Revalidate changed documentation fingerprints under DOCS-02 and retain the prior evidence. 2026-12-08 — Refresh documentation and QA fingerprints for DOCS-SPHINX-01; retain prior evidence. 2026-12-08 — Revalidate the Rust baseline documentation and preserve the prior receipt. 2026-12-08 — Revalidate shared source fingerprints after downstream OFDM input drop support. 2026-12-16 — Reconcile shared footprint governance changes and retain the previous receipt. 2026-12-17 — Reconcile shared workflow inputs and retain the previous receipt. 2026-12-19 — Verify the updated Rust guide and retain previous evidence. 2026-12-19 — Refresh affected fingerprints for MERLIN v0.9.0 and retain prior evidence. 2026-12-19 — Verify v0.9.0 candidate metadata. 2026-12-19 — Revalidate affected delivery and QA inputs for optional caching. 2026-12-20 — Revalidate shared inputs for the documentation and MERLIN v0.9.2 review. 2026-12-20 — Verify v1.0.0 candidate metadata. 2026-12-21 — Verify v1.0.1 candidate metadata.
+Changes: 2026-12-06 — Register the user's seventh migration milestone after Phase 6, separate from Phase 3 new-code ownership establishment. 2026-12-06 — Begin Phase 7 after verified local predecessor 455317689d7150e857095062973d7a2f38bca7a6; preserve source-bound history, direction-specific ownership and external acceptance limits. 2026-12-06 — Accept the Phase 7 directional/shared physical-owner migration after full current-source QA, public Rust/QML compatibility, unchanged native scientific exports, skill discovery and protected-history checks. Preserve original acceptance records and remaining native/platform/real-source limitations; verify the mandatory local helper commit. 2026-12-06 — Verify final Phase 7 local helper commit 1715c6f4cee2f8d787ff4b19aa3a5283568b7bd6; all seven milestone SHAs are recoverable from the original checklist and Git history. No remote or release operation occurred. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Revalidate README-only freshness with unchanged accepted runtime/source and 36 documentation/ARC cases. Retain the verified local milestone and immutable historical evidence; original branding follow-up remains uncommitted. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Revalidate current sources with the full local gate, admitted IUC chart and receiver tests, native screenshots and unchanged per-carrier simulation results. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Verify source-aware IUC drops, atomic compatibility checks and native dialog delivery. Revalidate shared owners with the full gate and retain the earlier evidence. 2026-12-06 — Accept the per-IUC traffic and About identity regression with source-bound local evidence. 2026-12-06 — Accept the IUC run controls and lifecycle regression with source-bound local evidence. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Accept the IUC modulation labels, FEC popup and regression with source-bound local evidence. 2026-12-06 — Reopen current source freshness for the direction-workspace roadmap; preserve previous receipts unchanged and require executed revalidation. 2026-12-06 — Accept the simultaneous IUC comparison and per-chip modulation tooltips with source-bound local evidence. 2026-12-06 — Revalidate the shared dropdown used by the directional workspaces. 2026-12-07 — Refresh source-bound evidence for the RAVEN attribution and naming changes after local validation. 2026-12-07 — Revalidate the equation documentation changes and preserve prior evidence. 2026-12-07 — Revalidate the platform policy and affected integration paths and preserve prior evidence. 2026-12-07 — Revalidate the directional workspace documentation and responsive IUC header. 2026-12-07 — Revalidate the Windows QML preflight, its guidance and IUC layout evidence. 2026-12-07 — Revalidate changed toolchain integration inputs and retain prior acceptance. 2026-12-07 — Revalidate narrow-window IUC actions and preserve the earlier record. 2026-12-08 — Revalidate the affected dependency inputs; preserve the prior acceptance. 2026-12-08 — Revalidate changed documentation fingerprints under DOCS-02 and retain the prior evidence. 2026-12-08 — Refresh documentation and QA fingerprints for DOCS-SPHINX-01; retain prior evidence. 2026-12-08 — Revalidate the Rust baseline documentation and preserve the prior receipt. 2026-12-08 — Revalidate shared source fingerprints after downstream OFDM input drop support. 2026-12-16 — Reconcile shared footprint governance changes and retain the previous receipt. 2026-12-17 — Reconcile shared workflow inputs and retain the previous receipt. 2026-12-19 — Verify the updated Rust guide and retain previous evidence. 2026-12-19 — Refresh affected fingerprints for MERLIN v0.9.0 and retain prior evidence. 2026-12-19 — Verify v0.9.0 candidate metadata. 2026-12-19 — Revalidate affected delivery and QA inputs for optional caching. 2026-12-20 — Revalidate shared inputs for the documentation and MERLIN v0.9.2 review. 2026-12-20 — Verify v1.0.0 candidate metadata. 2026-12-21 — Verify v1.0.1 candidate metadata. 2026-12-23 — Recheck the downstream registration after adding experimental spectrum preparation. Preserve the v1.0.1 receipt.
 
 <a id="arc-platform-01"></a>
 ## PLATFORM-01 — Adopt the platform and runtime lifecycle
@@ -969,3 +969,129 @@ Tests: [direct comparison](../docs/development/features/direction-workspaces/v09
 Feature documentation: [integration](../docs/development/features/direction-workspaces/design.md#current-handoff)
 Evidence: [Local parity and source verification](../docs/development/release-validation/v1.0.1/merlin-v101-01.json)
 Changes: 2026-12-21 — Verify both release pins, the retained codec and production parity for RAVEN v1.0.1.
+
+<a id="arc-sid-01"></a>
+## SID-01 — FBC acquisition and preprocessing
+
+Status: In progress
+Acceptance: Check fractional spacing, partial segments, malformed or unsupported inputs, missing bins, gaps, window and RBW changes. Prove no cross-gap smoothing, invented observations or source mutation.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-01](requirements.md#arc-req-sid-01)
+Depends on: [SID-06](checklist.md#arc-sid-06)
+Code: [downstream](../crates/core/src/pnm/analysis/downstream), [design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Tests: [input invariants](../crates/core/tests/test_sid_preparation.rs)
+Evidence: [preparation tests](../docs/development/features/fbc-spectrum-impairment-detection/preparation.json)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md#current-handoff)
+Changes: 2026-12-23 — Plan independent verification. Begin input preparation with independent numerical vectors. Keep corpus acceptance open pending human review.
+
+<a id="arc-sid-02"></a>
+## SID-02 — Spectral features and localization
+
+Status: Planned
+Acceptance: Compare slopes, edges, extrema, depths, periodicities, frequency bounds and exact indices with independent injections. Include compound and masked cases, legitimate boundaries and absent references.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-02](requirements.md#arc-req-sid-02)
+Depends on: [SID-01](checklist.md#arc-sid-01)
+Code: [owner](../crates/core/src/common/signal_processing)
+Tests: [verification area](../crates/core/tests)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-03"></a>
+## SID-03 — Explainable statistical classification
+
+Status: Planned
+Acceptance: Compare with deterministic detection on held-out captures. Test outlier score direction, degenerate inputs, seed repeatability, simultaneous labels and insufficient evidence. Document method selection and limitations.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-03](requirements.md#arc-req-sid-03)
+Depends on: [SID-02](checklist.md#arc-sid-02)
+Code: [owner](../crates/core/src/pnm/analysis)
+Tests: [verification area](../crates/core/tests)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-04"></a>
+## SID-04 — Independent Rust API and analysis JSON
+
+Status: Planned
+Acceptance: Exercise an external Rust caller, documented examples, deterministic Serde round trips, nulls, nonfinite values, unknown versions, overlap counts and independent expected reports. Recheck codec goldens and Rust/Python parity.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-04](requirements.md#arc-req-sid-04)
+Depends on: [SID-03](checklist.md#arc-sid-03)
+Code: [owner](../crates/core)
+Tests: [verification area](../crates/core/tests)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-05"></a>
+## SID-05 — Automatic Spectrum Analyzer analysis and reporting
+
+Status: Planned
+Acceptance: Exercise every state, rapid replacement, cancellation, failure, overlap isolation, export collisions and teardown. Compare chart, table and report to the same Rust result. Retain controls, collection behavior and source rendering.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-05](requirements.md#arc-req-sid-05)
+Depends on: [SID-04](checklist.md#arc-sid-04)
+Code: [owner](../apps/qt)
+Tests: [verification area](../apps/qt/tests)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-06"></a>
+## SID-06 — Independent synthetic corpus and demonstrations
+
+Status: In progress
+Acceptance: Record separate human review for every native synthetic render. Compare fixture derivatives against the untouched source, including all acquisition fields and out-of-range bins. Regenerate all injection and control families twice. Compare bytes and independent manifests, decode through the normal path and verify quantization and source indices. Record format limits before using test-only inputs.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-06](requirements.md#arc-req-sid-06)
+Depends on: None
+Code: [generator](../crates/core/examples/generate_sid), [design](../docs/development/features/fbc-spectrum-impairment-detection/design.md), [spectrum guide](../docs/ui/measurements/spectrum-analyzer/README.md)
+Tests: [generator checks](../crates/core/examples/generate_sid/tests.rs), [spectrum regressions](../crates/core/tests), [demo conventions](../tests/fixtures/demos)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-07"></a>
+## SID-07 — Scientific validation and resource acceptance
+
+Status: Planned
+Acceptance: Verify Experimental labeling across the surfaces listed in the SID design and confirm unchanged codec documentation. Publish reproducible metrics, denominators, misses, false alarms, ambiguities, repeatability, resource comparisons and open gaps. Run applicable scientific, codec, viewer, Qt, documentation, SW-QA and ARC gates with source-bound evidence.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-07](requirements.md#arc-req-sid-07)
+Depends on: [SID-DEMO](checklist.md#arc-sid-demo), [SID-PY](checklist.md#arc-sid-py)
+Code: [owner](../tools/validation)
+Tests: [verification area](../tools/ci)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-demo"></a>
+## SID-DEMO — Desktop demonstrations and guide
+
+Status: Planned
+Acceptance: Open packaged demos through the normal viewer. Compare truth and detector regions for each class. Capture the six required running-app examples in supported themes and verify guide instructions and exported JSON.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-06](requirements.md#arc-req-sid-06)
+Depends on: [SID-05](checklist.md#arc-sid-05), [SID-06](checklist.md#arc-sid-06)
+Code: [owner](../apps/viewer/src/measurements/spectrum_analysis)
+Tests: [verification area](../apps/viewer/tests)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open.
+
+<a id="arc-sid-py"></a>
+## SID-PY — Experimental Python bindings and cross-language parity
+
+Status: Planned
+Acceptance: Install a built wheel in an isolated environment without Qt. Run the documented typed Python example and compare against direct Rust calls on identical captures and configurations. Check exact JSON bytes, typed metrics, original ranges, status, limitations, provenance and error mappings. Include clean, overlapping, insufficient, unsupported and malformed cases. Run existing binding and codec regressions and verify Experimental labeling in Sphinx.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-PY](requirements.md#arc-req-sid-py)
+Depends on: [SID-04](checklist.md#arc-sid-04)
+Code: [PyO3](../bindings/python/src), [typed package](../bindings/python/python/raven_pnm)
+Tests: [binding tests](../bindings/python/tests), [Rust reference](../crates/core/tests)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Evidence: None
+Changes: 2026-12-23 — Require installed-wheel parity before scientific acceptance.

@@ -66,3 +66,4 @@ Example: `spectrum_analyzer.bin`.
 
 </details>
 
+**Experimental** — The [FBC impairment detection design](../../../development/features/fbc-spectrum-impairment-detection/design.md) describes planned analysis. The current viewer does not classify impairments automatically.

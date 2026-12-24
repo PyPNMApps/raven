@@ -7,3 +7,4 @@ pub mod channel_estimation;
 pub mod constellation;
 pub mod modulation_profile;
 pub mod rxmer;
+pub mod sid;

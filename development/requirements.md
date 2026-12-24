@@ -894,3 +894,83 @@ Architecture: [ARCH-ARC](architecture.md#arc-arch-arc)
 Tasks: [DEV-WORKFLOW-01](checklist.md#arc-dev-workflow-01)
 Feature documentation: [workflow design](../docs/development/features/incremental-development/design.md)
 Changes: 2026-12-17 — Add interruption recovery and execution boundaries to the original governance contract. 2026-12-17 — Keep the historical workflow request discoverable without treating it as active execution authority.
+
+<a id="arc-req-sid-01"></a>
+## REQ-SID-01 — FBC acquisition and preprocessing
+
+Status: Active
+Contract: Use the authoritative downstream spectrum decode and checked bin centers. Preserve source identity, raw order, amplitudes and acquisition settings. Keep masks, derived samples and original indices separate. Scale processing to physical resolution and abstain when context is inadequate. Bound allocation before deriving a grid and reject mismatched masks. Keep gaps and short runs out of the derived trace.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-01](checklist.md#arc-sid-01)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation. Define explicit downstream selection and physical window coverage.
+
+<a id="arc-req-sid-02"></a>
+## REQ-SID-02 — Spectral features and localization
+
+Status: Active
+Contract: Detect the supported spectral shapes on measured regions with explicit units, reference checks and uncertainty. Return all overlapping candidates with disjoint zero-based inclusive ranges per instance. Count the union once. Amplitude ripple alone cannot establish phase or fault distance.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-02](checklist.md#arc-sid-02)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation.
+
+<a id="arc-req-sid-03"></a>
+## REQ-SID-03 — Explainable statistical classification
+
+Status: Active
+Contract: Implement justified statistical or unsupervised methods in Rust. Record parameters, scaling and seeds. Separate detection strength, classification support and severity. Preserve ambiguous results and never infer confirmed physical causes from clusters.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-03](checklist.md#arc-sid-03)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation.
+
+<a id="arc-req-sid-04"></a>
+## REQ-SID-04 — Independent Rust API and analysis JSON
+
+Status: Active
+Contract: Expose typed input, configuration, errors and results without desktop or Python dependencies. Serialize a separate versioned report with provenance, status, methods, units, frequency and bin ranges, evidence, limitations and summaries. Preserve lossless PNM contracts.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-04](checklist.md#arc-sid-04)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation.
+
+<a id="arc-req-sid-05"></a>
+## REQ-SID-05 — Automatic Spectrum Analyzer analysis and reporting
+
+Status: Active
+Contract: Render the source first and start analysis automatically off the UI thread. Support bounded cancellation, supersession, configuration reruns, selectable overlays, table, zoom, engineering reports and no-clobber JSON export in the existing workflow.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-05](checklist.md#arc-sid-05)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation.
+
+<a id="arc-req-sid-06"></a>
+## REQ-SID-06 — Independent synthetic corpus and demonstrations
+
+Status: Active
+Contract: Generate seeded, versioned, openable spectra through supported PNM encoding. Derive truth from injection parameters independently of the detector. For derivatives of existing FBC examples, preserve acquisition fields and every sample outside injection support. Limit truth to the introduced changes. Separate numerical tests, full captures, desktop demos and authorized external labels. Provide an individual native render and an initially unchecked human review item for every synthetic capture. Keep visual review separate from scientific acceptance. Demonstrate actual detector output in the application.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-06](checklist.md#arc-sid-06), [SID-DEMO](checklist.md#arc-sid-demo)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation.
+
+<a id="arc-req-sid-07"></a>
+## REQ-SID-07 — Scientific validation and resource acceptance
+
+Status: Active
+Contract: Measure classification and localization against independent truth with reviewed class-specific tolerances. Preserve measurement, codec, simulation and desktop regressions. Record matched resource evidence under RESOURCE-FOOTPRINT-01 and limit claims to demonstrated domains. Identify SID as Experimental in all user-facing documentation, examples, results and reports. Retain this designation until a separate evidence-based review approves a change.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-07](checklist.md#arc-sid-07)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Define the SID contract before implementation.
+
+<a id="arc-req-sid-py"></a>
+## REQ-SID-PY — Experimental Python access to Rust SID
+
+Status: Active
+Contract: The optional raven_pnm package MUST provide typed access to the same Rust SID inputs, configuration, results, errors and versioned JSON as direct Rust callers. Preserve exact original-bin coverage, metrics, uncertainty and provenance. Keep scientific computation and serialization in Rust, independent of Qt and Python. Preserve existing Python decoding and codec contracts.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-PY](checklist.md#arc-sid-py)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Include Python parity in the approved SID scope.
