@@ -97,14 +97,15 @@ class InstallerSampleTests(unittest.TestCase):
         binaries = {name for name in paths if name.endswith('.bin')}
         self.assertEqual(len(binaries), 51)
         for name in binaries:
-            truth = Path(name).with_suffix('.truth.json')
-            self.assertIn(str(truth), paths)
+            binary = samples.relative_path(name)
+            truth = binary.with_suffix('.truth.json')
+            self.assertIn(truth.as_posix(), paths)
             plan = json.loads((samples.DEMO_ROOT / sid['source'] / truth).read_text(encoding='utf-8'))
             self.assertTrue(plan['synthetic'])
-            self.assertEqual(plan['name'], Path(name).stem)
+            self.assertEqual(plan['name'], binary.stem)
             self.assertEqual(plan['generator_revision'], 2 if name.startswith('expansion/') else 1)
             if plan['reference']:
-                self.assertIn((Path(name).parent / plan['reference']).as_posix(), binaries)
+                self.assertIn((binary.parent / plan['reference']).as_posix(), binaries)
         self.assertEqual(sum(len([item for item in entry['files'] if item['path'].endswith('.bin')])
                              for entry in datasets), 509)
 
