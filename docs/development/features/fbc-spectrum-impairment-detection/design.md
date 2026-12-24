@@ -463,11 +463,13 @@ v1 reports intact. No additional runtime dependencies or worker pools.
 
 - `37b6926898f904d0f89a873b11ba5911d498d268` — Feature: Measure experimental nonuniform ripple
 
+- `3f06c0ae0cde692387fe9633a6fe08d93c3fa625` — Feature: Localize experimental FBC excess energy
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: D. Measure excess bands and reference-relative floor changes without service attribution.
-Baseline: 37b6926898f904d0f89a873b11ba5911d498d268
+Scope: E. Test harmonic and intermodulation coincidences against a linear waveform control.
+Baseline: 3f06c0ae0cde692387fe9633a6fe08d93c3fa625
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.

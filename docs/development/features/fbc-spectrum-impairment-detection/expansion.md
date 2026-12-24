@@ -85,3 +85,15 @@ measurement in dB, then subtract the mean of the two outer 4g medians.
 Require an interior run of at least 8g above threshold. This rejects a
 constant gain shift but requires stable edges. Neither method proves noise.
 These are exploratory thresholds, not DOCSIS limits.
+
+For coherent samples x (sum of two cosines), the waveform generator uses
+y = x + 0.4x² + 0.2x³ in mV with coefficients in reciprocal powers of mV.
+Project onto the rectangular DFT grid and express RMS magnitude relative
+to 1 mV. The linear control omits both powers. For input tones a,b (also
+allow a=b), predict |a±b| and |2a±b| in Hz. Require two distinct nearest
+interior bins within max(RBW, half spacing) of predictions, away from
+fundamentals, each at least max(6 dB, configured change) above both
+neighbors. With no tone list infer two isolated peaks only when both
+exceed the third by that threshold. Inference is circular evidence.
+Products report prominence, not input power or distortion ratio. Leakage,
+broadening, coincident carriers and unknown drive prevent causal inference.

@@ -5,6 +5,7 @@
 //! Experimental evidence for SID. The embedded v1 analysis remains authoritative.
 use super::*;
 mod energy;
+mod products;
 use serde::{Deserialize, Serialize};
 
 /// Optional engineering context. No geographic allocation or carrier is inferred.
@@ -271,6 +272,7 @@ pub fn analyze(
             let slice = range.first_bin..=range.last_bin;
             let data = &values[slice.clone()];
             waves(&mut out, range, data, cancel)?;
+            products::measure(&mut out, range, &hz, data);
             energy::measure(
                 &mut out,
                 range,
