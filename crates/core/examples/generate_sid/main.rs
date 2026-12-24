@@ -4,6 +4,7 @@
  */
 //! Development-only experimental FBC corpus. Injection plans precede synthesis.
 //! Run with a new destination directory. No detector or application dependency.
+mod expansion;
 mod plan;
 use plan::{catalog, measured, Case};
 use pnm::pnm::codec::{model::MeasurementFields, CodecDocument, CodecLimits};
@@ -94,7 +95,14 @@ fn main() -> Result<()> {
             .ok_or("Supply a new output directory")?,
     );
     let mut args = std::env::args_os().skip(2);
-    let measured = match args.next().as_deref() {
+    let mode = args.next();
+    if mode.as_deref() == Some(std::ffi::OsStr::new("--expansion")) {
+        if args.next().is_some() {
+            return Err("Unexpected argument".into());
+        }
+        return expansion::write(&path);
+    }
+    let measured = match mode.as_deref() {
         None => false,
         Some(arg) if arg == "--measured" && args.next().is_none() => true,
         _ => return Err("Expected a new output directory and optional --measured".into()),

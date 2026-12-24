@@ -457,11 +457,13 @@ The sequence is assessment, generation, reflections, noise, products,
 transitions, APIs, desktop and scoring. Keep the existing engine and public
 v1 reports intact. No additional runtime dependencies or worker pools.
 
+- `77692bc841c98789ae5e236de19339673be57d0c` — Documentation: Map experimental FBC evidence
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: A. Freeze the development catalog and register the evidence matrix.
-Baseline: 02d6cedb74773e1ab93614cf8cf8d52b244637c8
+Scope: B. Build independent development, withheld and measured FBC injection plans.
+Baseline: 77692bc841c98789ae5e236de19339673be57d0c
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
