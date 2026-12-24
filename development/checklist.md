@@ -894,7 +894,7 @@ Tests: [gate routing](../tools/ci/test_validation.py), [footprint cases](../tool
 Historical evidence: [Adoption checks](../docs/development/features/resource-footprint/validation/adoption.json), [Workflow integration](../docs/development/features/incremental-development/validation/resource-footprint-01.json), [topic index verification](../docs/development/features/pnm-codec/rust/resource-footprint-01.json), [MERLIN integration checks](../docs/development/features/direction-workspaces/v090/resource-footprint-01.json)
 Evidence: [Optional cache revalidation](../docs/development/release-validation/intel-cache/resource-footprint-01.json)
 Feature documentation: [design](../docs/development/features/resource-footprint/design.md)
-Changes: 2026-12-16 — Adopt the methodology and qualify deterministic governance checks on this Linux VM. 2026-12-16 — Complete the full local gate and scoped adoption checks. Preserve existing budgets and target-specific measurement gaps. 2026-12-17 — Reconcile shared workflow inputs and retain the previous receipt. 2026-12-19 — Verify the updated topic index and retain previous evidence. 2026-12-19 — Refresh affected fingerprints for MERLIN v0.9.0 and retain prior evidence. 2026-12-19 — Revalidate affected delivery and QA inputs for optional caching.
+Changes: 2026-12-16 — Adopt the methodology and qualify deterministic governance checks on this Linux VM. 2026-12-16 — Complete the full local gate and scoped adoption checks. Preserve existing budgets and target-specific measurement gaps. 2026-12-17 — Reconcile shared workflow inputs and retain the previous receipt. 2026-12-19 — Verify the updated topic index and retain previous evidence. 2026-12-19 — Refresh affected fingerprints for MERLIN v0.9.0 and retain prior evidence. 2026-12-19 — Revalidate affected delivery and QA inputs for optional caching. 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features.
 
 <a id="arc-dev-workflow-01"></a>
 ## DEV-WORKFLOW-01 — Incremental development and persistent handoff
@@ -1011,8 +1011,8 @@ Depends on: [SID-02](checklist.md#arc-sid-02)
 Code: [Rust detection](../crates/core/src/pnm/analysis/downstream), [design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
 Tests: [detector vectors](../crates/core/tests/test_sid_detection.rs), [corpus](../crates/core/examples/generate_sid), [independent comparison](../crates/core/tests/test_sid_comparison.rs)
 Evidence: [independent-intervals](../docs/development/features/fbc-spectrum-impairment-detection/independent-intervals.json)
-Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md#current-handoff)
-Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Compare the frozen detector with a deterministic two-means baseline on new fractional-grid unit vectors. 2026-12-23 — Evaluate frozen SID filter-like support against deterministic two-means on 24 new numerical pairs. No independent field labels.
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open. 2026-12-23 — Compare the frozen detector with a deterministic two-means baseline on new fractional-grid unit vectors. 2026-12-23 — Evaluate frozen SID filter-like support against deterministic two-means on 24 new numerical pairs. No independent field labels. 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features.
 
 <a id="arc-sid-04"></a>
 ## SID-04 — Independent Rust API and analysis JSON
@@ -1069,7 +1069,7 @@ Code: [design](../docs/development/features/fbc-spectrum-impairment-detection), 
 Tests: [corpus](../crates/core/examples/generate_sid), [vectors](../crates/core/tests/test_sid_detection.rs)
 Evidence: [catalog-validation](../docs/development/features/fbc-spectrum-impairment-detection/catalog-validation.json)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance. 2026-12-23 — Characterize revision 1 on the development catalog. No field accuracy or resource acceptance claim.
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance. 2026-12-23 — Characterize revision 1 on the development catalog. No field accuracy or resource acceptance claim. 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features.
 
 <a id="arc-sid-demo"></a>
 ## SID-DEMO — Desktop demonstrations and guide
@@ -1083,7 +1083,21 @@ Code: [installer demos](../tests/fixtures/demos), [sample bundler](../scripts/re
 Tests: [packaging](../tools/release/test_samples.py)
 Evidence: [demo-validation](../docs/development/features/fbc-spectrum-impairment-detection/demo-validation.json)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance. 2026-12-23 — Compare 21 bundled examples and 16 measured-background examples with Rust through the Linux file picker in both themes. Human review remains open. 2026-12-23 — Link the experimental overview to the public entry point. 2026-12-23 — Retain the packaged demonstration evidence and pass the handoff to statistical evaluation.
+Changes: 2026-12-23 — Plan independent verification. Acceptance remains open. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance. 2026-12-23 — Compare 21 bundled examples and 16 measured-background examples with Rust through the Linux file picker in both themes. Human review remains open. 2026-12-23 — Link the experimental overview to the public entry point. 2026-12-23 — Retain the packaged demonstration evidence and pass the handoff to statistical evaluation. 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features.
+
+<a id="arc-sid-08"></a>
+## SID-08 — Expanded classification and corroboration
+
+Status: In progress
+Acceptance: Freeze the original 21 results. Test development and held-out controls separately with inclusive interval metrics, deterministic repeats and no cross-mask matching. Verify Rust and installed Python parity, native overlays, reports, exports, resource comparison and full local gate. Field acceptance requires independent labels.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Requirements: [REQ-SID-08](requirements.md#arc-req-sid-08)
+Depends on: [SID-03](checklist.md#arc-sid-03)
+Code: [Rust SID](../crates/core/src/pnm/analysis/downstream/impairments), [generator](../crates/core/examples/generate_sid), [examples](../crates/core/examples), [bindings](../bindings/python), [desktop](../apps/qt), [viewer](../apps/viewer), [design](../docs/development/features/fbc-spectrum-impairment-detection), [guide](../docs/reference), [Sphinx](../docs/python-api), [HTML](../docs/generated/python-api), [demos](../tests/fixtures/demos)
+Tests: [Rust](../crates/core/tests), [Qt](../apps/qt/tests), [viewer](../apps/viewer/tests), [packaging](../tools/release/test_samples.py)
+Evidence: None
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md#current-handoff)
+Changes: 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features. 2026-12-24 — Freeze the development catalog and register the evidence matrix.
 
 <a id="arc-sid-py"></a>
 ## SID-PY — Experimental Python bindings and cross-language parity
@@ -1097,4 +1111,4 @@ Code: [Python](../bindings/python), [Sphinx](../docs/python-api), [member checks
 Tests: [binding tests](../bindings/python/tests), [Rust reference](../crates/core/tests)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
 Evidence: [wheel-validation](../docs/development/features/fbc-spectrum-impairment-detection/wheel-validation.json)
-Changes: 2026-12-23 — Require installed-wheel parity before scientific acceptance. 2026-12-23 — Expose experimental SID through the typed Python package and compare installed results with Rust. 2026-12-23 — Verify the installed Python analysis and exact Rust report parity on 37 generated inputs on Linux. 2026-12-23 — Pass the implementation handoff to the Spectrum Analyzer.
+Changes: 2026-12-23 — Require installed-wheel parity before scientific acceptance. 2026-12-23 — Expose experimental SID through the typed Python package and compare installed results with Rust. 2026-12-23 — Verify the installed Python analysis and exact Rust report parity on 37 generated inputs on Linux. 2026-12-23 — Pass the implementation handoff to the Spectrum Analyzer. 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features.

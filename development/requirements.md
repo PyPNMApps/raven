@@ -965,6 +965,16 @@ Tasks: [SID-07](checklist.md#arc-sid-07)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
 Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Package versioned experimental spectrum examples with injection truth and compare automatic and context-aware performance.
 
+<a id="arc-req-sid-08"></a>
+## REQ-SID-08 — Experimental classification evidence
+
+Status: Active
+Contract: Extend the existing detector with segmented ripple, excess energy, waveform product matching and contextual transitions. Preserve v1. Localize in original bins and report ambiguity, alternatives and corroboration. Account for all fifteen research classes without asserting physical causes.
+Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
+Tasks: [SID-08](checklist.md#arc-sid-08)
+Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
+Changes: 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features. 2026-12-24 — Freeze the development catalog and register the evidence matrix.
+
 <a id="arc-req-sid-py"></a>
 ## REQ-SID-PY — Experimental Python access to Rust SID
 

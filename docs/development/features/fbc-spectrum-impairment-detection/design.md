@@ -3,8 +3,8 @@
 Index: [Spectrum Analyzer](../../../ui/measurements/spectrum-analyzer/README.md)
 User documentation: Not applicable: The feature is planned. Publish a demo guide with the desktop integration.
 Architecture: [ARCH-SID](../../../../development/architecture.md#arc-arch-sid)
-Requirements: [REQ-SID-01](../../../../development/requirements.md#arc-req-sid-01), [REQ-SID-02](../../../../development/requirements.md#arc-req-sid-02), [REQ-SID-03](../../../../development/requirements.md#arc-req-sid-03), [REQ-SID-04](../../../../development/requirements.md#arc-req-sid-04), [REQ-SID-05](../../../../development/requirements.md#arc-req-sid-05), [REQ-SID-06](../../../../development/requirements.md#arc-req-sid-06), [REQ-SID-07](../../../../development/requirements.md#arc-req-sid-07), [REQ-SID-PY](../../../../development/requirements.md#arc-req-sid-py)
-Tasks: [SID-06](../../../../development/checklist.md#arc-sid-06), [SID-01](../../../../development/checklist.md#arc-sid-01), [SID-02](../../../../development/checklist.md#arc-sid-02), [SID-03](../../../../development/checklist.md#arc-sid-03), [SID-04](../../../../development/checklist.md#arc-sid-04), [SID-PY](../../../../development/checklist.md#arc-sid-py), [SID-05](../../../../development/checklist.md#arc-sid-05), [SID-DEMO](../../../../development/checklist.md#arc-sid-demo), [SID-07](../../../../development/checklist.md#arc-sid-07)
+Requirements: [REQ-SID-08](../../../../development/requirements.md#arc-req-sid-08), [REQ-SID-01](../../../../development/requirements.md#arc-req-sid-01), [REQ-SID-02](../../../../development/requirements.md#arc-req-sid-02), [REQ-SID-03](../../../../development/requirements.md#arc-req-sid-03), [REQ-SID-04](../../../../development/requirements.md#arc-req-sid-04), [REQ-SID-05](../../../../development/requirements.md#arc-req-sid-05), [REQ-SID-06](../../../../development/requirements.md#arc-req-sid-06), [REQ-SID-07](../../../../development/requirements.md#arc-req-sid-07), [REQ-SID-PY](../../../../development/requirements.md#arc-req-sid-py)
+Tasks: [SID-08](../../../../development/checklist.md#arc-sid-08), [SID-06](../../../../development/checklist.md#arc-sid-06), [SID-01](../../../../development/checklist.md#arc-sid-01), [SID-02](../../../../development/checklist.md#arc-sid-02), [SID-03](../../../../development/checklist.md#arc-sid-03), [SID-04](../../../../development/checklist.md#arc-sid-04), [SID-PY](../../../../development/checklist.md#arc-sid-py), [SID-05](../../../../development/checklist.md#arc-sid-05), [SID-DEMO](../../../../development/checklist.md#arc-sid-demo), [SID-07](../../../../development/checklist.md#arc-sid-07)
 
 ## Decision and scope
 
@@ -450,11 +450,18 @@ handoff. Keep pushes, tags and releases separate.
 
 - `297d84d241b1bc95e70c0a4c234a2344fa028586` — Feature: Bundle experimental FBC spectrum demos
 
+## Expansion protocol
+
+[Assessment and evidence matrix](expansion.md) · [Frozen baseline](baseline-v1.json)
+The sequence is assessment, generation, reflections, noise, products,
+transitions, APIs, desktop and scoring. Keep the existing engine and public
+v1 reports intact. No additional runtime dependencies or worker pools.
+
 ## Current handoff
 
-Checkpoint: SID-03
-Scope: Compare frozen statistical detection and a test-only clustering baseline.
-Baseline: 297d84d241b1bc95e70c0a4c234a2344fa028586
+Checkpoint: SID-08
+Scope: A. Freeze the development catalog and register the evidence matrix.
+Baseline: 02d6cedb74773e1ab93614cf8cf8d52b244637c8
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.
@@ -463,7 +470,7 @@ Preserved: Original ARC records, PNM codec and JSON, measured bins, historical e
 Validation: [New interval pairs](independent-intervals.json), [Linux demos](demo-validation.json), [catalog](catalog-validation.json), [desktop](sid-demo-sid-05.json) and [wheel](wheel-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
 Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
-Next: Collect per-capture review and independent labels. Exercise rapid native replacement, resource stress and other supported platforms.
+Next: Follow the expansion protocol. Preserve human and field acceptance as open.
 Recovery: Recheck Git changes, the source digest, prior receipts and task dependencies before resuming.
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed

@@ -1,0 +1,988 @@
+{
+  "commit": "02d6cedb74773e1ab93614cf8cf8d52b244637c8",
+  "algorithm": "sid-robust-1",
+  "schema": "1.0",
+  "cases": [
+    {
+      "name": "01-clean",
+      "expected": [],
+      "automatic": [],
+      "context": [],
+      "metrics": [],
+      "capture_sha256": "493d5d4a28bd7da574a69e5ca341c07e322c6d3ab31249c12485129fa15f58ea",
+      "truth_sha256": "8262d7fc60e7ecd12ece8083f1df1d8b7b736ee2b2c6ab518b582a80f9d805d4",
+      "automatic_sha256": "bbaa8bbd119d8fc27ba7cd0a3cbb948826f8ec18ef2bfabb98ba1a2b4f04c9e0"
+    },
+    {
+      "name": "02-positive-tilt",
+      "expected": [
+        "tilt"
+      ],
+      "automatic": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 8.993359375000004,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": 0.08784722222222226,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 8.993359375000004,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": 0.08784722222222226,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "tilt",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -0.006640624999995737
+        }
+      ],
+      "capture_sha256": "402e99962925da0e61ebe2f6a091e9f39b5e5276cde3e44d9b6361ebe2c61e35",
+      "truth_sha256": "d4bea0b8ee6e6e78fa16a3a7ac1de57a40d67d0d0ddfc7721a0c36a4e906202c",
+      "automatic_sha256": "0ab2f9f0b78a2204b264b5625190fda9c5568f0e9058782a2d5f3dc89e53e770"
+    },
+    {
+      "name": "03-negative-tilt",
+      "expected": [
+        "tilt"
+      ],
+      "automatic": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": -11.019531249999998,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": -0.10763888888888887,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": -11.019531249999998,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": -0.10763888888888887,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "tilt",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -0.019531249999998224
+        }
+      ],
+      "capture_sha256": "aa15818b7576c696c369a38848ae994ab22621d17871c6f165eba13676790ba6",
+      "truth_sha256": "49ad1a4f9caf20448205256caaff7021596ccdb1dd142ca8e40803cdeed100f0",
+      "automatic_sha256": "fd00e679e0adf147ac9521cd58e69025a0f306a5692c5722e4a1b584760867a1"
+    },
+    {
+      "name": "04-roll-off",
+      "expected": [
+        "roll_off"
+      ],
+      "automatic": [
+        {
+          "shape": "roll_off",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 3072,
+              "last_bin": 4095,
+              "first_center_hz": 376812500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": -16.813203125000005,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "roll_off",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 3072,
+              "last_bin": 4095,
+              "first_center_hz": 376812500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": -16.813203125000005,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "roll_off",
+          "iou": 0.9343065693430657,
+          "center": 900000.0,
+          "width": -1800000,
+          "err": 0.1867968749999953
+        }
+      ],
+      "capture_sha256": "a0cd7bc83e6d01fa2f1f48bc6d0d52861dcd0c607df35221e75d4272ccc8cde0",
+      "truth_sha256": "c957d0bb80e3d839bf752d99811bb30d10816bf66f5eae743bd790d77a6b097b",
+      "automatic_sha256": "78f348b5e0303de82af0302e0c0f76193ae53b975a8dddc272f5be627ff5f1b5"
+    },
+    {
+      "name": "05-roll-on",
+      "expected": [
+        "roll_on"
+      ],
+      "automatic": [
+        {
+          "shape": "roll_on",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 932,
+              "first_center_hz": 300012500,
+              "last_center_hz": 323312500
+            }
+          ],
+          "change_db": -15.860111607142857,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "roll_on",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 932,
+              "first_center_hz": 300012500,
+              "last_center_hz": 323312500
+            }
+          ],
+          "change_db": -15.860111607142857,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "roll_on",
+          "iou": 0.932067932067932,
+          "center": -850000.0,
+          "width": -1700000,
+          "err": 0.13988839285714327
+        }
+      ],
+      "capture_sha256": "f8f152a29de052e0c4c5203a14c096434ac2769f89aa452f52e78176f26bb885",
+      "truth_sha256": "963c3a03463ae1c6b991013acc170f216fb948066f3d7aa847bb3793e75e13db",
+      "automatic_sha256": "8b421080590553cda80755d45b20600f49f42feccc728e7b61cd6de3f8b39b05"
+    },
+    {
+      "name": "06-flat-loss",
+      "expected": [
+        "flat_loss"
+      ],
+      "automatic": [],
+      "context": [
+        {
+          "shape": "flat_loss",
+          "method": "reference_difference",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": -8.0,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "flat_loss",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": 0.0
+        }
+      ],
+      "capture_sha256": "c769c9babbc4e896fbccde62e0edb88df50b3220b5a59e98e0833a4149057621",
+      "truth_sha256": "6baf5984a87bd71c836c61d9ec75c1c085bd96be1b1241083c09d1f4f876e683",
+      "automatic_sha256": "bbaa8bbd119d8fc27ba7cd0a3cbb948826f8ec18ef2bfabb98ba1a2b4f04c9e0"
+    },
+    {
+      "name": "07-narrow-suckout",
+      "expected": [
+        "suckout"
+      ],
+      "automatic": [
+        {
+          "shape": "suckout",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1108,
+              "last_bin": 1172,
+              "first_center_hz": 327712500,
+              "last_center_hz": 329312500
+            }
+          ],
+          "change_db": -11.89,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "suckout",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1108,
+              "last_bin": 1172,
+              "first_center_hz": 327712500,
+              "last_center_hz": 329312500
+            }
+          ],
+          "change_db": -11.89,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "suckout",
+          "iou": 0.8024691358024691,
+          "center": 0.0,
+          "width": -400000,
+          "err": 0.10999999999999943
+        }
+      ],
+      "capture_sha256": "8c659d7b7f3bfca8beb755a3109a3c9a6c914b10948ab3d1b149d3ee58d30b8b",
+      "truth_sha256": "0831476f80de30911f825a2e4f6021ea62003217ebc31a3b7848979e881917e0",
+      "automatic_sha256": "b4e33e1afc0827f71d27bce50d574f19ea445ed8710f64f055dc680829a80213"
+    },
+    {
+      "name": "08-wide-suckout",
+      "expected": [
+        "suckout"
+      ],
+      "automatic": [
+        {
+          "shape": "suckout",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1670,
+              "last_bin": 2328,
+              "first_center_hz": 341762500,
+              "last_center_hz": 358212500
+            }
+          ],
+          "change_db": -14.05,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "suckout",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1670,
+              "last_bin": 2328,
+              "first_center_hz": 341762500,
+              "last_center_hz": 358212500
+            }
+          ],
+          "change_db": -14.05,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "suckout",
+          "iou": 0.8227215980024969,
+          "center": -25000.0,
+          "width": -3550000,
+          "err": -0.05000000000000071
+        }
+      ],
+      "capture_sha256": "0765dc944b10ac8ddac25a940580e3a178ec541c74cc47edac615e9965ce8a02",
+      "truth_sha256": "676d8335f286274ac068c55db20a030a789298b2ba20f32d5c126cbdc766ce1e",
+      "automatic_sha256": "0e553dbeee021bdba01467fab7957cbfc5ca9f6b115e44e1bf7c60caabfb093a"
+    },
+    {
+      "name": "09-resonant-peaking",
+      "expected": [
+        "peaking"
+      ],
+      "automatic": [
+        {
+          "shape": "peaking",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 2643,
+              "last_bin": 2957,
+              "first_center_hz": 366087500,
+              "last_center_hz": 373937500
+            }
+          ],
+          "change_db": 9.08,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "peaking",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 2643,
+              "last_bin": 2957,
+              "first_center_hz": 366087500,
+              "last_center_hz": 373937500
+            }
+          ],
+          "change_db": 9.08,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "peaking",
+          "iou": 0.7855361596009975,
+          "center": 0.0,
+          "width": -2150000,
+          "err": 0.08000000000000007
+        }
+      ],
+      "capture_sha256": "49230c605d09f4d143d7383b183d1c0b30a76e2a8154f2f1cb5840b8d345a602",
+      "truth_sha256": "dcca17fd5bd532ddcfd67eef895112afb0461c4c87762055da8459378f2d3d96",
+      "automatic_sha256": "3607e1bf261596f07ea83c4c287d30578d482ad04602655f5a5ce60f0d78e6e0"
+    },
+    {
+      "name": "10-ingress",
+      "expected": [
+        "narrowband_ingress"
+      ],
+      "automatic": [
+        {
+          "shape": "narrowband_ingress",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1893,
+              "last_bin": 1927,
+              "first_center_hz": 347337500,
+              "last_center_hz": 348187500
+            }
+          ],
+          "change_db": 36.16,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "narrowband_ingress",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1893,
+              "last_bin": 1927,
+              "first_center_hz": 347337500,
+              "last_center_hz": 348187500
+            }
+          ],
+          "change_db": 36.16,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "narrowband_ingress",
+          "iou": 0.8536585365853658,
+          "center": 0.0,
+          "width": -150000,
+          "err": -0.8400000000000034
+        }
+      ],
+      "capture_sha256": "cbc8a77dd15d592ee620d85882e316ad0b6a9c49a1308a9e0ae5b0a49039498b",
+      "truth_sha256": "d018554ff402d062ba95a000a79e85e951eaab75600a0a1073b1d20feee397c7",
+      "automatic_sha256": "c2c175b2569d6ca2e4909d64370e34f5116515f68bb01fc6e3cd553d9ecd18c3"
+    },
+    {
+      "name": "11-floor-elevation",
+      "expected": [
+        "floor_elevation"
+      ],
+      "automatic": [
+        {
+          "shape": "filter_like",
+          "method": "level_step",
+          "ranges": [
+            {
+              "first_bin": 1400,
+              "last_bin": 2400,
+              "first_center_hz": 335012500,
+              "last_center_hz": 360012500
+            }
+          ],
+          "change_db": -29.970000000000002,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "floor_elevation",
+          "method": "reference_difference",
+          "ranges": [
+            {
+              "first_bin": 1400,
+              "last_bin": 2400,
+              "first_center_hz": 335012500,
+              "last_center_hz": 360012500
+            }
+          ],
+          "change_db": 17.999999999999993,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "floor_elevation",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -7.105427357601002e-15
+        }
+      ],
+      "capture_sha256": "5d7ca0beee2b61c975f18db29c2422fe0024bdfc1b3c13e344f3d6e06bc298ec",
+      "truth_sha256": "d975be46ec84beac0503baaafa7fb63d7338bf3a1c74b92c97441e54e1ce4d8a",
+      "automatic_sha256": "38755a6229ad5ffb4c4635417d0f047c97568bf67c68300dd57c89f7df5c0e4f"
+    },
+    {
+      "name": "12-ripple",
+      "expected": [
+        "ripple"
+      ],
+      "automatic": [
+        {
+          "shape": "ripple",
+          "method": "periodic_fit",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 2.4911417608745476,
+          "threshold_db": 1.2000000000000002,
+          "slope_db_per_mhz": null,
+          "periods_hz": [
+            6400000.0
+          ]
+        }
+      ],
+      "context": [
+        {
+          "shape": "ripple",
+          "method": "periodic_fit",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 2.4911417608745476,
+          "threshold_db": 1.2000000000000002,
+          "slope_db_per_mhz": null,
+          "periods_hz": [
+            6400000.0
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "label": "ripple",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -0.00885823912545236
+        }
+      ],
+      "capture_sha256": "3d434d883ec2e837508210e33a4ec7a90af8ffe4aca4cbf133cb8c55dfbbeb95",
+      "truth_sha256": "fea0a4228482491ae66bdc48deb750c40af767d41964eed4f26bd964e41065e9",
+      "automatic_sha256": "0cd2ffdf8345218fddc792e245ff8009b00e3d72a951802b581c55f7f583b2f9"
+    },
+    {
+      "name": "13-compound-ripple",
+      "expected": [
+        "compound_ripple"
+      ],
+      "automatic": [
+        {
+          "shape": "compound_ripple",
+          "method": "periodic_fit",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 2.5030145373020547,
+          "threshold_db": 1.2000000000000002,
+          "slope_db_per_mhz": null,
+          "periods_hz": [
+            6400000.0,
+            1998048.780487805
+          ]
+        }
+      ],
+      "context": [
+        {
+          "shape": "compound_ripple",
+          "method": "periodic_fit",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 2.5030145373020547,
+          "threshold_db": 1.2000000000000002,
+          "slope_db_per_mhz": null,
+          "periods_hz": [
+            6400000.0,
+            1998048.780487805
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "label": "compound_ripple",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": 0.0030145373020546984
+        }
+      ],
+      "capture_sha256": "865170ca91bb8efc4473afb2e1627d08629cac92cc7910796840a5a6d78f9cd8",
+      "truth_sha256": "3bdecee5ee529c7ac919003e5c674db4c1d754f529804b9b456f00fb10f074cc",
+      "automatic_sha256": "d6472f5ef979012fc529ff04f058a250781b5867168c79c4f8bda83c48bcc56b"
+    },
+    {
+      "name": "14-filter",
+      "expected": [
+        "filter_like"
+      ],
+      "automatic": [
+        {
+          "shape": "filter_like",
+          "method": "level_step",
+          "ranges": [
+            {
+              "first_bin": 1500,
+              "last_bin": 2700,
+              "first_center_hz": 337512500,
+              "last_center_hz": 367512500
+            }
+          ],
+          "change_db": -25.02,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "filter_like",
+          "method": "level_step",
+          "ranges": [
+            {
+              "first_bin": 1500,
+              "last_bin": 2700,
+              "first_center_hz": 337512500,
+              "last_center_hz": 367512500
+            }
+          ],
+          "change_db": -25.02,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "filter_like",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -0.019999999999999574
+        }
+      ],
+      "capture_sha256": "56e54118e29eb1d820bd48b3a198ae13cf3db5a343f37292a3e9c3d0491d4326",
+      "truth_sha256": "f290bbe4bb160accd138d70d00752e12e251c5db430e6568c40b48357722dc5b",
+      "automatic_sha256": "a69df954f5eb9605b71c28598ab264bec326f481e01d2fe0caf51e62264b1008"
+    },
+    {
+      "name": "15-adjacency",
+      "expected": [
+        "adjacency"
+      ],
+      "automatic": [
+        {
+          "shape": "adjacency",
+          "method": "level_step",
+          "ranges": [
+            {
+              "first_bin": 2048,
+              "last_bin": 4095,
+              "first_center_hz": 351212500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 5.98,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "adjacency",
+          "method": "level_step",
+          "ranges": [
+            {
+              "first_bin": 2048,
+              "last_bin": 4095,
+              "first_center_hz": 351212500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 5.98,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "adjacency",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -0.019999999999999574
+        }
+      ],
+      "capture_sha256": "6635146e394ed8d8ecdc6fef781e90af26c513b92a26316c60bf9be577b38d28",
+      "truth_sha256": "f3f61d68ad176ff72b9ec7312cd91d3de03bc0832c35df4935b56cadb3619b44",
+      "automatic_sha256": "b0f2400591a43f73913e93a97fcc6af149a2ba9031ffe507f66f7627746afffa"
+    },
+    {
+      "name": "16-mixed",
+      "expected": [
+        "tilt",
+        "suckout",
+        "ripple"
+      ],
+      "automatic": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 9.003515625000004,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": 0.0879464285714286,
+          "periods_hz": []
+        },
+        {
+          "shape": "ripple",
+          "method": "periodic_fit",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 2.486338537014589,
+          "threshold_db": 1.2000000000000002,
+          "slope_db_per_mhz": null,
+          "periods_hz": [
+            6400000.0
+          ]
+        },
+        {
+          "shape": "suckout",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1690,
+              "last_bin": 2309,
+              "first_center_hz": 342262500,
+              "last_center_hz": 357737500
+            }
+          ],
+          "change_db": -13.42062403349368,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 9.003515625000004,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": 0.0879464285714286,
+          "periods_hz": []
+        },
+        {
+          "shape": "ripple",
+          "method": "periodic_fit",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 2.486338537014589,
+          "threshold_db": 1.2000000000000002,
+          "slope_db_per_mhz": null,
+          "periods_hz": [
+            6400000.0
+          ]
+        },
+        {
+          "shape": "suckout",
+          "method": "residual",
+          "ranges": [
+            {
+              "first_bin": 1690,
+              "last_bin": 2309,
+              "first_center_hz": 342262500,
+              "last_center_hz": 357737500
+            }
+          ],
+          "change_db": -13.42062403349368,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "metrics": [
+        {
+          "label": "tilt",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": 0.003515625000003908
+        },
+        {
+          "label": "suckout",
+          "iou": 0.7740324594257179,
+          "center": -12500.0,
+          "width": -4525000,
+          "err": 0.5793759665063192
+        },
+        {
+          "label": "ripple",
+          "iou": 1.0,
+          "center": 0.0,
+          "width": 0,
+          "err": -0.013661462985410822
+        }
+      ],
+      "capture_sha256": "c5034f7cbbf1d4ea54ec645f58ee3cdb661c8bcf62a8b757cdc21964f55ae11d",
+      "truth_sha256": "f9907ef56e82b87007ff7ebef2d00264a4ee5b111facfa21ea6f9e82df5e8cd7",
+      "automatic_sha256": "aadc10af0cd09e3ea8fb998d6239af33b1bda8b1964476dfc9d0b6514cc5c88a"
+    },
+    {
+      "name": "17-gap",
+      "expected": [],
+      "automatic": [],
+      "context": [],
+      "metrics": [],
+      "capture_sha256": "859ebdbd1cebd56ddf9a2d6533cdab8d298e23374a54f5ebd1f27a0c18a4ad85",
+      "truth_sha256": "3cf10cb050214cee21fc9b0a2aa00a7545e53db768bbb4a699c2149acce0f03a",
+      "automatic_sha256": "bbaa8bbd119d8fc27ba7cd0a3cbb948826f8ec18ef2bfabb98ba1a2b4f04c9e0"
+    },
+    {
+      "name": "18-channel-plan",
+      "expected": [],
+      "automatic": [
+        {
+          "shape": "adjacency",
+          "method": "level_step",
+          "ranges": [
+            {
+              "first_bin": 960,
+              "last_bin": 1899,
+              "first_center_hz": 324012500,
+              "last_center_hz": 347487500
+            }
+          ],
+          "change_db": 5.07,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": null,
+          "periods_hz": []
+        }
+      ],
+      "context": [],
+      "metrics": [],
+      "capture_sha256": "9b013886890f2339f6c945ec26b6117c460a71337c9ec3c42c9e6515f3e135fa",
+      "truth_sha256": "ea0a9c9286abd2a4dca79cbdc16cfb33e2f8471ac1c93aa94e731304e2729519",
+      "automatic_sha256": "5eb63cc79ff3346a28cf272f418c144b4e3980bd7d293ceda56d9a296e789a24"
+    },
+    {
+      "name": "19-expected-tilt",
+      "expected": [],
+      "automatic": [
+        {
+          "shape": "tilt",
+          "method": "robust_trend",
+          "ranges": [
+            {
+              "first_bin": 0,
+              "last_bin": 4095,
+              "first_center_hz": 300012500,
+              "last_center_hz": 402387500
+            }
+          ],
+          "change_db": 8.993359375000004,
+          "threshold_db": 3.0,
+          "slope_db_per_mhz": 0.08784722222222226,
+          "periods_hz": []
+        }
+      ],
+      "context": [],
+      "metrics": [],
+      "capture_sha256": "402e99962925da0e61ebe2f6a091e9f39b5e5276cde3e44d9b6361ebe2c61e35",
+      "truth_sha256": "13932e31d5180f471a016d667d351ae080a234c8ef326bd9996d0003424ab72b",
+      "automatic_sha256": "0ab2f9f0b78a2204b264b5625190fda9c5568f0e9058782a2d5f3dc89e53e770"
+    },
+    {
+      "name": "20-noise",
+      "expected": [],
+      "automatic": [],
+      "context": [],
+      "metrics": [],
+      "capture_sha256": "259ab524ece62baaabcc5360d93ddce58192c9d2ab5e38f92f5835a807d47b50",
+      "truth_sha256": "d0ee94f70cfa654e3c0f9048bd3c9c895d9d7646444a08890c1f40d96ad67d4f",
+      "automatic_sha256": "bbaa8bbd119d8fc27ba7cd0a3cbb948826f8ec18ef2bfabb98ba1a2b4f04c9e0"
+    },
+    {
+      "name": "21-coarse-grid",
+      "expected": [],
+      "automatic": [],
+      "context": [],
+      "metrics": [],
+      "capture_sha256": "5a1d4934160983d37ae9f616350347fe98b754b1f61a6e90a0cd63fc95c30152",
+      "truth_sha256": "8750a0de39f14fc1f84f5839d584be547f725fc9fb91dfbb11b7c1f9afe5bb59",
+      "automatic_sha256": "a3fcf0770552b5fea5de1161dad606414150749b04f99941b2afb64509208cdb"
+    }
+  ]
+}

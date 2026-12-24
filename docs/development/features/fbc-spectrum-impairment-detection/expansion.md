@@ -1,0 +1,66 @@
+# Experimental FBC classification evidence
+
+[Engineering owner and original ARC](design.md) · [Frozen records](baseline-v1.json) · [Original results](../../../reference/fbc-validation.md)
+
+## Assessment before expansion
+
+| Owner | Verified baseline | Gap and proposed change | Risk |
+|---|---|---|---|
+| Rust impairments | Twelve shapes, masked runs and two periodic components | Add a typed evidence view over the existing analysis | Discontinuities mimic waves |
+| Generator revision 1 | 21 controlled files and 16 background examples | Add independent splits and waveform synthesis through the codec | Synthetic labels cannot identify devices |
+| Rust analyze and analyze_cancelable, Python analyze | Config, optional mask and reference, strict schema 1.0 | Opt-in expanded API and native binding | Keep existing serializers unchanged |
+| Qt and engineering report | One worker, cancel, zoom and exclusive export | Show evidence and alternatives from the same result | Bound added fitting and presentation cost |
+| Validation | 15 hits, 3 extras, 2 misses automatically and 17 hits with context | Score withheld variants once after freezing production code | No independent field labels |
+
+On 02d6ced, the installed wheel reproduced the baseline counts and all
+automatic candidate values matched direct Rust. All 21 binary and manifest
+hashes, ordered candidates and original automatic serialization digests are
+retained. No new library is planned. Compare native executable bytes, warm
+timing, peak RSS and package cost under the same local toolchain.
+
+## Evidence matrix
+
+[SID report](https://account.cablelabs.com/server/alfresco/803efe86-248c-4750-a50f-136001ca8f17)
+§4 pp. 13–15 supplies the taxonomy. P means the [PNM primer](https://account.cablelabs.com/server/alfresco/4f3782eb-a1d7-4398-bc21-6d12bb70f915).
+S means [SCTE 280](https://volpefirm.com/wp-content/uploads/2024/12/SCTE_280_2022.pdf).
+Section and PDF page numbers follow each method. All rows share Rust,
+native Python and the existing Spectrum Analyzer. Numbers identify revision
+1 examples. Names identify the expansion series. Observations are measured
+features. Candidate and ambiguous rows require the listed corroboration.
+Physical attribution without it is unsupported. Missing required inputs
+mean insufficient evidence.
+
+| Class | Observable and Rust method | Example / confounder | Possible interpretation and corroboration | Disposition |
+|---|---|---|---|---|
+| Adjacency | adjacency, level step and plan deviation P 5.2.6.3 p35 | 15 / 18 | misalignment, check assigned levels | provisional without plan |
+| Tilt | tilt, robust trend S 9.8 p54 | 02–03 / 19 | cable loss, check design slope | observable |
+| Filter | filter_like, attenuation and transitions S 9.2 pp27–30 | 14, low, high, pass, stop / planned | trap, verify service and diplex map | candidate |
+| Roll-off | roll_off or roll_on, edge residual S 9.6 p47 | 04–05 / diplexer | component bandwidth, check sweep | observable |
+| Flat loss | flat_loss, paired difference S 9.9 p56 | 06 / gain offset | attenuation, verify calibrated levels | candidate with reference |
+| Suckout | suckout, local depression S 9.3 p31 | 07–08 / intentional notch | mismatch, compare channel estimate | candidate |
+| Resonant peaking | peaking, local maximum S 9.5 p43 | 09 / carrier | grounding resonance, inspect bonding | ambiguous |
+| Ingress noise | narrowband_ingress or excess band P 5.2.6.6 p43, S 9.4 pp34–38 | 10, excess / occupancy | external energy, compare timing and local allocation | ambiguous |
+| Nonlinear noise | product coincidence S 9.4.7 p39, P 5.8.4.4 p94 | polynomial / linear | distortion or unrelated carrier, vary drive and verify input tones | ambiguous |
+| Amplified noise | floor_elevation or excess band P 5.6.4.1 p75 | 11, floor / receiver gain | amplifier or pickup, measure input and output | ambiguous |
+| Amplitude ripple | ripple, harmonic projection S 9.7 p50 | 12 / level steps | echo, compare complex response | observable |
+| Water wave cable | irregular modulation S 9.7.3 pp53–54 | chirp / compound | wet cable or mismatch, inspect cable and neighbors | unsupported cause |
+| Water wave node | irregular modulation S 9.7.3 pp53–54 | envelope / compound | shared node or multiple echoes, compare devices and inspect node | unsupported cause |
+| Compound wave | compound_ripple, two fits S 9.7.1 p51 | 13 / chirp | multiple paths, check channel estimation | candidate |
+| Non-uniform wave | varying fitted periods or amplitude S 9.7.2 p52 | chirp, envelope / 12 | changing reflection strength, compare phase | observable modulation |
+
+SID §5.3.4.4 p91 motivates residual variation. Its example does not uniquely
+identify water. No amplitude-only delay inversion, geographic assumption or
+automatic capture pairing is justified. The prior seeded two-means trial
+showed no localization benefit. DBSCAN needs density calibration, KDE
+modes confound planned occupancy and isolation scores have no calibrated
+cause mapping. No ML method has demonstrated a held-out advantage here.
+
+## Frozen evaluation protocol
+
+Run development and measured injections separately. Reserve independent
+seeds and dimensions for held-out cases. Match each observable label per
+capture with overlapping inclusive support. Score detection separately from
+support IoU, midpoint, inclusive width and signed change errors. Count
+negative captures with any finding, including legacy findings. Do not tune
+on withheld results. Require unchanged v1 bytes, original-bin membership,
+repeatability and zero codec drift. No universal field limits are asserted.
