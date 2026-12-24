@@ -62,6 +62,17 @@ Reviewed RAVEN 1.0.1 and local PDE coding guidance at
 units, errors and reusable signal processing in Rust. No external checkout is
 needed to build the feature.
 
+### Installed wheel comparison
+
+The [Sphinx example](../../../generated/python-api/spectrum-latency.html)
+uses the same Rust analysis on the retained native snapshot. The Python
+adapter releases the interpreter lock for analysis. The 21 controlled and
+16 measured-background files produced byte-identical reports in a Linux
+wheel and the direct Rust example. Both callers used the same paired
+references on cases 06 and 11 and otherwise used default exploratory
+settings. This tests interoperability independently of the context-aware
+class expectations. Other platforms remain unverified for this change.
+
 ## Measurement and report contract
 
 1. Borrow decoded [CmSpectrumAnalysis](../../../../crates/core/src/pnm/parser/cm_spectrum_analysis.rs)
@@ -305,20 +316,22 @@ handoff. Keep pushes, tags and releases separate.
 - `bb1e1a748c6c0c9f4b2c14edcb8820c620039970` — Feature: Establish experimental FBC SID foundation
 - `fc1f408dd06609e8dc84f355186dff52e291eb2e` — Feature: Detect experimental FBC spectrum candidates
 
+- `51bcae46945b32cbede0425f48f474faef35c28d` — Documentation: Explain experimental FBC analysis
+
 ## Current handoff
 
-Checkpoint: SID-02
-Scope: Checkpoints C and D. Detect and rank spectral candidates and serialize the typed Rust analysis independently of the codec.
-Baseline: bb1e1a748c6c0c9f4b2c14edcb8820c620039970
+Checkpoint: SID-PY
+Scope: Checkpoint D. Python wheel parity and experimental API documentation.
+Baseline: 51bcae46945b32cbede0425f48f474faef35c28d
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Validated
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The local review page is `local/fbc-review/RAVEN-SID-review.html`.
 Partial: User review pending for each synthetic input. Detector overlays, invalid-bin tests, additional window coverage, classification, Python parity and scientific acceptance remain open.
 Preserved: Original ARC records, PNM codec and JSON, measured bins, historical examples and scientific evidence.
-Validation: [Detector validation](detector-validation.json).
+Validation: [Installed wheel parity](wheel-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
 Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
-Next: Exercise Python wheel parity and connect the automatic desktop worker. Independent field accuracy remains unknown.
+Next: Connect the automatic desktop worker. Independent field accuracy remains unknown.
 Recovery: Recheck Git changes, the source digest, prior receipts and task dependencies before resuming.
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed

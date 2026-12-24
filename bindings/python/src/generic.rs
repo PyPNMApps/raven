@@ -242,6 +242,74 @@ pub(super) struct NativeMeasurement {
 }
 #[pymethods]
 impl NativeMeasurement {
+    /// Experimental SID on the original Rust snapshot. No Python numerical path.
+    /// # Arguments
+    /// * `py` - Active interpreter. Release the GIL while the Rust detector runs.
+    /// * `span_hz`, `min_change_db`, `expected_slope` - Typed analysis configuration.
+    /// * `mask` - Optional byte per original bin, validated against the Rust domain.
+    /// * `reference` - Caller-confirmed compatible decoded spectrum.
+    /// # Returns
+    /// The exact UTF-8 Rust report, independent of the codec JSON.
+    /// # Errors
+    /// Rejects bad masks, incompatible inputs, invalid settings and oversized reports.
+    #[pyo3(signature = (span_hz, min_change_db, expected_slope, mask=None, reference=None))]
+    fn sid_json(
+        &self,
+        py: Python<'_>,
+        span_hz: u32,
+        min_change_db: f64,
+        expected_slope: f64,
+        mask: Option<&Bound<'_, PyBytes>>,
+        reference: Option<&NativeMeasurement>,
+    ) -> PyResult<String> {
+        use pnm::pnm::{
+            analysis::downstream::{
+                impairments::{analyze, Config},
+                sid::BinUse,
+            },
+            parser::cm_spectrum_analysis::CmSpectrumAnalysis,
+        };
+        let limits = ParseLimits::default();
+        let selection = mask
+            .map(|data| {
+                if data.as_bytes().len() > limits.max_samples {
+                    return Err(PyValueError::new_err("MaskLength"));
+                }
+                data.as_bytes()
+                    .iter()
+                    .map(|value| match value {
+                        0 => Ok(BinUse::Unknown),
+                        1 => Ok(BinUse::Downstream),
+                        2 => Ok(BinUse::Unavailable),
+                        3 => Ok(BinUse::Excluded),
+                        _ => Err(PyValueError::new_err("InvalidBinUse")),
+                    })
+                    .collect::<PyResult<Vec<_>>>()
+            })
+            .transpose()?;
+        let source = CmSpectrumAnalysis::parse(&self.bytes, limits).map_err(|e| failure(py, e))?;
+        let paired = reference
+            .map(|r| CmSpectrumAnalysis::parse(&r.bytes, limits))
+            .transpose()
+            .map_err(|e| failure(py, e))?;
+        let config = Config {
+            span_hz,
+            min_change_db,
+            expected_slope_db_per_mhz: expected_slope,
+        };
+        let json = py.detach(|| {
+            let report = analyze(&source, selection.as_deref(), paired.as_ref(), config)
+                .map_err(|e| PyValueError::new_err(format!("{e:?}")))?;
+            report
+                .to_json()
+                .map_err(|e| PyValueError::new_err(e.to_string()))
+        })?;
+        if json.len() > self.limits.json_bytes {
+            return Err(PyValueError::new_err("SID report exceeds JSON budget"));
+        }
+        Ok(json)
+    }
+
     /// Identifies the Python presentation family selected by actual Rust dispatch.
     /// # Returns
     /// Stable application string; does not parse a binary signature in Python.

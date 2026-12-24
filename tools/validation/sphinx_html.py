@@ -100,6 +100,7 @@ def validate_site(candidate: Path, public: Path, package: Path) -> None:
         raise ValueError('Invalid Sphinx search index')
     index = json.loads(search[len('Search.setIndex('):-1])
     api = importlib.import_module('raven_pnm')
+    importlib.import_module('raven_pnm.sid')
     exports = set(api.__all__)
     indexed = {item[-1] for item in index['objects']['raven_pnm']}
     anchors = set.union(*(page.anchors for page in pages.values()))
@@ -108,13 +109,13 @@ def validate_site(candidate: Path, public: Path, package: Path) -> None:
         raise ValueError(f'Public symbol coverage differs: {(exports ^ indexed) | (exports ^ rendered)}')
     for owner, members in index['objects'].items():
         if owner.startswith('raven_pnm.'):
-            cls = getattr(api, owner.removeprefix('raven_pnm.'))
+            cls = attrgetter(owner.removeprefix('raven_pnm.'))(api)
             for item in members:
                 member = item[-1]
                 if not hasattr(cls, member) and member not in getattr(cls, '__annotations__', {}):
                     raise ValueError(f'Unknown documented member: {owner}.{member}')
     signatures = {key: value for page in pages.values() for key, value in page.parameters.items()}
-    for method_name in ('PnmFile.from_file', 'PnmFile.from_bytes', 'PnmFile.decode', 'CodecDocument.to_bytes', 'supported_formats'):
+    for method_name in ('PnmFile.from_file', 'PnmFile.from_bytes', 'PnmFile.decode', 'CodecDocument.to_bytes', 'supported_formats', 'sid.analyze'):
         method = attrgetter(method_name)(api)
         expected = [key for key in inspect.signature(method).parameters if key != 'self']
         if signatures.get('raven_pnm.' + method_name) != expected:

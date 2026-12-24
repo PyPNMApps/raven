@@ -973,4 +973,4 @@ Contract: The optional raven_pnm package MUST provide typed access to the same R
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-PY](checklist.md#arc-sid-py)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Include Python parity in the approved SID scope.
+Changes: 2026-12-23 — Include Python parity in the approved SID scope. 2026-12-23 — Expose experimental SID through the typed Python package and compare installed results with Rust.
