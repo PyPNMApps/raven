@@ -245,6 +245,47 @@ the allocation limit. Run `scripts/cargo-local.sh test -p pnm --locked --test te
 See the [directional regression receipt](direction-regression.json) for
 compatibility checks. No classification or field accuracy is implied.
 
+## Experimental candidate analysis
+
+Run `scripts/cargo-local.sh run -p pnm --locked --example sid_report -- PATH [REFERENCE]`
+with one PNN9 file and an optional caller-confirmed reference. The
+[Rust example](../../../../crates/core/examples/sid_report.rs) uses the
+[typed API](../../../../crates/core/src/pnm/analysis/downstream/impairments/mod.rs).
+Match the device, channel, version, sample count, grid, ENBW and window before
+subtraction. Reference time is recorded separately. The caller must establish
+time relevance and expected channel levels. Without a mask the scan is exploratory.
+
+The deterministic [detector](../../../../crates/core/src/pnm/analysis/downstream/impairments/detect.rs)
+uses median absolute deviation of first differences to raise the change
+threshold above the 3 dB experimental default. Adjacent block medians
+distinguish steps from continuous edges. A 30 dB separation is a provisional
+gap heuristic. Within a run the algorithm uses a local median, a median
+pairwise slope of block levels and signed residual excursions. The
+150 kHz default span is adjustable. A localized range starts and ends at
+the one-third threshold crossings on original bins. It need not cover the
+entire taper of an injected shape. Disjoint flat-loss support can share one
+instance. The summary counts the union of inclusive intervals.
+
+The [periodic fit](../../../../crates/core/src/pnm/analysis/downstream/impairments/periodic.rs)
+searches a block-averaged level trace of at most 512 samples, requiring
+at least four cycles and support in both halves. A second pass searches
+the residual for a distinct period. This is a description of amplitude
+variation versus frequency. Short runs, brief oscillations, band edges
+and channel loading can bias the results. No reflection distance is inferred.
+The report caps candidates at 128 and marks truncation explicitly.
+
+The [analytical vectors](../../../../crates/core/tests/test_sid_detection.rs)
+exercise masks, union counts, reference matching, known slopes and periods,
+stable JSON, invalid inputs and cancellation. All 21 controlled cases
+matched the expected class sets **with context** on this development corpus.
+Cases 06 and 11 use paired references. Case 18 masks the known boundaries
+and exclusion. Case 19 supplies expected slope. Without those last two
+controls the automatic scan flags a step and a tilt respectively.
+This is a development result. No held-out accuracy is established.
+The measured background also produces unverified candidates before injection.
+The [preparation recheck](detector-preparation.json) and
+[directional recheck](detector-direction.json) preserve previous receipts.
+
 ## Checkpoint commits
 
 For each independently accepted checkpoint, review the complete diff, ARC,
@@ -258,18 +299,18 @@ handoff. Keep pushes, tags and releases separate.
 
 ## Current handoff
 
-Checkpoint: SID-01
-Scope: Prepare downstream FBC inputs in Rust. SID-06 visual review remains independent of the analytical test vectors.
-Baseline: 8a222875f4c45d3a946e0169ffcdf210516e0832
+Checkpoint: SID-02
+Scope: Checkpoints C and D. Detect and rank spectral candidates and serialize the typed Rust analysis independently of the codec.
+Baseline: bb1e1a748c6c0c9f4b2c14edcb8820c620039970
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Validated
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The local review page is `local/fbc-review/RAVEN-SID-review.html`.
 Partial: User review pending for each synthetic input. Detector overlays, invalid-bin tests, additional window coverage, classification, Python parity and scientific acceptance remain open.
 Preserved: Original ARC records, PNM codec and JSON, measured bins, historical examples and scientific evidence.
-Validation: [Preparation and generator test receipt](preparation.json).
+Validation: [Detector validation](detector-validation.json).
 Blockers: Human review remains open. Research inputs are preserved under ignored local/research/sid/.
-Decisions: Generate truth first. Require acquisition context and preserve multiple explanations for one region.
-Next: Reconcile visual feedback on the two corpora. Verify detector localization against the independent manifests in SID-02.
+Decisions: Use measured backgrounds for desktop review and controlled synthetic cases for numerical checks.
+Next: Exercise Python wheel parity and connect the automatic desktop worker. Independent field accuracy remains unknown.
 Recovery: Recheck Git changes, the source digest, prior receipts and task dependencies before resuming.
 Commands: Run `git status --short`, `scripts/validation-python.sh tools/development/arc.py --check-changes` and `git diff --check`.
 Builds: Allowed

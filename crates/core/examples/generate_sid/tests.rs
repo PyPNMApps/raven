@@ -98,3 +98,68 @@ fn independent_injection_landmarks_and_controls() {
         assert!((mixed[i] - expected).abs() <= 0.030001);
     }
 }
+
+#[test]
+fn controlled_shape_recovery_and_context_controls() -> Result<()> {
+    use pnm::pnm::analysis::downstream::{
+        impairments::{analyze, Config, Shape::*},
+        sid::BinUse,
+    };
+    // Expectations are defined by the independent injection catalog, not a saved detector output.
+    let cases = catalog();
+    let expected = [
+        vec![],
+        vec![Tilt],
+        vec![Tilt],
+        vec![RollOff],
+        vec![RollOn],
+        vec![FlatLoss],
+        vec![Suckout],
+        vec![Suckout],
+        vec![Peaking],
+        vec![NarrowbandIngress],
+        vec![FloorElevation],
+        vec![Ripple],
+        vec![CompoundRipple],
+        vec![FilterLike],
+        vec![Adjacency],
+        vec![Tilt, Suckout, Ripple],
+        vec![],
+        vec![],
+        vec![],
+        vec![],
+        vec![],
+    ];
+    assert_eq!(cases.len(), expected.len());
+    for (case, mut labels) in cases.iter().zip(expected) {
+        let (bytes, _) = generate(case)?;
+        let source = CmSpectrumAnalysis::parse(&bytes, ParseLimits::default())?;
+        let reference = match case.name {
+            "06-flat-loss" => Some(generate(&cases[0])?.0),
+            "11-floor-elevation" => Some(generate(&cases[16])?.0),
+            _ => None,
+        };
+        let paired = reference
+            .as_deref()
+            .map(|b| CmSpectrumAnalysis::parse(b, ParseLimits::default()))
+            .transpose()?;
+        let mut mask = vec![BinUse::Downstream; case.count() as usize];
+        let mut cfg = Config::default();
+        if case.name == "18-channel-plan" {
+            // Supplied boundaries and exclusions are known to the caller.
+            for edge in [960, 3072] {
+                mask[edge] = BinUse::Excluded;
+            }
+            mask[1900..=1980].fill(BinUse::Excluded);
+        }
+        if case.name == "19-expected-tilt" {
+            cfg.expected_slope_db_per_mhz = 9. / 102.375;
+        }
+        let report = analyze(&source, Some(&mask), paired.as_ref(), cfg).unwrap();
+        let mut actual: Vec<_> = report.candidates.iter().map(|c| c.shape).collect();
+        actual.sort();
+        labels.sort();
+        assert_eq!(actual, labels, "{}", case.name);
+    }
+    Ok(())
+}

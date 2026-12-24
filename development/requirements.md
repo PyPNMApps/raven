@@ -913,7 +913,7 @@ Contract: Detect the supported spectral shapes on measured regions with explicit
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-02](checklist.md#arc-sid-02)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open.
 
 <a id="arc-req-sid-03"></a>
 ## REQ-SID-03 — Explainable statistical classification
@@ -923,7 +923,7 @@ Contract: Implement justified statistical or unsupervised methods in Rust. Recor
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-03](checklist.md#arc-sid-03)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open.
 
 <a id="arc-req-sid-04"></a>
 ## REQ-SID-04 — Independent Rust API and analysis JSON
@@ -933,7 +933,7 @@ Contract: Expose typed input, configuration, errors and results without desktop 
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-04](checklist.md#arc-sid-04)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-23 — Define the SID contract before implementation.
+Changes: 2026-12-23 — Define the SID contract before implementation. 2026-12-23 — Implement experimental spectral candidates, robust evidence and the separate Rust report contract. Keep field accuracy and visual review open.
 
 <a id="arc-req-sid-05"></a>
 ## REQ-SID-05 — Automatic Spectrum Analyzer analysis and reporting

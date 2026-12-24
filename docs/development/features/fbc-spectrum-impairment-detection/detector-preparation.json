@@ -1,0 +1,38 @@
+{
+  "task": "SID-01",
+  "date": "2026-12-23",
+  "baseline_commit": "bb1e1a748c6c0c9f4b2c14edcb8820c620039970",
+  "scope": "Preserve preparation behavior against expanded synthetic and detector checks.",
+  "tests": {
+    "core": 157,
+    "generator": 5,
+    "failed": 0
+  },
+  "executed": [
+    "scripts/cargo-local.sh fmt --all -- --check",
+    "scripts/cargo-local.sh clippy --locked --offline -p pnm --all-targets -- -D warnings",
+    "scripts/cargo-local.sh test --locked --offline -p pnm",
+    "scripts/cargo-local.sh test --locked --offline -p pnm --example generate_sid"
+  ],
+  "source_sha256": {
+    "Cargo.lock": "aa66d6b03f759746eb9502a217ade0f87b647363751381d57436f3a1e8732aac",
+    "crates/core/examples/generate_sid/main.rs": "db5cf93edf7915e6cf1f67765b7bb76633c7df90936bfe0609e8ff9563bfc169",
+    "crates/core/examples/generate_sid/plan.rs": "ed5931268ef0e03bd00757cca0a0e937e14e0360c7d0ec02377fab9d63138b4a",
+    "crates/core/examples/generate_sid/plan/measured.rs": "263f0499ea46e81c2d7d8f6dee71eb7563fcf4484661e087e18f88c7200fbf4e",
+    "crates/core/examples/generate_sid/tests.rs": "4dcccb641bdf5d3b5d1b02aa9257d397ff6a3fc80de1646188e5177eab6bf879",
+    "crates/core/examples/sid_report.rs": "3dafe256cf0a8419d6e36bb882b274e0ce4fc9299cdd2adf550f25c7debc1c7e",
+    "crates/core/src/common/signal_processing/moving_average.rs": "d189aa227f4cd015d1c70fa0f2dae4f40d4e70792808341bf506255ed30d6abb",
+    "crates/core/src/common/signal_processing/spectrum.rs": "6688e141b076a3f979b98edb3716ab3c63a9013633f6c3e872509d18e6eebaf9",
+    "crates/core/src/pnm/analysis/common/spectrum/mod.rs": "b82bd6ce580ea4e2d0238f2b61832a596b25bdc876a7b9e210d79a8fa8ccd44e",
+    "crates/core/src/pnm/analysis/downstream/impairments/detect.rs": "5c4b726f0bf80d16a6036015a63c7df08704a0797e6c3eaf92d660cf4980ec62",
+    "crates/core/src/pnm/analysis/downstream/impairments/mod.rs": "b2f7d1fb3c166b471b6548858820f1f4a48e6c1ccbe75977a367102eb221b72d",
+    "crates/core/src/pnm/analysis/downstream/impairments/periodic.rs": "67871ce8a0506b4e7db63360435838f998614146ec08c4820b9932cb80e3210f",
+    "crates/core/src/pnm/analysis/downstream/impairments/report.rs": "ed0264e8fcc0eaf610f6379fb26c64b5ac3433b216f837b354ffbf7c90530ca6",
+    "crates/core/src/pnm/analysis/downstream/mod.rs": "b52ba7853ab379280d8f8d75665aeeea0adf5237224c6de0fc797c84f3cd6e8c",
+    "crates/core/src/pnm/analysis/downstream/sid.rs": "7b5da1839f70def08ec539efa1ec56d927c37585ef0e40e61c2207df29f317c1",
+    "crates/core/src/pnm/parser/cm_spectrum_analysis.rs": "ad4ba7b247d12966b583d522df982ffe25ad1ac085ebfb6ad8ad1015e96a1803",
+    "crates/core/tests/test_sid_detection.rs": "295e3b961cc66ec20549cc40f6d25714697cb1800f0dafeaf2485b049bfe9a1c",
+    "crates/core/tests/test_sid_preparation.rs": "790bce15dc84046a370a7687ae5251314dc477d8d5b1133f5fe9c3dcb49a83e3",
+    "tests/fixtures/pypnm/tests/files/spectrum_analyzer.bin": "db6c9e5b38eef9de5b36e25989f7d592191c8626c65e8d0c08c58af511e9a1a4"
+  }
+}
