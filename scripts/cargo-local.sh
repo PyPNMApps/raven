@@ -22,4 +22,22 @@ case "${1:-}" in
     python3 "${PROJECT_DIR}/tools/maintenance/rust_clean.py" --if-disk-full
     ;;
 esac
+# qt-build-utils probes for lld by name and otherwise selects deprecated
+# gold. Native x86_64 GNU Rust already ships LLD in its linker search path.
+# Restrict the fallback to Qt and leave caller-supplied flags/linkers alone.
+if [[ "${OSTYPE}" == linux* && "${MACHTYPE}" == x86_64-* &&
+      -z "${RUSTFLAGS+x}${CARGO_ENCODED_RUSTFLAGS+x}${CARGO_BUILD_RUSTFLAGS+x}" &&
+      -z "${CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS+x}${CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER+x}" ]] &&
+   ! command -v lld >/dev/null; then
+  previous=""
+  for arg in "$@"; do
+    [[ "${arg}" == -- ]] && break
+    if [[ "${previous}" == --manifest-path || "${arg}" == --manifest-path=* ]] &&
+       [[ "${arg#--manifest-path=}" -ef apps/qt/Cargo.toml ]]; then
+      export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C link-arg=-fuse-ld=lld"
+      break
+    fi
+    previous="${arg}"
+  done
+fi
 exec "${CARGO_HOME}/bin/cargo" "$@"
