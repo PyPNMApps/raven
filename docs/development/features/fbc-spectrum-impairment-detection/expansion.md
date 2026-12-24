@@ -64,3 +64,24 @@ support IoU, midpoint, inclusive width and signed change errors. Count
 negative captures with any finding, including legacy findings. Do not tune
 on withheld results. Require unchanged v1 bytes, original-bin membership,
 repeatability and zero codec drift. No universal field limits are asserted.
+
+## Reading the new evidence
+
+For a contiguous eligible run with at least 384 bins, remove a least-squares
+line in each quarter. Fit the original harmonic basis at 0.4 times the
+configured dB threshold. Require four supported fits with monotone periods
+and max/min period ≥1.25 or amplitude ratio ≥1.8 (either ratio still requires
+monotone periods). Report the four periods and largest fitted amplitude.
+A stationary sum may beat. The original full-run candidates remain visible
+and are correlated observations, never independent votes for a fault.
+
+Let g be RBW divided by spacing, rounded up to at least one bin. An upward
+jump followed by a downward jump of at least the configured change within
+4g to one fifth of a run gives a possible excess band. Average the two
+inside-minus-outside median differences over 2g shoulders. Reject changes
+of 24 dB or more as potential occupancy. A named allocation only records
+center overlap. For an explicitly paired grid subtract reference from
+measurement in dB, then subtract the mean of the two outer 4g medians.
+Require an interior run of at least 8g above threshold. This rejects a
+constant gain shift but requires stable edges. Neither method proves noise.
+These are exploratory thresholds, not DOCSIS limits.

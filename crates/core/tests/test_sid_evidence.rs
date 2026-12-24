@@ -92,3 +92,45 @@ fn malformed_context_and_cancellation() {
     ));
     assert!(run(Context::default(), true).is_err());
 }
+#[test]
+fn paired_rise_preserves_bins_and_optional_allocation() {
+    use pnm::pnm::analysis::downstream::sid::BinUse;
+    let mut v = [-3500; 256];
+    v[92..128].fill(-2900);
+    let bytes = fixture(v);
+    let clean = fixture([-3500; 256]);
+    let mut mask = [BinUse::Downstream; 256];
+    mask[..32].fill(BinUse::Excluded);
+    let ctx = Context {
+        bands: vec![evidence::Band {
+            start_hz: 0,
+            stop_hz: u32::MAX,
+            name: "example".into(),
+        }],
+        ..Context::default()
+    };
+    let run = |b: &[u8]| {
+        evidence::analyze(
+            &decode(b),
+            Some(&mask),
+            Some(&decode(&clean)),
+            Config::default(),
+            ctx.clone(),
+            &AtomicBool::new(false),
+        )
+        .unwrap()
+    };
+    let r = run(&bytes);
+    for s in [Signature::ExcessBand, Signature::FloorRise] {
+        let f = r
+            .findings
+            .iter()
+            .find(|f| f.shape == Label::Additional(s))
+            .unwrap();
+        assert_eq!((f.ranges[0].first_bin, f.bin_count), (92, 36));
+        assert_eq!(f.overlapping_bands, ["example"]);
+        assert!((f.change_db - 6.).abs() < 0.01);
+    }
+    assert_eq!(count(&run(&fixture([-2900; 256])), Signature::FloorRise), 0);
+    assert_eq!(count(&result(&bytes, ctx), Signature::FloorRise), 0);
+}

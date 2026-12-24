@@ -461,11 +461,13 @@ v1 reports intact. No additional runtime dependencies or worker pools.
 
 - `5905d0b055ef45b96d9486d252db92934dbfadc4` — Feature: Generate split experimental FBC cases
 
+- `37b6926898f904d0f89a873b11ba5911d498d268` — Feature: Measure experimental nonuniform ripple
+
 ## Current handoff
 
 Checkpoint: SID-08
-Scope: C. Measure varying ripple amplitude and period on contiguous original-bin runs.
-Baseline: 5905d0b055ef45b96d9486d252db92934dbfadc4
+Scope: D. Measure excess bands and reference-relative floor changes without service attribution.
+Baseline: 37b6926898f904d0f89a873b11ba5911d498d268
 Revision: Compare the working tree with the baseline and inspect the latest commit affecting this design.
 State: Partially implemented
 Verified: Eight independent input and window checks passed. Generated 21 paired captures and truth manifests twice with identical bytes. Loaded all 21 through the native Spectrum Analyzer and captured each in both themes. The overlay review pages are `local/fbc-review/RAVEN-SID-Controlled.html` and `local/fbc-review/RAVEN-SID-Measured.html`. Review checkboxes remain user-owned.

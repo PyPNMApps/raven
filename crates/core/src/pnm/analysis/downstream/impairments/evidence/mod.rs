@@ -4,6 +4,7 @@
  */
 //! Experimental evidence for SID. The embedded v1 analysis remains authoritative.
 use super::*;
+mod energy;
 use serde::{Deserialize, Serialize};
 
 /// Optional engineering context. No geographic allocation or carrier is inferred.
@@ -260,15 +261,23 @@ pub fn analyze(
         }
     }
     if !out.baseline.analyzed_ranges.is_empty() {
-        let _hz = GroupKey::from_capture(capture)
+        let hz = GroupKey::from_capture(capture)
             .frequencies_hz()
             .map_err(|_| AnalysisError::InvalidConfiguration)?;
         let values = capture.amplitudes_db().collect::<Vec<_>>();
+        let other = reference.map(|r| r.amplitudes_db().collect::<Vec<_>>());
         for range in out.baseline.analyzed_ranges.clone() {
             check(cancel)?;
             let slice = range.first_bin..=range.last_bin;
-            let data = &values[slice];
+            let data = &values[slice.clone()];
             waves(&mut out, range, data, cancel)?;
+            energy::measure(
+                &mut out,
+                range,
+                &hz,
+                data,
+                other.as_ref().map(|v| &v[slice]),
+            );
         }
     }
     out.finish();

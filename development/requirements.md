@@ -973,7 +973,7 @@ Contract: Extend the existing detector with segmented ripple, excess energy, wav
 Architecture: [ARCH-SID](architecture.md#arc-arch-sid)
 Tasks: [SID-08](checklist.md#arc-sid-08)
 Feature documentation: [SID design](../docs/development/features/fbc-spectrum-impairment-detection/design.md)
-Changes: 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features. 2026-12-24 — Freeze the development catalog and register the evidence matrix. 2026-12-24 — Build independent development, withheld and measured FBC injection plans. 2026-12-24 — Measure varying ripple amplitude and period on contiguous original-bin runs.
+Changes: 2026-12-24 — Require experimental classification evidence and separate cause attribution from measured features. 2026-12-24 — Freeze the development catalog and register the evidence matrix. 2026-12-24 — Build independent development, withheld and measured FBC injection plans. 2026-12-24 — Measure varying ripple amplitude and period on contiguous original-bin runs. 2026-12-24 — Measure excess bands and reference-relative floor changes without service attribution.
 
 <a id="arc-req-sid-py"></a>
 ## REQ-SID-PY — Experimental Python access to Rust SID
